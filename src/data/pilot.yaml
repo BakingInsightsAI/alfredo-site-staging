@@ -8,16 +8,14 @@ built_heading: "Built with the people who run places like yours."
 # The brand line. It was the home page's headline once and then its
 # closing statement; the home page is the product now, so it belongs with
 # the page about why the product exists.
+subhead: "Built for owners who would rather be with guests than in a spreadsheet."
+# The brand moment, once, further down the page.
 brand_line: "Every business has a story. Your numbers know what comes next."
 hero_line: "Owners have plenty of reports and little time to act on them. Alfredo turns the information you already have into a few changes worth trying, then tells you honestly how each one went. It never replaces anyone on your team."
-built:
-  # not "Why it exists" any more: that is the page heading now
-  - name: "What it was built to do"
-    body: "Owners get plenty of tools that say what happened last week. Alfredo was built to say what to try next, and then to say honestly whether it worked."
-  - name: "How it was built"
-    body: "Every feature started as a question from a working restaurant rather than a product meeting. People who run places have shaped it from the first week."
+# One statement, not two cards saying the same thing in turn.
+built_body: "Owners get plenty of tools that say what happened last week. Alfredo was built to say what to try next, and then to say honestly whether it worked. People who run places have shaped it from the first week."
 how_heading: "How we work with you"
-how_body: "We learn your place first. Then you connect your POS, with no new hardware and no staff training. What guests say about you, and about the places nearby, helps shape your weekly list. A brewery sees its taproom and a bar sees its bar program, and early partners help decide what we build next."
+how_body: "We learn your place first. Then you connect your POS, with no new hardware and no staff training. A brewery sees its taproom and a bar sees its bar program, and early partners help decide what we build next."
 # the one line worth keeping from the old opening: who this is for
 how_close: "Restaurants, bars, breweries, cafes, bakeries and food trucks: if you ring sales through a POS, get in touch and we will tell you honestly where the fit stands today."
 
@@ -62,7 +60,7 @@ places:
     - stem: "bakery"
       label: "Cafes and bakeries"
       alt: "A baker shaping dough on a floured bench beside racks of bread."
-  # There are four photographs and more than four kinds of place. The line
-  # under them names all of them, so food trucks are not left out of the
-  # wording because there is no picture of one in the repository.
-  note: "Restaurants, bars, breweries, cafes, bakeries and food trucks."
+  # Five tiles for five kinds of place. There is no food truck picture in
+  # the repository and we do not invent one, so that tile carries its
+  # name and nothing else rather than borrowing somebody else's room.
+  trucks: "Food trucks"

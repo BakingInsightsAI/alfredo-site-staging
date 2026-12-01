@@ -36,10 +36,17 @@
     <div class="qa-group">
       <h2 class="qa-h">{{ sec.heading }}</h2>
       <ul class="qa">
+        {#- Each question opens and closes. The first in each group is
+            open, so a reader always has something to read without
+            tapping, and the rest are one tap away. The summary carries
+            the question and the panel the answer, which is what the
+            structured data reads too. #}
         {%- for e in f.entries if e.section == sec.key %}
         <li>
-          <h3 class="qa-q">{{ e.q }}</h3>
-          <p class="qa-a">{{ e.a }}</p>
+          <details class="qa-item"{% if loop.first %} open{% endif %}>
+            <summary><h3 class="qa-q">{{ e.q }}</h3></summary>
+            <p class="qa-a">{{ e.a }}</p>
+          </details>
         </li>
         {%- endfor %}
       </ul>

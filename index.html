@@ -118,498 +118,589 @@
 
 <main id="main" tabindex="-1">
 
-<section class="intro-surface" id="hero">
+<section class="hero-split" id="hero">
   <div class="ember-field" aria-hidden="true">
     <i class="ember ember-a"></i><i class="ember ember-b"></i>
   </div>
-  <div class="wrap intro-copy">
-    <a class="founding-pill" href="pricing.html#foundingOffer">
-      <span class="spark" aria-hidden="true"></span>
-      Founding offer. 9 of 10 spots open
-    </a>
-    <h1 class="intro-heading">Alfredo finds what
-      <span class="gradient-line">your reports miss.</span>
-    </h1>
-    <p class="intro-tap">Here is a week of what it found. Tap one.</p>
-    <p class="intro-wide">Your sales, costs, guests, reviews and the places nearby, turned into a few changes worth trying. You decide. Alfredo keeps an honest record of how each one went.</p>
-    <div class="intro-actions">
-      <a class="btn" href="pilot.html#pilot">Request a demo</a>
-    </div>
-  </div>
-</section>
-<section class="app-section" id="app">
-  <div class="wrap">
-    <article class="appwin" id="actionCenter">
-      <header class="appwin-top">
-        <span class="appwin-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h2 class="appwin-title">Action Center</h2>
-        <span class="tag-sample">Illustrative example</span>
-      </header>
+  <div class="wrap hero-grid">
 
-      <div class="appwin-body">
-        <div class="appnav" role="tablist" aria-label="Sections of the Action Center" id="appNav">
-          <button class="appnav-btn" type="button" role="tab" id="tab-week"
-                  aria-controls="panel-week"
-                  aria-selected="true"
-                  tabindex="0"
-                  data-key="week">This week</button>
-          <button class="appnav-btn" type="button" role="tab" id="tab-discounts"
-                  aria-controls="panel-discounts"
-                  aria-selected="false"
-                  tabindex="-1"
-                  data-key="discounts">Discounts</button>
-          <button class="appnav-btn" type="button" role="tab" id="tab-costs"
-                  aria-controls="panel-costs"
-                  aria-selected="false"
-                  tabindex="-1"
-                  data-key="costs">Costs</button>
-          <button class="appnav-btn" type="button" role="tab" id="tab-guests"
-                  aria-controls="panel-guests"
-                  aria-selected="false"
-                  tabindex="-1"
-                  data-key="guests">Guests</button>
-          <button class="appnav-btn" type="button" role="tab" id="tab-reviews"
-                  aria-controls="panel-reviews"
-                  aria-selected="false"
-                  tabindex="-1"
-                  data-key="reviews">Reviews</button>
-          <button class="appnav-btn" type="button" role="tab" id="tab-pairings"
-                  aria-controls="panel-pairings"
-                  aria-selected="false"
-                  tabindex="-1"
-                  data-key="pairings">Pairings</button>
-          <button class="appnav-btn" type="button" role="tab" id="tab-menu"
-                  aria-controls="panel-menu"
-                  aria-selected="false"
-                  tabindex="-1"
-                  data-key="menu">Menu</button>
-          <button class="appnav-btn" type="button" role="tab" id="tab-record"
-                  aria-controls="panel-record"
-                  aria-selected="false"
-                  tabindex="-1"
-                  data-key="record">Track record</button>
-        </div>
-
-        <div class="appmain">
-          <section class="apppanel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
-            <p class="app-cue">Tap a suggestion to see what Alfredo found.</p>
-            <ul class="acards">
-              <li>
-                <article class="acard" id="acard-1">
-                  <h3 class="acard-h">
-                    <button class="acard-head" type="button" aria-expanded="false"
-                            aria-controls="acard-1-body" data-card="1">
-                      <span class="acard-kind">Discounts</span>
-                      <span class="acard-title">Stop prices being changed by hand</span>
-                      <span class="acard-chev" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acard-body" id="acard-1-body" hidden>
-
-                    <div class="acard-step" data-step="detail">
-                      <p class="acard-label">What</p>
-                      <p class="acard-text">$4,300 came off list prices this month without being recorded as a discount, on top of $1,900 in recorded discounts.</p>
-                      <p class="acard-label">Why</p>
-                      <p class="acard-text">Prices are being changed by hand at the register, and nobody has agreed to it.</p>
-                      <p class="acard-label">Do this</p>
-                      <p class="acard-text acard-do">Lock menu prices at the register, and look at hand changes once a week.</p>
-                      <p class="acard-label">Combined</p>
-                      <ul class="acard-tags">
-                        <li>Sales</li>
-                        <li>Menu prices</li>
-                        <li>Discounts</li>
-                      </ul>
-                      <div class="acard-actions">
-                        <button class="small-button primary" type="button" data-try="1">Try this</button>
-                        <a class="small-button" href="product.html#discounts">See more details</a>
-                      </div>
-                    </div>
-
-                    <div class="acard-step" data-step="date" hidden>
-                      <h4 class="acard-sub">Choose when to check back</h4>
-                      <label class="acard-datelabel" for="adate-1">Your date</label>
-                      <input class="acard-date" id="adate-1" type="date" required>
-                      <button class="small-button primary" type="button" data-skip="1">Set and skip ahead</button>
-                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
-                    </div>
-
-                    <div class="acard-step" data-step="answer" hidden>
-                      <p class="acard-when">On
-                        <b data-when="1"></b>, the date you chose</p>
-                      <p class="acard-answer ledger-worked">Worked</p>
-                      <p class="acard-text">Hand changes fell, and most of the missing money came back.</p>
-                      <div class="acard-actions">
-                        <a class="small-button" href="product.html#discounts">See more details</a>
-                      </div>
-                    </div>
-
-                  </div>
-                </article>
-              </li>
-              <li>
-                <article class="acard" id="acard-2">
-                  <h3 class="acard-h">
-                    <button class="acard-head" type="button" aria-expanded="false"
-                            aria-controls="acard-2-body" data-card="2">
-                      <span class="acard-kind">Guests</span>
-                      <span class="acard-title">Point happy hour at dinner</span>
-                      <span class="acard-chev" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acard-body" id="acard-2-body" hidden>
-
-                    <div class="acard-step" data-step="detail">
-                      <p class="acard-label">What</p>
-                      <p class="acard-text">More than half of happy hour guests stay for dinner.</p>
-                      <p class="acard-label">Why</p>
-                      <p class="acard-text">They spend nearly twice as much as the guests who leave.</p>
-                      <p class="acard-label">Do this</p>
-                      <p class="acard-text acard-do">Keep happy hour, and have servers mention the dinner specials before it ends.</p>
-                      <p class="acard-label">Combined</p>
-                      <ul class="acard-tags">
-                        <li>Sales</li>
-                        <li>Time of day</li>
-                        <li>Guests</li>
-                      </ul>
-                      <div class="acard-actions">
-                        <button class="small-button primary" type="button" data-try="2">Try this</button>
-                        <a class="small-button" href="product.html#guests">See more details</a>
-                      </div>
-                    </div>
-
-                    <div class="acard-step" data-step="date" hidden>
-                      <h4 class="acard-sub">Choose when to check back</h4>
-                      <label class="acard-datelabel" for="adate-2">Your date</label>
-                      <input class="acard-date" id="adate-2" type="date" required>
-                      <button class="small-button primary" type="button" data-skip="2">Set and skip ahead</button>
-                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
-                    </div>
-
-                    <div class="acard-step" data-step="answer" hidden>
-                      <p class="acard-when">On
-                        <b data-when="2"></b>, the date you chose</p>
-                      <p class="acard-answer ledger-worked">Worked</p>
-                      <p class="acard-text">More happy hour guests stayed for dinner than before.</p>
-                      <div class="acard-actions">
-                        <a class="small-button" href="product.html#guests">See more details</a>
-                      </div>
-                    </div>
-
-                  </div>
-                </article>
-              </li>
-              <li>
-                <article class="acard" id="acard-3">
-                  <h3 class="acard-h">
-                    <button class="acard-head" type="button" aria-expanded="false"
-                            aria-controls="acard-3-body" data-card="3">
-                      <span class="acard-kind">Reviews</span>
-                      <span class="acard-title">Put your speed on the lunch menu</span>
-                      <span class="acard-chev" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acard-body" id="acard-3-body" hidden>
-
-                    <div class="acard-step" data-step="detail">
-                      <p class="acard-label">What</p>
-                      <p class="acard-text">Guests at the place two doors down keep mentioning slow lunch service.</p>
-                      <p class="acard-label">Why</p>
-                      <p class="acard-text">Your own reviews keep praising how fast you are, and lunch is your quietest service.</p>
-                      <p class="acard-label">Do this</p>
-                      <p class="acard-text acard-do">Add one line about speed to the lunch menu and your listing this week.</p>
-                      <p class="acard-label">Combined</p>
-                      <ul class="acard-tags">
-                        <li>Your reviews</li>
-                        <li>Places nearby</li>
-                        <li>Sales</li>
-                      </ul>
-                      <div class="acard-actions">
-                        <button class="small-button primary" type="button" data-try="3">Try this</button>
-                        <a class="small-button" href="product.html#reviews">See more details</a>
-                      </div>
-                    </div>
-
-                    <div class="acard-step" data-step="date" hidden>
-                      <h4 class="acard-sub">Choose when to check back</h4>
-                      <label class="acard-datelabel" for="adate-3">Your date</label>
-                      <input class="acard-date" id="adate-3" type="date" required>
-                      <button class="small-button primary" type="button" data-skip="3">Set and skip ahead</button>
-                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
-                    </div>
-
-                    <div class="acard-step" data-step="answer" hidden>
-                      <p class="acard-when">On
-                        <b data-when="3"></b>, the date you chose</p>
-                      <p class="acard-answer ledger-unclear">Not enough information</p>
-                      <p class="acard-text">Only two weeks of lunches so far. Alfredo says so rather than guess, and checks again.</p>
-                      <div class="acard-actions">
-                        <a class="small-button" href="product.html#reviews">See more details</a>
-                      </div>
-                    </div>
-
-                  </div>
-                </article>
-              </li>
-              <li>
-                <article class="acard" id="acard-4">
-                  <h3 class="acard-h">
-                    <button class="acard-head" type="button" aria-expanded="false"
-                            aria-controls="acard-4-body" data-card="4">
-                      <span class="acard-kind">Costs</span>
-                      <span class="acard-title">Look again at the mushroom tart</span>
-                      <span class="acard-chev" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acard-body" id="acard-4-body" hidden>
-
-                    <div class="acard-step" data-step="detail">
-                      <p class="acard-label">What</p>
-                      <p class="acard-text">It now sells for less than it costs to make.</p>
-                      <p class="acard-label">Why</p>
-                      <p class="acard-text">What you pay for mushrooms went up twice since the price was set.</p>
-                      <p class="acard-label">Do this</p>
-                      <p class="acard-text acard-do">Confirm the new cost, then decide whether to change the recipe or the menu.</p>
-                      <p class="acard-label">Combined</p>
-                      <ul class="acard-tags">
-                        <li>Recipe costs</li>
-                        <li>Sales</li>
-                      </ul>
-                      <div class="acard-actions">
-                        <button class="small-button primary" type="button" data-try="4">Try this</button>
-                        <a class="small-button" href="product.html#costs">See more details</a>
-                      </div>
-                    </div>
-
-                    <div class="acard-step" data-step="date" hidden>
-                      <h4 class="acard-sub">Choose when to check back</h4>
-                      <label class="acard-datelabel" for="adate-4">Your date</label>
-                      <input class="acard-date" id="adate-4" type="date" required>
-                      <button class="small-button primary" type="button" data-skip="4">Set and skip ahead</button>
-                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
-                    </div>
-
-                    <div class="acard-step" data-step="answer" hidden>
-                      <p class="acard-when">On
-                        <b data-when="4"></b>, the date you chose</p>
-                      <p class="acard-answer ledger-worked">Worked</p>
-                      <p class="acard-text">The new cost was confirmed and the recipe was changed to cover it.</p>
-                      <div class="acard-actions">
-                        <a class="small-button" href="product.html#costs">See more details</a>
-                      </div>
-                    </div>
-
-                  </div>
-                </article>
-              </li>
-              <li>
-                <article class="acard" id="acard-5">
-                  <h3 class="acard-h">
-                    <button class="acard-head" type="button" aria-expanded="false"
-                            aria-controls="acard-5-body" data-card="5">
-                      <span class="acard-kind">Pairings</span>
-                      <span class="acard-title">Offer the sourdough board with the cheese plate</span>
-                      <span class="acard-chev" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acard-body" id="acard-5-body" hidden>
-
-                    <div class="acard-step" data-step="detail">
-                      <p class="acard-label">What</p>
-                      <p class="acard-text">Two in three cheese plates already leave the kitchen with bread beside them.</p>
-                      <p class="acard-label">Why</p>
-                      <p class="acard-text">Guests already choose the pair, but the menu never suggests it.</p>
-                      <p class="acard-label">Do this</p>
-                      <p class="acard-text acard-do">Ask the team to offer the board with every cheese plate.</p>
-                      <p class="acard-label">Combined</p>
-                      <ul class="acard-tags">
-                        <li>Orders</li>
-                        <li>Menu items</li>
-                      </ul>
-                      <div class="acard-actions">
-                        <button class="small-button primary" type="button" data-try="5">Try this</button>
-                        <a class="small-button" href="product.html#pairings">See more details</a>
-                      </div>
-                    </div>
-
-                    <div class="acard-step" data-step="date" hidden>
-                      <h4 class="acard-sub">Choose when to check back</h4>
-                      <label class="acard-datelabel" for="adate-5">Your date</label>
-                      <input class="acard-date" id="adate-5" type="date" required>
-                      <button class="small-button primary" type="button" data-skip="5">Set and skip ahead</button>
-                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
-                    </div>
-
-                    <div class="acard-step" data-step="answer" hidden>
-                      <p class="acard-when">On
-                        <b data-when="5"></b>, the date you chose</p>
-                      <p class="acard-answer ledger-none">No effect</p>
-                      <p class="acard-text">The board sold about the same. Alfredo says so rather than dress it up.</p>
-                      <div class="acard-actions">
-                        <a class="small-button" href="product.html#pairings">See more details</a>
-                      </div>
-                    </div>
-
-                  </div>
-                </article>
-              </li>
-            </ul>
-          </section>
-          <section class="apppanel" id="panel-discounts" role="tabpanel" aria-labelledby="tab-discounts" tabindex="0" hidden>
-            <p class="app-label">Discounts</p>
-            <h3 class="app-headline">Money that leaves without a discount</h3>
-            <div class="app-stats">
-              <div class="app-stat">
-                <p class="app-stat-name">Recorded discounts</p>
-                <p class="app-stat-figure">$1,900</p>
-              </div>
-              <div class="app-stat">
-                <p class="app-stat-name">Off list, never recorded</p>
-                <p class="app-stat-figure">$4,300</p>
-              </div>
-            </div>
-            <p class="app-line">Alfredo compares what you charged with your menu prices, and shows where the gap comes from.</p>
-            <div class="acard-actions">
-              <a class="small-button" href="product.html#discounts">See more details</a>
-              <button class="small-button" type="button" data-back>Back to this week</button>
-            </div>
-          </section>
-          <section class="apppanel" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" tabindex="0" hidden>
-            <p class="app-label">Costs</p>
-            <h3 class="app-headline">Costs that quietly went up</h3>
-            <div class="app-stats">
-              <div class="app-stat">
-                <p class="app-stat-name">Cost errors found</p>
-                <p class="app-stat-figure">57</p>
-              </div>
-              <div class="app-stat">
-                <p class="app-stat-name">Dishes below cost</p>
-                <p class="app-stat-figure">3</p>
-              </div>
-            </div>
-            <p class="app-line">Every flagged cost asks you to confirm or dismiss it. Nothing changes until you do.</p>
-            <div class="acard-actions">
-              <a class="small-button" href="product.html#costs">See more details</a>
-              <button class="small-button" type="button" data-back>Back to this week</button>
-            </div>
-          </section>
-          <section class="apppanel" id="panel-guests" role="tabpanel" aria-labelledby="tab-guests" tabindex="0" hidden>
-            <p class="app-label">Guests</p>
-            <h3 class="app-headline">Regulars, and who has gone quiet</h3>
-            <div class="app-stats">
-              <div class="app-stat">
-                <p class="app-stat-name">Regulars</p>
-                <p class="app-stat-figure">130</p>
-              </div>
-              <div class="app-stat">
-                <p class="app-stat-name">Gone quiet</p>
-                <p class="app-stat-figure">14</p>
-              </div>
-            </div>
-            <p class="app-line">Where your POS records who is who, Alfredo shows who comes back, what they spend, and who stopped coming.</p>
-            <div class="acard-actions">
-              <a class="small-button" href="product.html#guests">See more details</a>
-              <button class="small-button" type="button" data-back>Back to this week</button>
-            </div>
-          </section>
-          <section class="apppanel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" hidden>
-            <p class="app-label">Reviews</p>
-            <h3 class="app-headline">Your reviews, next to the places nearby</h3>
-            <div class="app-stats">
-              <div class="app-stat">
-                <p class="app-stat-name">Your food score</p>
-                <p class="app-stat-figure">4.8</p>
-              </div>
-              <div class="app-stat">
-                <p class="app-stat-name">Nearby average</p>
-                <p class="app-stat-figure">4.3</p>
-              </div>
-            </div>
-            <p class="app-line">What guests praise and complain about, for you and for the places down the street.</p>
-            <div class="acard-actions">
-              <a class="small-button" href="product.html#reviews">See more details</a>
-              <button class="small-button" type="button" data-back>Back to this week</button>
-            </div>
-          </section>
-          <section class="apppanel" id="panel-pairings" role="tabpanel" aria-labelledby="tab-pairings" tabindex="0" hidden>
-            <p class="app-label">Pairings</p>
-            <h3 class="app-headline">What guests already order together</h3>
-            <div class="app-stats">
-              <div class="app-stat">
-                <p class="app-stat-name">Strongest pair</p>
-                <p class="app-stat-figure">2 in 3</p>
-              </div>
-              <div class="app-stat">
-                <p class="app-stat-name">Missed each week</p>
-                <p class="app-stat-figure">about 60</p>
-              </div>
-            </div>
-            <p class="app-line">Pairs your guests already choose, and how often the second item never gets offered.</p>
-            <div class="acard-actions">
-              <a class="small-button" href="product.html#pairings">See more details</a>
-              <button class="small-button" type="button" data-back>Back to this week</button>
-            </div>
-          </section>
-          <section class="apppanel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0" hidden>
-            <p class="app-label">Menu</p>
-            <h3 class="app-headline">A menu built around what sells and what earns</h3>
-            <div class="app-stats">
-              <div class="app-stat">
-                <p class="app-stat-name">Menu score</p>
-                <p class="app-stat-figure">68</p>
-              </div>
-              <div class="app-stat">
-                <p class="app-stat-name">Items to feature</p>
-                <p class="app-stat-figure">12</p>
-              </div>
-            </div>
-            <p class="app-line">Import your menu from the POS in one click. Alfredo suggests what to feature, what to move, and which bundles guests would already choose. You approve every change.</p>
-            <div class="acard-actions">
-              <a class="small-button" href="product.html#menu">See more details</a>
-              <button class="small-button" type="button" data-back>Back to this week</button>
-            </div>
-          </section>
-          <section class="apppanel" id="panel-record" role="tabpanel" aria-labelledby="tab-record" tabindex="0" hidden>
-            <p class="app-label">Track record</p>
-            <h3 class="app-headline">Every suggestion ends in one of four answers</h3>
-            <div class="ledger-v9">
-              <div class="ledger-row-v9">
-                <span class="ledger-date">Nov 3</span>
-                <span class="ledger-action">Brunch special added on Sundays</span>
-                <span class="ledger-verdict unclear">Not enough information</span>
-              </div>
-              <div class="ledger-row-v9">
-                <span class="ledger-date">Oct 27</span>
-                <span class="ledger-action">Fifty cents off the house lager</span>
-                <span class="ledger-verdict worked">Worked</span>
-              </div>
-              <div class="ledger-row-v9">
-                <span class="ledger-date">Oct 20</span>
-                <span class="ledger-action">Calamari moved to the top of the starters</span>
-                <span class="ledger-verdict none">No effect</span>
-              </div>
-              <div class="ledger-row-v9">
-                <span class="ledger-date">Oct 13</span>
-                <span class="ledger-action">Happy hour pushed an hour later</span>
-                <span class="ledger-verdict back">Backfired</span>
-              </div>
-            </div>
-            <div class="acard-actions">
-              <a class="small-button" href="product.html#track-record">See more details</a>
-              <button class="small-button" type="button" data-back>Back to this week</button>
-            </div>
-          </section>
-        </div>
+    <div class="hero-words">
+      <a class="founding-pill" href="pricing.html#foundingOffer">
+        <span class="spark" aria-hidden="true"></span>
+        Founding offer. 9 of 10 spots open
+      </a>
+      <h1 class="intro-heading">Alfredo finds what
+        <span class="gradient-line">your reports miss.</span>
+      </h1>
+      <p class="intro-tap">Here is a week of what it found.</p>
+      <p class="intro-wide">Your sales, costs, guests, reviews and the places nearby, in one place. A few changes worth trying each week, and an honest answer on each one.</p>
+      <div class="guide" id="guideSteps" data-done="0">
+        <p class="guide-label">Three steps</p>
+        <ol class="guide-list">
+          <li class="guide-step" data-step="open">
+            <span class="guide-mark" aria-hidden="true">1</span>
+            <span class="guide-name">Open a suggestion</span>
+          </li>
+          <li class="guide-step" data-step="try">
+            <span class="guide-mark" aria-hidden="true">2</span>
+            <span class="guide-name">Try it</span>
+          </li>
+          <li class="guide-step" data-step="answer">
+            <span class="guide-mark" aria-hidden="true">3</span>
+            <span class="guide-name">See the answer</span>
+          </li>
+        </ol>
+        <p class="guide-done" id="guideDone" hidden>Done. See more details on any card.</p>
       </div>
 
-      <p class="sr-only" id="appStatus" role="status" aria-live="polite"></p>
-    </article>
-    <a class="btn app-cta" href="pilot.html#pilot">Request a demo</a>
+      <div class="hero-actions">
+        <a class="btn" href="pilot.html#pilot">Request a demo</a>
+      </div>
+    </div>
+
+    <div class="hero-app" id="app">
+      <article class="appwin" id="actionCenter" data-missing="Please choose when you want to check back.">
+        <header class="appwin-top">
+          <span class="appwin-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 class="appwin-title">Action Center</h2>
+          <span class="appwin-updated"><i class="live-dot" aria-hidden="true"></i>Updated Monday</span>
+          <span class="tag-sample">Illustrative example</span>
+        </header>
+
+        <div class="appwin-body">
+          <div class="appnav" role="tablist" aria-label="Sections of the Action Center" id="appNav">
+            <button class="appnav-btn" type="button" role="tab" id="tab-week"
+                    aria-controls="panel-week"
+                    aria-selected="true"
+                    tabindex="0"
+                    data-key="week">This week</button>
+            <button class="appnav-btn" type="button" role="tab" id="tab-discounts"
+                    aria-controls="panel-discounts"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-key="discounts">Discounts</button>
+            <button class="appnav-btn" type="button" role="tab" id="tab-costs"
+                    aria-controls="panel-costs"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-key="costs">Costs</button>
+            <button class="appnav-btn" type="button" role="tab" id="tab-guests"
+                    aria-controls="panel-guests"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-key="guests">Guests</button>
+            <button class="appnav-btn" type="button" role="tab" id="tab-reviews"
+                    aria-controls="panel-reviews"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-key="reviews">Reviews</button>
+            <button class="appnav-btn" type="button" role="tab" id="tab-pairings"
+                    aria-controls="panel-pairings"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-key="pairings">Pairings</button>
+            <button class="appnav-btn" type="button" role="tab" id="tab-menu"
+                    aria-controls="panel-menu"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-key="menu">Menu</button>
+            <button class="appnav-btn" type="button" role="tab" id="tab-record"
+                    aria-controls="panel-record"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-key="record">Track record</button>
+          </div>
+
+          <div class="appmain">
+            <section class="apppanel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
+              <ul class="acards">
+                <li>
+                  <article class="acard is-first" id="acard-1">
+                    <h3 class="acard-h">
+                      <button class="acard-head" type="button" aria-expanded="true"
+                              aria-controls="acard-1-body" data-card="1">
+                        <span class="acard-kind">Discounts</span>
+                        <span class="acard-title">Stop prices being changed by hand</span>
+                        <span class="acard-chev" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="acard-body" id="acard-1-body">
+
+                      <div class="acard-step" data-step="detail">
+                        <ul class="art art-bars">
+                          <li>
+                            <span class="art-name">Recorded</span>
+                            <span class="art-figure">$1,900</span>
+                            <span class="art-track"><i class="art-fill art-known" style="width:31%"></i></span>
+                          </li>
+                          <li>
+                            <span class="art-name">Not recorded</span>
+                            <span class="art-figure">$4,300</span>
+                            <span class="art-track"><i class="art-fill art-gap" style="width:70%"></i></span>
+                          </li>
+                        </ul>
+
+                        <p class="acard-label">What</p>
+                        <p class="acard-text">$4,300 came off list prices this month without a recorded discount, on top of $1,900 in recorded discounts.</p>
+                        <p class="acard-label">Why</p>
+                        <p class="acard-text">Most of it comes from prices changed by hand at the register.</p>
+                        <p class="acard-label">Do this</p>
+                        <p class="acard-text acard-do">Lock menu prices at the register, and look at hand changes once a week.</p>
+                        <p class="acard-label">Combined</p>
+                        <ul class="acard-tags">
+                          <li>Sales</li>
+                          <li>Menu prices</li>
+                          <li>Discounts</li>
+                        </ul>
+                        <div class="acard-actions">
+                          <button class="small-button primary" type="button" data-try="1">Try this</button>
+                          <a class="small-button" href="product.html#discounts">See more details</a>
+                        </div>
+                      </div>
+
+                      <div class="acard-step" data-step="date" hidden>
+                        <h4 class="acard-sub">Choose when to check back</h4>
+                        <label class="acard-datelabel" for="adate-1">Suggested date. You can change it.</label>
+                        <input class="acard-date" id="adate-1" type="date" required>
+                        <button class="small-button primary" type="button" data-skip="1">Set and skip ahead</button>
+                        <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                      </div>
+
+                      <div class="acard-step" data-step="answer" hidden>
+                        <p class="acard-when">Illustrative example. On
+                          <b data-when="1"></b>, the date you chose:</p>
+                        <p class="acard-answer ledger-worked"
+                           data-action="Stop prices being changed by hand" data-answer="Worked" data-phase="worked">Worked</p>
+                        <p class="acard-text">Hand changes fell, and most of the missing money came back.</p>
+                        <div class="acard-actions">
+                          <button class="small-button" type="button" data-again="1">Try another</button>
+                          <button class="small-button primary" type="button" data-torecord="1">See it on the track record</button>
+                        </div>
+                      </div>
+
+                    </div>
+                  </article>
+                </li>
+                <li>
+                  <article class="acard" id="acard-2">
+                    <h3 class="acard-h">
+                      <button class="acard-head" type="button" aria-expanded="false"
+                              aria-controls="acard-2-body" data-card="2">
+                        <span class="acard-kind">Guests</span>
+                        <span class="acard-title">Point happy hour at dinner</span>
+                        <span class="acard-chev" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="acard-body" id="acard-2-body" hidden>
+
+                      <div class="acard-step" data-step="detail">
+                        <ul class="art art-bars">
+                          <li>
+                            <span class="art-name">Stayed for dinner</span>
+                            <span class="art-figure">$64 a head</span>
+                            <span class="art-track"><i class="art-fill art-gap" style="width:100%"></i></span>
+                          </li>
+                          <li>
+                            <span class="art-name">Left after happy hour</span>
+                            <span class="art-figure">$33 a head</span>
+                            <span class="art-track"><i class="art-fill art-known" style="width:52%"></i></span>
+                          </li>
+                        </ul>
+
+                        <p class="acard-label">What</p>
+                        <p class="acard-text">More than half of happy hour guests stay for dinner.</p>
+                        <p class="acard-label">Why</p>
+                        <p class="acard-text">They spend nearly twice as much as the guests who leave.</p>
+                        <p class="acard-label">Do this</p>
+                        <p class="acard-text acard-do">Keep happy hour, and have servers mention the dinner specials before it ends.</p>
+                        <p class="acard-label">Combined</p>
+                        <ul class="acard-tags">
+                          <li>Sales</li>
+                          <li>Time of day</li>
+                          <li>Guests</li>
+                        </ul>
+                        <div class="acard-actions">
+                          <button class="small-button primary" type="button" data-try="2">Try this</button>
+                          <a class="small-button" href="product.html#guests">See more details</a>
+                        </div>
+                      </div>
+
+                      <div class="acard-step" data-step="date" hidden>
+                        <h4 class="acard-sub">Choose when to check back</h4>
+                        <label class="acard-datelabel" for="adate-2">Suggested date. You can change it.</label>
+                        <input class="acard-date" id="adate-2" type="date" required>
+                        <button class="small-button primary" type="button" data-skip="2">Set and skip ahead</button>
+                        <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                      </div>
+
+                      <div class="acard-step" data-step="answer" hidden>
+                        <p class="acard-when">Illustrative example. On
+                          <b data-when="2"></b>, the date you chose:</p>
+                        <p class="acard-answer ledger-worked"
+                           data-action="Point happy hour at dinner" data-answer="Worked" data-phase="worked">Worked</p>
+                        <p class="acard-text">More happy hour guests stayed for dinner than before.</p>
+                        <div class="acard-actions">
+                          <button class="small-button" type="button" data-again="2">Try another</button>
+                          <button class="small-button primary" type="button" data-torecord="2">See it on the track record</button>
+                        </div>
+                      </div>
+
+                    </div>
+                  </article>
+                </li>
+                <li>
+                  <article class="acard" id="acard-3">
+                    <h3 class="acard-h">
+                      <button class="acard-head" type="button" aria-expanded="false"
+                              aria-controls="acard-3-body" data-card="3">
+                        <span class="acard-kind">Reviews</span>
+                        <span class="acard-title">Put your speed on the lunch menu</span>
+                        <span class="acard-chev" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="acard-body" id="acard-3-body" hidden>
+
+                      <div class="acard-step" data-step="detail">
+                        <ul class="art art-bars">
+                          <li>
+                            <span class="art-name">You</span>
+                            <span class="art-figure">4.8</span>
+                            <span class="art-track"><i class="art-fill art-gap" style="width:96%"></i></span>
+                          </li>
+                          <li>
+                            <span class="art-name">Nearby</span>
+                            <span class="art-figure">4.3</span>
+                            <span class="art-track"><i class="art-fill art-known" style="width:86%"></i></span>
+                          </li>
+                        </ul>
+
+                        <p class="acard-label">What</p>
+                        <p class="acard-text">Guests at the place two doors down keep mentioning slow lunch service.</p>
+                        <p class="acard-label">Why</p>
+                        <p class="acard-text">Your own reviews keep praising how fast you are, and lunch is your quietest service.</p>
+                        <p class="acard-label">Do this</p>
+                        <p class="acard-text acard-do">Add one line about speed to the lunch menu and your listing this week.</p>
+                        <p class="acard-label">Combined</p>
+                        <ul class="acard-tags">
+                          <li>Your reviews</li>
+                          <li>Places nearby</li>
+                          <li>Sales</li>
+                        </ul>
+                        <div class="acard-actions">
+                          <button class="small-button primary" type="button" data-try="3">Try this</button>
+                          <a class="small-button" href="product.html#reviews">See more details</a>
+                        </div>
+                      </div>
+
+                      <div class="acard-step" data-step="date" hidden>
+                        <h4 class="acard-sub">Choose when to check back</h4>
+                        <label class="acard-datelabel" for="adate-3">Suggested date. You can change it.</label>
+                        <input class="acard-date" id="adate-3" type="date" required>
+                        <button class="small-button primary" type="button" data-skip="3">Set and skip ahead</button>
+                        <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                      </div>
+
+                      <div class="acard-step" data-step="answer" hidden>
+                        <p class="acard-when">Illustrative example. On
+                          <b data-when="3"></b>, the date you chose:</p>
+                        <p class="acard-answer ledger-unclear"
+                           data-action="Put your speed on the lunch menu" data-answer="Not enough information" data-phase="unclear">Not enough information</p>
+                        <p class="acard-text">Only two weeks of lunches so far. Alfredo says so rather than guess, and checks again.</p>
+                        <div class="acard-actions">
+                          <button class="small-button" type="button" data-again="3">Try another</button>
+                          <button class="small-button primary" type="button" data-torecord="3">See it on the track record</button>
+                        </div>
+                      </div>
+
+                    </div>
+                  </article>
+                </li>
+                <li>
+                  <article class="acard" id="acard-4">
+                    <h3 class="acard-h">
+                      <button class="acard-head" type="button" aria-expanded="false"
+                              aria-controls="acard-4-body" data-card="4">
+                        <span class="acard-kind">Costs</span>
+                        <span class="acard-title">Look again at the mushroom tart</span>
+                        <span class="acard-chev" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="acard-body" id="acard-4-body" hidden>
+
+                      <div class="acard-step" data-step="detail">
+                        <ul class="art art-bars">
+                          <li>
+                            <span class="art-name">Mushrooms then</span>
+                            <span class="art-figure">$4.10 a pound</span>
+                            <span class="art-track"><i class="art-fill art-known" style="width:60%"></i></span>
+                          </li>
+                          <li>
+                            <span class="art-name">Mushrooms now</span>
+                            <span class="art-figure">$6.85 a pound</span>
+                            <span class="art-track"><i class="art-fill art-gap" style="width:100%"></i></span>
+                          </li>
+                        </ul>
+
+                        <p class="acard-label">What</p>
+                        <p class="acard-text">It now sells for less than it costs to make.</p>
+                        <p class="acard-label">Why</p>
+                        <p class="acard-text">What you pay for mushrooms went up twice since the price was set.</p>
+                        <p class="acard-label">Do this</p>
+                        <p class="acard-text acard-do">Confirm the new cost, then decide whether to change the recipe or the menu.</p>
+                        <p class="acard-label">Combined</p>
+                        <ul class="acard-tags">
+                          <li>Recipe costs</li>
+                          <li>Sales</li>
+                        </ul>
+                        <div class="acard-actions">
+                          <button class="small-button primary" type="button" data-try="4">Try this</button>
+                          <a class="small-button" href="product.html#costs">See more details</a>
+                        </div>
+                      </div>
+
+                      <div class="acard-step" data-step="date" hidden>
+                        <h4 class="acard-sub">Choose when to check back</h4>
+                        <label class="acard-datelabel" for="adate-4">Suggested date. You can change it.</label>
+                        <input class="acard-date" id="adate-4" type="date" required>
+                        <button class="small-button primary" type="button" data-skip="4">Set and skip ahead</button>
+                        <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                      </div>
+
+                      <div class="acard-step" data-step="answer" hidden>
+                        <p class="acard-when">Illustrative example. On
+                          <b data-when="4"></b>, the date you chose:</p>
+                        <p class="acard-answer ledger-worked"
+                           data-action="Look again at the mushroom tart" data-answer="Worked" data-phase="worked">Worked</p>
+                        <p class="acard-text">The tart covers its cost again.</p>
+                        <div class="acard-actions">
+                          <button class="small-button" type="button" data-again="4">Try another</button>
+                          <button class="small-button primary" type="button" data-torecord="4">See it on the track record</button>
+                        </div>
+                      </div>
+
+                    </div>
+                  </article>
+                </li>
+                <li>
+                  <article class="acard" id="acard-5">
+                    <h3 class="acard-h">
+                      <button class="acard-head" type="button" aria-expanded="false"
+                              aria-controls="acard-5-body" data-card="5">
+                        <span class="acard-kind">Pairings</span>
+                        <span class="acard-title">Offer the sourdough board with the cheese plate</span>
+                        <span class="acard-chev" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="acard-body" id="acard-5-body" hidden>
+
+                      <div class="acard-step" data-step="detail">
+                        <div class="art art-ratio">
+                          <p class="art-ratio-figure">2 in 3</p>
+                          <p class="art-ratio-caption">Cheese plates that already go out with bread</p>
+                        </div>
+
+                        <p class="acard-label">What</p>
+                        <p class="acard-text">Two in three cheese plates already leave the kitchen with bread beside them.</p>
+                        <p class="acard-label">Why</p>
+                        <p class="acard-text">Guests already choose the pair, but the menu never suggests it.</p>
+                        <p class="acard-label">Do this</p>
+                        <p class="acard-text acard-do">Ask the team to offer the board with every cheese plate.</p>
+                        <p class="acard-label">Combined</p>
+                        <ul class="acard-tags">
+                          <li>Orders</li>
+                          <li>Menu items</li>
+                        </ul>
+                        <div class="acard-actions">
+                          <button class="small-button primary" type="button" data-try="5">Try this</button>
+                          <a class="small-button" href="product.html#pairings">See more details</a>
+                        </div>
+                      </div>
+
+                      <div class="acard-step" data-step="date" hidden>
+                        <h4 class="acard-sub">Choose when to check back</h4>
+                        <label class="acard-datelabel" for="adate-5">Suggested date. You can change it.</label>
+                        <input class="acard-date" id="adate-5" type="date" required>
+                        <button class="small-button primary" type="button" data-skip="5">Set and skip ahead</button>
+                        <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                      </div>
+
+                      <div class="acard-step" data-step="answer" hidden>
+                        <p class="acard-when">Illustrative example. On
+                          <b data-when="5"></b>, the date you chose:</p>
+                        <p class="acard-answer ledger-none"
+                           data-action="Offer the sourdough board with the cheese plate" data-answer="No effect" data-phase="none">No effect</p>
+                        <p class="acard-text">The board sold about the same. Alfredo says so rather than dress it up.</p>
+                        <div class="acard-actions">
+                          <button class="small-button" type="button" data-again="5">Try another</button>
+                          <button class="small-button primary" type="button" data-torecord="5">See it on the track record</button>
+                        </div>
+                      </div>
+
+                    </div>
+                  </article>
+                </li>
+              </ul>
+            </section>
+            <section class="apppanel" id="panel-discounts" role="tabpanel" aria-labelledby="tab-discounts" tabindex="0" hidden>
+              <p class="app-label">Discounts</p>
+              <h3 class="app-headline">Money that leaves without a discount</h3>
+              <div class="app-stats">
+                <div class="app-stat">
+                  <p class="app-stat-name">Recorded discounts</p>
+                  <p class="app-stat-figure">$1,900</p>
+                </div>
+                <div class="app-stat">
+                  <p class="app-stat-name">Off list, never recorded</p>
+                  <p class="app-stat-figure">$4,300</p>
+                </div>
+              </div>
+              <p class="app-line">$4,300 came off list prices this month without a recorded discount.</p>
+              <div class="acard-actions">
+                <a class="small-button" href="product.html#discounts">See more details</a>
+                <button class="small-button" type="button" data-back>Back to this week</button>
+              </div>
+            </section>
+            <section class="apppanel" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" tabindex="0" hidden>
+              <p class="app-label">Costs</p>
+              <h3 class="app-headline">Costs that quietly went up</h3>
+              <div class="app-stats">
+                <div class="app-stat">
+                  <p class="app-stat-name">Dishes below cost</p>
+                  <p class="app-stat-figure">3</p>
+                </div>
+                <div class="app-stat">
+                  <p class="app-stat-name">Costs to confirm</p>
+                  <p class="app-stat-figure">6</p>
+                </div>
+              </div>
+              <p class="app-line">Every flagged cost asks you to confirm or dismiss it. Nothing changes until you do.</p>
+              <div class="acard-actions">
+                <a class="small-button" href="product.html#costs">See more details</a>
+                <button class="small-button" type="button" data-back>Back to this week</button>
+              </div>
+            </section>
+            <section class="apppanel" id="panel-guests" role="tabpanel" aria-labelledby="tab-guests" tabindex="0" hidden>
+              <p class="app-label">Guests</p>
+              <h3 class="app-headline">Regulars, and who has gone quiet</h3>
+              <div class="app-stats">
+                <div class="app-stat">
+                  <p class="app-stat-name">Regulars</p>
+                  <p class="app-stat-figure">130</p>
+                </div>
+                <div class="app-stat">
+                  <p class="app-stat-name">Gone quiet</p>
+                  <p class="app-stat-figure">14</p>
+                </div>
+              </div>
+              <p class="app-line">Where your POS records who is who, Alfredo shows who comes back, what they spend, and who stopped coming.</p>
+              <div class="acard-actions">
+                <a class="small-button" href="product.html#guests">See more details</a>
+                <button class="small-button" type="button" data-back>Back to this week</button>
+              </div>
+            </section>
+            <section class="apppanel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" hidden>
+              <p class="app-label">Reviews</p>
+              <h3 class="app-headline">Your reviews, next to the places nearby</h3>
+              <div class="app-stats">
+                <div class="app-stat">
+                  <p class="app-stat-name">Your food score</p>
+                  <p class="app-stat-figure">4.8</p>
+                </div>
+                <div class="app-stat">
+                  <p class="app-stat-name">Nearby average</p>
+                  <p class="app-stat-figure">4.3</p>
+                </div>
+              </div>
+              <p class="app-line">What guests praise and complain about, for you and for the places down the street.</p>
+              <div class="acard-actions">
+                <a class="small-button" href="product.html#reviews">See more details</a>
+                <button class="small-button" type="button" data-back>Back to this week</button>
+              </div>
+            </section>
+            <section class="apppanel" id="panel-pairings" role="tabpanel" aria-labelledby="tab-pairings" tabindex="0" hidden>
+              <p class="app-label">Pairings</p>
+              <h3 class="app-headline">What guests already order together</h3>
+              <div class="app-stats">
+                <div class="app-stat">
+                  <p class="app-stat-name">Strongest pair</p>
+                  <p class="app-stat-figure">2 in 3</p>
+                </div>
+                <div class="app-stat">
+                  <p class="app-stat-name">Missed each week</p>
+                  <p class="app-stat-figure">about 60</p>
+                </div>
+              </div>
+              <p class="app-line">Pairs your guests already choose, and how often the second item never gets offered.</p>
+              <div class="acard-actions">
+                <a class="small-button" href="product.html#pairings">See more details</a>
+                <button class="small-button" type="button" data-back>Back to this week</button>
+              </div>
+            </section>
+            <section class="apppanel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0" hidden>
+              <p class="app-label">Menu</p>
+              <h3 class="app-headline">A menu built around what sells and what earns</h3>
+              <div class="app-stats">
+                <div class="app-stat">
+                  <p class="app-stat-name">Menu score</p>
+                  <p class="app-stat-figure">68</p>
+                </div>
+                <div class="app-stat">
+                  <p class="app-stat-name">Items to feature</p>
+                  <p class="app-stat-figure">12</p>
+                </div>
+              </div>
+              <p class="app-line">Import your menu from the POS in one click. You approve every change.</p>
+              <div class="acard-actions">
+                <a class="small-button" href="product.html#menu">See more details</a>
+                <button class="small-button" type="button" data-back>Back to this week</button>
+              </div>
+            </section>
+            <section class="apppanel" id="panel-record" role="tabpanel" aria-labelledby="tab-record" tabindex="0" hidden>
+              <p class="app-label">Illustrative example</p>
+              <h3 class="app-headline">Every suggestion ends in one of four answers</h3>
+              <div class="ledger-v9" id="homeRecord">
+                <div class="ledger-row-v9">
+                  <span class="ledger-date">Nov 3</span>
+                  <span class="ledger-action">Brunch special added on Sundays</span>
+                  <span class="ledger-verdict unclear">Not enough information</span>
+                </div>
+                <div class="ledger-row-v9">
+                  <span class="ledger-date">Oct 27</span>
+                  <span class="ledger-action">Fifty cents off the house lager</span>
+                  <span class="ledger-verdict worked">Worked</span>
+                </div>
+                <div class="ledger-row-v9">
+                  <span class="ledger-date">Oct 20</span>
+                  <span class="ledger-action">Calamari moved to the top of the starters</span>
+                  <span class="ledger-verdict none">No effect</span>
+                </div>
+                <div class="ledger-row-v9">
+                  <span class="ledger-date">Oct 13</span>
+                  <span class="ledger-action">Happy hour pushed an hour later</span>
+                  <span class="ledger-verdict back">Backfired</span>
+                </div>
+              </div>
+              <div class="acard-actions">
+                <a class="small-button" href="product.html#track-record">See more details</a>
+                <button class="small-button" type="button" data-back>Back to this week</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <p class="sr-only" id="appStatus" role="status" aria-live="polite"></p>
+      </article>
+      <a class="btn app-cta" href="pilot.html#pilot">Request a demo</a>
+    </div>
   </div>
 </section>
 <section class="section-tight proofstrip">
   <div class="wrap">
     <p class="proofstrip-claim">Tested with a brewpub and live across a 14 location restaurant chain.</p>
-    <p class="proofstrip-day">On day one with a real client, it found 57 ingredient cost errors.</p>
+    <p class="proofstrip-day">
+      <span class="tag-real">From a real client</span>
+      On day one, Alfredo found 57 ingredient cost errors.
+    </p>
   </div>
 </section>
 <section class="section pricing-teaser" id="price">
@@ -628,15 +719,13 @@
       </div>
     </div>
     <p class="cost-note">Published prices, checked November 2026.</p>
-
-    <div class="founding-block" id="foundingOffer">
+    <div class="founding-block founding-slim" id="foundingOffer">
       <div class="ember-field" aria-hidden="true">
         <i class="ember offer-orb-a"></i><i class="ember offer-orb-b"></i>
       </div>
       <div class="founding-content">
         <h3 class="founding-head">Founding offer.</h3>
         <p>The first 10 businesses get every feature, with no limits, free for six months.</p>
-        <p>Restaurants, bars, breweries, cafes, bakeries and food trucks. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year.</p>
         <div class="spots">
           <span class="spot-dots" aria-hidden="true">
             <i></i>

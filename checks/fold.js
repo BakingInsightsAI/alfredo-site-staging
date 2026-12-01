@@ -16,20 +16,47 @@ const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/') + 'index.html';
 
-/* name, selector, which edge has to clear 700, and whether it must */
-const WANT = [
-  ['pill',       '.founding-pill',  'bottom', true],
-  ['headline',   '.intro-heading',  'bottom', true],
-  ['tap line',   '.intro-tap',      'bottom', false],
-  ['frame top',  '.appwin',         'top',    true],
-  ['first card', '.acards > li',    'bottom', true],
+/* name, selector, which edge has to clear the fold, and whether it must.
+   On a phone the first suggestion's own header is what has to be
+   reachable; its opened body is taller than a phone screen and is not
+   expected to fit. */
+const PHONE = [
+  ['pill',       '.founding-pill',     'bottom', true],
+  ['headline',   '.intro-heading',     'bottom', true],
+  ['tap line',   '.intro-tap',         'bottom', false],
+  ['frame top',  '.appwin',            'top',    true],
+  ['first card', '.acard.is-first .acard-head', 'bottom', true],
 ];
+
+/* On a laptop the whole of the open first card has to be there, because
+   the point of opening it is that a visitor sees a finished insight
+   without touching anything. 1301 by 793 is the tighter of the two. */
+const LAPTOP = [
+  ['headline',   '.intro-heading',            'bottom', true],
+  ['frame top',  '.appwin',                   'top',    true],
+  ['open card',  '.acard.is-first .acard-body', 'bottom', true],
+  ['steps',      '.guide',                    'bottom', false],
+  ['cta',        '.hero-actions .btn',        'bottom', false],
+];
+
+/* The other heroes fill the laptop first screen too: each one has its
+   words on the left and something worth looking at on the right. */
+const OTHERS = [
+  ['honesty.html', '.split-art .panel'],
+  ['pilot.html',   '.pagehead-fig'],
+  ['pricing.html', '.split-art .founding-block'],
+];
+
+const ROOT = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/');
 
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
   let worst = 0;
-  for (const w of [320, 360, 390, 430]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: 700 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  const sizes = [[320, 700, true], [360, 700, true], [390, 700, true], [430, 700, true],
+                 [1301, 793, false], [1440, 900, false]];
+  for (const [w, h, phone] of sizes) {
+    const WANT = phone ? PHONE : LAPTOP;
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone, deviceScaleFactor: 1 });
     const pg = await ctx.newPage();
     await pg.goto(BASE, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
@@ -42,23 +69,49 @@ const WANT = [
                at: Math.round((edge === 'top' ? box.top : box.bottom) + scrollY),
                text: (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) };
     }), WANT);
-    console.log(`\n  ${w}px, first screen 700px tall`);
+    console.log(`\n  ${w} by ${h}, the first screen`);
     r.forEach(x => {
       if (x.missing) {
         worst++;
         console.log(`    ${x.name.padEnd(11)} MISSING, so nothing was measured`);
         return;
       }
-      const ok = x.at <= 700;
+      const ok = x.at <= h;
       if (x.must && !ok) worst++;
       console.log(`    ${x.name.padEnd(11)} ${x.edge.padEnd(6)} ${String(x.at).padStart(4)}  `
         + `${ok ? 'above the fold' : 'BELOW THE FOLD'}${x.must ? ' (required)' : ''}  "${x.text}"`);
     });
     await ctx.close();
   }
+
+  /* the other heroes, on a laptop: each one's visual is in the screen */
+  for (const [w, h] of [[1301, 793], [1440, 900]]) {
+    console.log(`\n  ${w} by ${h}, the other heroes`);
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+    const pg = await ctx.newPage();
+    for (const [page, sel] of OTHERS) {
+      await pg.goto(ROOT + page, { waitUntil: 'networkidle' });
+      await pg.evaluate(() => document.fonts.ready);
+      await pg.waitForTimeout(400);
+      const r = await pg.evaluate(s => {
+        const e = document.querySelector(s);
+        if (!e) return null;
+        const b = e.getBoundingClientRect();
+        return { top: Math.round(b.top + scrollY), bottom: Math.round(b.bottom + scrollY),
+                 right: Math.round(b.right) };
+      }, sel);
+      if (!r) { worst++; console.log(`    ${page.padEnd(13)} MISSING ${sel}`); continue; }
+      const ok = r.top <= h;
+      if (!ok) worst++;
+      console.log(`    ${page.padEnd(13)} ${sel.padEnd(28)} top ${String(r.top).padStart(4)}  `
+        + `${ok ? 'above the fold' : 'BELOW THE FOLD'}, right edge at ${r.right}`);
+    }
+    await ctx.close();
+  }
+
   await b.close();
   console.log(worst
-    ? `\n  ${worst} REQUIRED THING(S) BELOW 700`
-    : '\n  the pill, the headline, the frame and its first suggestion are all above 700 at every phone width');
+    ? `\n  ${worst} REQUIRED THING(S) BELOW THE FOLD`
+    : '\n  every first screen holds what it has to, on a phone and on a laptop');
   process.exit(worst ? 1 : 0);
 })();

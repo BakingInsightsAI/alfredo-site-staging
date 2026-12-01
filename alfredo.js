@@ -63,54 +63,6 @@
     }
   }
 
-  /* ------------------------------------------- the product walkthrough --
-     A real tablist: arrow keys and Home and End move between the stages,
-     one tab is in the tab order at a time, and the panel each one owns is
-     named by it. Nothing rotates on its own. */
-  [].slice.call(document.querySelectorAll('[data-tabs]')).forEach(function (tabsBox) {
-    var tabs = [].slice.call(tabsBox.querySelectorAll('[data-tab]'));
-    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('data-tab')); });
-    if (tabs.length && panels.every(Boolean)) {
-      tabsBox.setAttribute('role', 'tablist');
-      if (!tabsBox.getAttribute('aria-labelledby')) {
-        tabsBox.setAttribute('aria-label', tabsBox.getAttribute('data-tabs') || 'Tabs');
-      }
-
-      var select = function (i, moveFocus) {
-        tabs.forEach(function (tab, n) {
-          var on = n === i;
-          tab.setAttribute('aria-selected', String(on));
-          tab.setAttribute('tabindex', on ? '0' : '-1');
-          panels[n].hidden = !on;
-        });
-        if (moveFocus) tabs[i].focus();
-      };
-
-      tabs.forEach(function (tab, i) {
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('id', 'tab-' + tab.getAttribute('data-tab'));
-        tab.setAttribute('aria-controls', tab.getAttribute('data-tab'));
-        panels[i].setAttribute('role', 'tabpanel');
-        panels[i].setAttribute('aria-labelledby', 'tab-' + tab.getAttribute('data-tab'));
-        panels[i].setAttribute('tabindex', '0');
-
-        tab.addEventListener('click', function () { select(i, false); });
-        tab.addEventListener('keydown', function (e) {
-          var to = null;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = (i + 1) % tabs.length;
-          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = (i - 1 + tabs.length) % tabs.length;
-          if (e.key === 'Home') to = 0;
-          if (e.key === 'End') to = tabs.length - 1;
-          if (to === null) return;
-          e.preventDefault();
-          select(to, true);
-        });
-      });
-
-      select(0, false);
-    }
-  });
-
   /* ------------------------------------------------------------- form --
      Unchanged from v4: same endpoint, same field names, same messages.
      Validation is the browser's, and this only decides when to show it. */
@@ -183,15 +135,16 @@
   /* ----------------------------------------------- the Action Center --
      The home page is the product. Eight sections in a frame, five
      suggestions that open in place, and a decision the visitor makes:
-     try it, choose a date, see the answer.
+     try it, choose a date, see the answer, then watch the finished trial
+     land on the track record.
 
-     Every word is in the markup already. This only hides, shows and
-     swaps aria state, so the frame is the same height before and after
-     the script runs and nothing on the page can move.
+     Everything is in the markup already, with the first suggestion
+     open, so the frame is its full height at first paint and this only
+     hides, shows and swaps aria state. Nothing it does can move the
+     page.
 
-     The first card pulses, three times, to say it can be tapped. It
-     stops at the first sign of a visitor, and it never runs under
-     reduced motion. It never opens a card. */
+     A finished trial is added to the track record in page state only.
+     Nothing is stored, and a reload forgets it. */
   var frame = document.getElementById('actionCenter');
   if (frame) {
     var nav = document.getElementById('appNav');
@@ -199,11 +152,29 @@
     var panels = [].slice.call(frame.querySelectorAll('.apppanel'));
     var heads = [].slice.call(frame.querySelectorAll('.acard-head'));
     var status = document.getElementById('appStatus');
+    var guide = document.getElementById('guideSteps');
+    var guideDone = document.getElementById('guideDone');
+    var recordList = document.getElementById('homeRecord');
 
     var say = function (words) { if (status) { status.textContent = words; } };
 
-    /* Which step of an opened card is showing. The card keeps all three
-       in the markup; only one is ever not hidden. */
+    /* The three steps tick off as they are done, and the list gives way
+       to one line once they all are. */
+    var done = {};
+    var tick = function (key) {
+      if (!guide || done[key]) { return; }
+      done[key] = true;
+      var li = guide.querySelector('.guide-step[data-step="' + key + '"]');
+      if (li) { li.setAttribute('data-done', 'true'); }
+      var n = guide.querySelectorAll('.guide-step[data-done="true"]').length;
+      guide.setAttribute('data-done', String(n));
+      if (n >= guide.querySelectorAll('.guide-step').length) {
+        guide.querySelector('.guide-list').hidden = true;
+        guide.querySelector('.guide-label').hidden = true;
+        if (guideDone) { guideDone.hidden = false; }
+      }
+    };
+
     var showStep = function (body, which) {
       [].slice.call(body.querySelectorAll('.acard-step')).forEach(function (s) {
         s.hidden = s.getAttribute('data-step') !== which;
@@ -225,6 +196,7 @@
       head.setAttribute('aria-expanded', 'true');
       body.hidden = false;
       showStep(body, 'detail');
+      tick('open');
       say(head.querySelector('.acard-title').textContent + ', open');
     };
 
@@ -232,22 +204,29 @@
       head.addEventListener('click', function () { openCard(head); });
     });
 
-    /* Try this, the date, and the answer. The date field is required and
-       the suggested one is worked out from today, so the field never
-       offers a date in the past and no line on this site names a period
-       as the rule. */
+    /* Try this, the date, and the answer. The suggested date is worked
+       out from today, so the field never offers one in the past and no
+       line on this site names a period as the rule. */
+    var iso = function (d) { return d.toISOString().slice(0, 10); };
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var spell = function (value) {
+      var parts = value.split('-');
+      return MONTHS[parseInt(parts[1], 10) - 1] + ' ' + parseInt(parts[2], 10);
+    };
+
     [].slice.call(frame.querySelectorAll('[data-try]')).forEach(function (btn) {
       btn.addEventListener('click', function () {
         var n = btn.getAttribute('data-try');
         var body = document.getElementById('acard-' + n + '-body');
         var date = document.getElementById('adate-' + n);
-        var today = new Date();
         var soon = new Date();
         soon.setDate(soon.getDate() + 21);
-        date.min = today.toISOString().slice(0, 10);
-        if (!date.value) { date.value = soon.toISOString().slice(0, 10); }
+        date.min = iso(new Date());
+        if (!date.value) { date.value = iso(soon); }
         showStep(body, 'date');
         date.focus();
+        tick('try');
         say(body.querySelector('.acard-sub').textContent);
       });
     });
@@ -264,16 +243,53 @@
           return;
         }
         date.setCustomValidity('');
-        /* The month is written out, because 12/01 is two different days
-           depending on who is reading it. */
-        var parts = date.value.split('-');
-        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-                      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        var when = months[parseInt(parts[1], 10) - 1] + ' ' + parseInt(parts[2], 10);
         var slot = body.querySelector('[data-when="' + n + '"]');
-        if (slot) { slot.textContent = when; }
+        if (slot) { slot.textContent = spell(date.value); }
         showStep(body, 'answer');
+        tick('answer');
         say(body.querySelector('.acard-answer').textContent);
+      });
+    });
+
+    [].slice.call(frame.querySelectorAll('[data-again]')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var n = btn.getAttribute('data-again');
+        var body = document.getElementById('acard-' + n + '-body');
+        var date = document.getElementById('adate-' + n);
+        date.value = '';
+        showStep(body, 'detail');
+        var head = document.querySelector('[data-card="' + n + '"]');
+        if (head) { head.focus(); }
+        say('');
+      });
+    });
+
+    /* The finished trial goes to the top of the track record, with
+       today's date, and the section opens so the visitor sees it land. */
+    [].slice.call(frame.querySelectorAll('[data-torecord]')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var n = btn.getAttribute('data-torecord');
+        var body = document.getElementById('acard-' + n + '-body');
+        var word = body.querySelector('.acard-answer');
+        if (recordList && !recordList.querySelector('[data-new="' + n + '"]')) {
+          var row = document.createElement('div');
+          row.className = 'ledger-row-v9 is-new';
+          row.setAttribute('data-new', n);
+          var when = document.createElement('span');
+          when.className = 'ledger-date';
+          when.textContent = spell(iso(new Date()));
+          var what = document.createElement('span');
+          what.className = 'ledger-action';
+          what.textContent = word.getAttribute('data-action');
+          var verdict = document.createElement('span');
+          verdict.className = 'ledger-verdict ' + word.getAttribute('data-phase');
+          verdict.textContent = word.getAttribute('data-answer');
+          row.appendChild(when); row.appendChild(what); row.appendChild(verdict);
+          recordList.insertBefore(row, recordList.firstChild);
+          window.setTimeout(function () { row.classList.remove('is-new'); }, 2200);
+        }
+        pick(tabs.length - 1, true);
+        say(word.getAttribute('data-action') + ', added to the track record');
       });
     });
 
@@ -283,10 +299,8 @@
       }
     });
 
-    /* The eight sections. One panel is shown at a time, the arrow keys
-       move between the tabs in both directions because the strip is a
-       row on a phone and a column on a laptop, and Home and End jump to
-       the ends. Nothing rotates on its own. */
+    /* The eight sections. Arrow keys move both ways, because the strip
+       is a row on a phone and a column on a laptop. */
     var pick = function (i, moveFocus) {
       var key = tabs[i].getAttribute('data-key');
       tabs.forEach(function (t, n) {
@@ -294,11 +308,9 @@
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
         if (on && moveFocus) { t.focus(); }
+        if (on && t.scrollIntoView) { t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
       });
-      panels.forEach(function (pane) {
-        pane.hidden = pane.id !== 'panel-' + key;
-      });
-      if (key !== 'week') { heads.forEach(closeCard); }
+      panels.forEach(function (pane) { pane.hidden = pane.id !== 'panel-' + key; });
       say(tabs[i].textContent);
     };
 
@@ -318,29 +330,222 @@
       btn.addEventListener('click', function () { pick(0, true); });
     });
 
-    /* The pulse. Three times, on the first card, starting a moment after
-       the page settles, and only to say the card can be tapped. Any sign
-       of a visitor ends it, and reduced motion means it never starts. */
-    if (!reduce) {
-      var first = heads[0];
-      var stopPulse = function () {
-        if (first) { first.classList.remove('is-pulsing'); }
-        ['pointerdown', 'keydown', 'focusin', 'touchstart'].forEach(function (ev) {
-          document.removeEventListener(ev, stopPulse, true);
+    /* The live feel. The cards arrive once when the frame first comes on
+       screen, and while it is on screen one tag at a time is lit, which
+       is the only thing on the page that keeps moving. Both are
+       transform and opacity, both stop when the frame leaves the screen,
+       and under reduced motion neither ever starts: the stylesheet has
+       already put everything in its final place. */
+    if (!reduce && 'IntersectionObserver' in window) {
+      var tagSets = [].slice.call(frame.querySelectorAll('.acard-tags'));
+      var beat = null, at = 0;
+      var stopBeat = function () {
+        if (beat) { window.clearInterval(beat); beat = null; }
+        tagSets.forEach(function (set) {
+          [].slice.call(set.children).forEach(function (li) { li.classList.remove('is-lit'); });
         });
       };
-      window.setTimeout(function () {
-        if (!first) { return; }
-        // nothing animates off screen: if the visitor has already
-        // scrolled past the frame, there is nothing to point at
-        var box = first.getBoundingClientRect();
-        if (box.bottom <= 0 || box.top >= window.innerHeight) { return; }
-        first.classList.add('is-pulsing');
-        ['pointerdown', 'keydown', 'focusin', 'touchstart'].forEach(function (ev) {
-          document.addEventListener(ev, stopPulse, true);
+      var startBeat = function () {
+        if (beat) { return; }
+        beat = window.setInterval(function () {
+          var open = frame.querySelector('.acard-body:not([hidden]) .acard-tags');
+          if (!open) { return; }
+          var items = [].slice.call(open.children);
+          items.forEach(function (li) { li.classList.remove('is-lit'); });
+          if (!items.length) { return; }
+          at = (at + 1) % items.length;
+          items[at].classList.add('is-lit');
+        }, 2600);
+      };
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            frame.classList.add('is-arrived');
+            if (!document.hidden) { startBeat(); }
+          } else {
+            stopBeat();
+          }
         });
-        first.addEventListener('animationend', stopPulse);
-      }, 1200);
+      }, { threshold: 0.12 });
+      watch.observe(frame);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { stopBeat(); }
+      });
+    } else {
+      frame.classList.add('is-arrived');
+    }
+  }
+
+  /* ------------------------------------------------- the chapter viewer
+     What it does, as eight chapters behind one tablist. The anchors are
+     the chapter ids themselves, so a link into this page lands on a real
+     element whether this has run or not; when it has, the hash opens the
+     chapter it names and the viewer is scrolled to.
+
+     Every chapter's visual does something. All of it is page state. */
+  var chFrame = document.getElementById('chapterFrame');
+  if (chFrame) {
+    var chTabs = [].slice.call(chFrame.querySelectorAll('.chapter-tab'));
+    var chapters = [].slice.call(chFrame.querySelectorAll('.chapter'));
+    chFrame.setAttribute('data-live', 'true');
+
+    var key_id = function (key) {
+      var t = chTabs.filter(function (x) { return x.getAttribute('data-key') === key; })[0];
+      return t ? t.getAttribute('data-id') : null;
+    };
+
+    var openChapter = function (key, moveFocus, scroll) {
+      var found = false;
+      chTabs.forEach(function (t, i) {
+        var on = t.getAttribute('data-key') === key;
+        if (on) { found = true; }
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && moveFocus) { t.focus(); }
+        if (on && t.scrollIntoView) { t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      });
+      if (!found) { return false; }
+      chapters.forEach(function (c) { c.hidden = c.id !== key_id(key); });
+      if (scroll) {
+        chFrame.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      return true;
+    };
+
+    chTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { openChapter(t.getAttribute('data-key'), false, false); });
+      t.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { next = (i + 1) % chTabs.length; }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { next = (i + chTabs.length - 1) % chTabs.length; }
+        if (e.key === 'Home') { next = 0; }
+        if (e.key === 'End') { next = chTabs.length - 1; }
+        if (next !== null) { e.preventDefault(); openChapter(chTabs[next].getAttribute('data-key'), true, false); }
+      });
+    });
+
+    /* A hash names a chapter id, or one of the older anchors, which sit
+       inside the chapter their content moved to. */
+    var keyForHash = function (hash) {
+      var id = (hash || '').replace('#', '');
+      if (!id) { return null; }
+      var tab = chTabs.filter(function (t) { return t.getAttribute('data-id') === id; })[0];
+      if (tab) { return tab.getAttribute('data-key'); }
+      var alias = document.getElementById(id);
+      if (alias && alias.closest) {
+        var chapter = alias.closest('.chapter');
+        if (chapter) {
+          var owner = chTabs.filter(function (t) { return t.getAttribute('data-id') === chapter.id; })[0];
+          if (owner) { return owner.getAttribute('data-key'); }
+        }
+      }
+      return null;
+    };
+    var fromHash = function (scroll) {
+      var key = keyForHash(window.location.hash);
+      if (key) { openChapter(key, false, scroll); }
+      else { openChapter(chTabs[0].getAttribute('data-key'), false, false); }
+    };
+    fromHash(!!window.location.hash);
+    window.addEventListener('hashchange', function () { fromHash(true); });
+
+    /* ------------------------------------------- what each panel does */
+
+    // discounts: a row opens its one line of detail
+    [].slice.call(chFrame.querySelectorAll('.itemrow-head')).forEach(function (head) {
+      head.addEventListener('click', function () {
+        var note = document.getElementById(head.getAttribute('aria-controls'));
+        var open = head.getAttribute('aria-expanded') === 'true';
+        head.setAttribute('aria-expanded', String(!open));
+        note.hidden = open;
+      });
+    });
+
+    // costs: confirm or dismiss a flag, and the count follows
+    var flagList = chFrame.querySelector('[data-flags]');
+    if (flagList) {
+      var count = chFrame.querySelector('[data-costcount]');
+      var confirmedWord = chFrame.querySelector('[data-confirmed-word]').textContent;
+      var dismissedWord = chFrame.querySelector('[data-dismissed-word]').textContent;
+      var settle = function (flag, word, how) {
+        flag.setAttribute('data-settled', how);
+        var state = flag.querySelector('[data-state]');
+        state.textContent = word;
+        state.hidden = false;
+        [].slice.call(flag.querySelectorAll('.chip-button')).forEach(function (b) { b.disabled = true; });
+        if (count) {
+          count.textContent = String(flagList.querySelectorAll('[data-flag]:not([data-settled])').length);
+        }
+      };
+      [].slice.call(flagList.querySelectorAll('[data-confirm]')).forEach(function (b) {
+        b.addEventListener('click', function () { settle(b.closest('[data-flag]'), confirmedWord, 'yes'); });
+      });
+      [].slice.call(flagList.querySelectorAll('[data-dismiss]')).forEach(function (b) {
+        b.addEventListener('click', function () { settle(b.closest('[data-flag]'), dismissedWord, 'no'); });
+      });
+    }
+
+    // guests: show the three rows, with no names on them
+    var showWho = chFrame.querySelector('[data-showwho]');
+    if (showWho) {
+      showWho.addEventListener('click', function () {
+        var list = document.getElementById(showWho.getAttribute('aria-controls'));
+        var open = showWho.getAttribute('aria-expanded') === 'true';
+        showWho.setAttribute('aria-expanded', String(!open));
+        list.hidden = open;
+        showWho.textContent = open ? showWho.getAttribute('data-show') : showWho.getAttribute('data-hide');
+      });
+    }
+
+    // reviews: switch what is being compared
+    [].slice.call(chFrame.querySelectorAll('[data-pair]')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-pair');
+        [].slice.call(chFrame.querySelectorAll('[data-pair]')).forEach(function (o) {
+          var on = o === b;
+          o.setAttribute('aria-pressed', String(on));
+          o.classList.toggle('chip-on', on);
+        });
+        [].slice.call(chFrame.querySelectorAll('[data-pairview]')).forEach(function (v) {
+          v.hidden = v.getAttribute('data-pairview') !== key;
+        });
+      });
+    });
+
+    // pairings: show the suggestion this pair would make
+    [].slice.call(chFrame.querySelectorAll('[data-suggest]')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var made = document.getElementById(b.getAttribute('aria-controls'));
+        var open = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', String(!open));
+        made.hidden = open;
+      });
+    });
+
+    // menu: feature a row or move it down, and the rows reorder
+    var menuRows = chFrame.querySelector('[data-menurows]');
+    if (menuRows) {
+      var move = function (row, where, word) {
+        row.querySelector('[data-menustate]').textContent = word;
+        row.setAttribute('data-moved', where);
+        if (where === 'up') { menuRows.insertBefore(row, menuRows.firstChild); }
+        else { menuRows.appendChild(row); }
+      };
+      [].slice.call(menuRows.querySelectorAll('[data-feature]')).forEach(function (b) {
+        b.addEventListener('click', function () { move(b.closest('[data-menurow]'), 'up', b.getAttribute('data-word')); });
+      });
+      [].slice.call(menuRows.querySelectorAll('[data-demote]')).forEach(function (b) {
+        b.addEventListener('click', function () { move(b.closest('[data-menurow]'), 'down', b.getAttribute('data-word')); });
+      });
+    }
+    var approve = chFrame.querySelector('[data-approve]');
+    if (approve) {
+      approve.addEventListener('click', function () {
+        var state = approve.parentElement.querySelector('[data-state]');
+        state.textContent = approve.getAttribute('data-word');
+        state.hidden = false;
+        approve.disabled = true;
+      });
     }
   }
 

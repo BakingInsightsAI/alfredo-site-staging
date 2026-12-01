@@ -134,14 +134,22 @@ const INPAGE = `async (shots) => {
     const cards = await pg.evaluate(() => document.querySelectorAll('.acard-head').length);
     if (!cards) { console.log('\n  MISSING: there are no suggestions in the Action Center'); process.exit(1); }
     for (let i = 0; i < cards; i++) {
-      await pg.evaluate(n => document.querySelectorAll('.acard-head')[n].click(), i);
+      /* One card is open from the start, so a click is not the same as
+         "open this one". Shut whatever is open, then open this one. */
+      await pg.evaluate(n => {
+        document.querySelectorAll('.acard-head[aria-expanded="true"]').forEach(function (h) { h.click(); });
+        document.querySelectorAll('.acard-head')[n].click();
+      }, i);
       await pg.locator('#actionCenter').scrollIntoViewIfNeeded();
       await look(pg, `${w}px card ${i + 1} open`);
       await pg.evaluate(() => document.querySelector('.acard-body:not([hidden]) [data-try]').click());
       await look(pg, `${w}px card ${i + 1} date`);
       await pg.evaluate(() => document.querySelector('.acard-body:not([hidden]) [data-skip]').click());
       await look(pg, `${w}px card ${i + 1} answer`);
-      await pg.evaluate(n => document.querySelectorAll('.acard-head')[n].click(), i);
+      await pg.evaluate(n => {
+        var h = document.querySelectorAll('.acard-head')[n];
+        if (h.getAttribute('aria-expanded') === 'true') { h.click(); }
+      }, i);
     }
 
     const tabs = await pg.evaluate(() => [...document.querySelectorAll('.appnav-btn')].map(t => t.textContent.trim()));

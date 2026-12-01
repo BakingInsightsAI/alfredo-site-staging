@@ -1,48 +1,55 @@
 # The home page.
 #
-# The page is the product, not a description of it. A visitor lands on
-# Alfredo's Action Center, taps a recommendation, and reads what Alfredo
-# found. "See more details" takes them to the matching section of What it
-# does, which is the deep dive.
+# The page is the product. On a laptop the copy sits on the left and
+# Alfredo's Action Center on the right, both whole in the first screen,
+# with the first suggestion already open so a visitor sees a finished
+# insight before touching anything. On a phone the same thing stacks.
 #
-# Everything here is illustrative and invented. No account is connected,
-# no client data appears anywhere, and every panel carries a label that
-# says so.
+# The track record is not here: it is in record.yaml, which Home, What it
+# does and Why trust it all read, so no two pages can tell a different
+# history of the same business.
 #
 # Rules that bind this file:
-#   - the four answers are worked, no effect, backfired, not enough
-#     information, and nothing else;
+#   - the four answers, and nothing else;
+#   - an answer is a result, never the action that produced it;
 #   - prices only ever come down;
-#   - the owner chooses the date, and no page names a period as the rule;
-#   - no suggestion title here appears on another page, except where a
-#     section of What it does deliberately shows the same finding in more
-#     depth, which is its whole purpose;
+#   - the owner chooses the date, and no line names a period as the rule;
+#   - never a sentence about how Alfredo reaches a finding;
+#   - never a claim the data behind the example cannot carry;
 #   - the count of open founding places lives in site.yaml, never here.
 
 # ------------------------------------------------------------- 01 intro
-# Short on a phone: the pill, the headline and one line. The supporting
-# line and the button are for laptops, where there is room beside the
-# Action Center without pushing it down the page.
 intro:
   heading: "Alfredo finds what"
   heading_glow: "your reports miss."
-  tap: "Here is a week of what it found. Tap one."
-  wide: "Your sales, costs, guests, reviews and the places nearby, turned into a few changes worth trying. You decide. Alfredo keeps an honest record of how each one went."
+  tap: "Here is a week of what it found."
+  wide: "Your sales, costs, guests, reviews and the places nearby, in one place. A few changes worth trying each week, and an honest answer on each one."
   cta: "Request a demo"
   cta_href: "pilot.html#pilot"
   pill_href: "pricing.html#foundingOffer"
 
 # ------------------------------------------------- 02 the Action Center
-# The hero object. Plain HTML, present at first paint, so the script has
-# nothing to build and nothing can move when it runs.
 app:
   title: "Action Center"
   label: "Illustrative example"
-  cue: "Tap a suggestion to see what Alfredo found."
+  updated: "Updated Monday"
   nav_label: "Sections of the Action Center"
   back: "Back to this week"
   more: "See more details"
-  # the eight sections of the frame, in the order they are shown
+
+  # The guided first step. Three things to do, each ticking off as it is
+  # done, and a quiet line once they all are. It replaces a cue a visitor
+  # had to read and believe with one they can watch themselves finish.
+  steps_label: "Three steps"
+  steps:
+    - key: "open"
+      name: "Open a suggestion"
+    - key: "try"
+      name: "Try it"
+    - key: "answer"
+      name: "See the answer"
+  steps_done: "Done. See more details on any card."
+
   sections:
     - key: "week"
       name: "This week"
@@ -61,31 +68,47 @@ app:
     - key: "record"
       name: "Track record"
 
-  # labels inside an opened card, written once
   what_label: "What"
   why_label: "Why"
   do_label: "Do this"
   tags_label: "Combined"
   try: "Try this"
   date_heading: "Choose when to check back"
-  date_label: "Your date"
+  date_label: "Suggested date. You can change it."
   date_go: "Set and skip ahead"
   date_note: "You choose the date. This preview skips ahead to it."
   date_missing: "Please choose when you want to check back."
+  answer_label: "Illustrative example."
   answer_lead: "On"
-  answer_tail: ", the date you chose"
+  answer_tail: ", the date you chose:"
+  again: "Try another"
+  to_record: "See it on the track record"
+  added_row: "Just now"
 
+  # Each card carries one small drawing, built from these numbers in HTML
+  # and CSS. `art` names the shape; the figures under it are what it
+  # draws. Nothing here is a real account.
   cards:
     - kind: "Discounts"
       title: "Stop prices being changed by hand"
-      what: "$4,300 came off list prices this month without being recorded as a discount, on top of $1,900 in recorded discounts."
-      why: "Prices are being changed by hand at the register, and nobody has agreed to it."
+      what: "$4,300 came off list prices this month without a recorded discount, on top of $1,900 in recorded discounts."
+      why: "Most of it comes from prices changed by hand at the register."
       do: "Lock menu prices at the register, and look at hand changes once a week."
       tags: ["Sales", "Menu prices", "Discounts"]
       anchor: "#discounts"
       answer: "Worked"
       phase: "worked"
       result: "Hand changes fell, and most of the missing money came back."
+      art: "bars"
+      art_rows:
+        - name: "Recorded"
+          figure: "$1,900"
+          width: 31
+          kind: "known"
+        - name: "Not recorded"
+          figure: "$4,300"
+          width: 70
+          kind: "gap"
     - kind: "Guests"
       title: "Point happy hour at dinner"
       what: "More than half of happy hour guests stay for dinner."
@@ -96,6 +119,16 @@ app:
       answer: "Worked"
       phase: "worked"
       result: "More happy hour guests stayed for dinner than before."
+      art: "split"
+      art_rows:
+        - name: "Stayed for dinner"
+          figure: "$64 a head"
+          width: 100
+          kind: "gap"
+        - name: "Left after happy hour"
+          figure: "$33 a head"
+          width: 52
+          kind: "known"
     - kind: "Reviews"
       title: "Put your speed on the lunch menu"
       what: "Guests at the place two doors down keep mentioning slow lunch service."
@@ -106,6 +139,16 @@ app:
       answer: "Not enough information"
       phase: "unclear"
       result: "Only two weeks of lunches so far. Alfredo says so rather than guess, and checks again."
+      art: "split"
+      art_rows:
+        - name: "You"
+          figure: "4.8"
+          width: 96
+          kind: "gap"
+        - name: "Nearby"
+          figure: "4.3"
+          width: 86
+          kind: "known"
     - kind: "Costs"
       title: "Look again at the mushroom tart"
       what: "It now sells for less than it costs to make."
@@ -115,7 +158,17 @@ app:
       anchor: "#costs"
       answer: "Worked"
       phase: "worked"
-      result: "The new cost was confirmed and the recipe was changed to cover it."
+      result: "The tart covers its cost again."
+      art: "thennow"
+      art_rows:
+        - name: "Mushrooms then"
+          figure: "$4.10 a pound"
+          width: 60
+          kind: "known"
+        - name: "Mushrooms now"
+          figure: "$6.85 a pound"
+          width: 100
+          kind: "gap"
     - kind: "Pairings"
       title: "Offer the sourdough board with the cheese plate"
       what: "Two in three cheese plates already leave the kitchen with bread beside them."
@@ -126,9 +179,10 @@ app:
       answer: "No effect"
       phase: "none"
       result: "The board sold about the same. Alfredo says so rather than dress it up."
+      art: "ratio"
+      art_ratio: "2 in 3"
+      art_caption: "Cheese plates that already go out with bread"
 
-  # One preview per section of the frame that is not This week or the
-  # track record. Each is a label, a headline, two figures and a line.
   previews:
     discounts:
       label: "Discounts"
@@ -138,16 +192,16 @@ app:
           figure: "$1,900"
         - name: "Off list, never recorded"
           figure: "$4,300"
-      line: "Alfredo compares what you charged with your menu prices, and shows where the gap comes from."
+      line: "$4,300 came off list prices this month without a recorded discount."
       anchor: "#discounts"
     costs:
       label: "Costs"
       headline: "Costs that quietly went up"
       stats:
-        - name: "Cost errors found"
-          figure: "57"
         - name: "Dishes below cost"
           figure: "3"
+        - name: "Costs to confirm"
+          figure: "6"
       line: "Every flagged cost asks you to confirm or dismiss it. Nothing changes until you do."
       anchor: "#costs"
     guests:
@@ -188,37 +242,16 @@ app:
           figure: "68"
         - name: "Items to feature"
           figure: "12"
-      line: "Import your menu from the POS in one click. Alfredo suggests what to feature, what to move, and which bundles guests would already choose. You approve every change."
+      line: "Import your menu from the POS in one click. You approve every change."
       anchor: "#menu"
 
-  # The track record inside the frame. One row per answer, so a visitor
-  # sees the ones that did not work without being told they exist.
-  record:
-    label: "Track record"
-    headline: "Every suggestion ends in one of four answers"
-    anchor: "#track-record"
-    rows:
-      - date: "Nov 3"
-        action: "Brunch special added on Sundays"
-        answer: "Not enough information"
-        phase: "unclear"
-      - date: "Oct 27"
-        action: "Fifty cents off the house lager"
-        answer: "Worked"
-        phase: "worked"
-      - date: "Oct 20"
-        action: "Calamari moved to the top of the starters"
-        answer: "No effect"
-        phase: "none"
-      - date: "Oct 13"
-        action: "Happy hour pushed an hour later"
-        answer: "Backfired"
-        phase: "back"
+  record_anchor: "#track-record"
 
 # --------------------------------------------------------- 03 the proof
 proof:
   claim: "Tested with a brewpub and live across a 14 location restaurant chain."
-  day_one: "On day one with a real client, it found 57 ingredient cost errors."
+  real_label: "From a real client"
+  day_one: "On day one, Alfredo found 57 ingredient cost errors."
 
 # --------------------------------------------------------- 04 the price
 price:

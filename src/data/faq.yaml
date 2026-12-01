@@ -30,6 +30,10 @@ sections:
     heading: "Price and privacy"
 
 entries:
+  - q: "My POS already suggests things. Why add Alfredo?"
+    section: "what"
+    a: "Keep using it. Alfredo looks beyond the POS, at your costs, your guests, your reviews and the places nearby, and it connects to the POS system you already use. Then it follows up. You choose when to check back, and every suggestion ends with an honest answer: worked, no effect, backfired, or not enough information."
+
   - q: "What is Alfredo?"
     section: "what"
     a: "Alfredo is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went."
@@ -37,10 +41,6 @@ entries:
   - q: "Who is Alfredo for?"
     section: "what"
     a: "Alfredo is for restaurants, bars, breweries, cafes, bakeries and food trucks that ring their sales through a POS. It is built for the owner or manager who makes the decisions, not for a team of analysts. It has been tested with a brewpub and is live across a 14 location restaurant chain."
-
-  - q: "My POS already suggests things. Why add Alfredo?"
-    section: "what"
-    a: "Keep using it. Alfredo looks beyond the POS, at your costs, your guests, your reviews and the places nearby, and it connects to the POS system you already use. Then it follows up. You choose when to check back, and every suggestion ends with an honest answer: worked, no effect, backfired, or not enough information."
 
   - q: "Does Alfredo replace anyone on my team?"
     section: "what"

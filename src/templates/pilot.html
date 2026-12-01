@@ -12,17 +12,19 @@
     <div class="pagehead-copy">
       <p class="eyebrow">About us</p>
       <h1 class="display">{{ pilot.heading }}</h1>
-      <p class="brandline-about">{{ pilot.brand_line }}</p>
-      <p class="lead">{{ pilot.hero_line }}</p>
+      <p class="lead">{{ pilot.subhead }}</p>
+      <p class="body who-lead">{{ pilot.hero_line }}</p>
       <div class="actions">
         <a class="btn" href="#pilot">{{ site.cta.label }}</a>
       </div>
     </div>
     <figure class="pagehead-fig">
       <picture>
+        {#- a place, not a person: the brewery picture showed someone,
+            and nobody on this site is a real person we can show #}
         <source type="image/webp" sizes="(max-width: 900px) 100vw, 32vw"
-                srcset="assets/brewery-480.webp 480w, assets/brewery-640.webp 640w, assets/brewery-960.webp 960w">
-        <img src="assets/brewery-640.jpg" alt="A brewer holding a glass of beer up to the light beside the tanks."
+                srcset="assets/bar-320.webp 320w, assets/bar-480.webp 480w, assets/bar-640.webp 640w">
+        <img src="assets/bar-640.jpg" alt="A bar at night, a drink on the counter and bottles lit behind it."
              width="640" height="736" fetchpriority="high" decoding="async">
       </picture>
     </figure>
@@ -32,38 +34,16 @@
 {#- Why Alfredo exists, how it is built, how we work, and where we are:
     three sections merged into one. No person is described anywhere on this
     page, by name, history, affiliation or pronoun. #}
-<section class="section paper">
+{#- The proof line, then the form. A reader on a phone who is
+    convinced by one line should reach the form in the next screen,
+    not after everything we have to say about ourselves. #}
+<section class="section-tight proofstrip">
   <div class="wrap">
-    <div class="proof-head reveal">
-      <h2 class="h2">{{ pilot.built_heading }}</h2>
-    </div>
-    <div class="pairs">
-      {%- for b in pilot.built %}
-      {#- the section heading no longer repeats the first card's name, so
-          both cards carry theirs #}
-      <div><h3>{{ b.name }}</h3><p>{{ b.body }}</p></div>
-      {%- endfor %}
-    </div>
-
-    <h3 class="h4 sub-head">{{ pilot.how_heading }}</h3>
-    <p class="body">{{ pilot.how_body }}</p>
-
-    <h3 class="h4 sub-head">{{ pilot.where_heading }}</h3>
-    <ul class="marks marks-row">
-      {%- for w in pilot.where %}
-      <li>{{ w }}</li>
-      {%- endfor %}
-    </ul>
-
-    <p class="body who-for">{{ pilot.how_close }}</p>
+    <p class="proofstrip-claim">{{ pilot.where[0] }}</p>
+    <p class="proofstrip-day">{{ pilot.where[1] }} {{ pilot.where[2] }}</p>
   </div>
 </section>
 
-{#- The form sits here, right after the proof line, because a reader
-    who is convinced by that line should not have to scroll past four
-    photographs to act on it. The four places follow it. Delivery, the
-    access key, the subjects, the field names and the submitted values
-    are untouched. #}
 <section class="section paper-light" id="pilot">
   <div class="wrap form-layout">
     <aside class="form-aside">
@@ -78,7 +58,9 @@
         <div class="founding-content">
           <h2 class="founding-head">{{ site.founding.label }}</h2>
           <p>{{ site.founding.body }}</p>
-          <p>{{ site.founding.audience }} {{ site.founding.support }}</p>
+          {#- the short offer line only. The locations and the locked
+              year are on Pricing, which is where a reader weighs them. #}
+          <p>{{ site.founding.audience }}</p>
           <div class="spots">
             <span class="spot-dots" aria-hidden="true">
               {%- for n in range(1, 11) %}
@@ -170,6 +152,23 @@
     the product window and one photograph; they belong with who we build
     this for, which is this page. Four even tiles, no staggered spans. #}
 {%- set pl = pilot.places %}
+
+<section class="section paper">
+  <div class="wrap">
+    <div class="proof-head reveal">
+      <h2 class="h2">{{ pilot.built_heading }}</h2>
+    </div>
+    <p class="body">{{ pilot.built_body }}</p>
+
+    <h3 class="h4 sub-head">{{ pilot.how_heading }}</h3>
+    <p class="body">{{ pilot.how_body }}</p>
+
+    <p class="body who-for">{{ pilot.how_close }}</p>
+    {#- the brand moment, once #}
+    <p class="brandline-about">{{ pilot.brand_line }}</p>
+  </div>
+</section>
+
 <section class="section places-band">
   <div class="wrap">
     <div class="places-head reveal">
@@ -190,9 +189,11 @@
         <figcaption>{{ c.label }}</figcaption>
       </figure>
       {%- endfor %}
+      <figure class="place place-words">
+        <figcaption>{{ pl.trucks }}</figcaption>
+      </figure>
     </div>
-    {#- four photographs, and every kind of place in the wording #}
-    <p class="places-note">{{ pl.note }}</p>
+
   </div>
 </section>
 

@@ -1820,3 +1820,336 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .panel-top { flex-wrap: wrap; row-gap: 7px; }
   .panel-top .tag-sample { margin-left: 0; font-size: 10px; padding: 4px 8px; letter-spacing: .07em; }
 }
+
+/* ====================================================================
+   v12: stepping into the product.
+
+   Three things to know before changing anything here.
+
+   One: on a laptop the home page is a two column hero. The copy is the
+   left column and the Action Center is the right, and both have to be
+   whole in a 793px tall first screen. Every size below is chosen for
+   that, not for a 900px one, because 1301 by 793 is the tighter case.
+
+   Two: the first suggestion is open in the markup. Nothing here may
+   size itself from a class the script adds, and the frame has to be the
+   same height before and after the script runs.
+
+   Three: no visible text is below 12px anywhere on this site.
+   ==================================================================== */
+
+/* ------------------------------------------------------- the hero */
+.hero-split {
+  position: relative; overflow: hidden;
+  background: var(--ink-deeper);
+  padding-block: 20px 22px;
+}
+.hero-grid { position: relative; z-index: 1; display: grid; gap: 18px; }
+.hero-words { min-width: 0; }
+.hero-app { min-width: 0; }
+
+.intro-heading {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(32px, 9vw, 42px); line-height: 1.05; letter-spacing: -.015em;
+  margin: 12px 0 0; color: var(--text); max-width: 14ch;
+}
+.intro-tap { margin: 9px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.intro-wide, .hero-actions, .guide { display: none; }
+
+/* the guided first step */
+.guide-label {
+  margin: 0 0 8px; font: 600 12px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.guide-step { display: flex; align-items: center; gap: 10px; }
+.guide-mark {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--hair-strong); display: grid; place-items: center;
+  font: 600 12px/1 var(--sans); color: var(--text-muted);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.guide-name { font-size: 15px; line-height: 1.45; color: var(--text-muted); }
+.guide-step[data-done="true"] .guide-mark {
+  background: var(--worked); border-color: var(--worked); color: var(--ink);
+  font-size: 0;
+}
+.guide-step[data-done="true"] .guide-mark::after {
+  content: ""; width: 10px; height: 6px; margin-top: -2px;
+  border-left: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.guide-step[data-done="true"] .guide-name { color: var(--text); }
+.guide-done { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+
+/* ------------------------------------------------- the Action Center */
+.appwin-updated {
+  display: inline-flex; align-items: center; gap: 7px; margin-left: auto;
+  font: 500 12px/1.3 var(--sans); color: var(--text-muted); white-space: nowrap;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--worked); flex: none;
+}
+@keyframes liveBeat { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.appwin.is-arrived .live-dot { animation: liveBeat 2.6s ease-in-out infinite; }
+.appwin-top .tag-sample { margin-left: 10px; }
+
+/* the cards arrive once, and only once */
+.appwin .acards > li { opacity: 1; }
+.appwin:not(.is-arrived) .acards > li { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .appwin:not(.is-arrived) .acards > li { opacity: 0; transform: translateY(8px); }
+  .js .appwin.is-arrived .acards > li {
+    opacity: 1; transform: none;
+    transition: opacity .34s ease, transform .34s ease;
+  }
+  .js .appwin.is-arrived .acards > li:nth-child(2) { transition-delay: .07s; }
+  .js .appwin.is-arrived .acards > li:nth-child(3) { transition-delay: .14s; }
+  .js .appwin.is-arrived .acards > li:nth-child(4) { transition-delay: .21s; }
+  .js .appwin.is-arrived .acards > li:nth-child(5) { transition-delay: .28s; }
+}
+
+/* one tag lit at a time, which is the only thing that keeps moving */
+.acard-tags li { transition: color .5s ease, border-color .5s ease; }
+.acard-tags li.is-lit { color: var(--text); border-color: var(--hair-strong); }
+
+/* the small drawing inside an opened card */
+.art { margin: 2px 0 4px; padding: 0; list-style: none; }
+.art-bars { display: grid; gap: 9px; }
+.art-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
+.art-name { grid-column: 1; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.art-figure { grid-column: 2; grid-row: 1; font: 600 14px/1.4 var(--sans); color: var(--text); }
+.art-track {
+  grid-column: 1 / -1; display: block; height: 8px; border-radius: 999px;
+  background: rgba(231,237,248,.10); overflow: hidden;
+}
+.art-fill { display: block; height: 100%; border-radius: 999px; }
+.art-known { background: #7E8CA6; }
+.art-gap { background: linear-gradient(90deg, #FF8DA8, #FFCE80); }
+.art-ratio { text-align: left; }
+.art-ratio-figure {
+  margin: 0; font-family: var(--serif); font-weight: 500;
+  font-size: 40px; line-height: 1; color: var(--text);
+}
+.art-ratio-caption { margin: 5px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+
+/* a row that has just been added to the track record */
+@keyframes rowLanded { 0% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
+.ledger-row-v9.is-new { animation: rowLanded .4s ease both; }
+.ledger-row-v9.is-new .ledger-action { color: var(--glow-2); }
+@media (prefers-reduced-motion: reduce) {
+  .ledger-row-v9.is-new { animation: none; }
+  .appwin .live-dot { animation: none; }
+}
+
+/* the illustrative label on the answer, and the real client label */
+.tag-real {
+  display: inline-block; margin-right: 9px; padding: 3px 9px;
+  border: 1px solid rgba(131,225,182,.45); border-radius: 999px;
+  /* .09em, not .06: small capitals are only readable tracked, and
+     checks/words.js refuses them under .08em at this size */
+  font: 600 12px/1.5 var(--sans); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--worked); vertical-align: middle;
+}
+
+/* ---------------------------------------------- the chapter viewer */
+.chapters { background: var(--ink-deeper); padding-block: 0 30px; }
+.chapter-frame {
+  border: 1px solid var(--hair-strong); border-radius: 12px;
+  background: var(--ink-panel); overflow: hidden;
+}
+.chapter-nav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  padding: 11px 12px; border-bottom: 1px solid var(--hair);
+  -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, #000 86%, transparent);
+  scroll-snap-type: x proximity;
+}
+.chapter-nav::-webkit-scrollbar { display: none; }
+.chapter-tab {
+  flex: none; min-height: 44px; padding: 10px 14px; scroll-snap-align: start;
+  border: 1px solid var(--hair); border-radius: 8px;
+  background: transparent; color: var(--text-muted);
+  font: 500 14px/1.3 var(--sans); white-space: nowrap; cursor: pointer;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+.chapter-tab:hover { color: var(--text); border-color: var(--hair-strong); }
+.chapter-tab[aria-selected="true"] { background: var(--text); border-color: var(--text); color: var(--ink); }
+.chapter-main { padding: 16px 13px 18px; }
+.chapter { scroll-margin-top: 80px; }
+/* without scripting every chapter is simply there, one after another */
+.chapter + .chapter { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--hair); }
+.chapter-frame[data-live="true"] .chapter + .chapter { margin-top: 0; padding-top: 0; border-top: 0; }
+.chapter:focus-visible { outline: 2px solid var(--glow-2); outline-offset: 4px; }
+.chapter-head {
+  margin: 8px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(25px, 6.4vw, 32px); line-height: 1.12; letter-spacing: -.012em;
+  color: var(--text); max-width: 17ch;
+}
+.chapter-body { margin: 10px 0 16px; font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 46ch; }
+
+.panel-kindline { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.panel-hint { margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+.panel-demo-note { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+.panel-count { display: flex; align-items: baseline; gap: 10px; margin: 0 0 11px; }
+.panel-count span { font-size: 13px; color: var(--text-muted); }
+.panel-count b { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1; color: var(--text); }
+
+/* a chip that acts, and the word it leaves behind */
+.chip-button {
+  cursor: pointer; background: transparent;
+  transition: color .16s ease, border-color .16s ease, opacity .16s ease;
+}
+.chip-button:hover:not(:disabled) { color: var(--text); border-color: var(--hair-strong); }
+.chip-button:disabled { opacity: .4; cursor: default; }
+.chip-on { background: var(--text); border-color: var(--text); color: var(--ink); }
+.chip-state { font: 600 13px/1.3 var(--sans); color: var(--worked); align-self: center; }
+.flag[data-settled="no"] .flag-name, .flag[data-settled="no"] .flag-note { color: var(--text-muted); }
+.flag[data-settled="no"] .chip-state { color: var(--text-muted); }
+
+/* a discounts row that opens */
+.itemrows li { display: block; padding: 0; }
+.itemrow-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: 10px; width: 100%; min-height: 44px; padding: 11px 0;
+  border: 0; background: transparent; text-align: left; cursor: pointer;
+}
+.itemrows li + li .itemrow-head { border-top: 1px solid var(--hair); }
+.itemrows .item-note { margin: 0 0 11px; }
+
+.wholist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.wholist li { font: 500 14px/1.45 var(--sans); color: var(--text); }
+.switchrow { display: flex; gap: 7px; margin-bottom: 13px; }
+.made { margin-top: 9px; padding: 10px 12px; border: 1px dashed var(--hair-strong); border-radius: 8px; }
+.made-text { margin: 0; font: 500 15px/1.45 var(--sans); color: var(--text); }
+.menurow { grid-template-columns: minmax(0, 1fr) auto; }
+.menurow .flag-acts { grid-column: 1 / -1; margin-top: 7px; }
+.menurow[data-moved="down"] .menu-name, .menurow[data-moved="down"] .menu-price { color: var(--text-muted); }
+.menurow[data-moved="up"] .menu-state { color: var(--worked); }
+
+.askblock { background: var(--ink); padding-block: 30px; }
+.askgrid { display: grid; gap: 18px; }
+
+/* ----------------------------------------- nothing below 12px, anywhere */
+.tag-sample, .tag-soon, .kindgrid b .tag-soon, .panel-kind, .acard-kind,
+.app-label, .panel-label, .acard-label, .guide-label, .eyebrow {
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------- the widths */
+@media (min-width: 740px) {
+  .app-stats, .tiles, .themes { gap: 12px; }
+  .askgrid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: center; }
+}
+
+@media (min-width: 1100px) {
+  /* copy on the left, the product on the right, both in one screen */
+  .hero-split { padding-block: 26px 30px; }
+  .hero-grid {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    gap: 34px; align-items: start;
+  }
+  .intro-heading { font-size: clamp(38px, 3.3vw, 50px); max-width: 13ch; margin-top: 14px; }
+  .intro-tap { font-size: 17px; margin-top: 11px; }
+  .intro-wide {
+    display: block; margin: 10px 0 0; max-width: 42ch;
+    font-size: 15px; line-height: 1.55; color: var(--text-muted);
+  }
+  .guide { display: block; margin-top: 18px; }
+  .hero-actions { display: flex; gap: 12px; margin-top: 18px; }
+  .app-cta { display: none; }
+
+  .appwin-body { display: grid; grid-template-columns: 186px minmax(0, 1fr); }
+  .appnav {
+    flex-direction: column; overflow: visible; gap: 3px;
+    padding: 12px 11px; border-bottom: 0; border-right: 1px solid var(--hair);
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .appnav-btn { width: 100%; text-align: left; padding: 9px 13px; min-height: 42px; }
+  .appmain { padding: 15px 18px 17px; }
+  .acard-head { padding: 11px 14px; }
+  .acard-title { font-size: 16px; }
+  .acard-body { padding: 0 14px 14px; }
+
+  /* the chapter viewer: tabs left, chapter right */
+  .chapters { padding-block: 0 56px; }
+  .chapter-frame { display: grid; grid-template-columns: 196px minmax(0, 1fr); }
+  .chapter-nav {
+    flex-direction: column; overflow: visible; gap: 3px;
+    padding: 16px 13px; border-bottom: 0; border-right: 1px solid var(--hair);
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .chapter-tab { width: 100%; text-align: left; }
+  .chapter-main { padding: 26px 30px 30px; }
+  .askblock { padding-block: 56px; }
+}
+
+@media (max-width: 420px) {
+  .appmain { padding: 12px 10px 14px; }
+  .chapter-main { padding: 13px 11px 15px; }
+}
+
+/* ------------------------------------- the two column page heads
+   Why trust it, About us and Pricing all put their words in a left
+   column and left the right half of a laptop screen empty. Each one has
+   something worth showing there: the record itself, a place, the offer. */
+.split-grid { display: grid; gap: 22px; }
+.split-words { min-width: 0; }
+.split-art { min-width: 0; }
+.who-lead { margin-top: 12px; }
+
+/* the fifth tile, for the one kind of place there is no picture of */
+.place-words {
+  display: grid; place-items: center; min-height: 120px;
+  border: 1px dashed var(--hair-strong); border-radius: 10px;
+}
+.place-words figcaption { margin: 0; }
+
+/* a question that opens */
+.qa-item > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+  gap: 12px; min-height: 44px; padding: 4px 0;
+}
+.qa-item > summary::-webkit-details-marker { display: none; }
+.qa-item > summary::after {
+  content: ""; flex: none; margin-left: auto; width: 9px; height: 9px;
+  border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.qa-item[open] > summary::after { transform: rotate(-135deg); }
+.qa-item > summary:focus-visible { outline: 2px solid var(--glow-2); outline-offset: 3px; }
+.qa-item .qa-q { margin: 0; }
+.qa-item .qa-a { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .qa-item > summary::after { transition: none; } }
+
+@media (min-width: 1100px) {
+  .split-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 48px; align-items: center;
+  }
+  .split-head { padding-block: 60px 56px; }
+  .split-section { padding-block: 64px; }
+  .places { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* ----------------------------------- nothing visible below 12px
+   The lower layers set a handful of tracked labels at 11px: the footer
+   headings, the Next handoff's own label and the fact list inside a
+   panel. At that size, in capitals and tracked, they are the hardest
+   text on the site to read, and checks/rules.js refuses them now. */
+.contact-h,
+.next .eyebrow, .next span,
+.panel-facts dt,
+.pui-sub, .ledger-label {
+  font-size: 12px;
+}
+
+/* Every tap target clears 44px, including the ones added in v12: the
+   chips that confirm, dismiss, feature and approve, and the section
+   buttons once they are a sidebar. qa.js and widths.js both refuse a
+   page where one does not. */
+.chip-button { min-height: 44px; padding: 10px 14px; }
+@media (min-width: 1100px) {
+  .appnav-btn { min-height: 44px; }
+  .chapter-tab { min-height: 44px; }
+}

@@ -23,8 +23,12 @@ const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.
    "Look again at the mushroom tart" and the cost flag for mushrooms on
    What it does are the same finding shown twice on purpose, which is
    what the deep dive is for. */
+/* Suggestion titles only. The track record is deliberately the same on
+   Home, What it does and Why trust it: one history of one business,
+   written in record.yaml and read by all three. checks/rules.js is what
+   holds that list to itself; repeating it is the point, not a fault. */
 const NOW = ['.acard-title', '.panel-title', '.week-row .row-title', '.demo-head'];
-const PAST = ['.ledger-action', '.ledger-what', '.section-tight .head-row h2'];
+const PAST = ['.ledger-what', '.section-tight .head-row h2'];
 
 const norm = t => t.trim().replace(/\s+/g, ' ').replace(/[.。]$/, '').toLowerCase();
 

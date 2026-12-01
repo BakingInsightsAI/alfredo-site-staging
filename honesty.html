@@ -74,14 +74,48 @@
 
 <main id="main" tabindex="-1">
 
-<section class="pagehead darkest pagehead-short">
-  <div class="wrap grid12 pagehead-grid">
-    <div class="pagehead-copy">
+<section class="pagehead darkest split-head">
+  <div class="wrap split-grid">
+    <div class="split-words">
       <p class="eyebrow">The numbers rule</p>
       <h1 class="display">We do not make up numbers.</h1>
-      <p class="lead">Plenty of tools suggest what to try. Alfredo also keeps the record: every suggestion, the date you chose to check back, and an honest answer, including when it did not work.</p>
-      <p class="lead" style="margin-top:16px">If the data is not there, the number is not there either. Here is the whole promise, in public, so you can hold us to it.</p>
+      <p class="lead">Every suggestion you try stays on the record, with the date you chose and an honest answer.</p>
       <p class="pagehead-bridge">There are tools that report, tools that do your books, and tools that forecast. We wanted one that suggests what to try, and then tells you plainly how it went.</p>
+    </div>
+    <div class="split-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Track record</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <div class="ledger-v9">
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Nov 3</span>
+            <span class="ledger-action">Brunch special added on Sundays</span>
+            <span class="ledger-verdict unclear">Not enough information</span>
+          </div>
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Oct 27</span>
+            <span class="ledger-action">Fifty cents off the house lager</span>
+            <span class="ledger-verdict worked">Worked</span>
+          </div>
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Oct 20</span>
+            <span class="ledger-action">Calamari moved to the top of the starters</span>
+            <span class="ledger-verdict none">No effect</span>
+          </div>
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Oct 13</span>
+            <span class="ledger-action">Happy hour pushed an hour later</span>
+            <span class="ledger-verdict back">Backfired</span>
+          </div>
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Oct 6</span>
+            <span class="ledger-action">Table numbers added to the patio</span>
+            <span class="ledger-verdict none">No effect</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -90,7 +124,6 @@
     <div class="reveal">
       <p class="eyebrow">The four answers</p>
       <h2 class="h2 verdicts-title">A good idea is useful. <em>An honest answer is better.</em></h2>
-      <p class="lead">Every suggestion you try ends in one of four answers, and each of them means the same thing every time.</p>
     </div>
     <dl class="verdicts">
       <div class="verdict-row">
@@ -111,34 +144,64 @@
       </div>
     </dl>
     <p class="verdicts-close">Alfredo recommends. You decide.</p>
-
-    <p class="ledger-label"><span class="tag-sample">Illustrative examples</span></p>
-    <div class="ledger">
-      <div class="ledger-row">
-        <p class="ledger-state ledger-worked">Worked</p>
-        <p class="ledger-what">Two dollars off the second pint before six</p>
-        <p class="ledger-why">On the date the owner chose, the early hours took more. After what they would have taken anyway.</p>
-      </div>
-      <div class="ledger-row">
-        <p class="ledger-state ledger-none">No effect</p>
-        <p class="ledger-what">The specials board moved to the other door</p>
-        <p class="ledger-why">The same number of people came in. Alfredo said so, and the board went back where it was.</p>
-      </div>
-      <div class="ledger-row">
-        <p class="ledger-state ledger-back">Backfired</p>
-        <p class="ledger-what">The lunch menu cut to one page</p>
-        <p class="ledger-why">Regulars asked for what was missing and lunch took less. It went back the next week.</p>
-      </div>
-      <div class="ledger-row">
-        <p class="ledger-state ledger-unclear">Not enough information</p>
-        <p class="ledger-what">A set menu offered on Tuesdays</p>
-        <p class="ledger-why">There have not been enough Tuesdays yet. Alfredo would rather wait than call it early.</p>
+  </div>
+</section>
+<section class="section paper split-section">
+  <div class="wrap split-grid">
+    <div class="split-words">
+      <p class="eyebrow"><span class="tag-real">From a real client</span></p>
+      <h2 class="h2">57 ingredient cost errors on day one.</h2>
+      <p class="lead">Alfredo found them and flagged every one. It changed nothing by itself. Each one waited for the owner to confirm it or dismiss it, which is what the panel beside this shows.</p>
+    </div>
+    <div class="split-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Costs to confirm</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <ul class="flags" data-flags>
+          <li class="flag" data-flag>
+            <div class="flag-head">
+              <span class="flag-name">Mushrooms</span>
+              <span class="flag-move"><s>$4.10 a pound</s> $6.85 a pound</span>
+            </div>
+            <p class="flag-acts">
+              <button class="chip-button chip-yes" type="button" data-confirm>Confirm</button>
+              <button class="chip-button" type="button" data-dismiss>Dismiss</button>
+              <span class="chip-state" data-state hidden></span>
+            </p>
+          </li>
+          <li class="flag" data-flag>
+            <div class="flag-head">
+              <span class="flag-name">Butter</span>
+              <span class="flag-move"><s>$3.20 a pound</s> $4.75 a pound</span>
+            </div>
+            <p class="flag-acts">
+              <button class="chip-button chip-yes" type="button" data-confirm>Confirm</button>
+              <button class="chip-button" type="button" data-dismiss>Dismiss</button>
+              <span class="chip-state" data-state hidden></span>
+            </p>
+          </li>
+          <li class="flag" data-flag>
+            <div class="flag-head">
+              <span class="flag-name">Olive oil</span>
+              <span class="flag-move"><s>$28.00 a tin</s> $41.50 a tin</span>
+            </div>
+            <p class="flag-acts">
+              <button class="chip-button chip-yes" type="button" data-confirm>Confirm</button>
+              <button class="chip-button" type="button" data-dismiss>Dismiss</button>
+              <span class="chip-state" data-state hidden></span>
+            </p>
+          </li>
+        </ul>
+        <p class="panel-note" data-confirmed-word hidden>Confirmed</p>
+        <p class="panel-note" data-dismissed-word hidden>Dismissed</p>
+        <p class="panel-demo-note">An illustrative drawing of the same kind of work. The figure beside it is real.</p>
       </div>
     </div>
   </div>
 </section>
-
-<section class="section paper">
+<section class="section paper-light">
   <div class="wrap">
     <div class="proof-head reveal">
       <h2 class="h2">Our four promises</h2>
@@ -162,7 +225,7 @@
         <p class="m-n" aria-hidden="true">03</p>
         <div>
           <h3>Verdicts, not victory laps</h3>
-          <p>Every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. When it backfires, Alfredo says so.</p>
+          <p>When it backfires, Alfredo says so, and the row stays on the record.</p>
         </div>
       </li>
       <li>
@@ -173,34 +236,19 @@
         </div>
       </li>
     </ul>
-    <p class="body" style="margin-top:34px">The examples on this website are labeled and invented, to show you how Alfredo behaves. The numbers inside Alfredo come from your own records, or from what nearby places list publicly, and follow the four promises above.</p>
+    <p class="body" style="margin-top:30px">Every example on this website is labeled and invented. The numbers inside Alfredo are your own, and follow the four promises above.</p>
   </div>
 </section>
-<section class="section paper-light">
+<section class="section-tight paper">
   <div class="wrap">
-    <div class="proof-head reveal">
-      <h2 class="h3">The rule, in practice</h2>
-    </div>
     <div class="practice">
       <div>
         <div>
-          <p>On day one with a real client, Alfredo found 57 ingredient cost errors. Instead of quietly fixing them, it flagged each one:</p>
-          <p class="p-quote">Confirm or dismiss.</p>
+          <p>Alfredo labeled its own pairing idea very low confidence and said to try it small.</p>
         </div>
-        <p class="p-close">Numbers that get quietly changed are numbers you cannot trust.</p>
+        <p class="p-close">An assistant that admits when an idea is weak is one you can believe when it says an idea is strong.</p>
       </div>
     </div>
-    <details class="disclose">
-      <summary>See another example</summary>
-      <div class="practice">
-        <div>
-          <div>
-            <p>Alfredo labeled its own pairing idea very low confidence and said to try it small.</p>
-          </div>
-          <p class="p-close">An assistant that admits when an idea is weak is one you can believe when it says an idea is strong.</p>
-        </div>
-      </div>
-    </details>
   </div>
 </section>
 

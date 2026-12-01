@@ -59,7 +59,16 @@ const tabTo = async (pg, selector, limit) => {
       ok(built.inTabOrder === 1, `one section is in the tab order at a time (${built.inTabOrder})`);
       ok(built.live, 'there is a live region for state changes');
 
-      // reach the first suggestion with Tab alone, and open it with Enter
+      /* The first suggestion is open before anything is pressed, so a
+         visitor sees a finished insight without touching the page. The
+         keyboard walk therefore proves two things: Enter shuts the one
+         that is open, and Enter opens another. */
+      const started = await pg.evaluate(() => ({
+        open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
+        which: (document.querySelector('.acard-head[aria-expanded="true"] .acard-title') || {}).textContent,
+      }));
+      ok(started.open === 1, `one suggestion is open before anything is pressed: "${started.which}"`);
+
       await pg.evaluate(() => document.body.focus());
       const steps = await tabTo(pg, '.acard-head');
       ok(steps >= 0, `the first suggestion is reachable with Tab (${steps} presses)`);
@@ -67,10 +76,18 @@ const tabTo = async (pg, selector, limit) => {
       await pg.waitForTimeout(160);
       let st = await pg.evaluate(() => ({
         open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
+      }));
+      ok(st.open === 0, `Enter shuts the one that was open (${st.open} open)`);
+
+      await pg.keyboard.press('Tab');
+      await pg.keyboard.press('Enter');
+      await pg.waitForTimeout(160);
+      st = await pg.evaluate(() => ({
+        open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
         shown: [...document.querySelectorAll('.acard-body')].filter(b => !b.hidden).length,
         said: document.getElementById('appStatus').textContent,
       }));
-      ok(st.open === 1 && st.shown === 1, `Enter opens it, and only it (${st.open} open)`);
+      ok(st.open === 1 && st.shown === 1, `Enter on the next one opens it, and only it (${st.open} open)`);
       ok(/open$/.test(st.said), `and it is announced: "${st.said}"`);
 
       // Try this, then a date, then the answer, all by key
@@ -118,7 +135,18 @@ const tabTo = async (pg, selector, limit) => {
                  stillOpen: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length };
       });
       ok(nav.focused && nav.shown === 1, `the right arrow moves to "${nav.name}" and shows ${nav.pane}`);
-      ok(nav.stillOpen === 0, 'and leaving This week closes the card that was open');
+      /* A card left open stays open. In v11 nothing was open by default
+         and leaving the section reset it; in v12 one is open from the
+         start, so coming back has to look like what the visitor left,
+         not like a page that forgot them. */
+      await pg.keyboard.press('ArrowLeft');
+      await pg.waitForTimeout(180);
+      const back = await pg.evaluate(() => ({
+        pane: document.querySelector('.apppanel:not([hidden])').id,
+        open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
+      }));
+      ok(back.pane === 'panel-week' && back.open === 1,
+         `coming back to This week shows the card still open (${back.open} open)`);
 
       await pg.keyboard.press('End');
       await pg.waitForTimeout(160);
