@@ -620,16 +620,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   border: 1px solid rgba(255,197,171,.22); border-radius: inherit;
 }
 .founding-block .ember-field { z-index: 0; }
-.founding-block .offer-orb-a {
-  width: 640px; height: 490px; top: -270px; left: -190px; opacity: .75;
-  background: radial-gradient(circle, rgba(194,54,111,.65), rgba(112,40,104,.35) 47%, transparent 73%);
-}
-.founding-block .offer-orb-b {
-  width: 470px; height: 470px; right: -215px; top: -255px; opacity: .65;
-  background: radial-gradient(circle, rgba(244,168,91,.62), rgba(175,62,111,.21) 43%, transparent 70%);
-}
-.founding-block.is-glowing .offer-orb-a { animation: emberA 22s ease-in-out infinite both; }
-.founding-block.is-glowing .offer-orb-b { animation: emberB 26s ease-in-out infinite both; }
 .founding-content {
   position: relative; z-index: 2; padding: 22px 20px 21px;
   background: linear-gradient(180deg, rgba(11,13,23,.30), rgba(11,13,23,.46));
@@ -1348,11 +1338,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
    ==================================================================== */
 
 /* ------------------------------------------------------- 01 the intro */
-.intro-surface {
-  position: relative; overflow: hidden;
-  background: var(--ink-deeper);
-  padding-block: 26px 18px;
-}
 .intro-copy { position: relative; z-index: 1; }
 .intro-heading {
   font-family: var(--serif); font-weight: 500;
@@ -1725,8 +1710,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 }
 
 @media (min-width: 900px) {
-  /* the intro grows its supporting line and its button back */
-  .intro-surface { padding-block: 44px 24px; }
   .intro-heading { font-size: clamp(46px, 4.6vw, 62px); max-width: 16ch; }
   .intro-tap { font-size: 18px; margin-top: 14px; }
   .intro-wide {
