@@ -1,6 +1,6 @@
 # The checks that live with the site
 
-Six checks. Four are here because each one exists to stop a bug that
+Seven checks. Four are here because each one exists to stop a bug that
 reached a review, and cards.js because one of those reached the live
 site. words.js is here because it holds the rules the site is written
 to, and pixels.js because it spent weeks measuring a 404 page and
@@ -172,3 +172,24 @@ the machine.
                                                        without the preview banner)
     CHROME=/path/to/chrome                             a browser, if not the usual one
     OUT=out/scroll                                     where visible.js writes screenshots
+
+## examples.js
+
+No example may appear on two pages, and nothing may be both a suggestion a
+reader is offered now and a result already answered for. That rule is as old
+as the site and was always checked by eye, which is how five of the home
+page's suggestions came to be sitting in the What it does data pool as well,
+unrendered and unnoticed, waiting for someone to use one.
+
+This reads the built pages, takes the title of every example a reader can
+meet, normalises it, and fails if one title is on two pages or is both a
+current suggestion and a past result. Titles come from the markup rather than
+the YAML on purpose: a record in a data file that nothing renders is not an
+example, and a title typed into a template by hand still is.
+
+    node checks/examples.js
+    BASE=http://127.0.0.1:8806/prod9/ node checks/examples.js
+
+It exits non-zero on a collision and prints every title it read, with the page
+it lives on, so the answer to "where does this example live" is the check's
+own output.

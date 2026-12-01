@@ -15,7 +15,7 @@ site_url: "https://bakinginsightsai.com"
 # One sentence, written to be quoted back. It is the description in the
 # structured data, it opens llms.txt, and every meta description contains
 # it. Change it here and it changes in all of them.
-plain_sentence: "Alfredo by BakingInsightsAI is software for restaurants, bars, breweries, cafes and bakeries that reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked."
+plain_sentence: "Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went."
 
 # Cloudflare Web Analytics: free, cookieless, and it reports the referrer,
 # which is how a visit from chatgpt.com or perplexity.ai becomes visible.
@@ -46,6 +46,7 @@ founding_spots_open: 9
 founding:
   label: "Founding offer."
   body: "The first 10 businesses get every feature, with no limits, free for six months."
+  audience: "Restaurants, bars, breweries, cafes, bakeries and food trucks."
   support: "However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year."
   spots_tail: "spots open"
 
@@ -83,7 +84,7 @@ pages:
     output: index.html
     legacy: false
     title: "Restaurant analytics | Alfredo by BakingInsightsAI"
-    description: "Alfredo reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked."
+    description: "Alfredo puts your sales, costs, guests, reviews and the places nearby together and finds what is worth acting on, then says honestly how it went."
     next: { label: "What Alfredo does", href: "product.html" }
 
   - key: product
@@ -99,7 +100,7 @@ pages:
     output: honesty.html
     legacy: false
     title: "Why you can trust the numbers | Alfredo by BakingInsightsAI"
-    description: "Every figure comes from your own sales. When there is not enough data to call a test, Alfredo says so rather than guess. The promise, in public."
+    description: "Every number traces back to your own records or to what nearby places list publicly. When there is not enough to call a test, Alfredo says so."
     next: { label: "Why Alfredo exists", href: "pilot.html" }
 
   - key: pricing
@@ -114,7 +115,7 @@ pages:
     output: faq.html
     legacy: false
     title: "Questions and answers | Alfredo by BakingInsightsAI"
-    description: "Answers about Alfredo: what it is, who it is for, how it works with your POS, what it costs, and how it tells you whether a change worked."
+    description: "Answers about Alfredo: what it is, who it is for, how it works beside your POS, what it costs, and how each suggestion ends in a clear answer."
 
   - key: pilot
     template: pilot.html

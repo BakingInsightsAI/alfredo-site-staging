@@ -29,6 +29,86 @@
   </div>
 </section>
 
+{#- ===================================================== the film, here now
+    The see it happen piece, moved from the home page, which now leads with
+    what Alfredo finds. It follows one suggestion that appears on no other
+    page. Every step is laid out from the first paint and only fades in, so
+    the card is one height throughout and the animation cannot move the
+    page; before it plays, without scripting and under reduced motion all
+    four steps are simply visible. #}
+{%- set f = product.film %}
+<section class="film-section" id="film">
+  <div class="wrap">
+    <div class="section-intro reveal">
+      <p class="eyebrow">{{ f.eyebrow }}</p>
+      <h2>{{ f.heading }}</h2>
+      <p>{{ f.lede }}</p>
+    </div>
+    <article class="film-frame" id="filmFrame" data-playing="false" aria-label="{{ f.label }}: how Alfredo follows through">
+      <div class="film-topline">
+        <span>{{ f.topline }}</span>
+        <span>{{ f.label }}</span>
+      </div>
+      <div class="film-area" id="filmArea">
+        <div class="film-script" hidden>
+          {%- for st in f.steps %}
+          <i data-at="{{ st.at }}"></i>
+          {%- endfor %}
+        </div>
+        <div class="film-stage" id="filmStage" data-scene="0">
+          <div class="film-origin">
+            <p class="eyebrow">{{ f.origin_label }}</p>
+            <p class="film-origin-name">{{ f.origin_name }}</p>
+          </div>
+          <ol class="film-steps">
+            {%- for st in f.steps %}
+            <li class="film-step">
+              <p class="film-step-label">{{ st.label }}</p>
+              <div class="film-step-panel">
+                {%- if st.get('title') %}
+                <p class="film-step-title">{{ st.title }}</p>
+                {%- endif %}
+                {%- if st.get('verdict') %}
+                <span class="ledger-verdict {{ st.kind }}">{{ st.verdict }}</span>
+                {%- endif %}
+                {%- if st.get('text') %}
+                <p class="film-step-text">{{ st.text }}</p>
+                {%- endif %}
+                {%- if st.get('fine') %}
+                <p class="film-step-fine">{{ st.fine }}</p>
+                {%- endif %}
+                {%- if st.get('row') %}
+                <div class="ledger-v9 film-ledger">
+                  <div class="ledger-row-v9">
+                    <span class="ledger-date">{{ st.row.date }}</span>
+                    <span class="ledger-action">{{ st.row.action }}</span>
+                    <span class="ledger-verdict {{ st.row.kind }}">{{ st.row.verdict }}</span>
+                  </div>
+                </div>
+                {%- endif %}
+              </div>
+            </li>
+            {%- endfor %}
+          </ol>
+        </div>
+      </div>
+      <div class="film-foot">
+        <div class="film-track" id="filmTrack" role="progressbar"
+             aria-label="{{ f.progress_label }}" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+          <div class="film-progress" id="filmProgress"></div>
+        </div>
+        <div class="film-controls">
+          <button type="button" id="filmPlay">{{ f.play }}</button>
+          <button type="button" id="filmPause">{{ f.pause }}</button>
+          <button type="button" id="filmReplay">{{ f.replay }}</button>
+          <span class="film-clock" id="filmClock">00:00 / 00:15</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{%- set dm = product.demo %}
 {#- ======================================================= the demonstration
     The centrepiece of this page. Four kinds of change, one at a time, each
     one of the approved weekly records. The reader picks one, decides, picks
@@ -41,8 +121,11 @@
 
     With scripting off, the first case is on the page in full and the
     controls are not shown, so nothing here is a dead button. #}
-{%- set dm = product.demo %}
-<section class="section paper-light demo-section" id="demo">
+{#- id="board" sits here now: the separate "Inside a suggestion" block
+    is gone, and this is the block that shows a reader those six parts.
+    board.html redirects to product.html#board, so the anchor has to
+    live somewhere, and this is where its content went. #}
+<section class="section paper-light demo-section" id="board">
   <div class="wrap">
     <div class="proof-head reveal">
       <p class="eyebrow">{{ dm.eyebrow }}</p>
@@ -73,7 +156,7 @@
         {%- set e = product.demo_entries.get(c.entry) or product.weeklist.entries[c.entry] %}
         <i data-kind="{{ e.kind }}" data-name="{{ e.name }}" data-why="{{ e.why }}"
            data-how="{{ e.how }}" data-effort="{{ e.effort }}" data-risk="{{ e.risk }}"
-           data-back="{{ e.back }}" data-verdict="{{ c.verdict }}" data-result="{{ c.result }}"
+           data-backdays="{{ e.back_days }}" data-verdict="{{ c.verdict }}" data-result="{{ c.result }}"
            data-tone="{{ 'worked' if c.verdict.startswith('Worked') else ('back' if c.verdict.startswith('Backfired') else 'none') }}"></i>
         {%- endfor %}
       </div>
@@ -82,10 +165,12 @@
       <div class="demo-body">
         <div class="demo-main">
           <p class="demo-kind" id="demoKind">{{ first.kind }}</p>
+          <p class="demo-part">{{ v.anatomy[0].name }}</p>
           <h3 class="demo-head" id="demoHead">{{ first.name }}</h3>
+          <p class="demo-part">{{ v.anatomy[1].name }}</p>
           <p class="demo-why" id="demoWhy">{{ first.why }}</p>
           <div class="demo-card">
-            <span>{{ dm.worth }}</span>
+            <span>{{ v.anatomy[4].name }}</span>
             <strong id="demoHow">{{ first.how }}</strong>
           </div>
           <p class="demo-chips">
@@ -109,7 +194,6 @@
             <p>{{ dm.review_body }}</p>
             <label class="demo-label" for="demoDate">{{ dm.review_label }}</label>
             <input class="demo-date" id="demoDate" type="date">
-            <p class="demo-hint">{{ dm.review_hint }}: <b id="demoBack">{{ first.back }}</b></p>
             <button class="btn" id="demoShow" type="button">{{ dm.review_go }}</button>
           </div>
           <div id="demoResult" hidden>
@@ -130,40 +214,8 @@
 
     {#- what a report stops at, and what this page has just shown instead #}
     <div class="apart">
-      <p class="eyebrow">{{ dm.apart_eyebrow }}</p>
-      <h3 class="h3 apart-h">{{ dm.apart_heading }}</h3>
-      <div class="apart-cols">
-        {%- for a in dm.apart %}
-        <article{% if loop.last %} class="apart-ours"{% endif %}>
-          <strong>{{ a.name }}</strong>
-          <p>{{ a.body }}</p>
-        </article>
-        {%- endfor %}
-      </div>
       <p class="apart-wider">{{ dm.wider }}</p>
     </div>
-  </div>
-</section>
-
-{#- The shape of a suggestion. The five suggestions themselves live on the
-    home page and are deliberately not repeated here: this section explains
-    what every one of them carries, without naming any. The anchor the
-    outreach links point at is kept. #}
-<section class="section paper" id="board">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">{{ v.board_eyebrow }}</p>
-      <h2 class="h2">{{ v.board_heading }}</h2>
-      <p class="lead">{{ v.board_lede }}</p>
-    </div>
-    <ol class="anatomy">
-      {%- for a in v.anatomy %}
-      <li>
-        <p class="an-n" aria-hidden="true">{{ "%02d"|format(loop.index) }}</p>
-        <p class="an-line"><b>{{ a.name }}.</b> {{ a.body }}</p>
-      </li>
-      {%- endfor %}
-    </ol>
   </div>
 </section>
 
@@ -186,8 +238,10 @@
   </div>
 </section>
 
-{#- The House Lager, walked through once. The figure is the one the home
-    page quotes for the same sample, and it is a price coming down. #}
+{#- One price change, walked through once, with the figure behind it. The
+    drink is the House Pale and not the house lager: the lager is the home
+    page track record's example, and no example is on two pages. It is a
+    price coming down, as every price example here is. #}
 <section class="section-tight dark">
   <div class="wrap">
     <div class="head-row">
@@ -201,9 +255,13 @@
   </div>
 </section>
 
-{#- Beyond the list. The three capability areas that used to be three full
-    sections, merged into one band of three blocks. Each keeps the anchor
-    its own section used to carry, so every outreach link still lands. #}
+{#- Beyond the list, in three short blocks. The three capability areas that
+    used to be three full sections. The plate card and the ask card came
+    out of them: the home page carries the job of showing what Alfredo
+    finds now, and what was left here was length rather than argument.
+    Every qualifier in the three paragraphs is untouched, and each block
+    keeps the anchor its own section used to carry, so every outreach link
+    still lands. #}
 <section class="section sand beyond">
   <div class="wrap">
     <div class="proof-head reveal">
@@ -215,23 +273,6 @@
       <article class="beyond-block" id="menu">
         <h3 class="h4">{{ v.menu_heading }}</h3>
         <p class="body">{{ v.menu_lede }}</p>
-        <div class="plate-card">
-          <div class="plate-head">
-            <h4>{{ product.plate.dish }}<span class="pui-sub">One plate, taken apart</span></h4>
-            <span class="tag-sample">{{ product.weeklist.label }}</span>
-          </div>
-          <table class="plate-table">
-            <caption class="sr-only">What one plate earns once the extras are counted</caption>
-            <tbody>
-              <tr><th scope="row">{{ product.plate.dish }}</th><td>{{ product.plate.make }}</td></tr>
-              {%- for a in product.plate.addons %}
-              <tr><th scope="row">{{ a.name }}</th><td>{{ a.make }}</td></tr>
-              {%- endfor %}
-              <tr><th scope="row">{{ product.plate.total_label }}</th><td>{{ product.plate.total_make }}</td></tr>
-            </tbody>
-          </table>
-          <p class="pui-caption">{{ product.plate.note }}</p>
-        </div>
       </article>
 
       <article class="beyond-block" id="intel">
@@ -242,16 +283,6 @@
       <article class="beyond-block" id="chat">
         <h3 class="h4">{{ v.chat_heading }}</h3>
         <p class="body">{{ v.chat_lede }}</p>
-        <div class="ask-card">
-          <div class="plate-head">
-            <h4>Ask it anything<span class="pui-sub">The way you would ask a manager</span></h4>
-            <span class="tag-sample">{{ product.weeklist.label }}</span>
-          </div>
-          <ul class="asks">
-            {%- set c = product.chat_chips[0] %}
-            <li><b>{{ c.q }}</b><p>{{ c.a }}</p></li>
-          </ul>
-        </div>
       </article>
     </div>
   </div>

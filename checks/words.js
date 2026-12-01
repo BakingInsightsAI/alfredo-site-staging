@@ -24,7 +24,7 @@ const ok = (c, m) => { console.log('    ' + (c ? 'pass  ' : 'FAIL  ') + m); if (
 
 const BANNED = ['intelligence', 'segments', 'dayparts', 'margin bleed', 'repricing queue',
   'till', 'A/B', 'upload', 'photograph', 'confidence score', 'loop', 'venue', 'operators',
-  'dwell', 'avg', 'tracked revenue'];
+  'dwell', 'avg', 'tracked revenue', 'proactive'];
 
 /* Phrases, not words. These are the shapes mechanism talk takes when it
    slips back in: how long Alfredo looks at, what it treats as the point to
@@ -32,7 +32,23 @@ const BANNED = ['intelligence', 'segments', 'dayparts', 'margin bleed', 'reprici
    see and what they decide; how the answer is arrived at is not this site's
    subject. Written as phrases because each word in them is innocent on its
    own. */
-const BANNED_PHRASES = ['starting point', 'baseline', 'four weeks before', 'counts the'];
+const BANNED_PHRASES = [
+  // the film, which must never say how Alfredo compares or counts
+  'starting point', 'baseline', 'four weeks before', 'counts the',
+  // claims the site does not make about itself or about anyone else
+  'does the homework', 'you run the restaurant', 'you run the room',
+  'the only', 'nobody else', 'no one else',
+  // three answers, before there were four. Both the count and the two
+  // lines that were retired with it.
+  'three words', 'one of three', 'three ways',
+  'alfredo watches the numbers',
+  'we could not find one that suggested',
+  'a report tells you what happened',
+];
+
+/* "proactive" is banned as a claim of difference, not as a word. It is on
+   the single word list below rather than here, because the rule is that it
+   never appears in visible copy at all. */
 
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });

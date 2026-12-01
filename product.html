@@ -32,7 +32,7 @@
   "@type": "Organization",
   "name": "Alfredo by BakingInsightsAI",
   "alternateName": "BakingInsightsAI",
-  "description": "Alfredo by BakingInsightsAI is software for restaurants, bars, breweries, cafes and bakeries that reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked.",
+  "description": "Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.",
   "url": "https://bakinginsightsai.com/",
   "logo": "https://bakinginsightsai.com/alfredo_logo_ember.svg",
   "email": "contact@bakinginsightsai.com",
@@ -57,7 +57,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "url": "https://bakinginsightsai.com/",
-  "description": "Alfredo by BakingInsightsAI is software for restaurants, bars, breweries, cafes and bakeries that reads your POS sales and turns them into a short weekly list of changes worth trying, then tells you honestly whether each one worked.",
+  "description": "Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.",
   "publisher": {
     "@type": "Organization",
     "name": "Alfredo by BakingInsightsAI",
@@ -127,7 +127,7 @@
     <div class="pagehead-copy">
       <p class="eyebrow">What it does</p>
       <h1 class="display">One short list, every Monday.</h1>
-      <p class="lead">Alfredo reads the sales you already ring through your existing POS system, then looks at your menu, your guests and the places down the street. Every Monday it turns that into three to five changes worth trying. You choose which ones to run as a test. It reports back.</p>
+      <p class="lead">A few changes worth trying, every week. Each one says why it came up, what it risks, and how to do it. You choose what to try and when to check back.</p>
       <div class="actions">
         <a class="btn" href="pilot.html#pilot">Request a demo</a>
       </div>
@@ -142,7 +142,83 @@
     </figure>
   </div>
 </section>
-<section class="section paper-light demo-section" id="demo">
+<section class="film-section" id="film">
+  <div class="wrap">
+    <div class="section-intro reveal">
+      <p class="eyebrow">In 15 seconds</p>
+      <h2>A suggestion. A decision. An answer.</h2>
+      <p>The owner chooses what to try and when to check back. Alfredo comes back with the answer.</p>
+    </div>
+    <article class="film-frame" id="filmFrame" data-playing="false" aria-label="Illustrative example: how Alfredo follows through">
+      <div class="film-topline">
+        <span>How Alfredo follows through</span>
+        <span>Illustrative example</span>
+      </div>
+      <div class="film-area" id="filmArea">
+        <div class="film-script" hidden>
+          <i data-at="0"></i>
+          <i data-at="3750"></i>
+          <i data-at="7500"></i>
+          <i data-at="11250"></i>
+        </div>
+        <div class="film-stage" id="filmStage" data-scene="0">
+          <div class="film-origin">
+            <p class="eyebrow">One suggestion, followed through</p>
+            <p class="film-origin-name">Move the lamb ragu into the top third of the mains</p>
+          </div>
+          <ol class="film-steps">
+            <li class="film-step">
+              <p class="film-step-label">01 / You tap Try this</p>
+              <div class="film-step-panel">
+                <p class="film-step-title">Test started</p>
+                <p class="film-step-text">You chose to check back on Dec 1.</p>
+              </div>
+            </li>
+            <li class="film-step">
+              <p class="film-step-label">02 / Service runs as normal</p>
+              <div class="film-step-panel">
+                <p class="film-step-text">Nothing changes on your menu unless you say so.</p>
+              </div>
+            </li>
+            <li class="film-step">
+              <p class="film-step-label">03 / The answer</p>
+              <div class="film-step-panel">
+                <span class="ledger-verdict worked">Worked</span>
+                <p class="film-step-text">22% of mains ordered were the lamb ragu, up from 13%.</p>
+                <p class="film-step-fine">After what you would have sold anyway.</p>
+              </div>
+            </li>
+            <li class="film-step">
+              <p class="film-step-label">04 / It goes on your record</p>
+              <div class="film-step-panel">
+                <div class="ledger-v9 film-ledger">
+                  <div class="ledger-row-v9">
+                    <span class="ledger-date">Dec 1</span>
+                    <span class="ledger-action">Lamb ragu in the top third of the mains</span>
+                    <span class="ledger-verdict worked">Worked</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="film-foot">
+        <div class="film-track" id="filmTrack" role="progressbar"
+             aria-label="How far through the film" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+          <div class="film-progress" id="filmProgress"></div>
+        </div>
+        <div class="film-controls">
+          <button type="button" id="filmPlay">Play</button>
+          <button type="button" id="filmPause">Pause</button>
+          <button type="button" id="filmReplay">Replay</button>
+          <span class="film-clock" id="filmClock">00:00 / 00:15</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="section paper-light demo-section" id="board">
   <div class="wrap">
     <div class="proof-head reveal">
       <p class="eyebrow">Try it here</p>
@@ -174,28 +250,30 @@
       <div class="demo-script" hidden>
         <i data-kind="Pairing" data-name="Suggest the carrot cake with the house IPA" data-why="The two leave the kitchen together more often than anything else on the dessert list."
            data-how="Tell the floor, and put the two side by side on the dessert card." data-effort="Low" data-risk="Low"
-           data-back="Three weeks" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, the two were ordered together more often than before."
+           data-backdays="21" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, the two were ordered together more often than before."
            data-tone="worked"></i>
         <i data-kind="Menu placement" data-name="Move the crab linguine higher on the menu" data-why="It earns well and sits below the fold on a long list of mains."
            data-how="Move it up with the other mains guests read first." data-effort="Low" data-risk="Low"
-           data-back="Four weeks" data-verdict="No effect." data-result="Illustrative example. After the date the owner chose, the new position did not change what sold. Alfredo says so rather than dress it up."
+           data-backdays="28" data-verdict="No effect." data-result="Illustrative example. After the date the owner chose, the new position did not change what sold. Alfredo says so rather than dress it up."
            data-tone="none"></i>
         <i data-kind="Prices" data-name="Try fifty cents off the flatbread after nine" data-why="Late orders drop off sharply, and the flatbread costs little to make."
            data-how="Fifty cents off from nine until close, nothing else changes." data-effort="Low" data-risk="Low"
-           data-back="Two weeks" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, late orders picked up and the lower price more than paid for itself."
+           data-backdays="14" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, late orders picked up and the lower price more than paid for itself."
            data-tone="worked"></i>
         <i data-kind="Neighborhood" data-name="Start the Sunday roast an hour earlier" data-why="The two places nearest you both list a midday sitting, and yours starts after theirs."
            data-how="Open the kitchen an hour earlier on Sunday, and say so where your hours are listed." data-effort="Low" data-risk="Low"
-           data-back="Three weeks" data-verdict="Backfired." data-result="Illustrative example. The earlier sitting drew nobody, and the owner put the time back."
+           data-backdays="21" data-verdict="Backfired." data-result="Illustrative example. The earlier sitting drew nobody, and the owner put the time back."
            data-tone="back"></i>
       </div>
       <div class="demo-body">
         <div class="demo-main">
           <p class="demo-kind" id="demoKind">Pairing</p>
+          <p class="demo-part">What it is</p>
           <h3 class="demo-head" id="demoHead">Suggest the carrot cake with the house IPA</h3>
+          <p class="demo-part">Why it came up</p>
           <p class="demo-why" id="demoWhy">The two leave the kitchen together more often than anything else on the dessert list.</p>
           <div class="demo-card">
-            <span>Worth trying</span>
+            <span>How to do it</span>
             <strong id="demoHow">Tell the floor, and put the two side by side on the dessert card.</strong>
           </div>
           <p class="demo-chips">
@@ -217,9 +295,8 @@
           <div id="demoReview" hidden>
             <h4 class="demo-side-h">Choose when to check back.</h4>
             <p>The date is yours. Alfredo suggests one and you can make it shorter or longer.</p>
-            <label class="demo-label" for="demoDate">Your review date</label>
+            <label class="demo-label" for="demoDate">When to check back</label>
             <input class="demo-date" id="demoDate" type="date">
-            <p class="demo-hint">Suggested by Alfredo: <b id="demoBack">Three weeks</b></p>
             <button class="btn" id="demoShow" type="button">See the example answer</button>
           </div>
           <div id="demoResult" hidden>
@@ -238,55 +315,8 @@
     </div>
     <p class="demo-note">Every example on this page is illustrative. No account is connected and nothing is changed.</p>
     <div class="apart">
-      <p class="eyebrow">The difference</p>
-      <h3 class="h3 apart-h">A report tells you what happened. Alfredo tells you what happened next.</h3>
-      <div class="apart-cols">
-        <article>
-          <strong>A reporting tool</strong>
-          <p>Shows you what already happened. What to try, and whether it worked, is left to you.</p>
-        </article>
-        <article class="apart-ours">
-          <strong>Alfredo</strong>
-          <p>Suggests one change worth trying, says what it risks, leaves the decision with you, and comes back with worked, no effect, or backfired.</p>
-        </article>
-      </div>
       <p class="apart-wider">It is not only the POS either. Your recipes and ingredient costs, once you share them, what your guests order together, and what the places down the street list publicly all feed the same weekly list.</p>
     </div>
-  </div>
-</section>
-<section class="section paper" id="board">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">Inside a suggestion</p>
-      <h2 class="h2">What a suggestion tells you before you decide.</h2>
-      <p class="lead">Every one of them comes with the same six things, so you can judge it in a few seconds and get back to the floor.</p>
-    </div>
-    <ol class="anatomy">
-      <li>
-        <p class="an-n" aria-hidden="true">01</p>
-        <p class="an-line"><b>What it is.</b> The change itself, in one line you could read out to the floor.</p>
-      </li>
-      <li>
-        <p class="an-n" aria-hidden="true">02</p>
-        <p class="an-line"><b>Why it came up.</b> What in your own sales put it on the list this week.</p>
-      </li>
-      <li>
-        <p class="an-n" aria-hidden="true">03</p>
-        <p class="an-line"><b>How much work.</b> Low, medium or high, so a busy week gets the easy ones.</p>
-      </li>
-      <li>
-        <p class="an-n" aria-hidden="true">04</p>
-        <p class="an-line"><b>What it risks.</b> What could go the other way, said plainly before you try it.</p>
-      </li>
-      <li>
-        <p class="an-n" aria-hidden="true">05</p>
-        <p class="an-line"><b>How to do it.</b> The steps, and who needs to know.</p>
-      </li>
-      <li>
-        <p class="an-n" aria-hidden="true">06</p>
-        <p class="an-line"><b>When to check back.</b> The date you choose. Alfredo suggests one, and you can change it.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
@@ -314,11 +344,11 @@
 <section class="section-tight dark">
   <div class="wrap">
     <div class="head-row">
-      <h2 class="h3">We took fifty cents off the House Lager.</h2>
+      <h2 class="h3">We took fifty cents off the House Pale.</h2>
       <span class="tag-sample">Illustrative example</span>
     </div>
     <div class="result">
-      <p class="result-line">Three weeks later the bar took <b>$247</b> more a week.</p>
+      <p class="result-line">On the date the owner chose, the bar took <b>$247</b> more a week.</p>
       <p class="note">From $7.00 to $6.50. 520 pints a week became 598, and takings went from $3,640 to $3,887. After what you would have made anyway.</p>
     </div>
   </div>
@@ -334,22 +364,6 @@
       <article class="beyond-block" id="menu">
         <h3 class="h4">What every plate really earns.</h3>
         <p class="body">Once the extras are counted, the plate that sells most is often not the plate that earns most. Alfredo separates the two from your own recipes and ingredient costs, shows which items are selling below what they cost to make, names the one ingredient squeezing a plate, tells a real cost problem apart from a false alarm, and says which items to show off, keep, or rethink.</p>
-        <div class="plate-card">
-          <div class="plate-head">
-            <h4>House Burger<span class="pui-sub">One plate, taken apart</span></h4>
-            <span class="tag-sample">Illustrative example</span>
-          </div>
-          <table class="plate-table">
-            <caption class="sr-only">What one plate earns once the extras are counted</caption>
-            <tbody>
-              <tr><th scope="row">House Burger</th><td>$6.90</td></tr>
-              <tr><th scope="row">Add bacon</th><td>$1.30</td></tr>
-              <tr><th scope="row">Add fries</th><td>$2.35</td></tr>
-              <tr><th scope="row">Plate with both</th><td>$10.55</td></tr>
-            </tbody>
-          </table>
-          <p class="pui-caption">The dish is not the whole story. The two add ons are 35 percent of what this plate makes.</p>
-        </div>
       </article>
 
       <article class="beyond-block" id="intel">
@@ -360,15 +374,6 @@
       <article class="beyond-block" id="chat">
         <h3 class="h4">Questions in plain words, answered from your own numbers.</h3>
         <p class="body">No report to build and no chart to read. Ask the way you would ask a manager. The answers come from the numbers you have connected, and if Alfredo does not know, it says so.</p>
-        <div class="ask-card">
-          <div class="plate-head">
-            <h4>Ask it anything<span class="pui-sub">The way you would ask a manager</span></h4>
-            <span class="tag-sample">Illustrative example</span>
-          </div>
-          <ul class="asks">
-            <li><b>How am I doing this week?</b><p>Revenue is up 4.2% week over week, most of it from Friday night. Orders are flat and average check is up $1.10. One thing to watch: Monday is still your softest day by a wide margin.</p></li>
-          </ul>
-        </div>
       </article>
     </div>
   </div>

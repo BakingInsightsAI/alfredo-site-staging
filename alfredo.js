@@ -190,20 +190,15 @@
      the window keeps its height and nothing below it moves. */
   var week = document.querySelector('.week-list');
   if (week) {
-    var wRows = [].slice.call(week.querySelectorAll('.week-row'));
-    var wCases = [].slice.call(document.querySelectorAll('.week-script > i')).map(function (el) {
-      var d = {};
-      ['kind', 'name', 'why', 'effort', 'risk', 'how', 'verdict', 'phase', 'body']
-        .forEach(function (k) { d[k] = el.getAttribute('data-' + k); });
-      return d;
-    });
+    var groups = [].slice.call(week.querySelectorAll('.week-group'));
+    var typeBtns = [].slice.call(document.querySelectorAll('.typestrip-btn'));
+    var typeName = document.getElementById('sampleTypeName');
     var wOut = {
       overline: document.getElementById('detailOverline'),
       name: document.getElementById('detailName'),
       why: document.getElementById('detailWhy'),
       effort: document.getElementById('detailEffort'),
-      risk: document.getElementById('detailRisk'),
-      how: document.getElementById('detailHow')
+      risk: document.getElementById('detailRisk')
     };
     var panel = document.getElementById('decisionPanel');
     var feedback = document.getElementById('decisionFeedback');
@@ -216,13 +211,13 @@
     var skipBtn = document.getElementById('dismissButton');
     var setBtn = document.getElementById('setDateButton');
 
-    if (wRows.length && wCases.length && wOut.name && panel) {
+    if (groups.length && wOut.name && panel) {
       var overlineWord = (wOut.overline.textContent || '').split(' ')[0];
       var sayMissing = panel.getAttribute('data-missing') || '';
       var sayScheduled = panel.getAttribute('data-scheduled') || '';
       var sayPending = panel.getAttribute('data-pending') || '';
       var sayTail = panel.getAttribute('data-tail') || '';
-      var chosen = 0, settle = null;
+      var chosen = null, settle = null;
 
       var clearDecision = function () {
         if (settle) { clearTimeout(settle); settle = null; }
@@ -237,22 +232,53 @@
         if (dateField) { dateField.value = ''; dateField.setCustomValidity(''); }
       };
 
-      var openRow = function (i) {
-        chosen = i;
-        var c = wCases[i];
-        wOut.overline.textContent = overlineWord + ' ' + (i < 9 ? '0' : '') + (i + 1) + ' / ' + c.kind;
-        wOut.name.textContent = c.name;
-        wOut.why.textContent = c.why;
-        wOut.effort.textContent = c.effort;
-        wOut.risk.textContent = c.risk;
-        wOut.how.textContent = c.how;
-        wRows.forEach(function (r, n) { r.setAttribute('aria-pressed', String(n === i)); });
+      /* Every word comes off the row itself, so the script carries no copy
+         and a row cannot drift from the panel it opens. */
+      var openRow = function (row) {
+        chosen = row;
+        var g = row.parentNode;
+        var rows = [].slice.call(g.querySelectorAll('.week-row'));
+        var i = rows.indexOf(row);
+        wOut.overline.textContent = overlineWord + ' ' + (i < 9 ? '0' : '') + (i + 1)
+          + ' / ' + row.getAttribute('data-kind');
+        wOut.name.textContent = row.getAttribute('data-name');
+        wOut.why.textContent = row.getAttribute('data-why');
+        wOut.effort.textContent = row.getAttribute('data-effort');
+        wOut.risk.textContent = row.getAttribute('data-risk');
+        groups.forEach(function (gr) {
+          [].slice.call(gr.querySelectorAll('.week-row')).forEach(function (r) {
+            r.setAttribute('aria-pressed', String(r === row));
+          });
+        });
         clearDecision();
       };
 
-      wRows.forEach(function (r, i) {
-        r.addEventListener('click', function () { openRow(i); });
+      /* Choosing a kind of place swaps which three suggestions the list
+         shows. The panel beside it opens that group's first row, so the two
+         are never out of step. */
+      var showType = function (key) {
+        var opened = null;
+        groups.forEach(function (g) {
+          var mine = g.getAttribute('data-type') === key;
+          if (mine) { g.removeAttribute('hidden'); } else { g.setAttribute('hidden', ''); }
+          if (mine) { opened = g.querySelector('.week-row'); }
+        });
+        typeBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === key));
+          if (b.getAttribute('data-type') === key && typeName) { typeName.textContent = b.textContent.trim(); }
+        });
+        if (opened) { openRow(opened); }
+      };
+
+      groups.forEach(function (g) {
+        [].slice.call(g.querySelectorAll('.week-row')).forEach(function (r) {
+          r.addEventListener('click', function () { openRow(r); });
+        });
       });
+      typeBtns.forEach(function (b) {
+        b.addEventListener('click', function () { showType(b.getAttribute('data-type')); });
+      });
+
       if (tryBtn) {
         tryBtn.addEventListener('click', function () {
           panel.setAttribute('data-open', 'true');
@@ -291,19 +317,19 @@
       }
       if (previewBtn) {
         previewBtn.addEventListener('click', function () {
-          var c = wCases[chosen];
+          if (!chosen) { return; }
           previewBtn.setAttribute('data-show', 'false');
           statusPill.classList.add('is-changing');
           settle = setTimeout(function () {
-            statusPill.setAttribute('data-phase', c.phase);
-            statusPill.textContent = c.verdict;
+            statusPill.setAttribute('data-phase', chosen.getAttribute('data-phase'));
+            statusPill.textContent = chosen.getAttribute('data-verdict');
             statusPill.classList.remove('is-changing');
-            resultLine.textContent = c.body + ' ' + sayTail;
+            resultLine.textContent = chosen.getAttribute('data-body') + ' ' + sayTail;
             resultLine.setAttribute('data-show', 'true');
           }, reduce ? 0 : 350);
         });
       }
-      openRow(0);
+      openRow(groups[0].querySelector('.week-row'));
     }
   }
 
@@ -474,7 +500,7 @@
     var tabs = [].slice.call(document.querySelectorAll('.tabstrip-btn'));
     var cases = [].slice.call(panel.querySelectorAll('.demo-script > i')).map(function (el) {
       var d = {};
-      ['kind', 'name', 'why', 'how', 'effort', 'risk', 'back', 'verdict', 'result', 'tone']
+      ['kind', 'name', 'why', 'how', 'effort', 'risk', 'backdays', 'verdict', 'result', 'tone']
         .forEach(function (k) { d[k] = el.getAttribute('data-' + k); });
       return d;
     });
@@ -485,7 +511,6 @@
       how: document.getElementById('demoHow'),
       effort: document.getElementById('demoEffort'),
       risk: document.getElementById('demoRisk'),
-      back: document.getElementById('demoBack'),
       verdict: document.getElementById('demoVerdict'),
       result: document.getElementById('demoResultText')
     };
@@ -523,7 +548,6 @@
         out.how.textContent = c.how;
         if (out.effort) { out.effort.textContent = c.effort; }
         if (out.risk) { out.risk.textContent = c.risk; }
-        if (out.back) { out.back.textContent = c.back; }
         if (out.verdict) {
           out.verdict.textContent = c.verdict;
           out.verdict.className = 'demo-verdict ledger-' + c.tone;
@@ -538,7 +562,16 @@
             if (moveFocus) { b.focus(); }
           }
         });
-        if (date) { date.value = ''; date.setCustomValidity(''); }
+        /* Alfredo suggests a date, the owner changes it. The suggestion is
+           worked out here from today, so no page states a period as the
+           rule and no date in the field is ever in the past. */
+        if (date) {
+          var d = new Date();
+          d.setDate(d.getDate() + (parseInt(c.backdays, 10) || 0));
+          date.value = d.toISOString().slice(0, 10);
+          date.min = new Date().toISOString().slice(0, 10);
+          date.setCustomValidity('');
+        }
         step('ready');
       };
 

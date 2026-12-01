@@ -39,7 +39,7 @@ A large share of visitors arrive from Instagram and Facebook on phones.
 - **Banned words**, in every visible string including alt text: intelligence,
   segments, dayparts, margin bleed, repricing queue, till, A/B, upload,
   photograph, confidence score, loop, venue, operators, dwell, avg,
-  tracked revenue.
+  tracked revenue, proactive.
 - **No mechanism talk.** Never models, matching, ranking, training,
   baselines, control items, holdouts, "compared against", or engines. For a
   result net of normal trading the approved line is exactly: "After what
@@ -53,8 +53,9 @@ A large share of visitors arrive from Instagram and Facebook on phones.
   are innocent one at a time: "starting point", "baseline", "four weeks
   before", "counts the". Do not state a fixed number of weeks, what is
   treated as the point to measure from, or how Alfredo counts or compares.
-  A reader is told what they see and what they decide. qa.js fails on all
-  four.
+  A reader is told what they see and what they decide. `checks/words.js`
+  fails on all four.
+- **Never describe how Alfredo works inside. Show what it finds, never how.**
 - **One date format.** Dates are written the way the track record writes
   them, "Dec 1" and "Nov 24", everywhere on the site, prose included. Never
   "1 December" beside a "Dec 1".
@@ -70,7 +71,39 @@ A large share of visitors arrive from Instagram and Facebook on phones.
   be said to bring in information from other tools you rely on, such as
   recipe and ingredient costs, because that is what sharing those costs
   already means.
-- Verdicts are: worked, no effect, backfired.
+- **The four answers are: worked, no effect, backfired, not enough
+  information.** Four, never three. Never "three words", never "one of
+  three", never "it worked, it did nothing, or it backfired". Each one is a
+  word with its own colour, and "Not enough information" has a colour of
+  its own that is not a shade of "No effect".
+  **Pending is not an answer.** It is the state before the date the owner
+  chose, and "Pending means pending" keeps that sense: not enough data yet
+  to report, so Alfredo says so rather than dress up a guess.
+- **Where the numbers come from**, in exactly these words wherever the
+  question is answered: "Every number traces back to your own records or to
+  what nearby places list publicly. If we cannot trace it, you do not see
+  it." What Alfredo looks at is "your sales, costs, guests, reviews and the
+  places nearby". Never "picked from your own sales", never "every dollar
+  comes from your own sales", never "reads the sales you already ring
+  through your POS".
+- **The audience, everywhere**, is "restaurants, bars, breweries, cafes,
+  bakeries and food trucks": in the hero line, the founding offer, the
+  questions, About us, llms.txt and the structured data. Never a shorter
+  list.
+- **The home headline** is "Alfredo finds what your reports miss.", with
+  "your reports miss." in the ember gradient. **The brand moment**, "Every
+  business has a story. Your numbers know what comes next.", is a single
+  serif statement near the foot of the home page. It is not the headline.
+- **The label on the home difference cards** is exactly: "Illustrative
+  examples, based on the kind of findings Alfredo makes. Details changed."
+- **Competitor prices** appear only in generic wording, with the date they
+  were checked and no product or company named. "An add-on from a POS
+  company", not a brand.
+- **Phrases to avoid**, as well as the banned words above: "does the
+  homework"; "you run the restaurant" or "you run the room"; "proactive" as
+  a claim of difference; "the only"; "nobody else"; "no one else". Never
+  claim that nobody else does something. `checks/words.js` fails on all of
+  them.
 - State Alfredo's own figures exactly, never "about". Use "about" only for
   competitor prices and the two week setup timeline.
 - Never invent customers, testimonials, client names, case studies,
@@ -86,6 +119,12 @@ increase, in copy, in a sample, or in a chart.
 Never present four weeks, or any fixed period, as the rule. The owner picks
 the date; Alfredo suggests one and it can be made shorter or longer.
 Examples use varied windows, so no single period reads as standard.
+
+Nowhere does a page name the period itself. The demonstration on What it
+does carries an interval as a number in the data, and the script turns it
+into a date from today, so the field shows a date the owner can change and
+no visible line ever says "three weeks". Where a past result is described,
+the wording is "On the date the owner chose", never "three weeks later".
 
 ## 6. Illustrative labels and the image disclosure
 
@@ -114,15 +153,24 @@ The count of open founding places lives **only** in
 pricing offer both read it. Never write the number into a template or a
 second data file: one edit has to update every page.
 
-## 10. The weekly board
+## 10. The sample week
 
-The five suggestions live on the home page and nowhere else. What it does
-explains the six parts of a suggestion without naming one. Check it: no
-suggestion title may appear on two pages.
+The sample week lives on the home page: five kinds of place, three
+suggestions each, in `src/data/home.yaml`. What it does has its own
+examples, in `src/data/product.yaml`: the four in the demonstration and the
+one the film follows. Nothing is shared between the two files.
+
+Check it: **no suggestion title may appear on two pages**, and nothing
+appears both as a current suggestion and as a past result.
+
+The six parts of a suggestion are named where the demonstration shows
+them, not in a block of their own.
 
 ## 11. URLs that must keep working
 
-`index.html`, `product.html` with `#board`, `#menu`, `#intel` and `#chat`,
+`index.html`, `product.html` with `#board`, `#menu`, `#intel`, `#chat` and
+`#film` (`#board` is on the demonstration now, because that is where the
+six parts of a suggestion went),
 `honesty.html`, `pilot.html` with `#pilot`, `pricing.html`, and the
 `board.html`, `menu.html` and `intel.html` redirect stubs. The log in link
 to `https://app.bakinginsightsai.com` stays in the nav.
@@ -155,8 +203,15 @@ Before saying a change is done:
 - every internal link and anchor resolves;
 - the form posts the right fields to a stub, and nothing is sent;
 - the copy rules above, checked against the built pages, not the source;
+- no example on two pages, and none both a suggestion and a result
+  (`node checks/examples.js`);
 - look at a screenshot. A screenshot you did not look at is not QA, and a
   push is not a deployment.
+
+The checks live in `checks/` with a README that says what each one is for.
+`scratchpad/checks.sh` runs all of them in one command and fails if any of
+them fails. Write the check before the fix, and prove it fails on the
+broken build: a check that has never failed has never been tested.
 
 ## 14. Reporting
 

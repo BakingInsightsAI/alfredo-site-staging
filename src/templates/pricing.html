@@ -10,7 +10,6 @@
       <p class="eyebrow">{{ p.eyebrow }}</p>
       <h1 class="display">{{ p.heading }}</h1>
       <p class="lead">{{ p.lede }}</p>
-      <p class="head-note">{{ p.heading_note }}</p>
     </div>
   </div>
 </section>
@@ -54,6 +53,14 @@
         {%- if t.get('lead') %}
         <p class="tier-day tier-plus">{{ t.lead }}</p>
         {%- endif %}
+        {#- The differences that decide the plan, on the card itself. A
+            reader on a phone should not have to open anything to compare
+            three plans; the full list is still one tap away below. #}
+        <ul class="tier-key">
+          {%- for f in t.features[:t.get('key_n', 3)] %}
+          <li>{{ f }}</li>
+          {%- endfor %}
+        </ul>
         <details class="plan-details">
           <summary>{{ p.plan_details }}</summary>
           <ul class="tier-list">
@@ -67,17 +74,41 @@
       {%- endfor %}
     </div>
 
+    {#- The note about the daily figures goes here, under the plans, which
+        are the only place on this page a daily figure is shown. #}
+    <p class="tier-note">{{ p.heading_note }}</p>
+
     <p class="tier-more">{{ p.more_lead }} <a class="textlink" href="{{ site.cta.href }}">{{ p.more_link }}</a> {{ p.more_tail }}</p>
 
 
-    <p class="claim claim-tight">{{ p.proof }}<span>Patent pending.</span></p>
+    <p class="claim claim-tight">{{ p.proof }}
+      <span>Patent pending.</span></p>
   </div>
 </section>
 
-{#- The questions, and the comparison on request. The comparison is no
-    longer a section of its own: it is two rows behind a control, which is
-    what the length budget needed and what its evidence warrants. #}
+{#- What the same ground costs elsewhere. It used to be two rows behind a
+    control; it is a reader's first question about a price, so it is open,
+    in generic wording with a checked date and no product named. Alfredo's
+    own row is built from the plan prices above. #}
+{%- set prices = p.tiers[0].price ~ ", " ~ p.tiers[1].price ~ " or " ~ p.tiers[2].price ~ " " ~ p.price_unit %}
 <section class="section paper-light">
+  <div class="wrap">
+    <div class="proof-head reveal">
+      <p class="eyebrow">{{ p.compare_eyebrow }}</p>
+      <h2 class="h2">{{ p.compare_heading }}</h2>
+    </div>
+    <ul class="compare-rows">
+      {%- for r in p.compare_rows %}
+      <li>{{ r.replace('{prices}', prices) }}</li>
+      {%- endfor %}
+    </ul>
+    <p class="compare-note">{{ p.compare_note }}</p>
+    <p class="claim claim-tight">{{ p.compare_gold }}
+      <span>{{ p.compare_soft }}</span></p>
+  </div>
+</section>
+
+<section class="section paper">
   <div class="wrap">
     <div class="proof-head reveal">
       <p class="eyebrow">{{ p.faq_eyebrow }}</p>
@@ -92,27 +123,6 @@
       {%- endfor %}
     </div>
 
-    <details class="disclose">
-      <summary>{{ p.compare_more }}</summary>
-      <div class="tbl-scroll">
-        <table class="compare">
-          <caption class="sr-only">{{ p.compare_aria }}</caption>
-          <thead>
-            <tr><th scope="col">What it is</th><th scope="col">What it costs</th><th scope="col">What you get</th></tr>
-          </thead>
-          <tbody>
-            {%- for b in p.compare_bars %}
-            <tr>
-              <th scope="row">{{ b.name }}</th>
-              <td class="c-price">{{ b.figure }}</td>
-              <td>{{ b.note }}</td>
-            </tr>
-            {%- endfor %}
-          </tbody>
-        </table>
-      </div>
-      <p class="claim claim-tight">{{ p.compare_gold }}<span>{{ p.compare_soft }}</span></p>
-    </details>
   </div>
 </section>
 
