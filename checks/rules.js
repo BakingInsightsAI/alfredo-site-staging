@@ -178,6 +178,103 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     }
   }
 
+  /* ---------------- 6. the overview tiles open the chapters they name */
+  console.log('\n  EVERY OVERVIEW TILE OPENS ITS CHAPTER');
+  await go('product.html');
+  const tiles = await pg.evaluate(() => [...document.querySelectorAll('[data-bento]')]
+    .map(t => ({ key: t.getAttribute('data-bento'), href: t.getAttribute('href'),
+                 name: t.querySelector('.bento-name').textContent.trim() })));
+  ok(tiles.length === 7, `the overview has ${tiles.length} tiles`);
+  for (const t of tiles) {
+    // leave the chapter it names, so the click has to do the work
+    await pg.evaluate(() => { const o = document.querySelectorAll('.chapter-tab'); o[o.length - 1].click(); });
+    await pg.waitForTimeout(220);
+    await pg.locator(`[data-bento="${t.key}"]`).click();
+    await pg.waitForTimeout(320);
+    const open = await pg.evaluate(() => {
+      const showing = [...document.querySelectorAll('.chapter')].filter(c => !c.hidden);
+      const tab = document.querySelector('.chapter-tab[aria-selected="true"]');
+      return { n: showing.length, id: showing[0] ? showing[0].id : null, tab: tab ? tab.textContent.trim() : null };
+    });
+    ok(open.n === 1 && '#' + open.id === t.href,
+       `${t.name.padEnd(11)} opens "${open.tab}" (${open.id})`);
+  }
+
+  /* ------------------------- 7. the new suggestion arrives, once, late */
+  console.log('\n  THE NEWEST SUGGESTION ARRIVES AFTER THE FRAME');
+  await go('index.html');
+  await pg.locator('#actionCenter').scrollIntoViewIfNeeded();
+  await pg.waitForTimeout(150);
+  const held = await pg.evaluate(() => {
+    const li = document.querySelector('.acards > li.is-newest');
+    return { there: !!li, opacity: li ? getComputedStyle(li).opacity : null,
+             tag: li ? (li.querySelector('.tag-new') || {}).textContent : null,
+             inMarkup: !!li && li.getBoundingClientRect().height > 20 };
+  });
+  ok(held.there && held.inMarkup,
+     `the newest card holds its space from the start, so nothing moves when it arrives (${Math.round(held.inMarkup)})`);
+  ok(!!held.tag, `and says why it is new: "${(held.tag || '').trim()}"`);
+  await pg.waitForTimeout(2200);
+  const arrived = await pg.evaluate(() => {
+    const li = document.querySelector('.acards > li.is-newest');
+    return { opacity: getComputedStyle(li).opacity,
+             flagged: document.getElementById('actionCenter').classList.contains('is-newest-in') };
+  });
+  ok(arrived.flagged && parseFloat(arrived.opacity) > 0.95,
+     `and it is there a second and a half later (opacity ${arrived.opacity})`);
+
+  /* -------------------------- 8. the drawing draws once, and stays drawn */
+  console.log('\n  THE EVIDENCE PEEK DRAWS ONCE');
+  const peek = await pg.evaluate(() => {
+    const art = document.querySelector('.acard.is-first .art[data-art]');
+    return { drawn: art.classList.contains('is-drawn') };
+  });
+  ok(peek.drawn, 'the card that is open at first paint has its drawing drawn');
+  await pg.locator('.acard-head').nth(1).click();
+  await pg.waitForTimeout(500);
+  const second = await pg.evaluate(() => {
+    const art = document.querySelector('.acard-body:not([hidden]) .art[data-art]');
+    const fill = art.querySelector('.art-fill, .art-ratio-figure');
+    return { drawn: art.classList.contains('is-drawn'),
+             shown: fill ? getComputedStyle(fill).transform : null };
+  });
+  ok(second.drawn, 'opening another card draws its drawing too');
+
+  /* ------------- 9. Try this stays on screen while its card is open */
+  console.log('\n  TRY THIS STAYS ON SCREEN ON A PHONE');
+  {
+    const ph = await b.newContext({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    const pp = await ph.newPage();
+    await pp.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+    await pp.waitForTimeout(400);
+    let pinned = 0, tried = 0;
+    for (const i of [1, 2, 3, 4]) {
+      await pp.locator('.acard-head').nth(i).click();
+      await pp.waitForTimeout(260);
+      // scroll until the card's bottom is below the fold, which is when
+      // the button would otherwise go with it
+      await pp.evaluate(n => {
+        const c = document.querySelectorAll('.acard')[n];
+        window.scrollBy(0, c.getBoundingClientRect().top - 220);
+      }, i);
+      await pp.waitForTimeout(260);
+      const r = await pp.evaluate(n => {
+        const c = document.querySelectorAll('.acard')[n];
+        const a = c.querySelector('.acard-step[data-step="detail"] .acard-actions');
+        const cb = c.getBoundingClientRect(), ab = a.getBoundingClientRect();
+        return { below: cb.bottom > innerHeight, top: ab.top, bottom: ab.bottom, vh: innerHeight,
+                 title: c.querySelector('.acard-title').textContent.trim().slice(0, 26) };
+      }, i);
+      if (!r.below) continue;          // the card fits; there is nothing to pin
+      tried++;
+      const seen = r.bottom <= r.vh + 1 && r.top >= 0;
+      if (seen) pinned++;
+      ok(seen, `"${r.title}" keeps Try this on screen (${Math.round(r.top)}..${Math.round(r.bottom)} of ${r.vh})`);
+    }
+    ok(tried > 0, `${tried} card(s) ran past the fold, so the rule was actually exercised`);
+    await ph.close();
+  }
+
   await b.close();
   console.log(bad ? `\n  ${bad} RULE(S) BROKEN` : '\n  every cross page rule holds');
   process.exit(bad ? 1 : 0);

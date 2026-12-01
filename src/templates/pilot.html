@@ -8,6 +8,10 @@
 
 {% block content %}
 <section class="pagehead darkest pagehead-short">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
   <div class="wrap grid12 pagehead-grid">
     <div class="pagehead-copy">
       <p class="eyebrow">About us</p>
@@ -52,15 +56,13 @@
           and the same single source as the pricing page and the home
           teaser: the number of open places lives in site.yaml alone. #}
       <div class="founding-block founding-slim" id="foundingOffer">
-        <div class="ember-field" aria-hidden="true">
-          <i class="ember offer-orb-a"></i><i class="ember offer-orb-b"></i>
-        </div>
         <div class="founding-content">
           <h2 class="founding-head">{{ site.founding.label }}</h2>
           <p>{{ site.founding.body }}</p>
           {#- the short offer line only. The locations and the locked
-              year are on Pricing, which is where a reader weighs them. #}
-          <p>{{ site.founding.audience }}</p>
+              year are on Pricing, which is where a reader weighs them.
+              The audience is named once on this page, in how_close,
+              which is where the invitation is. #}
           <div class="spots">
             <span class="spot-dots" aria-hidden="true">
               {%- for n in range(1, 11) %}

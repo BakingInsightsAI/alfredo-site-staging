@@ -10,6 +10,10 @@
     They were explained three times before: in the opening, again under
     each word, and a third time in the promises. #}
 <section class="pagehead darkest split-head">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
   <div class="wrap split-grid">
     <div class="split-words">
       <p class="eyebrow">{{ h.eyebrow }}</p>
@@ -112,14 +116,14 @@
     <div class="proof-head reveal">
       <h2 class="h2">{{ h.promises_heading }}</h2>
     </div>
-    <ul class="manifesto">
+    {#- Two by two on anything wider than a phone, one column below that.
+        The big 01 to 04 numerals are gone: four promises do not need
+        counting, and the numerals were most of the height. #}
+    <ul class="promise-grid">
       {%- for p in h.promises %}
-      <li>
-        <p class="m-n" aria-hidden="true">{{ "%02d"|format(loop.index) }}</p>
-        <div>
-          <h3>{{ p.name }}</h3>
-          <p>{{ p.body }}</p>
-        </div>
+      <li class="promise">
+        <h3 class="promise-name">{{ p.name }}</h3>
+        <p class="promise-body">{{ p.body }}</p>
       </li>
       {%- endfor %}
     </ul>

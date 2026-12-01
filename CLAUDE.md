@@ -243,6 +243,11 @@ Before saying a change is done:
 - contrast in the states a page sweep never reaches: every suggestion
   opened, at its date step and at its answer, and every section of the
   frame (`node checks/states.js`);
+- the motion, state and glass tokens hold, and nothing animates for
+  longer than 320ms apart from the named one time arrivals
+  (`node checks/motion.js`);
+- the speed gate: LCP 2.5s, INP 200ms, CLS 0, throttled
+  (`node checks/speed.js`);
 - look at a screenshot. A screenshot you did not look at is not QA, and a
   push is not a deployment.
 
@@ -259,3 +264,48 @@ than implying it passed. `bakinginsightsai.com` and the GitHub Pages hosts
 are blocked by this environment's network policy; verify a deployment by
 fetching the files back from `raw.githubusercontent.com` at the deployed
 commit and comparing bytes, and say that is what was done.
+
+
+## 15. The design tokens (v13)
+
+Say it once, here, and let every control read from it. Before v13 the site
+had twelve transition durations, two focus ring colours and four surfaces
+that were different without meaning anything.
+
+**Motion.** Four durations and nothing else: press 100ms, hover 150ms,
+expand or select 200ms, panel or tab change 250ms. Nothing over 300ms
+apart from the one time arrivals in the Action Center, which are 320ms for
+an arrival, 300ms for a drawing and 1200ms for the light going out on a
+filed answer. Things arriving ease out with `cubic-bezier(.16, 1, .3, 1)`;
+things leaving ease in. Transform and opacity only. Under reduced motion
+every state change is instant and nothing moves. Do not animate anything
+people do repeatedly, such as switching tabs, beyond a crossfade.
+`checks/motion.js` enforces the ceiling and prints every exception.
+
+**Surfaces.** Four levels, each a little lighter than the one below, none
+of them black: `--s-0` the page ground, `--s-1` frames, `--s-2` cards and
+rows inside frames, `--s-3` pop overs and the masthead behind its glass.
+Layers are separated by a 1px border and a 1px light line along the top
+edge, never by a heavy shadow.
+
+**Glass is for the masthead and nothing else.** Level 3 ink at 88% with a
+12px blur, inside `@supports`, with solid ink outside it. Never on cards,
+data or text.
+
+**One ember glow a page, in the hero.** Never a second one further down.
+
+**States.** Press is a 2% squeeze for 100ms, and nothing under reduced
+motion. A chosen tab or an open card keeps its selected state after the
+pointer leaves. Hover lives inside `@media (hover: hover)`: the border
+brightens and the card's own drawing reacts; no lift, no spotlight, and
+keyboard focus gets the same cue. The focus ring is 2px of `--ring` at a
+2px offset. Every tap target clears 44px.
+
+**Numbers line up.** Tabular figures on every number read against another
+number: cards, drawings, previews, the record and the prices.
+
+**`position: sticky` and `overflow: hidden` do not mix.** `overflow:
+hidden` makes a scroll container, and sticky resolves against the nearest
+one, so a sticky footer inside a clipped box is pinned to a box that never
+scrolls and does nothing at all. Use `overflow: clip`, which clips without
+making a scroll container.

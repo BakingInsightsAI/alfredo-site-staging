@@ -18,6 +18,7 @@
     finished insight before touching anything, and so the frame is its
     full height at first paint and cannot move when the script runs. #}
 <section class="hero-split" id="hero">
+  {#- the one glow on this page, behind the Action Center #}
   <div class="ember-field" aria-hidden="true">
     <i class="ember ember-a"></i><i class="ember ember-b"></i>
   </div>
@@ -82,12 +83,14 @@
                 {%- for c in ap.cards %}
                 {%- set n = loop.index %}
                 {%- set first = loop.first %}
-                <li>
+                {%- set last = loop.last %}
+                <li{% if last %} class="is-newest"{% endif %}>
                   <article class="acard{% if first %} is-first{% endif %}" id="acard-{{ n }}">
                     <h3 class="acard-h">
                       <button class="acard-head" type="button" aria-expanded="{{ 'true' if first else 'false' }}"
                               aria-controls="acard-{{ n }}-body" data-card="{{ n }}">
-                        <span class="acard-kind">{{ c.kind }}</span>
+                        <span class="acard-kind">{{ c.kind }}{% if last %}
+                          <span class="tag-new">{{ ap.new_tag }}</span>{% endif %}</span>
                         <span class="acard-title">{{ c.title }}</span>
                         <span class="acard-chev" aria-hidden="true"></span>
                       </button>
@@ -98,12 +101,12 @@
                         {#- one small drawing a card, built from the
                             figures in the data and nothing else #}
                         {%- if c.art == 'ratio' %}
-                        <div class="art art-ratio">
+                        <div class="art art-ratio" data-art="{{ n }}">
                           <p class="art-ratio-figure">{{ c.art_ratio }}</p>
                           <p class="art-ratio-caption">{{ c.art_caption }}</p>
                         </div>
                         {%- else %}
-                        <ul class="art art-bars">
+                        <ul class="art art-bars" data-art="{{ n }}">
                           {%- for r in c.art_rows %}
                           <li>
                             <span class="art-name">{{ r.name }}</span>
@@ -248,9 +251,6 @@
         the locked year are on Pricing, which is where a reader goes to
         weigh them. #}
     <div class="founding-block founding-slim" id="foundingOffer">
-      <div class="ember-field" aria-hidden="true">
-        <i class="ember offer-orb-a"></i><i class="ember offer-orb-b"></i>
-      </div>
       <div class="founding-content">
         <h3 class="founding-head">{{ site.founding.label }}</h3>
         <p>{{ site.founding.body }}</p>
@@ -270,9 +270,6 @@
 
 {#- ========================================================= 04 the close #}
 <section class="closing-band" id="close">
-  <div class="ember-field" aria-hidden="true">
-    <i class="ember ember-a"></i><i class="ember ember-b"></i>
-  </div>
   <div class="wrap closing-inner">
     <h2 class="closing-heading">{{ home.close.heading }}</h2>
     <div class="actions">

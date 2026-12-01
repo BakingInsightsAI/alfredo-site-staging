@@ -68,6 +68,20 @@ function cr(a, b) { const hi = Math.max(a, b), lo = Math.min(a, b); return (hi +
       // page coordinates, so they line up with a full page capture
       const runs = await pg.evaluate(() => {
         const out = [];
+        /* Everything that floats over the page, in page coordinates. Text
+           that has scrolled under one of these is hidden text, not low
+           contrast text, and measuring it reads the overlay's colour as
+           the ground. */
+        const overlays = [...document.querySelectorAll('body *')].filter(el => {
+          const p = getComputedStyle(el).position;
+          if (p !== 'sticky' && p !== 'fixed') return false;
+          const r = el.getBoundingClientRect();
+          return r.width > 2 && r.height > 2;
+        }).map(el => {
+          const r = el.getBoundingClientRect();
+          return { el, left: r.left + scrollX, top: r.top + scrollY,
+                   right: r.right + scrollX, bottom: r.bottom + scrollY };
+        });
         document.querySelectorAll('body *').forEach(e => {
           // .skip is parked off screen and .sr-only is clipped to 1px: both
           // are read aloud, neither is painted, so neither has a contrast.
@@ -80,13 +94,46 @@ function cr(a, b) { const hi = Math.max(a, b), lo = Math.min(a, b); return (hi +
             range.selectNodeContents(node);
             [...range.getClientRects()].forEach(r => {
               if (r.width < 4 || r.height < 4) return;
+
+              /* What the reader can actually see of this run.
+
+                 Clamping x to zero without shrinking the width, which is
+                 what this did, makes a run that has scrolled sideways out
+                 of its own strip into a band of unrelated page: the Guests
+                 tab reports 47px of width at a negative x, and the unrelated
+                 band under it was being read as that tab's ground. So the
+                 run is intersected with every ancestor that clips, and then
+                 with whatever floats on top. */
+              let cl = r.left + scrollX, ct = r.top + scrollY;
+              let crt = r.right + scrollX, cb = r.bottom + scrollY;
+              for (let p = e.parentElement; p; p = p.parentElement) {
+                const pc = getComputedStyle(p);
+                if (!/auto|scroll|hidden|clip/.test(pc.overflowX + pc.overflowY)) continue;
+                const pr = p.getBoundingClientRect();
+                cl = Math.max(cl, pr.left + scrollX); ct = Math.max(ct, pr.top + scrollY);
+                crt = Math.min(crt, pr.right + scrollX); cb = Math.min(cb, pr.bottom + scrollY);
+              }
+              for (const o of overlays) {
+                if (o.el.contains(e) || e.contains(o.el)) continue;
+                if (o.right <= cl || o.left >= crt || o.bottom <= ct || o.top >= cb) continue;
+                const coversWidth = o.left <= cl + 1 && o.right >= crt - 1;
+                if (coversWidth) {
+                  if (o.top <= ct + 1) { ct = Math.max(ct, o.bottom); }
+                  else { cb = Math.min(cb, o.top); }
+                } else if (o.top <= ct + 1 && o.bottom >= cb - 1) {
+                  if (o.left <= cl + 1) { cl = Math.max(cl, o.right); }
+                  else { crt = Math.min(crt, o.left); }
+                } else { return; }
+              }
+              cl = Math.max(cl, 0); ct = Math.max(ct, 0);
+              if (crt - cl < 4 || cb - ct < 4) return;   // not visible enough to read
+
               out.push({
                 t: node.nodeValue.trim().slice(0, 32),
                 cls: (e.className || '').toString().split(' ')[0] || e.tagName.toLowerCase(),
                 px: parseFloat(cs.fontSize), weight: parseFloat(cs.fontWeight), color: cs.color,
-                x: Math.max(0, Math.round(r.x + window.scrollX)),
-                y: Math.max(0, Math.round(r.y + window.scrollY)),
-                w: Math.round(r.width), h: Math.round(r.height),
+                x: Math.round(cl), y: Math.round(ct),
+                w: Math.round(crt - cl), h: Math.round(cb - ct),
               });
             });
           });
@@ -117,7 +164,7 @@ function cr(a, b) { const hi = Math.max(a, b), lo = Math.min(a, b); return (hi +
           }
         });
       });
-      await pg.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; }' });
+      await pg.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; animation: none !important; }' });
       await pg.waitForTimeout(300);
       const shot = (await pg.screenshot({ fullPage: true })).toString('base64');
 

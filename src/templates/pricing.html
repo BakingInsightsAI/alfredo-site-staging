@@ -5,6 +5,10 @@
 {#- Every price, every plan name and every line of each plan is read from
     the data unchanged. Nothing here is restated by hand. #}
 <section class="pagehead darkest split-head">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
   <div class="wrap split-grid">
     <div class="split-words">
       <p class="eyebrow">{{ p.eyebrow }}</p>
@@ -13,9 +17,6 @@
     </div>
     <div class="split-art">
       <div class="founding-block" id="foundingOffer">
-        <div class="ember-field" aria-hidden="true">
-          <i class="ember offer-orb-a"></i><i class="ember offer-orb-b"></i>
-        </div>
         <div class="founding-content">
           <h2 class="founding-head">{{ site.founding.label }}</h2>
           <p>{{ site.founding.body }}</p>

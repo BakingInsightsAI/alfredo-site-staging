@@ -193,3 +193,62 @@ example, and a title typed into a template by hand still is.
 It exits non-zero on a collision and prints every title it read, with the page
 it lives on, so the answer to "where does this example live" is the check's
 own output.
+
+## motion.js
+
+The v13 design tokens, enforced on the built pages rather than read out of
+the stylesheet. Three rules:
+
+**Nothing runs longer than 320ms.** The brief sets four durations (press
+100, hover 150, expand 200, panel 250) and allows nothing over 300 apart
+from the one time arrivals of its section 4. Those arrivals are named in an
+`ALLOWED` list at the top of the file, with a sentence each saying why, and
+the check prints the whole list every run, so an exception cannot be added
+quietly. An exception matches only if the element really matches the
+selector it was written for: an earlier draft compared class name
+fragments, which let an entry written for `.acard-tags li` excuse any `li`
+on the page.
+
+Durations come from the live computed styles, not the stylesheet text,
+because a shorthand, a later override or a layer underneath can all change
+what actually runs. That is how it caught `.reveal` at 580ms: the rule that
+wins is `.js .reveal.in`, and a new `.reveal` rule written to fix it lost
+on specificity and changed nothing.
+
+**Every control can show hover, focus and press, from the tokens.** The
+hover cues have to sit inside `@media (hover: hover)`, which the check
+reads out of `ember.css` by finding those blocks and looking for card and
+tile `:hover` rules outside them. A hover rule outside that guard fires on
+tap on a phone and then stays stuck. Focus is measured on a really focused
+control: 2px solid at a 2px offset. Press is measured as a transform at
+100ms or less.
+
+**The masthead's blur has a solid fallback.** The unguarded rule has to
+paint solid level 3 ink, and the blur has to be inside `@supports`, so a
+browser without `backdrop-filter` gets ink rather than a translucent bar
+over whatever is scrolling under it.
+
+    node checks/motion.js
+
+## speed.js
+
+The speed gate. Home and What it does, at 390 by 700 and at 1440 by 900,
+over DevTools' Slow 4G preset (1.6 Mbit down, 750 Kbit up, 150ms latency)
+with the processor at a quarter speed. LCP 2.5s or less, INP 200ms or less
+for opening a card and switching a tab, CLS 0.
+
+It reads 8817, the production shaped copy served over HTTP/1.1 with gzip,
+because an uncompressed directory listing on 8806 flatters the numbers.
+Both emulations are set over CDP before the navigation starts, so the first
+byte is throttled like the rest.
+
+INP comes from the Event Timing API, not from a stopwatch around `click()`.
+An interaction's cost is the whole of it, from the input event to the frame
+that shows the result, and timing it from outside misses both ends.
+
+To satisfy yourself the throttling is real rather than silently ignored:
+the same page measures LCP 144ms with no throttling, 1052ms at Slow 4G with
+4x CPU, and 1512ms at 20x.
+
+    node checks/speed.js
+    SPEED_BASE=http://127.0.0.1:8817/alfredo-site-staging/ node checks/speed.js

@@ -84,6 +84,10 @@ app:
   again: "Try another"
   to_record: "See it on the track record"
   added_row: "Just now"
+  # The last suggestion arrives a beat after the frame does, with a tag
+  # saying why. It is in the markup from the start, so nothing moves when
+  # it arrives and a visitor without scripts simply sees five cards.
+  new_tag: "New this week"
 
   # Each card carries one small drawing, built from these numbers in HTML
   # and CSS. `art` names the shape; the figures under it are what it

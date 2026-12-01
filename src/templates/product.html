@@ -14,6 +14,10 @@
     element whether the script has run or not, and checks/anchors.js can
     find it either way. #}
 <section class="pagehead darkest pagehead-short">
+  {#- the one glow on this page, behind the hero #}
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
   <div class="wrap">
     <div class="pagehead-copy">
       <p class="eyebrow">{{ p.intro.eyebrow }}</p>
@@ -25,6 +29,47 @@
 
 <section class="chapters" id="chapters">
   <div class="wrap">
+
+    {#- ------------------------------------------------- the overview
+        Seven tiles above the viewer: the weekly list across the top and
+        the six things Alfredo looks at under it. Each one is an ordinary
+        link to its chapter's own id, so it works with scripts off, and
+        the viewer picks the hash up and opens that chapter when they are
+        on. The little drawings are the same shapes the chapters use. #}
+    <div class="bento-head">
+      <p class="eyebrow">{{ p.overview.eyebrow }}</p>
+      <h2 class="h3">{{ p.overview.heading }}</h2>
+    </div>
+    <ul class="bento">
+      {%- for t in p.overview.tiles %}
+      <li{% if t.get("wide") %} class="is-wide"{% endif %}>
+        <a class="bento-tile" href="#{{ t.id }}" data-bento="{{ t.key }}">
+          <span class="bento-art bento-{{ t.art }}" aria-hidden="true">
+            {%- if t.art == 'list' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="3" rx="1.5"/><rect x="2" y="10.5" width="14" height="3" rx="1.5"/><rect x="2" y="17" width="17" height="3" rx="1.5"/></svg>
+            {%- elif t.art == 'bars' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="6" width="9" height="4" rx="2"/><rect x="2" y="14" width="20" height="4" rx="2"/></svg>
+            {%- elif t.art == 'step' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="13" width="7" height="8" rx="2"/><rect x="14" y="4" width="7" height="17" rx="2"/></svg>
+            {%- elif t.art == 'dots' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3" opacity=".32"/></svg>
+            {%- elif t.art == 'split' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="9" width="9" height="6" rx="3"/><rect x="13" y="9" width="9" height="6" rx="3" opacity=".42"/></svg>
+            {%- elif t.art == 'pair' %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" opacity=".42"/></svg>
+            {%- else %}
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="4" rx="2"/><rect x="2" y="10" width="20" height="4" rx="2" opacity=".42"/><rect x="2" y="16" width="20" height="4" rx="2" opacity=".42"/></svg>
+            {%- endif %}
+          </span>
+          <span class="bento-words">
+            <span class="bento-name">{{ t.name }}</span>
+            <span class="bento-line">{{ t.line }}</span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+
     <div class="chapter-frame" id="chapterFrame">
       <div class="chapter-nav" role="tablist" aria-label="{{ p.intro.nav_label }}" id="chapterNav">
         {%- for c in p.chapters %}
@@ -287,9 +332,6 @@
 </section>
 
 <section class="closing-band" id="close">
-  <div class="ember-field" aria-hidden="true">
-    <i class="ember ember-a"></i><i class="ember ember-b"></i>
-  </div>
   <div class="wrap closing-inner">
     <h2 class="closing-heading">{{ p.close.heading }}</h2>
     <p class="lead">{{ p.close.body }}</p>

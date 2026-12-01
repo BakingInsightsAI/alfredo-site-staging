@@ -23,6 +23,52 @@ intro:
 label: "Illustrative example"
 demo_note: "Nothing here is saved. This is a drawing of the product."
 
+# ---------------------------------------------------------------- overview
+# Everything in one place, above the chapter viewer, so a reader sees the
+# whole of what Alfredo looks at before being asked to pick one part of it.
+# Each tile opens its own chapter. Four words at most on each: this is a
+# map, not a second version of the page.
+overview:
+  eyebrow: "Everything in one place"
+  heading: "What Alfredo looks at."
+  tiles:
+    - key: "week"
+      id: "weekly-list"
+      name: "This week"
+      line: "Changes worth trying"
+      art: "list"
+      wide: true
+    - key: "discounts"
+      id: "discounts"
+      name: "Discounts"
+      line: "Money off nobody recorded"
+      art: "bars"
+    - key: "costs"
+      id: "costs"
+      name: "Costs"
+      line: "Costs that went up"
+      art: "step"
+    - key: "guests"
+      id: "guests"
+      name: "Guests"
+      line: "Who has gone quiet"
+      art: "dots"
+    - key: "reviews"
+      id: "reviews"
+      name: "Reviews"
+      line: "Yours, next to theirs"
+      art: "split"
+    - key: "pairings"
+      id: "pairings"
+      name: "Pairings"
+      line: "What guests order together"
+      art: "pair"
+    - key: "menu"
+      id: "menu"
+      name: "Menu"
+      line: "What sells and what earns"
+      art: "rank"
+
 chapters:
   # ------------------------------------------------------ 01 this week
   - key: "week"

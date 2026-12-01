@@ -2153,3 +2153,470 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .appnav-btn { min-height: 44px; }
   .chapter-tab { min-height: 44px; }
 }
+
+/* ==========================================================================
+   v13: design polish.
+
+   Three design studies agreed on a short list of craft upgrades. What they
+   amount to is this: say the same thing about motion, depth and state in
+   one place, then let every control on the site read from it. Before this
+   block the site had twelve different transition durations, two focus ring
+   colours, and four surfaces that happened to be different rather than
+   meaning anything.
+
+   The colour scheme does not change. These are tokens over the top of the
+   palette that is already there.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------- motion
+     Four durations, and nothing else. Press is the shortest because it
+     has to feel like the finger landed, not like a thing animating. The
+     one time arrivals in the Action Center are longer on purpose and are
+     named separately below, so checks/motion.js can tell the difference
+     between a state change that got slow and an arrival that is meant
+     to be seen. */
+  --t-press: 100ms;
+  --t-hover: 150ms;
+  --t-expand: 200ms;
+  --t-panel: 250ms;
+
+  /* Things arriving decelerate; things leaving accelerate away. */
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-arrive: cubic-bezier(.16, 1, .3, 1);
+  --ease-leave: cubic-bezier(.4, 0, 1, 1);
+
+  /* the one time arrivals of section 4, which are allowed to be longer */
+  --t-arrive: 320ms;
+  --t-draw: 300ms;
+  --t-settle: 1200ms;
+
+  /* ----------------------------------------------------------- surfaces
+     Four levels, each a little lighter than the one below, and none of
+     them black. A reader should be able to tell what sits inside what
+     without a shadow doing the telling. Separation is a 1px border and a
+     1px light line along the top edge, which is what a raised surface
+     looks like when the light is above it. */
+  --s-0: #090B12;   /* the page ground */
+  --s-1: #111620;   /* frames: the Action Center, the chapter viewer */
+  --s-2: #171D2B;   /* cards and rows inside a frame */
+  --s-3: #1A1E2D;   /* pop overs, and the masthead behind its glass */
+  --edge: rgba(231,237,248,.14);
+  --edge-lit: rgba(231,237,248,.30);
+  --top-light: rgba(255,255,255,.055);
+
+  /* ---------------------------------------------------------- the ring
+     One focus colour, everywhere, at 2px with a 2px offset. It was two
+     colours at two offsets before. */
+  --ring: #F4A340;
+}
+
+/* The ring, on everything that takes focus, replacing the two earlier
+   rules. The offset is 2px as the brief asks; on the dark ground the ink
+   between the ring and the control is what makes it read. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, summary:focus-visible,
+[tabindex]:focus-visible,
+.apppanel:focus-visible, .chapter:focus-visible, .qa-item > summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------- grain
+   A 160px tile of noise over the page ground, so the large flat dark
+   areas have a surface rather than looking like a switched off screen.
+
+   It is a background layer on the elements that paint the ground, not a
+   sheet over the page. Two earlier shapes were both wrong. A fixed
+   overlay is a layer moving at a different rate from the content, which
+   section 8 rules out. An absolute overlay under the content paints
+   nothing at all, because every section on this site paints its own
+   opaque ground on top of it, which is what it was doing until a
+   measurement of a flat patch came back identical with the grain
+   switched off.
+
+   The alpha is baked into the tile rather than set with opacity, so the
+   texture sits under the text instead of over it: it must not touch
+   text contrast, and a sheet over the page would.
+
+   280 bytes, against the 2 KB the brief allows. It never moves. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+html, body,
+.paper, .paper-light, .sand, .dark, .darkest,
+.section, .section-tight, .pagehead, .next, .footer,
+.hero-split, .closing-band, .chapters {
+  background-image: var(--grain);
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+/* the glow sits above the grain and below the words */
+.ember-field { background-image: none; }
+
+/* ------------------------------------------------------- the masthead
+   The one piece of glass on the site. Level 3 ink at 88%, a 12px blur and
+   a 1px bottom border. Where backdrop-filter is not supported the same
+   rule paints solid ink instead, so the links never sit on whatever
+   happens to scroll under them. */
+.nav, body:not(.hero-nav) .nav {
+  background: var(--s-3);
+  border-bottom: 1px solid var(--edge);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+@supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+  .nav, body:not(.hero-nav) .nav {
+    background: rgba(26,30,45,.88);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+}
+
+/* ------------------------------------------------- the four levels, used
+   The frames and the things inside them, said once. The top light is what
+   separates a card from the frame it sits in without a shadow. */
+.appwin, .chapter-frame {
+  background: var(--s-1);
+  border: 1px solid var(--edge-lit);
+  box-shadow: inset 0 1px 0 var(--top-light);
+}
+.appwin-top, .acard, .chapter-main .panel, .bento-tile {
+  background: var(--s-2);
+}
+.acard, .bento-tile {
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--top-light);
+}
+
+/* ------------------------------------------------------ press and hover
+   Press is the same everywhere: a 2% squeeze for 100ms, and nothing at
+   all under reduced motion. Hover is for pointers only, because on a
+   phone a hover rule fires on tap and stays stuck afterwards. The cue is
+   the border brightening, never the whole card lifting, and keyboard
+   focus gets the same cue so the two kinds of visitor see the same
+   thing. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .small-button, .chip-button, .appnav-btn, .chapter-tab,
+  .acard-head, .bento-tile, .qa-item > summary {
+    transition: transform var(--t-press) var(--ease-in-out),
+                border-color var(--t-hover) var(--ease-in-out),
+                background-color var(--t-hover) var(--ease-in-out),
+                color var(--t-hover) var(--ease-in-out);
+  }
+  .btn:active, .small-button:active, .chip-button:active, .appnav-btn:active,
+  .chapter-tab:active, .acard-head:active, .bento-tile:active,
+  .qa-item > summary:active, .week-row:active {
+    transform: scale(.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .acard:hover, .bento-tile:hover, .chip-button:hover, .small-button:hover {
+    border-color: var(--edge-lit);
+  }
+  /* the small drawing answers the pointer: the bars brighten, the figure
+     warms. Nothing moves and nothing lifts. */
+  .acard:hover .art-fill { filter: brightness(1.18); }
+  .acard:hover .art-ratio-figure { color: #FFFFFF; }
+  .bento-tile:hover .bento-name { color: #FFFFFF; }
+}
+
+/* The same cue on keyboard focus, and deliberately outside the hover
+   query. Inside it, someone arriving by keyboard on a touch screen or a
+   trackpad the browser does not call a fine pointer would get the focus
+   ring and none of the rest, which is the one visitor this cue is most
+   for. */
+.acard:focus-within, .bento-tile:focus-visible,
+.chip-button:focus-visible, .small-button:focus-visible {
+  border-color: var(--edge-lit);
+}
+.acard:focus-within .art-fill { filter: brightness(1.18); }
+.acard:focus-within .art-ratio-figure { color: #FFFFFF; }
+.bento-tile:focus-visible .bento-name { color: #FFFFFF; }
+.art-fill { transition: filter var(--t-hover) var(--ease-in-out); }
+.art-ratio-figure { transition: color var(--t-hover) var(--ease-in-out); }
+
+/* ------------------------------------------------------ selected states
+   A chosen tab or an open card stays chosen after the pointer goes away.
+   The tabs already invert; the cards did not say anything at all. */
+.acard:has(.acard-head[aria-expanded="true"]) { border-color: var(--edge-lit); }
+.acard-head[aria-expanded="true"] { background: rgba(255,255,255,.028); }
+
+/* ------------------------------------------- numbers line up in columns
+   Tabular figures everywhere a number is read against another number:
+   the cards, the drawings, the previews, the record and the prices. */
+.art-figure, .art-ratio-figure, .app-stat-figure, .acard-when b,
+.acard-date, .item-figure, .flag-move, .cost-figure, .cost-unit,
+.chapter-main .panel, .ledger-v9, .spots strong, .spots,
+.tier-price, .tier-day, .tier-unit, .compare-rows, .plan-details,
+.week-figure, .pui-figure { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------- under reduced motion
+   Every state change is instant and nothing moves. This is last so it
+   wins over everything above it. */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .small-button, .chip-button, .appnav-btn, .chapter-tab,
+  .acard-head, .bento-tile, .qa-item > summary, .week-row,
+  .art-fill, .art-ratio-figure {
+    transition: none !important;
+  }
+  .btn:active, .small-button:active, .chip-button:active, .appnav-btn:active,
+  .chapter-tab:active, .acard-head:active, .bento-tile:active,
+  .qa-item > summary:active, .week-row:active {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------- room for the sticky header
+   Scrolling to the Action Center or a chapter used to leave its first row
+   of section tabs behind the masthead: the frame's top was flush with the
+   viewport and the masthead is 65px of glass over it. Anchors did the same
+   thing. checks/states.js found it once its probe stopped misreading a
+   faded glyph, and it had been true since the frame was built. */
+.appwin, .chapter-frame, .acard, [id] { scroll-margin-top: 84px; }
+
+/* ------------------------------------------------------- the promises
+   Four of them, two by two, as tiles rather than a numbered manifesto.
+   The manifesto set each one beside a 40px numeral and stacked them, so
+   four short promises filled most of a phone screen. */
+.promise-grid {
+  list-style: none; margin: 26px 0 0; padding: 0;
+  display: grid; gap: 12px;
+}
+.promise {
+  padding: 16px 17px 17px;
+  border: 1px solid var(--edge); border-radius: 10px;
+  background: var(--s-2);
+  box-shadow: inset 0 1px 0 var(--top-light);
+}
+.promise-name {
+  margin: 0 0 6px; font-family: var(--sans); font-weight: 600;
+  font-size: 16px; line-height: 1.35; letter-spacing: -.006em; color: var(--text);
+}
+.promise-body { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+@media (min-width: 620px) {
+  .promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+
+/* ------------------------------------------------- one glow, in the hero
+   The ember used to sit in three places on the home page: behind the
+   hero, behind the founding card halfway down and behind the closing
+   band. Three glows on one page is weather, not emphasis. Now there is
+   exactly one a page and it is always behind the hero.
+
+   The home page's hero had an ember-field with no discs sized for it:
+   v12 renamed the section from .intro-surface to .hero-split and the
+   positioning rules stayed behind on the old name. The field has painted
+   nothing but its own scrim ever since. These are the discs it was
+   meant to have, placed behind the Action Center. */
+.hero-split .ember-a {
+  top: -220px; left: -200px; width: 720px; height: 720px; opacity: .80;
+  background: radial-gradient(circle at 50% 48%, rgba(166,37,99,.70) 0%, rgba(106,31,90,.56) 32%, rgba(61,21,64,.30) 54%, transparent 73%);
+}
+.hero-split .ember-b {
+  top: -170px; right: -260px; width: 640px; height: 640px; opacity: .70;
+  background: radial-gradient(circle at 50% 50%, rgba(242,149,67,.52) 0%, rgba(217,71,105,.36) 36%, rgba(117,39,98,.16) 57%, transparent 73%);
+}
+@media (min-width: 1100px) {
+  /* on a laptop the warm disc sits behind the Action Center itself */
+  .hero-split .ember-b { top: -210px; right: -180px; width: 860px; height: 820px; }
+}
+
+/* the page heads, which had no glow at all */
+.pagehead { position: relative; overflow: hidden; }
+.pagehead > .wrap { position: relative; z-index: 1; }
+.pagehead .ember-a {
+  top: -250px; left: -230px; width: 700px; height: 700px; opacity: .62;
+  background: radial-gradient(circle, rgba(166,37,99,.56), rgba(106,31,90,.34) 38%, transparent 70%);
+}
+.pagehead .ember-b {
+  top: -190px; right: -240px; width: 620px; height: 620px; opacity: .55;
+  background: radial-gradient(circle, rgba(242,149,67,.42), rgba(217,71,105,.26) 40%, transparent 71%);
+}
+.pagehead .ember-field::after { background: linear-gradient(90deg, rgba(8,9,16,.30), rgba(8,9,16,.16)); }
+
+/* ======================================================================
+   v13 section 4: the Action Center feels alive.
+
+   Four things, and all four are one time. Nothing here loops, nothing
+   follows the pointer, and every one of them is off under reduced
+   motion, where the stylesheet has already put each piece in its
+   finished state.
+   ====================================================================== */
+
+/* ---------------------------------------------- 1. new this week
+   The last suggestion arrives about a second and a half after the frame
+   does. The card is in the markup from the start and only opacity and
+   transform change, so the frame is its full height at first paint and
+   the page cannot move. Without scripts .is-arrived never comes and the
+   first rule below leaves the card plainly there. */
+.tag-new {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  border: 1px solid rgba(249,196,125,.42); border-radius: 999px;
+  /* .09em: small capitals are only readable tracked, and words.js
+     refuses them under .08em at this size */
+  font: 600 12px/1.45 var(--sans); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--label); vertical-align: middle; white-space: nowrap;
+}
+.appwin .acards > li.is-newest { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .appwin .acards > li.is-newest { opacity: 0; transform: translateY(14px); }
+  .js .appwin.is-newest-in .acards > li.is-newest {
+    opacity: 1; transform: none;
+    transition: opacity var(--t-arrive) var(--ease-arrive),
+                transform var(--t-arrive) var(--ease-arrive);
+  }
+  /* the other four keep the v12 arrival; the fifth is held back and is
+     no longer part of their stagger */
+  .js .appwin.is-arrived .acards > li:nth-child(5) { transition-delay: 0s; }
+}
+
+/* ------------------------------------------- 2. the evidence peek
+   When a card opens, its drawing draws itself: the bars grow from the
+   left, the ratio figure rises. Once a card has drawn, it stays drawn
+   for the rest of the visit, so re-opening it is instant. Scale, not
+   width, so nothing is laid out twice. */
+.art-fill { transform-origin: left center; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .art[data-art]:not(.is-drawn) .art-fill { transform: scaleX(0); }
+  .js .art[data-art].is-drawn .art-fill {
+    transform: scaleX(1);
+    transition: transform var(--t-draw) var(--ease-arrive), filter var(--t-hover) var(--ease-in-out);
+  }
+  .js .art-ratio[data-art]:not(.is-drawn) .art-ratio-figure { opacity: 0; transform: translateY(8px); }
+  .js .art-ratio[data-art].is-drawn .art-ratio-figure {
+    opacity: 1; transform: none;
+    transition: opacity var(--t-draw) var(--ease-arrive),
+                transform var(--t-draw) var(--ease-arrive),
+                color var(--t-hover) var(--ease-in-out);
+  }
+}
+
+/* -------------------------------------- 3. the answer files itself
+   The finished trial lands on the track record and is lit for a moment
+   so the eye can find it, then the light goes out over 1.2 seconds. The
+   row itself arrives in 320ms. */
+.ledger-row-v9.is-new {
+  animation: rowLanded var(--t-arrive) var(--ease-arrive) both;
+}
+.ledger-row-v9.is-landed {
+  background: rgba(249,196,125,.12);
+  box-shadow: inset 2px 0 0 var(--label);
+}
+.ledger-row-v9.is-settling {
+  background: rgba(249,196,125,0);
+  box-shadow: inset 2px 0 0 rgba(249,196,125,0);
+  transition: background-color var(--t-settle) var(--ease-leave),
+              box-shadow var(--t-settle) var(--ease-leave);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledger-row-v9.is-new { animation: none; }
+  .ledger-row-v9.is-landed, .ledger-row-v9.is-settling {
+    background: none; box-shadow: none; transition: none;
+  }
+}
+
+/* --------------------------------- 4. Try this stays put on a phone
+   An opened card is taller than a phone screen, so the button the card
+   is asking to be pressed used to scroll away above the fold. It now
+   sits at the bottom of the card while the card is on screen. On a
+   laptop the whole card fits and it is an ordinary row of buttons. */
+@media (max-width: 859px) {
+  /* position: sticky resolves against the nearest scroll container, and
+     overflow: hidden makes one. The hero, the frame and the card each
+     had it, to clip the glow and the rounded corners, so the sticky
+     footer below was pinned to a box that never scrolls and did
+     nothing at all. overflow: clip clips the same way without making a
+     scroll container, so the footer sees the viewport. */
+  .hero-split, .appwin, .acard { overflow: clip; }
+
+  .acard-step[data-step="detail"] .acard-actions {
+    position: sticky; bottom: 0; z-index: 2;
+    margin-left: -13px; margin-right: -13px;
+    padding: 11px 13px calc(11px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(23,29,43,0) 0%, var(--s-2) 34%);
+    border-top: 1px solid var(--edge);
+  }
+}
+
+/* --------------------------------------------- the capabilities overview
+   Above the chapter viewer on What it does: the weekly list across the
+   top and the six things Alfredo looks at under it. A map of the page
+   before the page asks the reader to choose one part of it.
+
+   Two columns on a phone, four on a laptop with the weekly list across
+   the first two. Each tile is a plain link to its chapter's id, so this
+   works with scripts off, and the viewer opens that chapter when they
+   are on. */
+.bento-head { margin: 0 0 14px; }
+.bento-head .h3 { margin: 6px 0 0; }
+.bento {
+  list-style: none; margin: 0 0 22px; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.bento > li.is-wide { grid-column: 1 / -1; }
+.bento-tile {
+  display: flex; align-items: center; gap: 11px;
+  min-height: 72px; height: 100%; padding: 12px 13px;
+  border-radius: 10px; text-decoration: none;
+}
+.bento-art { flex: none; display: inline-flex; color: var(--label); }
+.bento-art svg { fill: currentColor; }
+.bento-words { display: grid; gap: 2px; min-width: 0; }
+.bento-name {
+  font: 600 15px/1.3 var(--sans); letter-spacing: -.004em; color: var(--text);
+}
+.bento-line { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.bento > li.is-wide .bento-art { color: var(--glow-2); }
+@media (min-width: 760px) {
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .bento > li.is-wide { grid-column: span 2; }
+}
+
+/* ----------------------------------------------------- page transitions
+   A quick crossfade between pages where the browser supports it, which
+   makes Home to What it does feel like one place rather than two
+   downloads. It is declarative: the browser does it while it navigates
+   and it cannot hold a navigation up. Under reduced motion the at-rule
+   is never declared, so nothing crossfades. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) {
+    animation: vtOut var(--t-expand) var(--ease-leave) both;
+  }
+  ::view-transition-new(root) {
+    animation: vtIn var(--t-expand) var(--ease-arrive) both;
+  }
+  /* the masthead is the same on every page, so it stays put rather than
+     crossfading with the body under it */
+  .nav { view-transition-name: masthead; }
+}
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; } }
+
+/* ------------------------------------ the durations that were left over
+   checks/motion.js found four things still running past the ceiling.
+   None of them is a section 4 arrival, so none of them gets an exception:
+   they come down to the tokens instead.
+
+     .reveal        580ms  the site wide section arrival
+     .acards > li   340ms  the v12 card arrival, now the brief's 320
+     .acard-tags li 500ms  the tag that lights inside the open card
+     .place img     500ms  the photograph that grows a little on hover  */
+.js .reveal.in {
+  transition: opacity var(--t-arrive) var(--ease-arrive),
+              transform var(--t-arrive) var(--ease-arrive);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .appwin.is-arrived .acards > li {
+    transition: opacity var(--t-arrive) var(--ease-arrive),
+                transform var(--t-arrive) var(--ease-arrive);
+  }
+}
+.acard-tags li {
+  transition: color var(--t-panel) var(--ease-in-out),
+              border-color var(--t-panel) var(--ease-in-out);
+}
+.place img { transition: transform var(--t-hover) var(--ease-in-out); }

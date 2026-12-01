@@ -188,6 +188,18 @@
       showStep(body, 'detail');
     };
 
+    /* The evidence peek. A card's drawing draws itself the first time
+       the card is opened and then stays drawn, so coming back to it is
+       instant rather than a second performance. The class goes on after
+       a frame so the browser has the undrawn state to transition from. */
+    var draw = function (body) {
+      var art = body.querySelector('.art[data-art]');
+      if (!art || art.classList.contains('is-drawn')) { return; }
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { art.classList.add('is-drawn'); });
+      });
+    };
+
     var openCard = function (head) {
       heads.forEach(function (other) { if (other !== head) { closeCard(other); } });
       var body = document.getElementById(head.getAttribute('aria-controls'));
@@ -196,6 +208,7 @@
       head.setAttribute('aria-expanded', 'true');
       body.hidden = false;
       showStep(body, 'detail');
+      draw(body);
       tick('open');
       say(head.querySelector('.acard-title').textContent + ', open');
     };
@@ -285,8 +298,19 @@
           verdict.className = 'ledger-verdict ' + word.getAttribute('data-phase');
           verdict.textContent = word.getAttribute('data-answer');
           row.appendChild(when); row.appendChild(what); row.appendChild(verdict);
+          row.classList.add('is-landed');
           recordList.insertBefore(row, recordList.firstChild);
-          window.setTimeout(function () { row.classList.remove('is-new'); }, 2200);
+          /* lit on arrival, then the light fades out over 1.2 seconds.
+             Two frames of the lit state first, so there is something to
+             fade from. */
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              row.classList.add('is-settling');
+            });
+          });
+          window.setTimeout(function () {
+            row.classList.remove('is-new', 'is-landed', 'is-settling');
+          }, 1700);
         }
         pick(tabs.length - 1, true);
         say(word.getAttribute('data-action') + ', added to the track record');
@@ -357,10 +381,20 @@
           items[at].classList.add('is-lit');
         }, 2600);
       };
+      /* The fifth suggestion is new this week, and arrives about a
+         second and a half after the other four, so a visitor who is
+         still reading the first card sees it turn up rather than find
+         it already there. Once only, and never again in this visit. */
+      var newestIn = null;
       var watch = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) {
             frame.classList.add('is-arrived');
+            if (newestIn === null) {
+              newestIn = window.setTimeout(function () {
+                frame.classList.add('is-newest-in');
+              }, 1500);
+            }
             if (!document.hidden) { startBeat(); }
           } else {
             stopBeat();
@@ -373,7 +407,14 @@
       });
     } else {
       frame.classList.add('is-arrived');
+      frame.classList.add('is-newest-in');
     }
+
+    /* The card that is open at first paint has its drawing drawn too,
+       so the first thing a visitor sees is a finished insight rather
+       than an empty set of tracks. */
+    var openAtFirst = frame.querySelector('.acard-body:not([hidden])');
+    if (openAtFirst) { draw(openAtFirst); }
   }
 
   /* ------------------------------------------------- the chapter viewer
@@ -448,6 +489,17 @@
     };
     fromHash(!!window.location.hash);
     window.addEventListener('hashchange', function () { fromHash(true); });
+
+    /* The overview tiles above the viewer. They are plain links to the
+       chapter ids, which is what makes them work with scripts off, so
+       the hash does the opening. One case the hash cannot cover: a tile
+       for the chapter that is already showing changes nothing and fires
+       no hashchange, so that one is opened here. */
+    [].slice.call(document.querySelectorAll('[data-bento]')).forEach(function (tile) {
+      tile.addEventListener('click', function () {
+        openChapter(tile.getAttribute('data-bento'), false, true);
+      });
+    });
 
     /* ------------------------------------------- what each panel does */
 
@@ -558,7 +610,14 @@
      The arrivals that used to live here went with the sections they
      staggered. Nothing on the home page waits its turn any more: the
      Action Center is there at first paint, which is the point of it. */
-  var glowing = [].slice.call(document.querySelectorAll('.intro-surface, .founding-block, .closing-band'));
+  /* Whatever holds a glow is what animates, found from the glow itself
+     rather than from a list of class names. The list said .intro-surface,
+     which v12 renamed to .hero-split, so the home page's own hero stopped
+     animating and nobody noticed: the discs had lost their size rules in
+     the same rename and were painting nothing to animate. */
+  var glowing = [].slice.call(document.querySelectorAll('.ember-field'))
+    .map(function (f) { return f.parentElement; })
+    .filter(function (el, i, all) { return el && all.indexOf(el) === i; });
   if (glowing.length && !reduce && 'IntersectionObserver' in window) {
     var ambient = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
