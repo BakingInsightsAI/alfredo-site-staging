@@ -5,6 +5,10 @@
 heading: "Why Alfredo exists"
 # The section below the opening no longer repeats the page heading.
 built_heading: "Built with the people who run places like yours."
+# The brand line. It was the home page's headline once and then its
+# closing statement; the home page is the product now, so it belongs with
+# the page about why the product exists.
+brand_line: "Every business has a story. Your numbers know what comes next."
 hero_line: "Owners have plenty of reports and little time to act on them. Alfredo turns the information you already have into a few changes worth trying, then tells you honestly how each one went. It never replaces anyone on your team."
 built:
   # not "Why it exists" any more: that is the page heading now

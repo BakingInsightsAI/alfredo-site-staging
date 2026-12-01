@@ -1,287 +1,242 @@
-# The home page, v10.
+# The home page.
 #
-# It leads with what Alfredo finds, because suggesting a change and leaving
-# the decision to the owner is what every POS company's own tool now does.
-# What holds up is the quality of the finding, the honest follow up, and
-# the price, so those are the first three things a reader meets.
+# The page is the product, not a description of it. A visitor lands on
+# Alfredo's Action Center, taps a recommendation, and reads what Alfredo
+# found. "See more details" takes them to the matching section of What it
+# does, which is the deep dive.
 #
-# Order: the hero, the difference, a sample week for your kind of place,
-# the photograph, the proof line, the track record, the price, the brand
-# moment, the closing, the handoff.
+# Everything here is illustrative and invented. No account is connected,
+# no client data appears anywhere, and every panel carries a label that
+# says so.
 #
-# Where the examples live, so nothing is shown twice:
-#   this page      the fifteen sample week suggestions and four finished
-#                  tests in the track record
-#   What it does   its own demonstration and the film
-# No title appears in both places. checks run by v9verify prove it.
+# Rules that bind this file:
+#   - the four answers are worked, no effect, backfired, not enough
+#     information, and nothing else;
+#   - prices only ever come down;
+#   - the owner chooses the date, and no page names a period as the rule;
+#   - no suggestion title here appears on another page, except where a
+#     section of What it does deliberately shows the same finding in more
+#     depth, which is its whole purpose;
+#   - the count of open founding places lives in site.yaml, never here.
 
-# ------------------------------------------------------------ 01 the hero --
-hero:
-  pill_label: "Founding offer."
-  pill_tail: "spots open"
-  pill_href: "pricing.html"
+# ------------------------------------------------------------- 01 intro
+# Short on a phone: the pill, the headline and one line. The supporting
+# line and the button are for laptops, where there is room beside the
+# Action Center without pushing it down the page.
+intro:
   heading: "Alfredo finds what"
   heading_glow: "your reports miss."
-  sub: "Alfredo puts your sales, costs, guests, reviews and the places nearby together, finds what is worth acting on, and suggests what to try each week. You decide. Alfredo keeps an honest record of what happened."
-  note: "For restaurants, bars, breweries, cafes, bakeries and food trucks."
+  tap: "Here is a week of what it found. Tap one."
+  wide: "Your sales, costs, guests, reviews and the places nearby, turned into a few changes worth trying. You decide. Alfredo keeps an honest record of how each one went."
   cta: "Request a demo"
   cta_href: "pilot.html#pilot"
-  cta2: "See a sample week"
-  cta2_href: "#week"
+  pill_href: "pricing.html#foundingOffer"
 
-# ------------------------------------------------------ 02 the difference --
-# A report hands over a number. The finding is the sentence after it. Each
-# card carries the tags naming what was put together to reach it, which is
-# the whole claim of this page, and never a word about how.
-difference:
-  eyebrow: "The difference"
-  heading: "A report tells you a number. Alfredo tells you what it means."
-  report_label: "A report says"
-  alfredo_label: "Alfredo says"
-  note: "Illustrative examples, based on the kind of findings Alfredo makes. Details changed."
-  cards:
-    - report: "Happy hour brought in 900 checks."
-      alfredo: "More than half of your happy hour guests stay for dinner and spend nearly twice as much as the ones who leave. Your happy hour is where dinner starts."
-      tags: ["Sales", "Time of day", "Checks"]
-    - report: "Discounts given this month: $1,900."
-      alfredo: "Another $4,300 came off list prices without ever being recorded as a discount. That money is leaving quietly, and nobody has agreed to it."
-      tags: ["Sales", "Menu prices", "Discounts"]
-    - report: "Bars nearby stay open until 1 am."
-      alfredo: "The market suggests later hours could pay, but your own late orders say otherwise: about two a week after 10 pm. Not worth the extra shift yet."
-      tags: ["Places nearby", "Your sales", "Opening hours"]
-
-# --------------------------------------------------- 03 a sample week ------
-# Five kinds of place, three suggestions each. A reader picks the one that
-# is theirs and walks a suggestion through the flow the product uses: why
-# it came up, how much work, what it risks, their own decision, a date they
-# choose, and an answer. All four answers appear across the fifteen.
-week:
-  title: "A sample week for your kind of place"
+# ------------------------------------------------- 02 the Action Center
+# The hero object. Plain HTML, present at first paint, so the script has
+# nothing to build and nothing can move when it runs.
+app:
+  title: "Action Center"
   label: "Illustrative example"
-  group_label: "Choose your kind of place"
-  type_label: "Your kind of place"
-  overline: "Recommendation"
-  fields:
-    why: "Why it came up"
-    effort: "How much work"
-    risk: "What it risks"
+  cue: "Tap a suggestion to see what Alfredo found."
+  nav_label: "Sections of the Action Center"
+  back: "Back to this week"
+  more: "See more details"
+  # the eight sections of the frame, in the order they are shown
+  sections:
+    - key: "week"
+      name: "This week"
+    - key: "discounts"
+      name: "Discounts"
+    - key: "costs"
+      name: "Costs"
+    - key: "guests"
+      name: "Guests"
+    - key: "reviews"
+      name: "Reviews"
+    - key: "pairings"
+      name: "Pairings"
+    - key: "menu"
+      name: "Menu"
+    - key: "record"
+      name: "Track record"
+
+  # labels inside an opened card, written once
+  what_label: "What"
+  why_label: "Why"
+  do_label: "Do this"
+  tags_label: "Combined"
   try: "Try this"
-  skip: "Not right now"
-  date_label: "Choose when to check back"
-  date_set: "Set review date"
-  date_hint: "You choose the date. Alfredo suggests one and you can change it."
+  date_heading: "Choose when to check back"
+  date_label: "Your date"
+  date_go: "Set and skip ahead"
+  date_note: "You choose the date. This preview skips ahead to it."
   date_missing: "Please choose when you want to check back."
-  scheduled: "Review set"
-  pending: "Pending"
-  preview: "Preview an illustrative answer"
-  tail: "This preview skips ahead to the date you chose. Illustrative example."
-  owner: "Alfredo recommends. "
-  owner_em: "You decide."
-  types:
-    - key: restaurant
-      label: "Restaurant"
-      items:
-        - kind: "Pairing"
-          name: "Offer the sourdough board with the cheese plate"
-          why: "Two in three cheese plates already leave the kitchen with bread beside them."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "More cheese plates went out with the sourdough board than before."
-        - kind: "Costs"
-          name: "Look again at the mushroom tart"
-          why: "What you pay for mushrooms went up twice. The tart now sells for less than it costs to make."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "The new costs were confirmed and the tart was priced to cover them."
-        - kind: "Reviews"
-          name: "Put your speed on the lunch menu"
-          why: "Guests at the place two doors down keep mentioning slow lunch service. Your reviews keep praising how fast you are."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "Lunch covers came up."
-    - key: taproom
-      label: "Taproom"
-      items:
-        - kind: "Pairing"
-          name: "Offer a pretzel with every flight"
-          why: "Most flights are ordered after six, and the pretzel already sells well with pints."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "More flights went out with a pretzel than before."
-        - kind: "Guests"
-          name: "Win back 14 regulars who have gone quiet"
-          why: "They came in most weeks until September and have not been back since."
-          effort: "Low"
-          risk: "Low"
-          verdict: "No effect"
-          answer: "none"
-          result: "A few came back, not enough to call it a difference. Alfredo says so rather than dress it up."
-        - kind: "Neighborhood"
-          name: "Hold the Thursday quiz an hour later"
-          why: "The pub two streets over starts theirs at eight and takes your early crowd with it."
-          effort: "Medium"
-          risk: "Medium"
-          verdict: "Backfired"
-          answer: "back"
-          result: "The later start lost the early crowd, and the owner moved it back."
-    - key: bakery
-      label: "Bakery"
-      items:
-        - kind: "Costs"
-          name: "Look again at the almond croissant"
-          why: "Butter went up twice. It now earns less than the plain croissant."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "The new costs were confirmed and the croissant was priced to cover them."
-        - kind: "Menu"
-          name: "Move the morning bun to the front of the case"
-          why: "It sells out by ten on the days it sits up front, and lingers on the days it does not."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "Morning buns sold out earlier than before."
-        - kind: "Reviews"
-          name: "Open half an hour earlier on Saturdays"
-          why: "Guests at the cafe across the street keep mentioning the wait at seven. You open at seven thirty."
-          effort: "Medium"
-          risk: "Low"
-          verdict: "Not enough information"
-          answer: "unclear"
-          result: "Only two Saturdays so far. Alfredo says so rather than guess, and checks again later."
-    - key: cafe
-      label: "Cafe"
-      items:
-        - kind: "Pairing"
-          name: "Offer a pastry with large lattes after two"
-          why: "Afternoon guests order large lattes, and pastries already sell with them in the morning."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "More afternoon lattes went out with a pastry than before."
-        - kind: "Prices"
-          name: "Try twenty five cents off the iced tea after three"
-          why: "Iced tea sales drop sharply after three, and it costs little to make."
-          effort: "Low"
-          risk: "Low"
-          verdict: "No effect"
-          answer: "none"
-          result: "Nothing moved either way. Alfredo says so rather than finding a number to show."
-        - kind: "Reviews"
-          name: "Mention the quiet back room"
-          why: "Your reviews keep praising it, but your menu and sign never mention it."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "Weekday afternoon visits came up."
-    - key: truck
-      label: "Food truck"
-      items:
-        - kind: "Neighborhood"
-          name: "Park at the taproom on Fridays"
-          why: "The taproom down the road lists no kitchen, and its reviews keep asking for food."
-          effort: "Medium"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "Friday sales came up at the new spot."
-        - kind: "Menu"
-          name: "Put the birria tacos first on the board"
-          why: "They earn the most per order and sit fifth on the board."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Worked"
-          answer: "worked"
-          result: "More orders included birria tacos than before."
-        - kind: "Costs"
-          name: "Check the cost of the loaded fries"
-          why: "What you pay for cheese went up, and the fries are your best seller."
-          effort: "Low"
-          risk: "Low"
-          verdict: "Not enough information"
-          answer: "unclear"
-          result: "Your latest cheese invoice is not in yet. Alfredo says so rather than guess."
+  answer_lead: "On"
+  answer_tail: ", the date you chose"
 
-# --------------------------------------------------------- 04 the photograph
-photo:
-  heading: "Your team stays with guests. Alfredo keeps track of the business decisions."
-  stem: "bar"
-  alt: "A bar at night, a drink on the counter and bottles lit behind it."
+  cards:
+    - kind: "Discounts"
+      title: "Stop prices being changed by hand"
+      what: "$4,300 came off list prices this month without being recorded as a discount, on top of $1,900 in recorded discounts."
+      why: "Prices are being changed by hand at the register, and nobody has agreed to it."
+      do: "Lock menu prices at the register, and look at hand changes once a week."
+      tags: ["Sales", "Menu prices", "Discounts"]
+      anchor: "#discounts"
+      answer: "Worked"
+      phase: "worked"
+      result: "Hand changes fell, and most of the missing money came back."
+    - kind: "Guests"
+      title: "Point happy hour at dinner"
+      what: "More than half of happy hour guests stay for dinner."
+      why: "They spend nearly twice as much as the guests who leave."
+      do: "Keep happy hour, and have servers mention the dinner specials before it ends."
+      tags: ["Sales", "Time of day", "Guests"]
+      anchor: "#guests"
+      answer: "Worked"
+      phase: "worked"
+      result: "More happy hour guests stayed for dinner than before."
+    - kind: "Reviews"
+      title: "Put your speed on the lunch menu"
+      what: "Guests at the place two doors down keep mentioning slow lunch service."
+      why: "Your own reviews keep praising how fast you are, and lunch is your quietest service."
+      do: "Add one line about speed to the lunch menu and your listing this week."
+      tags: ["Your reviews", "Places nearby", "Sales"]
+      anchor: "#reviews"
+      answer: "Not enough information"
+      phase: "unclear"
+      result: "Only two weeks of lunches so far. Alfredo says so rather than guess, and checks again."
+    - kind: "Costs"
+      title: "Look again at the mushroom tart"
+      what: "It now sells for less than it costs to make."
+      why: "What you pay for mushrooms went up twice since the price was set."
+      do: "Confirm the new cost, then decide whether to change the recipe or the menu."
+      tags: ["Recipe costs", "Sales"]
+      anchor: "#costs"
+      answer: "Worked"
+      phase: "worked"
+      result: "The new cost was confirmed and the recipe was changed to cover it."
+    - kind: "Pairings"
+      title: "Offer the sourdough board with the cheese plate"
+      what: "Two in three cheese plates already leave the kitchen with bread beside them."
+      why: "Guests already choose the pair, but the menu never suggests it."
+      do: "Ask the team to offer the board with every cheese plate."
+      tags: ["Orders", "Menu items"]
+      anchor: "#pairings"
+      answer: "No effect"
+      phase: "none"
+      result: "The board sold about the same. Alfredo says so rather than dress it up."
 
-# --------------------------------------------------------- 05 the proof line
+  # One preview per section of the frame that is not This week or the
+  # track record. Each is a label, a headline, two figures and a line.
+  previews:
+    discounts:
+      label: "Discounts"
+      headline: "Money that leaves without a discount"
+      stats:
+        - name: "Recorded discounts"
+          figure: "$1,900"
+        - name: "Off list, never recorded"
+          figure: "$4,300"
+      line: "Alfredo compares what you charged with your menu prices, and shows where the gap comes from."
+      anchor: "#discounts"
+    costs:
+      label: "Costs"
+      headline: "Costs that quietly went up"
+      stats:
+        - name: "Cost errors found"
+          figure: "57"
+        - name: "Dishes below cost"
+          figure: "3"
+      line: "Every flagged cost asks you to confirm or dismiss it. Nothing changes until you do."
+      anchor: "#costs"
+    guests:
+      label: "Guests"
+      headline: "Regulars, and who has gone quiet"
+      stats:
+        - name: "Regulars"
+          figure: "130"
+        - name: "Gone quiet"
+          figure: "14"
+      line: "Where your POS records who is who, Alfredo shows who comes back, what they spend, and who stopped coming."
+      anchor: "#guests"
+    reviews:
+      label: "Reviews"
+      headline: "Your reviews, next to the places nearby"
+      stats:
+        - name: "Your food score"
+          figure: "4.8"
+        - name: "Nearby average"
+          figure: "4.3"
+      line: "What guests praise and complain about, for you and for the places down the street."
+      anchor: "#reviews"
+    pairings:
+      label: "Pairings"
+      headline: "What guests already order together"
+      stats:
+        - name: "Strongest pair"
+          figure: "2 in 3"
+        - name: "Missed each week"
+          figure: "about 60"
+      line: "Pairs your guests already choose, and how often the second item never gets offered."
+      anchor: "#pairings"
+    menu:
+      label: "Menu"
+      headline: "A menu built around what sells and what earns"
+      stats:
+        - name: "Menu score"
+          figure: "68"
+        - name: "Items to feature"
+          figure: "12"
+      line: "Import your menu from the POS in one click. Alfredo suggests what to feature, what to move, and which bundles guests would already choose. You approve every change."
+      anchor: "#menu"
+
+  # The track record inside the frame. One row per answer, so a visitor
+  # sees the ones that did not work without being told they exist.
+  record:
+    label: "Track record"
+    headline: "Every suggestion ends in one of four answers"
+    anchor: "#track-record"
+    rows:
+      - date: "Nov 3"
+        action: "Brunch special added on Sundays"
+        answer: "Not enough information"
+        phase: "unclear"
+      - date: "Oct 27"
+        action: "Fifty cents off the house lager"
+        answer: "Worked"
+        phase: "worked"
+      - date: "Oct 20"
+        action: "Calamari moved to the top of the starters"
+        answer: "No effect"
+        phase: "none"
+      - date: "Oct 13"
+        action: "Happy hour pushed an hour later"
+        answer: "Backfired"
+        phase: "back"
+
+# --------------------------------------------------------- 03 the proof
 proof:
-  body: "On day one with a real client, Alfredo found 57 ingredient cost errors, and flagged every one."
-  link: "Why trust it"
-  link_href: "honesty.html"
+  claim: "Tested with a brewpub and live across a 14 location restaurant chain."
+  day_one: "On day one with a real client, it found 57 ingredient cost errors."
 
-# ------------------------------------------------------- 06 the track record
-# One row per answer, so a reader sees all four words and that the ones
-# that did not work are still here. None of these is a current suggestion
-# anywhere on the site.
-record:
-  heading: "Track record"
-  label: "Illustrative example"
-  intro: "Every suggestion you try ends in one of four answers. The ones that did not work stay on the record too."
-  proof: "Tested with a brewpub and live across a 14 location restaurant chain."
-  rows:
-    - date: "Nov 17"
-      action: "Brunch special added on Sundays"
-      verdict: "Not enough information"
-      kind: "unclear"
-      note: "Too few Sundays to call it yet. Alfredo will check again."
-    - date: "Oct 27"
-      action: "Fifty cents off the house lager"
-      verdict: "Worked"
-      kind: "worked"
-      note: "The bar took more, after what it would have made anyway."
-    - date: "Oct 20"
-      action: "Calamari moved to the top of the starters"
-      verdict: "No effect"
-      kind: "none"
-      note: "It sold the same. The top spot went to something that does move."
-    - date: "Oct 13"
-      action: "Happy hour pushed an hour later"
-      verdict: "Backfired"
-      kind: "back"
-      note: "The early crowd did not come back. It went back the same night."
-
-# ------------------------------------------------------------- 07 the price
-# What the same ground costs elsewhere, in generic wording with a checked
-# date and no product named, then the offer and the three plans.
+# --------------------------------------------------------- 04 the price
 price:
-  eyebrow: "What it would cost you elsewhere"
+  heading: "More than a stack of tools. For less than one."
   tiles:
-    - name: "Food costing, guest and review tools, bought separately"
+    - name: "Separate food costing, guest and review tools"
       figure: "~$800"
       unit: "a month, per location"
     - name: "Alfredo, for your whole business"
       figure: "from $99"
-      unit: "a month, and it puts it all together"
-  note: "Based on published prices for comparable tools, checked November 2026."
-  fine: "No setup fee. Month to month."
-  link: "See what is included"
+      unit: "a month"
+      ours: true
+  note: "Published prices, checked November 2026."
+  link: "See pricing"
   link_href: "pricing.html"
 
-# ------------------------------------------------------ 08 the brand moment
-brand:
-  line: "Every business has a story."
-  line_glow: "Your numbers know what comes next."
-
-# ----------------------------------------------------------- 09 the closing
+# --------------------------------------------------------- 05 the close
 close:
-  heading: "See it on your own numbers."
-  body: "A short conversation about what Alfredo could help you try."
+  heading: "See what Alfredo finds in your numbers."
   cta: "Request a demo"
   cta_href: "pilot.html#pilot"

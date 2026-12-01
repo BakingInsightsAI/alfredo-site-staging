@@ -19,10 +19,6 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/restaurant-kitchen-960.webp" type="image/webp"
-      imagesrcset="assets/restaurant-kitchen-480.webp 480w, assets/restaurant-kitchen-640.webp 640w, assets/restaurant-kitchen-960.webp 960w"
-      imagesizes="(max-width: 900px) 100vw, 32vw" fetchpriority="high">
-
 <link rel="stylesheet" href="alfredo.css">
 <link rel="stylesheet" href="glossy.css">
 <link rel="stylesheet" href="ember.css">
@@ -123,220 +119,412 @@
 <main id="main" tabindex="-1">
 
 <section class="pagehead darkest pagehead-short">
-  <div class="wrap grid12 pagehead-grid">
+  <div class="wrap">
     <div class="pagehead-copy">
       <p class="eyebrow">What it does</p>
-      <h1 class="display">One short list, every Monday.</h1>
-      <p class="lead">A few changes worth trying, every week. Each one says why it came up, what it risks, and how to do it. You choose what to try and when to check back.</p>
-      <div class="actions">
-        <a class="btn" href="pilot.html#pilot">Request a demo</a>
-      </div>
+      <h1 class="display">What Alfredo finds, one part at a time.</h1>
+      <p class="lead">Every finding comes with what to do about it. You decide. Alfredo keeps the record.</p>
     </div>
-    <figure class="pagehead-fig">
-      <picture>
-        <source type="image/webp" sizes="(max-width: 900px) 100vw, 32vw"
-                srcset="assets/restaurant-kitchen-480.webp 480w, assets/restaurant-kitchen-640.webp 640w, assets/restaurant-kitchen-960.webp 960w">
-        <img src="assets/restaurant-kitchen-640.jpg" alt="A cook finishing a dish on a kitchen pass."
-             width="640" height="736" fetchpriority="high" decoding="async">
-      </picture>
-    </figure>
+    <nav class="jumps" aria-label="Jump to a section">
+      <a class="jump" href="#weekly-list">The weekly list</a>
+      <a class="jump" href="#discounts">Discounts</a>
+      <a class="jump" href="#costs">Costs</a>
+      <a class="jump" href="#guests">Guests</a>
+      <a class="jump" href="#reviews">Reviews</a>
+      <a class="jump" href="#pairings">Pairings</a>
+      <a class="jump" href="#menu">Menu</a>
+      <a class="jump" href="#ask">Ask it anything</a>
+      <a class="jump" href="#track-record">Track record</a>
+    </nav>
   </div>
 </section>
-<section class="film-section" id="film">
-  <div class="wrap">
-    <div class="section-intro reveal">
-      <p class="eyebrow">In 15 seconds</p>
-      <h2>A suggestion. A decision. An answer.</h2>
-      <p>The owner chooses what to try and when to check back. Alfredo comes back with the answer.</p>
+<section class="vis-section" id="weekly-list">
+  <span class="anchor-alias" id="board"></span>
+  <span class="anchor-alias" id="demo"></span>
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">The weekly list</p>
+      <h2 class="vis-head">A few changes worth trying, every week.</h2>
+      <p class="vis-body">Each one says what it is, why it came up, and how to do it. You choose what to try and when to check back.</p>
     </div>
-    <article class="film-frame" id="filmFrame" data-playing="false" aria-label="Illustrative example: how Alfredo follows through">
-      <div class="film-topline">
-        <span>How Alfredo follows through</span>
-        <span>Illustrative example</span>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Prices</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <h3 class="panel-title">Try fifty cents off the flatbread after nine</h3>
+        <p class="panel-label">What</p>
+        <p class="panel-text">Fifty cents off the flatbread, late service only.</p>
+        <p class="panel-label">Why</p>
+        <p class="panel-text">Late orders drop off sharply after nine, and the flatbread is the cheapest thing you make.</p>
+        <p class="panel-label">Do this</p>
+        <p class="panel-text">Tell the kitchen and the bar, and put a card on the pass for the late shift.</p>
+        <dl class="panel-facts">
+          <div><dt>Work</dt><dd>Low</dd></div>
+          <div><dt>Risk</dt><dd>Low</dd></div>
+          <div><dt>Check back</dt><dd>You choose</dd></div>
+        </dl>
       </div>
-      <div class="film-area" id="filmArea">
-        <div class="film-script" hidden>
-          <i data-at="0"></i>
-          <i data-at="3750"></i>
-          <i data-at="7500"></i>
-          <i data-at="11250"></i>
-        </div>
-        <div class="film-stage" id="filmStage" data-scene="0">
-          <div class="film-origin">
-            <p class="eyebrow">One suggestion, followed through</p>
-            <p class="film-origin-name">Move the lamb ragu into the top third of the mains</p>
-          </div>
-          <ol class="film-steps">
-            <li class="film-step">
-              <p class="film-step-label">01 / You tap Try this</p>
-              <div class="film-step-panel">
-                <p class="film-step-title">Test started</p>
-                <p class="film-step-text">You chose to check back on Dec 1.</p>
-              </div>
-            </li>
-            <li class="film-step">
-              <p class="film-step-label">02 / Service runs as normal</p>
-              <div class="film-step-panel">
-                <p class="film-step-text">Nothing changes on your menu unless you say so.</p>
-              </div>
-            </li>
-            <li class="film-step">
-              <p class="film-step-label">03 / The answer</p>
-              <div class="film-step-panel">
-                <span class="ledger-verdict worked">Worked</span>
-                <p class="film-step-text">22% of mains ordered were the lamb ragu, up from 13%.</p>
-                <p class="film-step-fine">After what you would have sold anyway.</p>
-              </div>
-            </li>
-            <li class="film-step">
-              <p class="film-step-label">04 / It goes on your record</p>
-              <div class="film-step-panel">
-                <div class="ledger-v9 film-ledger">
-                  <div class="ledger-row-v9">
-                    <span class="ledger-date">Dec 1</span>
-                    <span class="ledger-action">Lamb ragu in the top third of the mains</span>
-                    <span class="ledger-verdict worked">Worked</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-      <div class="film-foot">
-        <div class="film-track" id="filmTrack" role="progressbar"
-             aria-label="How far through the film" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
-          <div class="film-progress" id="filmProgress"></div>
-        </div>
-        <div class="film-controls">
-          <button type="button" id="filmPlay">Play</button>
-          <button type="button" id="filmPause">Pause</button>
-          <button type="button" id="filmReplay">Replay</button>
-          <span class="film-clock" id="filmClock">00:00 / 00:15</span>
-        </div>
-      </div>
-    </article>
+    </div>
   </div>
 </section>
-<section class="section paper-light demo-section" id="board">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">Try it here</p>
-      <h2 class="h2 demo-title">See the move. <em>Then see the answer.</em></h2>
-      <p class="lead">Pick a kind of change. Alfredo says what it noticed and what to try, and then leaves it with you. The answer comes only after you choose to try it and choose when to check back.</p>
+<section class="vis-section vis-alt" id="discounts">
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Discounts</p>
+      <h2 class="vis-head">The money that leaves without a discount.</h2>
+      <p class="vis-body">Alfredo compares what you charged with your menu prices, and shows where the gap comes from.</p>
     </div>
-
-    <div class="tabstrip" role="tablist" aria-label="Try it here">
-      <button class="tabstrip-btn" id="dtab-0" type="button" role="tab"
-              aria-controls="demoPanel" aria-selected="true"
-              tabindex="0" data-case="0">Pairings</button>
-      <button class="tabstrip-btn" id="dtab-1" type="button" role="tab"
-              aria-controls="demoPanel" aria-selected="false"
-              tabindex="-1" data-case="1">Menu</button>
-      <button class="tabstrip-btn" id="dtab-2" type="button" role="tab"
-              aria-controls="demoPanel" aria-selected="false"
-              tabindex="-1" data-case="2">Prices</button>
-      <button class="tabstrip-btn" id="dtab-3" type="button" role="tab"
-              aria-controls="demoPanel" aria-selected="false"
-              tabindex="-1" data-case="3">Nearby</button>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Discounts</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <ul class="bars">
+          <li class="bar-row">
+            <p class="bar-name">Recorded discounts</p>
+            <p class="bar-track"><span class="bar-fill bar-known" style="width:31%"></span></p>
+            <p class="bar-figure">$1,900</p>
+          </li>
+          <li class="bar-row">
+            <p class="bar-name">Off list, never recorded</p>
+            <p class="bar-track"><span class="bar-fill bar-gap" style="width:70%"></span></p>
+            <p class="bar-figure">$4,300</p>
+          </li>
+        </ul>
+        <p class="panel-label">Where the gap comes from</p>
+        <ul class="itemrows">
+          <li>
+            <span class="item-name">House burger</span>
+            <span class="item-note">Charged below menu price 62 times</span>
+            <span class="item-figure">$1,480</span>
+          </li>
+          <li>
+            <span class="item-name">Sunday roast</span>
+            <span class="item-note">Charged below menu price 38 times</span>
+            <span class="item-figure">$1,150</span>
+          </li>
+          <li>
+            <span class="item-name">House lager</span>
+            <span class="item-note">Charged below menu price 104 times</span>
+            <span class="item-figure">$920</span>
+          </li>
+        </ul>
+      </div>
     </div>
-
-    <div class="demo" id="demoPanel" role="tabpanel" tabindex="0" aria-labelledby="dtab-0"
-         data-missing="Please choose when you want to check back.">
-      <div class="demo-top">
-        <span>Alfredo, your weekly list</span>
-        <span class="tag-sample">Illustrative example</span>
+  </div>
+</section>
+<section class="vis-section" id="costs">
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Costs</p>
+      <h2 class="vis-head">Costs that quietly went up.</h2>
+      <p class="vis-body">On day one with a real client, Alfredo found 57 ingredient cost errors and flagged every one. Nothing changes until you confirm it.</p>
+    </div>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Costs</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <ul class="flags">
+          <li class="flag">
+            <div class="flag-head">
+              <span class="flag-name">Mushrooms</span>
+              <span class="flag-move"><s>$4.10 a pound</s> $6.85 a pound</span>
+            </div>
+            <p class="flag-note">Two rises since the mushroom tart was priced. The tart now sells for less than it costs to make.</p>
+            <p class="flag-acts">
+              <span class="chip-button chip-yes">Confirm</span>
+              <span class="chip-button">Dismiss</span>
+            </p>
+          </li>
+          <li class="flag">
+            <div class="flag-head">
+              <span class="flag-name">Butter</span>
+              <span class="flag-move"><s>$3.20 a pound</s> $4.75 a pound</span>
+            </div>
+            <p class="flag-note">The almond croissant now earns less than the plain one.</p>
+            <p class="flag-acts">
+              <span class="chip-button chip-yes">Confirm</span>
+              <span class="chip-button">Dismiss</span>
+            </p>
+          </li>
+          <li class="flag">
+            <div class="flag-head">
+              <span class="flag-name">Olive oil</span>
+              <span class="flag-move"><s>$28.00 a tin</s> $41.50 a tin</span>
+            </div>
+            <p class="flag-note">Six dishes use it. None of their prices have been looked at since.</p>
+            <p class="flag-acts">
+              <span class="chip-button chip-yes">Confirm</span>
+              <span class="chip-button">Dismiss</span>
+            </p>
+          </li>
+        </ul>
       </div>
-      <div class="demo-script" hidden>
-        <i data-kind="Pairing" data-name="Suggest the carrot cake with the house IPA" data-why="The two leave the kitchen together more often than anything else on the dessert list."
-           data-how="Tell the floor, and put the two side by side on the dessert card." data-effort="Low" data-risk="Low"
-           data-backdays="21" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, the two were ordered together more often than before."
-           data-tone="worked"></i>
-        <i data-kind="Menu placement" data-name="Move the crab linguine higher on the menu" data-why="It earns well and sits below the fold on a long list of mains."
-           data-how="Move it up with the other mains guests read first." data-effort="Low" data-risk="Low"
-           data-backdays="28" data-verdict="No effect." data-result="Illustrative example. After the date the owner chose, the new position did not change what sold. Alfredo says so rather than dress it up."
-           data-tone="none"></i>
-        <i data-kind="Prices" data-name="Try fifty cents off the flatbread after nine" data-why="Late orders drop off sharply, and the flatbread costs little to make."
-           data-how="Fifty cents off from nine until close, nothing else changes." data-effort="Low" data-risk="Low"
-           data-backdays="14" data-verdict="Worked." data-result="Illustrative example. After the date the owner chose, late orders picked up and the lower price more than paid for itself."
-           data-tone="worked"></i>
-        <i data-kind="Neighborhood" data-name="Start the Sunday roast an hour earlier" data-why="The two places nearest you both list a midday sitting, and yours starts after theirs."
-           data-how="Open the kitchen an hour earlier on Sunday, and say so where your hours are listed." data-effort="Low" data-risk="Low"
-           data-backdays="21" data-verdict="Backfired." data-result="Illustrative example. The earlier sitting drew nobody, and the owner put the time back."
-           data-tone="back"></i>
-      </div>
-      <div class="demo-body">
-        <div class="demo-main">
-          <p class="demo-kind" id="demoKind">Pairing</p>
-          <p class="demo-part">What it is</p>
-          <h3 class="demo-head" id="demoHead">Suggest the carrot cake with the house IPA</h3>
-          <p class="demo-part">Why it came up</p>
-          <p class="demo-why" id="demoWhy">The two leave the kitchen together more often than anything else on the dessert list.</p>
-          <div class="demo-card">
-            <span>How to do it</span>
-            <strong id="demoHow">Tell the floor, and put the two side by side on the dessert card.</strong>
+    </div>
+  </div>
+</section>
+<section class="vis-section vis-alt" id="guests">
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Guests</p>
+      <h2 class="vis-head">Your regulars, and who has gone quiet.</h2>
+      <p class="vis-body">Where your POS records who is who, Alfredo shows who comes back, what they spend, and who stopped coming.</p>
+    </div>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Guests</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <div class="tiles">
+          <div class="tile">
+            <p class="tile-name">Regulars</p>
+            <p class="tile-figure">130</p>
+            <p class="tile-note">Four visits or more</p>
           </div>
-          <p class="demo-chips">
-            <span class="bf-chip">How much work <b id="demoEffort">Low</b></span>
-            <span class="bf-chip">What it risks <b id="demoRisk">Low</b></span>
+          <div class="tile">
+            <p class="tile-name">Occasional guests</p>
+            <p class="tile-figure">610</p>
+            <p class="tile-note">One to three visits</p>
+          </div>
+        </div>
+        <div class="quiet">
+          <p class="quiet-head"><span>Gone quiet</span><b>14</b></p>
+          <p class="quiet-note">In most weeks until September, and not back since. Worth a note and something to come back for.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="vis-section" id="reviews">
+  <span class="anchor-alias" id="intel"></span>
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Reviews</p>
+      <h2 class="vis-head">Your reviews, next to the places down the street.</h2>
+      <p class="vis-body">What guests praise and complain about, for you and for the places nearby, from what they post publicly.</p>
+    </div>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Reviews</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <ul class="pairbars">
+          <li>
+            <p class="pb-name">Food</p>
+            <p class="pb-line">
+              <span class="pb-label">You</span>
+              <span class="bar-track"><span class="bar-fill bar-you" style="width:96%"></span></span>
+              <b>4.8</b>
+            </p>
+            <p class="pb-line">
+              <span class="pb-label">Nearby</span>
+              <span class="bar-track"><span class="bar-fill bar-near" style="width:86%"></span></span>
+              <b>4.3</b>
+            </p>
+          </li>
+          <li>
+            <p class="pb-name">Service</p>
+            <p class="pb-line">
+              <span class="pb-label">You</span>
+              <span class="bar-track"><span class="bar-fill bar-you" style="width:92%"></span></span>
+              <b>4.6</b>
+            </p>
+            <p class="pb-line">
+              <span class="pb-label">Nearby</span>
+              <span class="bar-track"><span class="bar-fill bar-near" style="width:88%"></span></span>
+              <b>4.4</b>
+            </p>
+          </li>
+        </ul>
+        <p class="panel-label">What keeps coming up</p>
+        <div class="themes">
+          <div>
+            <p class="theme-who">You</p>
+            <ul class="chips"><li>Fast at lunch</li><li>Friendly team</li><li>Worth the price</li>
+            </ul>
+          </div>
+          <div>
+            <p class="theme-who">Nearby</p>
+            <ul class="chips"><li>Slow at lunch</li><li>Hard to book</li><li>Noisy inside</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="vis-section vis-alt" id="pairings">
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Pairings</p>
+      <h2 class="vis-head">What guests already order together.</h2>
+      <p class="vis-body">Pairs your guests already choose, and how often the second item never gets offered.</p>
+    </div>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Pairings</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <ul class="pairrows">
+          <li>
+            <p class="pair-name">Cheese plate and sourdough board</p>
+            <p class="pair-facts">
+              <span><i>Ordered together</i> <b>2 in 3</b></span>
+              <span><i>Not offered</i> <b>about 60 a week</b></span>
+            </p>
+          </li>
+          <li>
+            <p class="pair-name">House IPA and carrot cake</p>
+            <p class="pair-facts">
+              <span><i>Ordered together</i> <b>1 in 4</b></span>
+              <span><i>Not offered</i> <b>about 25 a week</b></span>
+            </p>
+          </li>
+          <li>
+            <p class="pair-name">Large latte and pastry</p>
+            <p class="pair-facts">
+              <span><i>Ordered together</i> <b>1 in 3</b></span>
+              <span><i>Not offered</i> <b>about 90 a week</b></span>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="vis-section" id="menu">
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Menu</p>
+      <h2 class="vis-head">A menu built around what sells and what earns.</h2>
+      <p class="vis-body">Import your menu from the POS in one click, with prices kept in sync. Alfredo suggests what to feature, what to move down, and which bundles guests would already choose. You approve every change, then publish a digital menu.</p>
+    </div>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Menu</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <div class="score">
+          <p class="score-name">Menu score</p>
+          <p class="score-figure">68</p>
+          <p class="score-note">12 items to feature</p>
+        </div>
+        <ul class="menurows">
+          <li class="menurow menurow-featured">
+            <span class="menu-name">Short rib ragu</span>
+            <span class="menu-state">Popular</span>
+            <span class="menu-price">$24.00</span>
+          </li>
+          <li class="menurow menurow-up">
+            <span class="menu-name">Roast chicken</span>
+            <span class="menu-state">Moved up</span>
+            <span class="menu-price">$21.00</span>
+          </li>
+          <li class="menurow menurow-down">
+            <span class="menu-name">Chicken caesar</span>
+            <span class="menu-state">Moved down</span>
+            <span class="menu-price">$16.00</span>
+          </li>
+        </ul>
+        <div class="bundle">
+          <p class="panel-label">Bundle guests would already choose</p>
+          <p class="bundle-name">Cheese plate and sourdough board</p>
+          <p class="bundle-prices"><s>$19.00 apart</s> <b>$17.50 together</b></p>
+          <p class="flag-acts">
+            <span class="chip-button chip-yes">Approve</span>
+            <span class="chip-button">Not this one</span>
           </p>
-          <div class="demo-actions" id="demoActions">
-            <button class="btn" id="demoTry" type="button">Try this</button>
-            <button class="btn btn-ghost" id="demoSkip" type="button">Not right now</button>
-          </div>
         </div>
-
-        <aside class="demo-side" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow">Yours to decide</p>
-          <div id="demoReady">
-            <h4 class="demo-side-h">Nothing moves until you say so.</h4>
-            <p>This is a drawing of the product. No account is connected here and nothing is changed anywhere.</p>
-          </div>
-          <div id="demoReview" hidden>
-            <h4 class="demo-side-h">Choose when to check back.</h4>
-            <p>The date is yours. Alfredo suggests one and you can make it shorter or longer.</p>
-            <label class="demo-label" for="demoDate">When to check back</label>
-            <input class="demo-date" id="demoDate" type="date">
-            <button class="btn" id="demoShow" type="button">See the example answer</button>
-          </div>
-          <div id="demoResult" hidden>
-            <h4 class="demo-side-h">After the date you chose</h4>
-            <p class="demo-verdict ledger-worked" id="demoVerdict">Worked.</p>
-            <p id="demoResultText">Illustrative example. After the date the owner chose, the two were ordered together more often than before.</p>
-            <button class="btn btn-ghost" id="demoAgain" type="button">Try another kind of change</button>
-          </div>
-          <div id="demoDeclined" hidden>
-            <h4 class="demo-side-h">Not right now.</h4>
-            <p>That is your call. It stays an idea, and there is nothing to report.</p>
-            <button class="btn btn-ghost" id="demoReconsider" type="button">Look at it again</button>
-          </div>
-        </aside>
       </div>
-    </div>
-    <p class="demo-note">Every example on this page is illustrative. No account is connected and nothing is changed.</p>
-    <div class="apart">
-      <p class="apart-wider">It is not only the POS either. Your recipes and ingredient costs, once you share them, what your guests order together, and what the places down the street list publicly all feed the same weekly list.</p>
     </div>
   </div>
 </section>
-
+<section class="vis-section vis-alt" id="ask">
+  <span class="anchor-alias" id="chat"></span>
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Ask it anything</p>
+      <h2 class="vis-head">Ask it anything, in plain words.</h2>
+      <p class="vis-body">No report to build and no chart to read. Ask the way you would ask a manager.</p>
+    </div>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Ask it anything</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <p class="ask-q">Which nights are we quietest, and what did we sell on them?</p>
+        <p class="ask-a">Tuesday and Wednesday, both after nine. On those nights the flatbread and the house lager are most of what goes out, and the kitchen runs two hands short.</p>
+        <p class="panel-note">If Alfredo does not know, it says so.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="vis-section" id="track-record">
+  <div class="wrap vis-row">
+    <div class="vis-copy reveal">
+      <p class="eyebrow">Track record</p>
+      <h2 class="vis-head">Every result stays on the record.</h2>
+      <p class="vis-body">Every suggestion you try ends in one of four answers. The ones that did not work stay on the record too.</p>
+    </div>
+    <div class="vis-art">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">Track record</span>
+          <span class="tag-sample">Illustrative example</span>
+        </div>
+        <div class="ledger-v9">
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Nov 10</span>
+            <span class="ledger-action">Takeaway window opened at lunch</span>
+            <span class="ledger-verdict unclear">Not enough information</span>
+          </div>
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Nov 3</span>
+            <span class="ledger-action">Pie of the day written on the chalkboard</span>
+            <span class="ledger-verdict worked">Worked</span>
+          </div>
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Oct 24</span>
+            <span class="ledger-action">Table numbers added to the patio</span>
+            <span class="ledger-verdict none">No effect</span>
+          </div>
+          <div class="ledger-row-v9">
+            <span class="ledger-date">Oct 17</span>
+            <span class="ledger-action">Last orders moved half an hour earlier</span>
+            <span class="ledger-verdict back">Backfired</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="section paper-light">
   <div class="wrap">
     <div class="proof-head reveal">
-      <h2 class="h3">Seven kinds of changes, and one on the way.</h2>
+      <h2 class="h2">Seven kinds of changes, and one on the way.</h2>
       <p class="lead">Price is one of them, not the whole of it.</p>
     </div>
-    <ul class="index-list">
-      <li><h3>Prices</h3><p>Which items could sell more at a slightly lower price.</p></li>
-      <li><h3>Pairings</h3><p>What your guests already like together, and what to suggest with it.</p></li>
-      <li><h3>Menu placement</h3><p>What to show off on the menu and what to quietly move down.</p></li>
-      <li><h3>How you run the day</h3><p>Opening and closing times, busy and quiet hours, and how long people stay.</p></li>
-      <li><h3>Costs</h3><p>Which ingredients went up, which plates they are squeezing, and what to do about it.</p></li>
-      <li><h3>Guests</h3><p>Regulars who have gone quiet, and what might bring them back, where your POS records who is who.</p></li>
-      <li><h3>Reviews</h3><p>What guests say about you in public reviews, and what they say about the places nearby.</p></li>
-      <li class="index-soon">
-        <h3>Inventory <span class="chip-soon">Coming soon</span></h3>
-        <p>Know what you have on hand. We are building inventory tracking now.</p>
+    <ul class="kindgrid">
+      <li><b>Prices</b><span>What to try, and what it risks.</span></li>
+      <li><b>Menu</b><span>What to show off, keep, or rethink.</span></li>
+      <li><b>Pairings</b><span>What already sells together.</span></li>
+      <li><b>Costs</b><span>What went up, and what it squeezes.</span></li>
+      <li><b>Guests</b><span>Who comes back, and who stopped.</span></li>
+      <li><b>Reviews</b><span>What guests keep saying, here and nearby.</span></li>
+      <li><b>Neighborhood</b><span>What the places down the street list publicly.</span></li>
+      <li class="kind-soon">
+        <b>Inventory <span class="tag-soon">Coming soon</span></b>
+        <span>Know what you have on hand. We are building inventory tracking now.</span>
       </li>
     </ul>
   </div>
@@ -353,28 +541,16 @@
     </div>
   </div>
 </section>
-<section class="section sand beyond">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">Beyond the list</p>
-      <h2 class="h2">Your menu, your guests, and what is happening nearby.</h2>
-    </div>
 
-    <div class="beyond-grid">
-      <article class="beyond-block" id="menu">
-        <h3 class="h4">What every plate really earns.</h3>
-        <p class="body">Once the extras are counted, the plate that sells most is often not the plate that earns most. Alfredo separates the two from your own recipes and ingredient costs, shows which items are selling below what they cost to make, names the one ingredient squeezing a plate, tells a real cost problem apart from a false alarm, and says which items to show off, keep, or rethink.</p>
-      </article>
-
-      <article class="beyond-block" id="intel">
-        <h3 class="h4">Who comes in, and what is happening nearby.</h3>
-        <p class="body">New faces, the regulars, and the ones who have gone quiet, as far as your POS tells you who is who. Then the places down the street: what they list publicly, set beside your own prices, who is open later than you by the hours they list, and what reviews in your area keep saying. Alongside that, your sales by day and time of day, your locations side by side on the Group plan, and the drinks you make against the brands you stock.</p>
-      </article>
-
-      <article class="beyond-block" id="chat">
-        <h3 class="h4">Questions in plain words, answered from your own numbers.</h3>
-        <p class="body">No report to build and no chart to read. Ask the way you would ask a manager. The answers come from the numbers you have connected, and if Alfredo does not know, it says so.</p>
-      </article>
+<section class="closing-band" id="close">
+  <div class="ember-field" aria-hidden="true">
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  </div>
+  <div class="wrap closing-inner">
+    <h2 class="closing-heading">See what Alfredo finds in your numbers.</h2>
+    <p class="lead">A short conversation about what Alfredo could help you try.</p>
+    <div class="actions">
+      <a class="btn" href="pilot.html#pilot">Request a demo</a>
     </div>
   </div>
 </section>

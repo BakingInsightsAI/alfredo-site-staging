@@ -18,7 +18,12 @@ const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.
 
 /* Where a suggestion's own title is written, and whether it is something a
    reader is being offered now or something already answered for. */
-const NOW = ['.week-row .row-title', '.demo-script > i', '.demo-head', '.film-origin-name'];
+/* Only the places a suggestion's own title is written. A menu item, a
+   pair of dishes and an ingredient are not suggestions: the home card
+   "Look again at the mushroom tart" and the cost flag for mushrooms on
+   What it does are the same finding shown twice on purpose, which is
+   what the deep dive is for. */
+const NOW = ['.acard-title', '.panel-title', '.week-row .row-title', '.demo-head'];
 const PAST = ['.ledger-action', '.ledger-what', '.section-tight .head-row h2'];
 
 const norm = t => t.trim().replace(/\s+/g, ' ').replace(/[.。]$/, '').toLowerCase();

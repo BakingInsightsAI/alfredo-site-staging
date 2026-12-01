@@ -153,27 +153,60 @@ The count of open founding places lives **only** in
 pricing offer both read it. Never write the number into a template or a
 second data file: one edit has to update every page.
 
-## 10. The sample week
+## 10. The home page is the product
 
-The sample week lives on the home page: five kinds of place, three
-suggestions each, in `src/data/home.yaml`. What it does has its own
-examples, in `src/data/product.yaml`: the four in the demonstration and the
-one the film follows. Nothing is shared between the two files.
+The home page opens on the Action Center: an app window with eight
+sections, five suggestions that open in place, and a decision the visitor
+makes. Every suggestion carries a "See more details" into the matching
+section of What it does, which is the deep dive. All of it is in
+`src/data/home.yaml`.
 
-Check it: **no suggestion title may appear on two pages**, and nothing
-appears both as a current suggestion and as a past result.
+Three rules hold it together.
 
-The six parts of a suggestion are named where the demonstration shows
-them, not in a block of their own.
+**It is whole at first paint.** The frame, all eight panels and all five
+suggestions are in the markup before any script runs. The script only
+hides, shows and swaps aria state. Nothing may size itself from a class
+the script adds, and the layout shift check is zero on this page.
+
+**Only one thing is open at a time**, and the page says so: a suggestion
+is a button with `aria-expanded`, a section is a tab with
+`aria-selected`, and every change is announced in `#appStatus`.
+
+**The first suggestion pulses three times** to say it can be tapped. It
+stops at the first sign of a visitor, never runs under reduced motion,
+and never opens a card by itself.
+
+What it does carries one visual a capability, with its own examples in
+`src/data/product.yaml`. Where a section there shows the same finding as
+a home card, that is the deep dive doing its job; everything else on the
+two pages is its own.
+
+Check it: **no suggestion title may appear on two pages**
+(`node checks/examples.js`), and nothing appears both as a current
+suggestion and as a past result.
 
 ## 11. URLs that must keep working
 
-`index.html`, `product.html` with `#board`, `#menu`, `#intel`, `#chat` and
-`#film` (`#board` is on the demonstration now, because that is where the
-six parts of a suggestion went),
-`honesty.html`, `pilot.html` with `#pilot`, `pricing.html`, and the
-`board.html`, `menu.html` and `intel.html` redirect stubs. The log in link
-to `https://app.bakinginsightsai.com` stays in the nav.
+`index.html` with `#app`, `honesty.html`, `pilot.html` with `#pilot`,
+`pricing.html` with `#foundingOffer`, `faq.html`, and the `board.html`,
+`menu.html` and `intel.html` redirect stubs.
+
+On `product.html`, the nine section ids the home page links into:
+`#weekly-list`, `#discounts`, `#costs`, `#guests`, `#reviews`,
+`#pairings`, `#menu`, `#ask`, `#track-record`. Renaming one of them
+breaks every "See more details" that points at it, silently, because a
+browser given an anchor it cannot find just stays where it is.
+
+The older links are kept alive as empty targets inside the section their
+content moved to: `#board` and `#demo` in `#weekly-list`, `#intel` in
+`#reviews`, `#chat` in `#ask`. `#menu` is a real section and needs no
+alias.
+
+`node checks/anchors.js` walks every link with a fragment on every page,
+reads the redirect stubs as text, and fails if an id is missing. It also
+carries a list of anchors that must exist whether or not anything on this
+site still links to them. The log in link to
+`https://app.bakinginsightsai.com` stays in the nav.
 
 ## 12. The demo form is not to be touched
 
@@ -205,6 +238,11 @@ Before saying a change is done:
 - the copy rules above, checked against the built pages, not the source;
 - no example on two pages, and none both a suggestion and a result
   (`node checks/examples.js`);
+- every link with a fragment lands on something (`node checks/anchors.js`);
+- the Action Center works by keyboard alone (`node checks/appkeys.js`);
+- contrast in the states a page sweep never reaches: every suggestion
+  opened, at its date step and at its answer, and every section of the
+  frame (`node checks/states.js`);
 - look at a screenshot. A screenshot you did not look at is not QA, and a
   push is not a deployment.
 

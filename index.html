@@ -118,401 +118,523 @@
 
 <main id="main" tabindex="-1">
 
-<section class="hero-surface" id="hero">
+<section class="intro-surface" id="hero">
   <div class="ember-field" aria-hidden="true">
-    <i class="ember ember-a"></i><i class="ember ember-b"></i><i class="ember ember-c"></i>
+    <i class="ember ember-a"></i><i class="ember ember-b"></i>
   </div>
-  <div class="wrap hero-layout">
-    <div class="hero-copy">
-      <a class="founding-pill" href="pricing.html">
-        <span class="spark" aria-hidden="true"></span>
-        Founding offer. 9 of 10 spots open
-      </a>
-      <h1 class="hero-heading">Alfredo finds what
-        <span class="gradient-line">your reports miss.</span>
-      </h1>
-      <p class="hero-sub">Alfredo puts your sales, costs, guests, reviews and the places nearby together, finds what is worth acting on, and suggests what to try each week. You decide. Alfredo keeps an honest record of what happened.</p>
-      <p class="hero-who">For restaurants, bars, breweries, cafes, bakeries and food trucks.</p>
-      <div class="hero-actions">
-        <a class="btn" href="pilot.html#pilot">Request a demo</a>
-        <a class="btn btn-ghost" href="#week">See a sample week</a>
-      </div>
+  <div class="wrap intro-copy">
+    <a class="founding-pill" href="pricing.html#foundingOffer">
+      <span class="spark" aria-hidden="true"></span>
+      Founding offer. 9 of 10 spots open
+    </a>
+    <h1 class="intro-heading">Alfredo finds what
+      <span class="gradient-line">your reports miss.</span>
+    </h1>
+    <p class="intro-tap">Here is a week of what it found. Tap one.</p>
+    <p class="intro-wide">Your sales, costs, guests, reviews and the places nearby, turned into a few changes worth trying. You decide. Alfredo keeps an honest record of how each one went.</p>
+    <div class="intro-actions">
+      <a class="btn" href="pilot.html#pilot">Request a demo</a>
     </div>
   </div>
 </section>
-<section class="section difference" id="difference">
+<section class="app-section" id="app">
   <div class="wrap">
-    <div class="section-intro reveal">
-      <p class="eyebrow">The difference</p>
-      <h2>A report tells you a number. Alfredo tells you what it means.</h2>
-    </div>
-    <div class="diff-cards">
-      <article class="diff-card">
-        <p class="diff-label">A report says</p>
-        <p class="diff-report">Happy hour brought in 900 checks.</p>
-        <p class="diff-label diff-label-on">Alfredo says</p>
-        <p class="diff-alfredo">More than half of your happy hour guests stay for dinner and spend nearly twice as much as the ones who leave. Your happy hour is where dinner starts.</p>
-        <ul class="diff-tags">
-          <li>Sales</li>
-          <li>Time of day</li>
-          <li>Checks</li>
-        </ul>
-      </article>
-      <article class="diff-card">
-        <p class="diff-label">A report says</p>
-        <p class="diff-report">Discounts given this month: $1,900.</p>
-        <p class="diff-label diff-label-on">Alfredo says</p>
-        <p class="diff-alfredo">Another $4,300 came off list prices without ever being recorded as a discount. That money is leaving quietly, and nobody has agreed to it.</p>
-        <ul class="diff-tags">
-          <li>Sales</li>
-          <li>Menu prices</li>
-          <li>Discounts</li>
-        </ul>
-      </article>
-      <article class="diff-card">
-        <p class="diff-label">A report says</p>
-        <p class="diff-report">Bars nearby stay open until 1 am.</p>
-        <p class="diff-label diff-label-on">Alfredo says</p>
-        <p class="diff-alfredo">The market suggests later hours could pay, but your own late orders say otherwise: about two a week after 10 pm. Not worth the extra shift yet.</p>
-        <ul class="diff-tags">
-          <li>Places nearby</li>
-          <li>Your sales</li>
-          <li>Opening hours</li>
-        </ul>
-      </article>
-    </div>
-    <p class="diff-note">Illustrative examples, based on the kind of findings Alfredo makes. Details changed.</p>
-  </div>
-</section>
-<section class="section sample-section" id="week">
-  <div class="wrap">
-    <div class="section-intro reveal">
-      <h2>A sample week for your kind of place</h2>
-    </div>
-    <div class="typestrip" role="group" aria-label="Choose your kind of place">
-      <button class="typestrip-btn" type="button" data-type="restaurant"
-              aria-pressed="true">Restaurant</button>
-      <button class="typestrip-btn" type="button" data-type="taproom"
-              aria-pressed="false">Taproom</button>
-      <button class="typestrip-btn" type="button" data-type="bakery"
-              aria-pressed="false">Bakery</button>
-      <button class="typestrip-btn" type="button" data-type="cafe"
-              aria-pressed="false">Cafe</button>
-      <button class="typestrip-btn" type="button" data-type="truck"
-              aria-pressed="false">Food truck</button>
-    </div>
-    <article class="app-window" aria-label="A sample week, as an illustrative example">
-      <div class="app-top">
-        <h3 id="sampleTypeName">Restaurant</h3>
-        <span class="example-tag">Illustrative example</span>
-      </div>
-      <div class="app-inner">
-        <div class="week-list" role="group" aria-label="Choose your kind of place">
-          <div class="week-group" data-type="restaurant">
-            <button class="week-row" type="button"
-                    data-kind="Pairing" data-name="Offer the sourdough board with the cheese plate" data-why="Two in three cheese plates already leave the kitchen with bread beside them."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="More cheese plates went out with the sourdough board than before."
-                    aria-pressed="true"
-                    style="--row-delay:0ms">
-              <span class="row-text">
-                <span class="category">Pairing</span>
-                <span class="row-title">Offer the sourdough board with the cheese plate</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Costs" data-name="Look again at the mushroom tart" data-why="What you pay for mushrooms went up twice. The tart now sells for less than it costs to make."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="The new costs were confirmed and the tart was priced to cover them."
-                    aria-pressed="false"
-                    style="--row-delay:90ms">
-              <span class="row-text">
-                <span class="category">Costs</span>
-                <span class="row-title">Look again at the mushroom tart</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Reviews" data-name="Put your speed on the lunch menu" data-why="Guests at the place two doors down keep mentioning slow lunch service. Your reviews keep praising how fast you are."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="Lunch covers came up."
-                    aria-pressed="false"
-                    style="--row-delay:180ms">
-              <span class="row-text">
-                <span class="category">Reviews</span>
-                <span class="row-title">Put your speed on the lunch menu</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="week-group" data-type="taproom" hidden>
-            <button class="week-row" type="button"
-                    data-kind="Pairing" data-name="Offer a pretzel with every flight" data-why="Most flights are ordered after six, and the pretzel already sells well with pints."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="More flights went out with a pretzel than before."
-                    aria-pressed="true"
-                    style="--row-delay:0ms">
-              <span class="row-text">
-                <span class="category">Pairing</span>
-                <span class="row-title">Offer a pretzel with every flight</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Guests" data-name="Win back 14 regulars who have gone quiet" data-why="They came in most weeks until September and have not been back since."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="No effect" data-phase="none" data-body="A few came back, not enough to call it a difference. Alfredo says so rather than dress it up."
-                    aria-pressed="false"
-                    style="--row-delay:90ms">
-              <span class="row-text">
-                <span class="category">Guests</span>
-                <span class="row-title">Win back 14 regulars who have gone quiet</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Neighborhood" data-name="Hold the Thursday quiz an hour later" data-why="The pub two streets over starts theirs at eight and takes your early crowd with it."
-                    data-effort="Medium" data-risk="Medium"
-                    data-verdict="Backfired" data-phase="back" data-body="The later start lost the early crowd, and the owner moved it back."
-                    aria-pressed="false"
-                    style="--row-delay:180ms">
-              <span class="row-text">
-                <span class="category">Neighborhood</span>
-                <span class="row-title">Hold the Thursday quiz an hour later</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="week-group" data-type="bakery" hidden>
-            <button class="week-row" type="button"
-                    data-kind="Costs" data-name="Look again at the almond croissant" data-why="Butter went up twice. It now earns less than the plain croissant."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="The new costs were confirmed and the croissant was priced to cover them."
-                    aria-pressed="true"
-                    style="--row-delay:0ms">
-              <span class="row-text">
-                <span class="category">Costs</span>
-                <span class="row-title">Look again at the almond croissant</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Menu" data-name="Move the morning bun to the front of the case" data-why="It sells out by ten on the days it sits up front, and lingers on the days it does not."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="Morning buns sold out earlier than before."
-                    aria-pressed="false"
-                    style="--row-delay:90ms">
-              <span class="row-text">
-                <span class="category">Menu</span>
-                <span class="row-title">Move the morning bun to the front of the case</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Reviews" data-name="Open half an hour earlier on Saturdays" data-why="Guests at the cafe across the street keep mentioning the wait at seven. You open at seven thirty."
-                    data-effort="Medium" data-risk="Low"
-                    data-verdict="Not enough information" data-phase="unclear" data-body="Only two Saturdays so far. Alfredo says so rather than guess, and checks again later."
-                    aria-pressed="false"
-                    style="--row-delay:180ms">
-              <span class="row-text">
-                <span class="category">Reviews</span>
-                <span class="row-title">Open half an hour earlier on Saturdays</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="week-group" data-type="cafe" hidden>
-            <button class="week-row" type="button"
-                    data-kind="Pairing" data-name="Offer a pastry with large lattes after two" data-why="Afternoon guests order large lattes, and pastries already sell with them in the morning."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="More afternoon lattes went out with a pastry than before."
-                    aria-pressed="true"
-                    style="--row-delay:0ms">
-              <span class="row-text">
-                <span class="category">Pairing</span>
-                <span class="row-title">Offer a pastry with large lattes after two</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Prices" data-name="Try twenty five cents off the iced tea after three" data-why="Iced tea sales drop sharply after three, and it costs little to make."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="No effect" data-phase="none" data-body="Nothing moved either way. Alfredo says so rather than finding a number to show."
-                    aria-pressed="false"
-                    style="--row-delay:90ms">
-              <span class="row-text">
-                <span class="category">Prices</span>
-                <span class="row-title">Try twenty five cents off the iced tea after three</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Reviews" data-name="Mention the quiet back room" data-why="Your reviews keep praising it, but your menu and sign never mention it."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="Weekday afternoon visits came up."
-                    aria-pressed="false"
-                    style="--row-delay:180ms">
-              <span class="row-text">
-                <span class="category">Reviews</span>
-                <span class="row-title">Mention the quiet back room</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="week-group" data-type="truck" hidden>
-            <button class="week-row" type="button"
-                    data-kind="Neighborhood" data-name="Park at the taproom on Fridays" data-why="The taproom down the road lists no kitchen, and its reviews keep asking for food."
-                    data-effort="Medium" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="Friday sales came up at the new spot."
-                    aria-pressed="true"
-                    style="--row-delay:0ms">
-              <span class="row-text">
-                <span class="category">Neighborhood</span>
-                <span class="row-title">Park at the taproom on Fridays</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Menu" data-name="Put the birria tacos first on the board" data-why="They earn the most per order and sit fifth on the board."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Worked" data-phase="worked" data-body="More orders included birria tacos than before."
-                    aria-pressed="false"
-                    style="--row-delay:90ms">
-              <span class="row-text">
-                <span class="category">Menu</span>
-                <span class="row-title">Put the birria tacos first on the board</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-            <button class="week-row" type="button"
-                    data-kind="Costs" data-name="Check the cost of the loaded fries" data-why="What you pay for cheese went up, and the fries are your best seller."
-                    data-effort="Low" data-risk="Low"
-                    data-verdict="Not enough information" data-phase="unclear" data-body="Your latest cheese invoice is not in yet. Alfredo says so rather than guess."
-                    aria-pressed="false"
-                    style="--row-delay:180ms">
-              <span class="row-text">
-                <span class="category">Costs</span>
-                <span class="row-title">Check the cost of the loaded fries</span>
-              </span>
-              <span class="row-chevron" aria-hidden="true"></span>
-            </button>
-          </div>
+    <article class="appwin" id="actionCenter">
+      <header class="appwin-top">
+        <span class="appwin-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 class="appwin-title">Action Center</h2>
+        <span class="tag-sample">Illustrative example</span>
+      </header>
+
+      <div class="appwin-body">
+        <div class="appnav" role="tablist" aria-label="Sections of the Action Center" id="appNav">
+          <button class="appnav-btn" type="button" role="tab" id="tab-week"
+                  aria-controls="panel-week"
+                  aria-selected="true"
+                  tabindex="0"
+                  data-key="week">This week</button>
+          <button class="appnav-btn" type="button" role="tab" id="tab-discounts"
+                  aria-controls="panel-discounts"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="discounts">Discounts</button>
+          <button class="appnav-btn" type="button" role="tab" id="tab-costs"
+                  aria-controls="panel-costs"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="costs">Costs</button>
+          <button class="appnav-btn" type="button" role="tab" id="tab-guests"
+                  aria-controls="panel-guests"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="guests">Guests</button>
+          <button class="appnav-btn" type="button" role="tab" id="tab-reviews"
+                  aria-controls="panel-reviews"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="reviews">Reviews</button>
+          <button class="appnav-btn" type="button" role="tab" id="tab-pairings"
+                  aria-controls="panel-pairings"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="pairings">Pairings</button>
+          <button class="appnav-btn" type="button" role="tab" id="tab-menu"
+                  aria-controls="panel-menu"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="menu">Menu</button>
+          <button class="appnav-btn" type="button" role="tab" id="tab-record"
+                  aria-controls="panel-record"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-key="record">Track record</button>
         </div>
 
-        <div class="app-details">
-          <p class="detail-overline" id="detailOverline">Recommendation 01 / Pairing</p>
-          <h4 class="detail-name" id="detailName">Offer the sourdough board with the cheese plate</h4>
-          <dl class="detail-grid">
-            <div class="detail detail-wide"><dt>Why it came up</dt><dd id="detailWhy">Two in three cheese plates already leave the kitchen with bread beside them.</dd></div>
-            <div class="detail"><dt>How much work</dt><dd id="detailEffort">Low</dd></div>
-            <div class="detail"><dt>What it risks</dt><dd id="detailRisk">Low</dd></div>
-          </dl>
-          <div class="detail-actions">
-            <button class="small-button primary" type="button" id="tryButton">Try this</button>
-            <button class="small-button secondary" type="button" id="dismissButton">Not right now</button>
-          </div>
-          <div class="decision-panel" id="decisionPanel" data-open="false"
-               data-missing="Please choose when you want to check back." data-scheduled="Review set"
-               data-pending="Pending" data-tail="This preview skips ahead to the date you chose. Illustrative example.">
-            <label class="decision-label" for="reviewDate">Choose when to check back</label>
-            <div class="date-row">
-              <input id="reviewDate" type="date" required>
-              <button class="small-button primary" type="button" id="setDateButton">Set review date</button>
+        <div class="appmain">
+          <section class="apppanel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
+            <p class="app-cue">Tap a suggestion to see what Alfredo found.</p>
+            <ul class="acards">
+              <li>
+                <article class="acard" id="acard-1">
+                  <h3 class="acard-h">
+                    <button class="acard-head" type="button" aria-expanded="false"
+                            aria-controls="acard-1-body" data-card="1">
+                      <span class="acard-kind">Discounts</span>
+                      <span class="acard-title">Stop prices being changed by hand</span>
+                      <span class="acard-chev" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="acard-body" id="acard-1-body" hidden>
+
+                    <div class="acard-step" data-step="detail">
+                      <p class="acard-label">What</p>
+                      <p class="acard-text">$4,300 came off list prices this month without being recorded as a discount, on top of $1,900 in recorded discounts.</p>
+                      <p class="acard-label">Why</p>
+                      <p class="acard-text">Prices are being changed by hand at the register, and nobody has agreed to it.</p>
+                      <p class="acard-label">Do this</p>
+                      <p class="acard-text acard-do">Lock menu prices at the register, and look at hand changes once a week.</p>
+                      <p class="acard-label">Combined</p>
+                      <ul class="acard-tags">
+                        <li>Sales</li>
+                        <li>Menu prices</li>
+                        <li>Discounts</li>
+                      </ul>
+                      <div class="acard-actions">
+                        <button class="small-button primary" type="button" data-try="1">Try this</button>
+                        <a class="small-button" href="product.html#discounts">See more details</a>
+                      </div>
+                    </div>
+
+                    <div class="acard-step" data-step="date" hidden>
+                      <h4 class="acard-sub">Choose when to check back</h4>
+                      <label class="acard-datelabel" for="adate-1">Your date</label>
+                      <input class="acard-date" id="adate-1" type="date" required>
+                      <button class="small-button primary" type="button" data-skip="1">Set and skip ahead</button>
+                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                    </div>
+
+                    <div class="acard-step" data-step="answer" hidden>
+                      <p class="acard-when">On
+                        <b data-when="1"></b>, the date you chose</p>
+                      <p class="acard-answer ledger-worked">Worked</p>
+                      <p class="acard-text">Hand changes fell, and most of the missing money came back.</p>
+                      <div class="acard-actions">
+                        <a class="small-button" href="product.html#discounts">See more details</a>
+                      </div>
+                    </div>
+
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="acard" id="acard-2">
+                  <h3 class="acard-h">
+                    <button class="acard-head" type="button" aria-expanded="false"
+                            aria-controls="acard-2-body" data-card="2">
+                      <span class="acard-kind">Guests</span>
+                      <span class="acard-title">Point happy hour at dinner</span>
+                      <span class="acard-chev" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="acard-body" id="acard-2-body" hidden>
+
+                    <div class="acard-step" data-step="detail">
+                      <p class="acard-label">What</p>
+                      <p class="acard-text">More than half of happy hour guests stay for dinner.</p>
+                      <p class="acard-label">Why</p>
+                      <p class="acard-text">They spend nearly twice as much as the guests who leave.</p>
+                      <p class="acard-label">Do this</p>
+                      <p class="acard-text acard-do">Keep happy hour, and have servers mention the dinner specials before it ends.</p>
+                      <p class="acard-label">Combined</p>
+                      <ul class="acard-tags">
+                        <li>Sales</li>
+                        <li>Time of day</li>
+                        <li>Guests</li>
+                      </ul>
+                      <div class="acard-actions">
+                        <button class="small-button primary" type="button" data-try="2">Try this</button>
+                        <a class="small-button" href="product.html#guests">See more details</a>
+                      </div>
+                    </div>
+
+                    <div class="acard-step" data-step="date" hidden>
+                      <h4 class="acard-sub">Choose when to check back</h4>
+                      <label class="acard-datelabel" for="adate-2">Your date</label>
+                      <input class="acard-date" id="adate-2" type="date" required>
+                      <button class="small-button primary" type="button" data-skip="2">Set and skip ahead</button>
+                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                    </div>
+
+                    <div class="acard-step" data-step="answer" hidden>
+                      <p class="acard-when">On
+                        <b data-when="2"></b>, the date you chose</p>
+                      <p class="acard-answer ledger-worked">Worked</p>
+                      <p class="acard-text">More happy hour guests stayed for dinner than before.</p>
+                      <div class="acard-actions">
+                        <a class="small-button" href="product.html#guests">See more details</a>
+                      </div>
+                    </div>
+
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="acard" id="acard-3">
+                  <h3 class="acard-h">
+                    <button class="acard-head" type="button" aria-expanded="false"
+                            aria-controls="acard-3-body" data-card="3">
+                      <span class="acard-kind">Reviews</span>
+                      <span class="acard-title">Put your speed on the lunch menu</span>
+                      <span class="acard-chev" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="acard-body" id="acard-3-body" hidden>
+
+                    <div class="acard-step" data-step="detail">
+                      <p class="acard-label">What</p>
+                      <p class="acard-text">Guests at the place two doors down keep mentioning slow lunch service.</p>
+                      <p class="acard-label">Why</p>
+                      <p class="acard-text">Your own reviews keep praising how fast you are, and lunch is your quietest service.</p>
+                      <p class="acard-label">Do this</p>
+                      <p class="acard-text acard-do">Add one line about speed to the lunch menu and your listing this week.</p>
+                      <p class="acard-label">Combined</p>
+                      <ul class="acard-tags">
+                        <li>Your reviews</li>
+                        <li>Places nearby</li>
+                        <li>Sales</li>
+                      </ul>
+                      <div class="acard-actions">
+                        <button class="small-button primary" type="button" data-try="3">Try this</button>
+                        <a class="small-button" href="product.html#reviews">See more details</a>
+                      </div>
+                    </div>
+
+                    <div class="acard-step" data-step="date" hidden>
+                      <h4 class="acard-sub">Choose when to check back</h4>
+                      <label class="acard-datelabel" for="adate-3">Your date</label>
+                      <input class="acard-date" id="adate-3" type="date" required>
+                      <button class="small-button primary" type="button" data-skip="3">Set and skip ahead</button>
+                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                    </div>
+
+                    <div class="acard-step" data-step="answer" hidden>
+                      <p class="acard-when">On
+                        <b data-when="3"></b>, the date you chose</p>
+                      <p class="acard-answer ledger-unclear">Not enough information</p>
+                      <p class="acard-text">Only two weeks of lunches so far. Alfredo says so rather than guess, and checks again.</p>
+                      <div class="acard-actions">
+                        <a class="small-button" href="product.html#reviews">See more details</a>
+                      </div>
+                    </div>
+
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="acard" id="acard-4">
+                  <h3 class="acard-h">
+                    <button class="acard-head" type="button" aria-expanded="false"
+                            aria-controls="acard-4-body" data-card="4">
+                      <span class="acard-kind">Costs</span>
+                      <span class="acard-title">Look again at the mushroom tart</span>
+                      <span class="acard-chev" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="acard-body" id="acard-4-body" hidden>
+
+                    <div class="acard-step" data-step="detail">
+                      <p class="acard-label">What</p>
+                      <p class="acard-text">It now sells for less than it costs to make.</p>
+                      <p class="acard-label">Why</p>
+                      <p class="acard-text">What you pay for mushrooms went up twice since the price was set.</p>
+                      <p class="acard-label">Do this</p>
+                      <p class="acard-text acard-do">Confirm the new cost, then decide whether to change the recipe or the menu.</p>
+                      <p class="acard-label">Combined</p>
+                      <ul class="acard-tags">
+                        <li>Recipe costs</li>
+                        <li>Sales</li>
+                      </ul>
+                      <div class="acard-actions">
+                        <button class="small-button primary" type="button" data-try="4">Try this</button>
+                        <a class="small-button" href="product.html#costs">See more details</a>
+                      </div>
+                    </div>
+
+                    <div class="acard-step" data-step="date" hidden>
+                      <h4 class="acard-sub">Choose when to check back</h4>
+                      <label class="acard-datelabel" for="adate-4">Your date</label>
+                      <input class="acard-date" id="adate-4" type="date" required>
+                      <button class="small-button primary" type="button" data-skip="4">Set and skip ahead</button>
+                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                    </div>
+
+                    <div class="acard-step" data-step="answer" hidden>
+                      <p class="acard-when">On
+                        <b data-when="4"></b>, the date you chose</p>
+                      <p class="acard-answer ledger-worked">Worked</p>
+                      <p class="acard-text">The new cost was confirmed and the recipe was changed to cover it.</p>
+                      <div class="acard-actions">
+                        <a class="small-button" href="product.html#costs">See more details</a>
+                      </div>
+                    </div>
+
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="acard" id="acard-5">
+                  <h3 class="acard-h">
+                    <button class="acard-head" type="button" aria-expanded="false"
+                            aria-controls="acard-5-body" data-card="5">
+                      <span class="acard-kind">Pairings</span>
+                      <span class="acard-title">Offer the sourdough board with the cheese plate</span>
+                      <span class="acard-chev" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="acard-body" id="acard-5-body" hidden>
+
+                    <div class="acard-step" data-step="detail">
+                      <p class="acard-label">What</p>
+                      <p class="acard-text">Two in three cheese plates already leave the kitchen with bread beside them.</p>
+                      <p class="acard-label">Why</p>
+                      <p class="acard-text">Guests already choose the pair, but the menu never suggests it.</p>
+                      <p class="acard-label">Do this</p>
+                      <p class="acard-text acard-do">Ask the team to offer the board with every cheese plate.</p>
+                      <p class="acard-label">Combined</p>
+                      <ul class="acard-tags">
+                        <li>Orders</li>
+                        <li>Menu items</li>
+                      </ul>
+                      <div class="acard-actions">
+                        <button class="small-button primary" type="button" data-try="5">Try this</button>
+                        <a class="small-button" href="product.html#pairings">See more details</a>
+                      </div>
+                    </div>
+
+                    <div class="acard-step" data-step="date" hidden>
+                      <h4 class="acard-sub">Choose when to check back</h4>
+                      <label class="acard-datelabel" for="adate-5">Your date</label>
+                      <input class="acard-date" id="adate-5" type="date" required>
+                      <button class="small-button primary" type="button" data-skip="5">Set and skip ahead</button>
+                      <p class="acard-note">You choose the date. This preview skips ahead to it.</p>
+                    </div>
+
+                    <div class="acard-step" data-step="answer" hidden>
+                      <p class="acard-when">On
+                        <b data-when="5"></b>, the date you chose</p>
+                      <p class="acard-answer ledger-none">No effect</p>
+                      <p class="acard-text">The board sold about the same. Alfredo says so rather than dress it up.</p>
+                      <div class="acard-actions">
+                        <a class="small-button" href="product.html#pairings">See more details</a>
+                      </div>
+                    </div>
+
+                  </div>
+                </article>
+              </li>
+            </ul>
+          </section>
+          <section class="apppanel" id="panel-discounts" role="tabpanel" aria-labelledby="tab-discounts" tabindex="0" hidden>
+            <p class="app-label">Discounts</p>
+            <h3 class="app-headline">Money that leaves without a discount</h3>
+            <div class="app-stats">
+              <div class="app-stat">
+                <p class="app-stat-name">Recorded discounts</p>
+                <p class="app-stat-figure">$1,900</p>
+              </div>
+              <div class="app-stat">
+                <p class="app-stat-name">Off list, never recorded</p>
+                <p class="app-stat-figure">$4,300</p>
+              </div>
             </div>
-            <p class="decision-hint">You choose the date. Alfredo suggests one and you can change it.</p>
-            <div class="decision-feedback" id="decisionFeedback" data-show="false" aria-live="polite">
-              <p class="feedback-label" id="feedbackCopy">Review set</p>
-              <span class="status-pill" id="decisionStatus" data-phase="pending">Pending</span>
+            <p class="app-line">Alfredo compares what you charged with your menu prices, and shows where the gap comes from.</p>
+            <div class="acard-actions">
+              <a class="small-button" href="product.html#discounts">See more details</a>
+              <button class="small-button" type="button" data-back>Back to this week</button>
             </div>
-            <button class="result-preview" type="button" id="previewResult" data-show="false">Preview an illustrative answer</button>
-            <p class="decision-result" id="decisionResult" data-show="false" role="status"></p>
-          </div>
+          </section>
+          <section class="apppanel" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" tabindex="0" hidden>
+            <p class="app-label">Costs</p>
+            <h3 class="app-headline">Costs that quietly went up</h3>
+            <div class="app-stats">
+              <div class="app-stat">
+                <p class="app-stat-name">Cost errors found</p>
+                <p class="app-stat-figure">57</p>
+              </div>
+              <div class="app-stat">
+                <p class="app-stat-name">Dishes below cost</p>
+                <p class="app-stat-figure">3</p>
+              </div>
+            </div>
+            <p class="app-line">Every flagged cost asks you to confirm or dismiss it. Nothing changes until you do.</p>
+            <div class="acard-actions">
+              <a class="small-button" href="product.html#costs">See more details</a>
+              <button class="small-button" type="button" data-back>Back to this week</button>
+            </div>
+          </section>
+          <section class="apppanel" id="panel-guests" role="tabpanel" aria-labelledby="tab-guests" tabindex="0" hidden>
+            <p class="app-label">Guests</p>
+            <h3 class="app-headline">Regulars, and who has gone quiet</h3>
+            <div class="app-stats">
+              <div class="app-stat">
+                <p class="app-stat-name">Regulars</p>
+                <p class="app-stat-figure">130</p>
+              </div>
+              <div class="app-stat">
+                <p class="app-stat-name">Gone quiet</p>
+                <p class="app-stat-figure">14</p>
+              </div>
+            </div>
+            <p class="app-line">Where your POS records who is who, Alfredo shows who comes back, what they spend, and who stopped coming.</p>
+            <div class="acard-actions">
+              <a class="small-button" href="product.html#guests">See more details</a>
+              <button class="small-button" type="button" data-back>Back to this week</button>
+            </div>
+          </section>
+          <section class="apppanel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" hidden>
+            <p class="app-label">Reviews</p>
+            <h3 class="app-headline">Your reviews, next to the places nearby</h3>
+            <div class="app-stats">
+              <div class="app-stat">
+                <p class="app-stat-name">Your food score</p>
+                <p class="app-stat-figure">4.8</p>
+              </div>
+              <div class="app-stat">
+                <p class="app-stat-name">Nearby average</p>
+                <p class="app-stat-figure">4.3</p>
+              </div>
+            </div>
+            <p class="app-line">What guests praise and complain about, for you and for the places down the street.</p>
+            <div class="acard-actions">
+              <a class="small-button" href="product.html#reviews">See more details</a>
+              <button class="small-button" type="button" data-back>Back to this week</button>
+            </div>
+          </section>
+          <section class="apppanel" id="panel-pairings" role="tabpanel" aria-labelledby="tab-pairings" tabindex="0" hidden>
+            <p class="app-label">Pairings</p>
+            <h3 class="app-headline">What guests already order together</h3>
+            <div class="app-stats">
+              <div class="app-stat">
+                <p class="app-stat-name">Strongest pair</p>
+                <p class="app-stat-figure">2 in 3</p>
+              </div>
+              <div class="app-stat">
+                <p class="app-stat-name">Missed each week</p>
+                <p class="app-stat-figure">about 60</p>
+              </div>
+            </div>
+            <p class="app-line">Pairs your guests already choose, and how often the second item never gets offered.</p>
+            <div class="acard-actions">
+              <a class="small-button" href="product.html#pairings">See more details</a>
+              <button class="small-button" type="button" data-back>Back to this week</button>
+            </div>
+          </section>
+          <section class="apppanel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0" hidden>
+            <p class="app-label">Menu</p>
+            <h3 class="app-headline">A menu built around what sells and what earns</h3>
+            <div class="app-stats">
+              <div class="app-stat">
+                <p class="app-stat-name">Menu score</p>
+                <p class="app-stat-figure">68</p>
+              </div>
+              <div class="app-stat">
+                <p class="app-stat-name">Items to feature</p>
+                <p class="app-stat-figure">12</p>
+              </div>
+            </div>
+            <p class="app-line">Import your menu from the POS in one click. Alfredo suggests what to feature, what to move, and which bundles guests would already choose. You approve every change.</p>
+            <div class="acard-actions">
+              <a class="small-button" href="product.html#menu">See more details</a>
+              <button class="small-button" type="button" data-back>Back to this week</button>
+            </div>
+          </section>
+          <section class="apppanel" id="panel-record" role="tabpanel" aria-labelledby="tab-record" tabindex="0" hidden>
+            <p class="app-label">Track record</p>
+            <h3 class="app-headline">Every suggestion ends in one of four answers</h3>
+            <div class="ledger-v9">
+              <div class="ledger-row-v9">
+                <span class="ledger-date">Nov 3</span>
+                <span class="ledger-action">Brunch special added on Sundays</span>
+                <span class="ledger-verdict unclear">Not enough information</span>
+              </div>
+              <div class="ledger-row-v9">
+                <span class="ledger-date">Oct 27</span>
+                <span class="ledger-action">Fifty cents off the house lager</span>
+                <span class="ledger-verdict worked">Worked</span>
+              </div>
+              <div class="ledger-row-v9">
+                <span class="ledger-date">Oct 20</span>
+                <span class="ledger-action">Calamari moved to the top of the starters</span>
+                <span class="ledger-verdict none">No effect</span>
+              </div>
+              <div class="ledger-row-v9">
+                <span class="ledger-date">Oct 13</span>
+                <span class="ledger-action">Happy hour pushed an hour later</span>
+                <span class="ledger-verdict back">Backfired</span>
+              </div>
+            </div>
+            <div class="acard-actions">
+              <a class="small-button" href="product.html#track-record">See more details</a>
+              <button class="small-button" type="button" data-back>Back to this week</button>
+            </div>
+          </section>
         </div>
       </div>
+
+      <p class="sr-only" id="appStatus" role="status" aria-live="polite"></p>
     </article>
-    <p class="owner-line">Alfredo recommends. <strong>You decide.</strong></p>
+    <a class="btn app-cta" href="pilot.html#pilot">Request a demo</a>
   </div>
 </section>
-<section class="photo-band" id="hospitality">
-  <picture>
-    <source type="image/webp" sizes="100vw"
-            srcset="assets/bar-640.webp 640w, assets/bar-960.webp 960w">
-    <img src="assets/bar-960.jpg" alt="A bar at night, a drink on the counter and bottles lit behind it."
-         width="960" height="1200" loading="lazy" decoding="async">
-  </picture>
-  <div class="photo-content">
-    <div class="wrap">
-      <h2>Your team stays with guests. Alfredo keeps track of the business decisions.</h2>
-    </div>
-  </div>
-</section>
-<section class="section-tight proofline">
+<section class="section-tight proofstrip">
   <div class="wrap">
-    <p>On day one with a real client, Alfredo found 57 ingredient cost errors, and flagged every one. <a class="textlink" href="honesty.html">Why trust it</a></p>
+    <p class="proofstrip-claim">Tested with a brewpub and live across a 14 location restaurant chain.</p>
+    <p class="proofstrip-day">On day one with a real client, it found 57 ingredient cost errors.</p>
   </div>
 </section>
-<section class="record-section" id="record">
+<section class="section pricing-teaser" id="price">
   <div class="wrap">
-    <div class="record-heading reveal">
-      <h2>Track record</h2>
-      <span class="illustrative">Illustrative example</span>
-    </div>
-    <p class="record-intro">Every suggestion you try ends in one of four answers. The ones that did not work stay on the record too.</p>
-    <div class="ledger-v9" id="ledger">
-      <div class="ledger-row-v9" style="--ledger-delay:0ms">
-        <span class="ledger-date">Nov 17</span>
-        <span class="ledger-action">Brunch special added on Sundays
-          <small class="ledger-note">Too few Sundays to call it yet. Alfredo will check again.</small>
-        </span>
-        <span class="ledger-verdict unclear">Not enough information</span>
-      </div>
-      <div class="ledger-row-v9" style="--ledger-delay:85ms">
-        <span class="ledger-date">Oct 27</span>
-        <span class="ledger-action">Fifty cents off the house lager
-          <small class="ledger-note">The bar took more, after what it would have made anyway.</small>
-        </span>
-        <span class="ledger-verdict worked">Worked</span>
-      </div>
-      <div class="ledger-row-v9" style="--ledger-delay:170ms">
-        <span class="ledger-date">Oct 20</span>
-        <span class="ledger-action">Calamari moved to the top of the starters
-          <small class="ledger-note">It sold the same. The top spot went to something that does move.</small>
-        </span>
-        <span class="ledger-verdict none">No effect</span>
-      </div>
-      <div class="ledger-row-v9" style="--ledger-delay:255ms">
-        <span class="ledger-date">Oct 13</span>
-        <span class="ledger-action">Happy hour pushed an hour later
-          <small class="ledger-note">The early crowd did not come back. It went back the same night.</small>
-        </span>
-        <span class="ledger-verdict back">Backfired</span>
-      </div>
-    </div>
-    <p class="record-proof">Tested with a brewpub and live across a 14 location restaurant chain.</p>
-  </div>
-</section>
-<section class="section pricing-teaser" id="pricing">
-  <div class="wrap">
-    <p class="eyebrow">What it would cost you elsewhere</p>
+    <h2 class="price-heading">More than a stack of tools. For less than one.</h2>
     <div class="cost-tiles">
       <div class="cost-tile">
-        <p class="cost-name">Food costing, guest and review tools, bought separately</p>
-        <p class="cost-figure">~$800<small>a month, per location</small></p>
+        <p class="cost-name">Separate food costing, guest and review tools</p>
+        <p class="cost-figure">~$800</p>
+        <p class="cost-unit">a month, per location</p>
       </div>
       <div class="cost-tile cost-tile-ours">
         <p class="cost-name">Alfredo, for your whole business</p>
-        <p class="cost-figure">from $99<small>a month, and it puts it all together</small></p>
+        <p class="cost-figure">from $99</p>
+        <p class="cost-unit">a month</p>
       </div>
     </div>
-    <p class="cost-note">Based on published prices for comparable tools, checked November 2026.</p>
+    <p class="cost-note">Published prices, checked November 2026.</p>
 
     <div class="founding-block" id="foundingOffer">
       <div class="ember-field" aria-hidden="true">
         <i class="ember offer-orb-a"></i><i class="ember offer-orb-b"></i>
       </div>
       <div class="founding-content">
-        <h2 class="founding-head">Founding offer.</h2>
+        <h3 class="founding-head">Founding offer.</h3>
         <p>The first 10 businesses get every feature, with no limits, free for six months.</p>
         <p>Restaurants, bars, breweries, cafes, bakeries and food trucks. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year.</p>
         <div class="spots">
@@ -530,38 +652,9 @@
           </span>
           <strong>9 of 10 spots open</strong>
         </div>
+        <p class="founding-link"><a class="textlink" href="pricing.html">See pricing</a></p>
       </div>
     </div>
-
-    <div class="price-list">
-      <div class="price-row">
-        <div class="price-label">
-          <h3 class="price-plan">Counter</h3>
-          <small>For one location</small>
-        </div>
-        <p class="price-value">$99<small>a month</small></p>
-      </div>
-      <div class="price-row">
-        <div class="price-label">
-          <h3 class="price-plan">House</h3><span class="house-note">The full picture</span>
-          <small>For one to three locations</small>
-        </div>
-        <p class="price-value">$199<small>a month</small></p>
-      </div>
-      <div class="price-row">
-        <div class="price-label">
-          <h3 class="price-plan">Group</h3>
-          <small>For four to ten locations</small>
-        </div>
-        <p class="price-value">$299<small>a month</small></p>
-      </div>
-    </div>
-    <p class="price-fine">No setup fee. Month to month. <a class="textlink" href="pricing.html">See what is included</a></p>
-  </div>
-</section>
-<section class="section-tight brandline">
-  <div class="wrap">
-    <p>Every business has a story. <span class="gradient-line">Your numbers know what comes next.</span></p>
   </div>
 </section>
 <section class="closing-band" id="close">
@@ -569,9 +662,8 @@
     <i class="ember ember-a"></i><i class="ember ember-b"></i>
   </div>
   <div class="wrap closing-inner">
-    <h2>See it on your own numbers.</h2>
-    <p>A short conversation about what Alfredo could help you try.</p>
-    <div class="hero-actions">
+    <h2 class="closing-heading">See what Alfredo finds in your numbers.</h2>
+    <div class="actions">
       <a class="btn" href="pilot.html#pilot">Request a demo</a>
     </div>
   </div>

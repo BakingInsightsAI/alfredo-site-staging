@@ -1,249 +1,275 @@
-# Product page copy, in the words an owner would use.
+# What it does: the deep dive.
+#
+# One section per capability. Each is an eyebrow, a serif headline, one or
+# two short sentences and one app style visual. The home page's Action
+# Center links straight into these by anchor, so the ids in the template
+# are fixed and must not be renamed.
+#
+# Where a section carries the same finding as a home card, that is on
+# purpose: the home card is the headline and this is the depth behind it.
+# Everything else on this page is its own example and appears nowhere
+# else. Every visual is labelled illustrative, because every figure on it
+# is invented.
+#
+# House rules that bind this file: the four answers and nothing else; a
+# price example only ever goes down; the owner chooses the date, and no
+# line names a period as the rule.
 
-tabs:
-  - { key: overview, label: "Overview" }
-  - { key: board,    label: "This week" }
-  - { key: menu,     label: "Your menu" }
-  - { key: intel,    label: "Your guests and neighbors" }
+intro:
+  eyebrow: "What it does"
+  heading: "What Alfredo finds, one part at a time."
+  lede: "Every finding comes with what to do about it. You decide. Alfredo keeps the record."
+  jump_label: "Jump to a section"
 
+label: "Illustrative example"
 
-# The kinds of change Alfredo suggests. All seven are here, in the order the
-# page lists them. Costs used to be written into the template by hand, which
-# is why the heading and the list could drift apart; it is data now, like the
-# rest, so the count in the heading and the count on the page cannot differ
-# without someone meaning it.
-board_types:
+# The jump links across the top, and the order of the sections below.
+jumps:
+  - id: "weekly-list"
+    name: "The weekly list"
+  - id: "discounts"
+    name: "Discounts"
+  - id: "costs"
+    name: "Costs"
+  - id: "guests"
+    name: "Guests"
+  - id: "reviews"
+    name: "Reviews"
+  - id: "pairings"
+    name: "Pairings"
+  - id: "menu"
+    name: "Menu"
+  - id: "ask"
+    name: "Ask it anything"
+  - id: "track-record"
+    name: "Track record"
+
+# ------------------------------------------------------- 01 weekly list
+weekly:
+  eyebrow: "The weekly list"
+  heading: "A few changes worth trying, every week."
+  body: "Each one says what it is, why it came up, and how to do it. You choose what to try and when to check back."
+  card:
+    kind: "Prices"
+    title: "Try fifty cents off the flatbread after nine"
+    what_label: "What"
+    what: "Fifty cents off the flatbread, late service only."
+    why_label: "Why"
+    why: "Late orders drop off sharply after nine, and the flatbread is the cheapest thing you make."
+    do_label: "Do this"
+    do: "Tell the kitchen and the bar, and put a card on the pass for the late shift."
+    work_label: "Work"
+    work: "Low"
+    risk_label: "Risk"
+    risk: "Low"
+    back_label: "Check back"
+    back: "You choose"
+
+# --------------------------------------------------------- 02 discounts
+discounts:
+  eyebrow: "Discounts"
+  heading: "The money that leaves without a discount."
+  body: "Alfredo compares what you charged with your menu prices, and shows where the gap comes from."
+  bars:
+    - name: "Recorded discounts"
+      figure: "$1,900"
+      width: 31
+      kind: "known"
+    - name: "Off list, never recorded"
+      figure: "$4,300"
+      width: 70
+      kind: "gap"
+  rows_label: "Where the gap comes from"
+  rows:
+    - name: "House burger"
+      figure: "$1,480"
+      note: "Charged below menu price 62 times"
+    - name: "Sunday roast"
+      figure: "$1,150"
+      note: "Charged below menu price 38 times"
+    - name: "House lager"
+      figure: "$920"
+      note: "Charged below menu price 104 times"
+
+# ------------------------------------------------------------- 03 costs
+costs:
+  eyebrow: "Costs"
+  heading: "Costs that quietly went up."
+  body: "On day one with a real client, Alfredo found 57 ingredient cost errors and flagged every one. Nothing changes until you confirm it."
+  confirm: "Confirm"
+  dismiss: "Dismiss"
+  flags:
+    - name: "Mushrooms"
+      was: "$4.10 a pound"
+      now: "$6.85 a pound"
+      note: "Two rises since the mushroom tart was priced. The tart now sells for less than it costs to make."
+    - name: "Butter"
+      was: "$3.20 a pound"
+      now: "$4.75 a pound"
+      note: "The almond croissant now earns less than the plain one."
+    - name: "Olive oil"
+      was: "$28.00 a tin"
+      now: "$41.50 a tin"
+      note: "Six dishes use it. None of their prices have been looked at since."
+
+# ------------------------------------------------------------ 04 guests
+guests:
+  eyebrow: "Guests"
+  heading: "Your regulars, and who has gone quiet."
+  body: "Where your POS records who is who, Alfredo shows who comes back, what they spend, and who stopped coming."
+  tiles:
+    - name: "Regulars"
+      figure: "130"
+      note: "Four visits or more"
+    - name: "Occasional guests"
+      figure: "610"
+      note: "One to three visits"
+  quiet_name: "Gone quiet"
+  quiet_figure: "14"
+  quiet_note: "In most weeks until September, and not back since. Worth a note and something to come back for."
+
+# ----------------------------------------------------------- 05 reviews
+reviews:
+  eyebrow: "Reviews"
+  heading: "Your reviews, next to the places down the street."
+  body: "What guests praise and complain about, for you and for the places nearby, from what they post publicly."
+  you_label: "You"
+  near_label: "Nearby"
+  pairs:
+    - name: "Food"
+      you: 4.8
+      near: 4.3
+    - name: "Service"
+      you: 4.6
+      near: 4.4
+  themes_label: "What keeps coming up"
+  themes_you:
+    - "Fast at lunch"
+    - "Friendly team"
+    - "Worth the price"
+  themes_near:
+    - "Slow at lunch"
+    - "Hard to book"
+    - "Noisy inside"
+
+# ---------------------------------------------------------- 06 pairings
+pairings:
+  eyebrow: "Pairings"
+  heading: "What guests already order together."
+  body: "Pairs your guests already choose, and how often the second item never gets offered."
+  rate_label: "Ordered together"
+  missed_label: "Not offered"
+  rows:
+    - pair: "Cheese plate and sourdough board"
+      rate: "2 in 3"
+      missed: "about 60 a week"
+    - pair: "House IPA and carrot cake"
+      rate: "1 in 4"
+      missed: "about 25 a week"
+    - pair: "Large latte and pastry"
+      rate: "1 in 3"
+      missed: "about 90 a week"
+
+# -------------------------------------------------------------- 07 menu
+menu:
+  eyebrow: "Menu"
+  heading: "A menu built around what sells and what earns."
+  body: "Import your menu from the POS in one click, with prices kept in sync. Alfredo suggests what to feature, what to move down, and which bundles guests would already choose. You approve every change, then publish a digital menu."
+  score_name: "Menu score"
+  score: "68"
+  score_note: "12 items to feature"
+  rows:
+    - name: "Short rib ragu"
+      price: "$24.00"
+      state: "Popular"
+      move: "featured"
+    - name: "Roast chicken"
+      price: "$21.00"
+      state: "Moved up"
+      move: "up"
+    - name: "Chicken caesar"
+      price: "$16.00"
+      state: "Moved down"
+      move: "down"
+  bundle_label: "Bundle guests would already choose"
+  bundle_name: "Cheese plate and sourdough board"
+  bundle_apart: "$19.00 apart"
+  bundle_together: "$17.50 together"
+  approve: "Approve"
+  skip: "Not this one"
+
+# --------------------------------------------------------------- 08 ask
+ask:
+  eyebrow: "Ask it anything"
+  heading: "Ask it anything, in plain words."
+  body: "No report to build and no chart to read. Ask the way you would ask a manager."
+  question: "Which nights are we quietest, and what did we sell on them?"
+  answer: "Tuesday and Wednesday, both after nine. On those nights the flatbread and the house lager are most of what goes out, and the kitchen runs two hands short."
+  note: "If Alfredo does not know, it says so."
+
+# ------------------------------------------------------ 09 track record
+track:
+  eyebrow: "Track record"
+  heading: "Every result stays on the record."
+  body: "Every suggestion you try ends in one of four answers. The ones that did not work stay on the record too."
+  # Four of this page's own, one an answer. None of them is on the home
+  # page or on Why trust it: those pages keep their own four each, and
+  # checks/examples.js fails if one of them ever turns up twice.
+  rows:
+    - date: "Nov 10"
+      action: "Takeaway window opened at lunch"
+      answer: "Not enough information"
+      phase: "unclear"
+    - date: "Nov 3"
+      action: "Pie of the day written on the chalkboard"
+      answer: "Worked"
+      phase: "worked"
+    - date: "Oct 24"
+      action: "Table numbers added to the patio"
+      answer: "No effect"
+      phase: "none"
+    - date: "Oct 17"
+      action: "Last orders moved half an hour earlier"
+      answer: "Backfired"
+      phase: "back"
+
+# ------------------------------------------------- the seven kinds, compact
+kinds_heading: "Seven kinds of changes, and one on the way."
+kinds_lede: "Price is one of them, not the whole of it."
+kinds:
   - name: "Prices"
-    body: "Which items could sell more at a slightly lower price."
+    body: "What to try, and what it risks."
+  - name: "Menu"
+    body: "What to show off, keep, or rethink."
   - name: "Pairings"
-    body: "What your guests already like together, and what to suggest with it."
-  - name: "Menu placement"
-    body: "What to show off on the menu and what to quietly move down."
-  - name: "How you run the day"
-    body: "Opening and closing times, busy and quiet hours, and how long people stay."
+    body: "What already sells together."
   - name: "Costs"
-    body: "Which ingredients went up, which plates they are squeezing, and what to do about it."
+    body: "What went up, and what it squeezes."
   - name: "Guests"
-    body: "Regulars who have gone quiet, and what might bring them back, where your POS records who is who."
+    body: "Who comes back, and who stopped."
   - name: "Reviews"
-    body: "What guests say about you in public reviews, and what they say about the places nearby."
+    body: "What guests keep saying, here and nearby."
+  - name: "Neighborhood"
+    body: "What the places down the street list publicly."
+inventory:
+  name: "Inventory"
+  tag: "Coming soon"
+  body: "Know what you have on hand. We are building inventory tracking now."
 
-# The House Lager walkthrough, printed once on this page and quoted on the
-# home page as a finished test. One figure, the same in both places. Every
-# number is invented for the illustration and the card says so, but it has
-# to add up, and it is a price coming down, never going up:
-#   before   520 pints a week at $7.00 = $3,640
-#   after    598 pints a week at $6.50 = $3,887
-#   so       $3,887 - $3,640 = $247 more a week, and 598 - 520 = 78 more pints
-#   a year   $247 x 52 = $12,844
-# Alfredo's own figures are stated exactly: no "about" in front of a number
-# it reports. The takings are what the bar took, never what it made.
+# ---------------------------------------- one change, walked through once
+# The drink is the House Pale, not the house lager: the lager is the home
+# page track record's example, and no example is on two pages. It is a
+# price coming down, as every price example on this site is.
 measured:
-  # The house lager is the home page track record's example now. The same
-  # example on two pages is the one thing this site does not do, and when
-  # two pages want it, What it does gives way. Only the drink changed: the
-  # price, the counts, the takings and the wording are the approved ones.
   heading: "We took fifty cents off the House Pale."
-  detail: "From $7.00 to $6.50. 520 pints a week became 598, and takings went from $3,640 to $3,887"
-  after: "After what you would have made anyway."
   lead: "On the date the owner chose, the bar took"
   amount: "$247"
   tail: "more a week."
+  detail: "From $7.00 to $6.50. 520 pints a week became 598, and takings went from $3,640 to $3,887"
+  after: "After what you would have made anyway."
 
-# One plate, broken down. Every figure here is invented for the illustration,
-# which is why the card carries a sample label. The sums are consistent:
-# price minus cost is what you make, on each line and on the total.
-
-# ---------------------------------------------------------------- v4 ----
-# The page level copy for the rebuilt product page. The capability names in
-# the brief are internal, so none of them is a heading here: a reader sees
-# what the thing does, in the words they would use for it themselves.
-v4:
-  eyebrow: "What it does"
-  heading_a: "One short list, "
-  heading_em: "every Monday."
-  lede: "A few changes worth trying, every week. Each one says why it came up, what it risks, and how to do it. You choose what to try and when to check back."
-  anatomy:
-    - name: "What it is"
-      body: "The change itself, in one line you could read out to the floor."
-    - name: "Why it came up"
-      body: "What in your own sales put it on the list this week."
-    - name: "How much work"
-      body: "Low, medium or high, so a busy week gets the easy ones."
-    - name: "What it risks"
-      body: "What could go the other way, said plainly before you try it."
-    - name: "How to do it"
-      body: "The steps, and who needs to know."
-    - name: "When to check back"
-      body: "The date you choose. Alfredo suggests one, and you can change it."
-  kinds_heading: "Seven kinds of changes, and one on the way."
-  kinds_lede: "Price is one of them, not the whole of it."
-  inventory:
-    name: "Inventory"
-    tag: "Coming soon"
-    body: "Know what you have on hand. We are building inventory tracking now."
-  beyond_eyebrow: "Beyond the list"
-  beyond_heading: "Your menu, your guests, and what is happening nearby."
-  menu_eyebrow: "Your menu"
-  menu_heading: "What every plate really earns."
-  menu_lede: "Once the extras are counted, the plate that sells most is often not the plate that earns most. Alfredo separates the two from your own recipes and ingredient costs, shows which items are selling below what they cost to make, names the one ingredient squeezing a plate, tells a real cost problem apart from a false alarm, and says which items to show off, keep, or rethink."
-  intel_eyebrow: "Your guests and the street outside"
-  intel_heading: "Who comes in, and what is happening nearby."
-  intel_lede: "New faces, the regulars, and the ones who have gone quiet, as far as your POS tells you who is who. Then the places down the street: what they list publicly, set beside your own prices, who is open later than you by the hours they list, and what reviews in your area keep saying. Alongside that, your sales by day and time of day, your locations side by side on the Group plan, and the drinks you make against the brands you stock."
-  chat_eyebrow: "Ask it anything"
-  chat_heading: "Questions in plain words, answered from your own numbers."
-  chat_lede: "No report to build and no chart to read. Ask the way you would ask a manager. The answers come from the numbers you have connected, and if Alfredo does not know, it says so."
-
-# Every weekly record the site draws on, named rather than numbered. Pages
-# pick the ones they show by name, which is the only way the rule that no
-# suggestion appears on two pages can be read at a glance:
-#
-#   What it does, the film    lamb_ragu
-#   What it does, its demo    flatbread_late, and the three below it
-#
-# The home page does not draw on this pool at all: its sample week and its
-# track record are in home.yaml, and nothing is shared between the two, so
-# the rule that no suggestion title appears on two pages can be read here.
-# The five records that used to sit in this pool and are now the home
-# page's own were deleted rather than left unused, because a title in two
-# files is a title waiting to appear on two pages.
-#
-# Each record carries the same six things, so a reader cannot tell which was
-# written for which page.
-weeklist:
-  label: "Illustrative example"
-  note: "The list comes every week on every plan. How many of them you run as a measured test is what the plans differ on."
-  entries:
-    flatbread_late:
-      kind: "Prices"
-      name: "Try fifty cents off the flatbread after nine"
-      why: "Late orders drop off sharply, and the flatbread costs little to make."
-      effort: "Low"
-      risk: "Low"
-      how: "Fifty cents off from nine until close, nothing else changes."
-      back_days: 14
-    lamb_ragu:
-      kind: "Menu placement"
-      name: "Move the lamb ragu into the top third of the mains"
-      why: "It earns more per plate than any other main and sits second from the bottom."
-      effort: "Low"
-      risk: "Low"
-      how: "Move it higher on your menu, where guests look first."
-      back_days: 42
-
-# ----------------------------------------------------------------- the film
-# Fifteen seconds near the top of the page: the see it happen piece. Four
-# steps, about 3.75 seconds each, and each one stays, so at the end all
-# four are on screen. It follows one suggestion that appears on no other
-# page and in no other block, so nothing is shown twice.
-#
-# What it does not say is as deliberate as what it does: no number of
-# weeks, no starting point, nothing about counting or comparing. The owner
-# chose the date, and the date is written the way the record writes dates.
-film:
-  eyebrow: "In 15 seconds"
-  heading: "A suggestion. A decision. An answer."
-  lede: "The owner chooses what to try and when to check back. Alfredo comes back with the answer."
-  topline: "How Alfredo follows through"
-  label: "Illustrative example"
-  origin_label: "One suggestion, followed through"
-  origin_name: "Move the lamb ragu into the top third of the mains"
-  play: "Play"
-  pause: "Pause"
-  replay: "Replay"
-  progress_label: "How far through the film"
-  steps:
-    - at: 0
-      label: "01 / You tap Try this"
-      title: "Test started"
-      text: "You chose to check back on Dec 1."
-    - at: 3750
-      label: "02 / Service runs as normal"
-      text: "Nothing changes on your menu unless you say so."
-    - at: 7500
-      label: "03 / The answer"
-      verdict: "Worked"
-      kind: "worked"
-      text: "22% of mains ordered were the lamb ragu, up from 13%."
-      fine: "After what you would have sold anyway."
-    - at: 11250
-      label: "04 / It goes on your record"
-      row:
-        date: "Dec 1"
-        action: "Lamb ragu in the top third of the mains"
-        verdict: "Worked"
-        kind: "worked"
-
-# ---------------------------------------------------------------- v9 ----
-# The demonstration on this page. Its four suggestions are deliberately not
-# the five in the window on the home page: this one shows flatbread_late
-# from the pool above plus the three written below, so no suggestion is
-# named on two pages.
-demo_entries:
-  carrot_cake:
-    kind: "Pairing"
-    name: "Suggest the carrot cake with the house IPA"
-    why: "The two leave the kitchen together more often than anything else on the dessert list."
-    effort: "Low"
-    risk: "Low"
-    how: "Tell the floor, and put the two side by side on the dessert card."
-    back_days: 21
-  crab_linguine:
-    kind: "Menu placement"
-    name: "Move the crab linguine higher on the menu"
-    why: "It earns well and sits below the fold on a long list of mains."
-    effort: "Low"
-    risk: "Low"
-    how: "Move it up with the other mains guests read first."
-    back_days: 28
-  sunday_roast:
-    kind: "Neighborhood"
-    name: "Start the Sunday roast an hour earlier"
-    why: "The two places nearest you both list a midday sitting, and yours starts after theirs."
-    effort: "Low"
-    risk: "Low"
-    how: "Open the kitchen an hour earlier on Sunday, and say so where your hours are listed."
-    back_days: 21
-
-demo:
-  eyebrow: "Try it here"
-  heading: "See the move. "
-  heading_em: "Then see the answer."
-  lede: "Pick a kind of change. Alfredo says what it noticed and what to try, and then leaves it with you. The answer comes only after you choose to try it and choose when to check back."
-  label: "Illustrative example"
-  strip_label: "Alfredo, your weekly list"
-  worth: "Worth trying"
-  owner_eyebrow: "Yours to decide"
-  ready_heading: "Nothing moves until you say so."
-  ready_body: "This is a drawing of the product. No account is connected here and nothing is changed anywhere."
-  try: "Try this"
-  skip: "Not right now"
-  review_heading: "Choose when to check back."
-  review_body: "The date is yours. Alfredo suggests one and you can make it shorter or longer."
-  review_label: "When to check back"
-  review_go: "See the example answer"
-  review_missing: "Please choose when you want to check back."
-  result_heading: "After the date you chose"
-  result_again: "Try another kind of change"
-  declined_heading: "Not right now."
-  declined_body: "That is your call. It stays an idea, and there is nothing to report."
-  declined_back: "Look at it again"
-  note: "Every example on this page is illustrative. No account is connected and nothing is changed."
-  cases:
-    - tab: "Pairings"
-      entry: "carrot_cake"
-      verdict: "Worked."
-      result: "Illustrative example. After the date the owner chose, the two were ordered together more often than before."
-    - tab: "Menu"
-      entry: "crab_linguine"
-      verdict: "No effect."
-      result: "Illustrative example. After the date the owner chose, the new position did not change what sold. Alfredo says so rather than dress it up."
-    - tab: "Prices"
-      entry: "flatbread_late"
-      verdict: "Worked."
-      result: "Illustrative example. After the date the owner chose, late orders picked up and the lower price more than paid for itself."
-    - tab: "Nearby"
-      entry: "sunday_roast"
-      verdict: "Backfired."
-      result: "Illustrative example. The earlier sitting drew nobody, and the owner put the time back."
-  wider: "It is not only the POS either. Your recipes and ingredient costs, once you share them, what your guests order together, and what the places down the street list publicly all feed the same weekly list."
+close:
+  heading: "See what Alfredo finds in your numbers."
+  body: "A short conversation about what Alfredo could help you try."
+  cta: "Request a demo"
+  cta_href: "pilot.html#pilot"

@@ -1330,3 +1330,493 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @media (max-width: 679px) {
   .hero-sub { max-width: 340px; }
 }
+
+/* ====================================================================
+   v11: the home page is the product, and What it does is the deep dive.
+
+   Two things to know before changing anything here.
+
+   One: the Action Center is in the markup at first paint, whole. The
+   script only hides, shows and swaps aria state, so every rule below has
+   to leave the frame the same height whether the script has run or not.
+   Nothing here may size itself from a class the script adds.
+
+   Two: the product page alternates copy and visual left and right on a
+   laptop and stacks them on a phone, copy first. The order in the markup
+   is copy then visual, and the alternation is done by placing the grid
+   columns, never by reversing the document.
+   ==================================================================== */
+
+/* ------------------------------------------------------- 01 the intro */
+.intro-surface {
+  position: relative; overflow: hidden;
+  background: var(--ink-deeper);
+  padding-block: 26px 18px;
+}
+.intro-copy { position: relative; z-index: 1; }
+.intro-heading {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(34px, 9.6vw, 46px); line-height: 1.04; letter-spacing: -.015em;
+  margin: 14px 0 0; color: var(--text); max-width: 14ch;
+}
+.intro-tap { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+/* laptop only: there is no room for either on a phone above the frame */
+.intro-wide, .intro-actions { display: none; }
+
+/* ---------------------------------------------- 02 the Action Center */
+.app-section { background: var(--ink-deeper); padding-block: 0 26px; }
+.appwin {
+  position: relative;
+  border: 1px solid var(--hair-strong); border-radius: 12px;
+  background: var(--ink-panel); overflow: hidden;
+}
+.appwin-top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; border-bottom: 1px solid var(--hair);
+  background: var(--ink-panel-alt);
+}
+.appwin-dots { display: inline-flex; gap: 5px; flex: none; }
+.appwin-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hair-strong); }
+.appwin-title {
+  margin: 0; font-family: var(--sans); font-weight: 600; font-size: 14px;
+  line-height: 1.3; letter-spacing: .01em; color: var(--text);
+}
+.appwin-top .tag-sample { margin-left: auto; }
+
+/* the eight sections: a scrolling row on a phone, a column on a laptop */
+.appnav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px 12px; border-bottom: 1px solid var(--hair);
+}
+.appnav::-webkit-scrollbar { display: none; }
+.appnav-btn {
+  flex: none; min-height: 44px; padding: 10px 14px;
+  border: 1px solid var(--hair); border-radius: 8px;
+  background: transparent; color: var(--text-muted);
+  font: 500 14px/1.3 var(--sans); white-space: nowrap; cursor: pointer;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+.appnav-btn:hover { color: var(--text); border-color: var(--hair-strong); }
+.appnav-btn[aria-selected="true"] {
+  background: var(--text); border-color: var(--text); color: var(--ink);
+}
+.appmain { padding: 14px 12px 16px; }
+.app-cue { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+/* ------------------------------------------------------ the cards */
+.acards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.acard {
+  border: 1px solid var(--hair); border-radius: 9px;
+  background: var(--ink-panel-alt); overflow: hidden;
+}
+.acard-h { margin: 0; font: inherit; }
+.acard-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 2px 12px; width: 100%; min-height: 44px; padding: 11px 13px;
+  border: 0; background: transparent; text-align: left; cursor: pointer;
+}
+.acard-kind {
+  grid-column: 1; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.acard-title {
+  grid-column: 1; font: 500 16px/1.35 var(--sans); color: var(--text);
+}
+.acard-chev {
+  grid-column: 2; grid-row: 1 / span 2; width: 10px; height: 10px;
+  border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.acard-head[aria-expanded="true"] .acard-chev { transform: rotate(-135deg); }
+.acard-body { padding: 0 13px 14px; border-top: 1px solid var(--hair); }
+.acard-label {
+  margin: 13px 0 3px; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.acard-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+.acard-do { color: var(--text); }
+.acard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.acard-tags li {
+  padding: 5px 10px; border: 1px solid var(--hair); border-radius: 999px;
+  font: 500 13px/1.3 var(--sans); color: var(--text-muted);
+}
+.acard-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.acard-sub {
+  margin: 14px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: 20px; line-height: 1.2; color: var(--text);
+}
+.acard-datelabel { display: block; margin: 11px 0 5px; font: 600 14px/1.4 var(--sans); color: var(--label); }
+.acard-date {
+  width: 100%; max-width: 260px; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--hair-strong); border-radius: 8px;
+  background: var(--ink-deeper); color: var(--text); font: 400 16px/1.3 var(--sans);
+}
+.acard-step .small-button { margin-top: 11px; }
+.acard-note { margin: 11px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.acard-when { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.acard-when b { color: var(--text); }
+.acard-answer {
+  margin: 4px 0 8px; font: 600 22px/1.2 var(--sans); letter-spacing: -.01em;
+}
+.acard-answer::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 8px; height: 8px; margin-right: 9px; border-radius: 50%;
+  background: currentColor;
+}
+
+/* The pulse: three times, and only to say the card can be tapped.
+
+   It is a ring drawn once and faded in and out, not a box-shadow being
+   animated: only transform and opacity may move on this site, because
+   they are the two the compositor can do without laying the page out
+   again. The ring is painted outside the card's own box and is not laid
+   out at all, so the card is the same size pulsing or still. */
+.acard-head { position: relative; }
+.acard-head::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 10px;
+  border: 2px solid var(--glow-1); opacity: 0; pointer-events: none;
+}
+@keyframes acardPulse {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: .55; }
+}
+.acard-head.is-pulsing::after { animation: acardPulse 1.1s ease-in-out 3; }
+@media (prefers-reduced-motion: reduce) {
+  .acard-head.is-pulsing::after { animation: none; opacity: 0; }
+  .acard-chev { transition: none; }
+}
+
+/* ------------------------------------------------ the other sections */
+.app-label {
+  margin: 0; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.app-headline {
+  margin: 7px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(22px, 5.6vw, 27px); line-height: 1.14; color: var(--text);
+}
+.app-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+.app-stat {
+  padding: 12px 13px; border: 1px solid var(--hair); border-radius: 9px;
+  background: var(--ink-panel-alt);
+}
+.app-stat-name { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.app-stat-figure {
+  margin: 5px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(25px, 6.6vw, 31px); line-height: 1; color: var(--text);
+}
+.app-line { margin: 13px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+.apppanel .ledger-v9 { margin-top: 14px; }
+.apppanel:focus-visible { outline: 2px solid var(--glow-2); outline-offset: 3px; }
+
+/* the one button a phone gets before it has scrolled at all */
+.app-cta { display: block; margin-top: 14px; text-align: center; }
+
+/* --------------------------------------------------- 03 the proof */
+.proofstrip { background: var(--ink-deeper); padding-block: 22px; }
+.proofstrip-claim {
+  margin: 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(21px, 5.2vw, 27px); line-height: 1.2; color: var(--text);
+}
+.proofstrip-day { margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+
+/* --------------------------------------------------- 04 the price */
+.price-heading {
+  margin: 0 0 16px; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(27px, 7vw, 36px); line-height: 1.1; color: var(--text); max-width: 18ch;
+}
+.cost-unit { margin: 5px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+.founding-link { margin: 14px 0 0; }
+
+/* ===================================================================
+   What it does: one visual a capability
+   =================================================================== */
+
+/* an empty target for a link that used to point somewhere else */
+.anchor-alias { display: block; height: 0; scroll-margin-top: 90px; }
+.vis-section { scroll-margin-top: 80px; }
+
+.jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.jump {
+  /* 44, not 38: every tap target on this site clears 44px, and qa.js
+     fails the page when one does not. */
+  min-height: 44px; display: inline-flex; align-items: center; padding: 10px 14px;
+  border: 1px solid var(--hair); border-radius: 999px;
+  font: 500 14px/1.3 var(--sans); color: var(--text-muted); text-decoration: none;
+  transition: color .16s ease, border-color .16s ease;
+}
+.jump:hover { color: var(--text); border-color: var(--hair-strong); }
+
+.vis-section { padding-block: 34px; background: var(--ink-deeper); }
+.vis-section.vis-alt { background: var(--ink); }
+.vis-row { display: grid; gap: 20px; }
+.vis-head {
+  margin: 9px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(26px, 6.8vw, 34px); line-height: 1.1; letter-spacing: -.012em;
+  color: var(--text); max-width: 17ch;
+}
+.vis-body { margin: 11px 0 0; font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 46ch; }
+
+/* the app style panel every visual is drawn inside */
+.panel {
+  border: 1px solid var(--hair-strong); border-radius: 11px;
+  background: var(--ink-panel); padding: 14px;
+}
+.panel-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.panel-kind {
+  font: 600 11px/1.4 var(--sans); letter-spacing: .09em;
+  text-transform: uppercase; color: var(--label);
+}
+.panel-top .tag-sample { margin-left: auto; }
+.panel-title {
+  margin: 0 0 4px; font: 500 18px/1.3 var(--sans); color: var(--text);
+}
+.panel-label {
+  margin: 13px 0 4px; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase; color: var(--label);
+}
+.panel-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+.panel-note { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.panel-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.panel-facts > div {
+  flex: 1 1 110px; padding: 9px 11px; border: 1px solid var(--hair);
+  border-radius: 8px; background: var(--ink-panel-alt);
+}
+.panel-facts dt { font: 600 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--label); }
+.panel-facts dd { margin: 3px 0 0; font: 500 15px/1.35 var(--sans); color: var(--text); }
+
+/* bars, used by the discounts and the reviews */
+.bars, .itemrows, .flags, .pairrows, .menurows, .pairbars, .chips {
+  list-style: none; margin: 0; padding: 0;
+}
+.bars { display: grid; gap: 11px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+.bar-name { grid-column: 1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--text-muted); }
+.bar-figure { grid-column: 2; grid-row: 1; margin: 0; font: 600 15px/1.4 var(--sans); color: var(--text); }
+.bar-track {
+  grid-column: 1 / -1; margin: 0; height: 9px; border-radius: 999px;
+  background: rgba(231,237,248,.10); overflow: hidden;
+}
+.bar-fill { display: block; height: 100%; border-radius: 999px; }
+.bar-known { background: #7E8CA6; }
+.bar-gap { background: linear-gradient(90deg, #FF8DA8, #FFCE80); }
+.bar-you { background: linear-gradient(90deg, #FF8DA8, #FFCE80); }
+.bar-near { background: #7E8CA6; }
+
+.itemrows { display: grid; }
+.itemrows li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--hair);
+}
+.itemrows li:last-child { border-bottom: 0; }
+.item-name { grid-column: 1; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.item-figure { grid-column: 2; grid-row: 1; font: 600 15px/1.35 var(--sans); color: var(--text); }
+.item-note { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+
+/* the cost flags, each one waiting for the owner */
+.flags { display: grid; gap: 9px; }
+.flag { padding: 11px 12px; border: 1px solid var(--hair); border-radius: 9px; background: var(--ink-panel-alt); }
+.flag-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.flag-name { font: 500 15px/1.35 var(--sans); color: var(--text); }
+.flag-move { font: 500 14px/1.4 var(--sans); color: var(--glow-2); }
+.flag-move s { color: var(--text-muted); margin-right: 4px; }
+.flag-note { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.flag-acts { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 0; }
+.chip-button {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 6px 13px;
+  border: 1px solid var(--hair-strong); border-radius: 999px;
+  font: 500 13px/1.3 var(--sans); color: var(--text-muted);
+}
+.chip-yes { border-color: rgba(131,225,182,.5); color: var(--worked); }
+
+/* the guests */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.tile { padding: 12px 13px; border: 1px solid var(--hair); border-radius: 9px; background: var(--ink-panel-alt); }
+.tile-name { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.tile-figure { margin: 5px 0 0; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1; color: var(--text); }
+.tile-note { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+.quiet { margin-top: 11px; padding: 12px 13px; border: 1px solid rgba(255,171,150,.4); border-radius: 9px; }
+.quiet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; }
+.quiet-head span { font: 500 15px/1.35 var(--sans); color: var(--text); }
+.quiet-head b { font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1; color: var(--backfired); }
+.quiet-note { margin: 7px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+/* the reviews */
+.pairbars { display: grid; gap: 13px; }
+.pb-name { margin: 0 0 6px; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.pb-line { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 9px; margin: 0 0 5px; }
+.pb-label { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.pb-line b { font: 600 14px/1.4 var(--sans); color: var(--text); }
+.pb-line .bar-track { grid-column: auto; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.theme-who { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li {
+  padding: 5px 10px; border: 1px solid var(--hair); border-radius: 999px;
+  font: 500 13px/1.3 var(--sans); color: var(--text-muted);
+}
+
+/* the pairings */
+.pairrows { display: grid; }
+.pairrows li { padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.pairrows li:last-child { border-bottom: 0; }
+.pair-name { margin: 0; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.pair-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 6px 0 0; }
+.pair-facts i { font-style: normal; font-size: 13px; color: var(--text-muted); }
+.pair-facts b { font: 600 14px/1.4 var(--sans); color: var(--text); margin-left: 5px; }
+
+/* the menu */
+.score { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.score-name { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.score-figure { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1; color: var(--text); }
+.score-note { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.menurows { display: grid; margin-top: 12px; }
+.menurow {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--hair);
+}
+.menu-name { grid-column: 1; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.menu-price { grid-column: 2; grid-row: 1; font: 600 15px/1.35 var(--sans); color: var(--text); }
+.menu-state { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+.menurow-featured .menu-state { color: var(--worked); }
+.menurow-down .menu-name, .menurow-down .menu-price { color: var(--text-muted); }
+.bundle { margin-top: 13px; padding: 12px 13px; border: 1px dashed var(--hair-strong); border-radius: 9px; }
+.bundle .panel-label { margin-top: 0; }
+.bundle-name { margin: 0; font: 500 15px/1.35 var(--sans); color: var(--text); }
+.bundle-prices { margin: 6px 0 0; font: 500 15px/1.4 var(--sans); color: var(--text); }
+.bundle-prices s { color: var(--text-muted); margin-right: 7px; }
+.bundle-prices b { color: var(--worked); }
+
+/* ask it anything */
+.ask-q {
+  margin: 0; padding: 11px 13px; border: 1px solid var(--hair); border-radius: 9px 9px 9px 2px;
+  background: var(--ink-panel-alt); font: 500 15px/1.5 var(--sans); color: var(--text);
+}
+.ask-a {
+  margin: 9px 0 0; padding: 11px 13px; border: 1px solid var(--hair-strong);
+  border-radius: 9px 9px 2px 9px; font-size: 15px; line-height: 1.55; color: var(--text-muted);
+}
+
+/* the seven kinds, compact */
+.kindgrid { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 9px; }
+.kindgrid li {
+  padding: 12px 13px; border: 1px solid var(--hair); border-radius: 9px;
+  background: var(--ink-panel);
+}
+.kindgrid b { display: block; font: 600 15px/1.35 var(--sans); color: var(--text); }
+.kindgrid span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+/* .kindgrid b sets the row's name at 15px and is the more specific
+   selector, so the badge inside it needs to say its own size. At 11px in
+   capitals it also needs the house tracking: checks/words.js allows small
+   capitals only at 0.08em or wider, which is the size at which they stay
+   readable. */
+.kindgrid b .tag-soon, .tag-soon {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  border: 1px solid var(--hair-strong); border-radius: 999px;
+  font-family: var(--sans); font-weight: 600; font-size: 11px; line-height: 1.5;
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--label); vertical-align: middle;
+}
+
+/* ---------------------------------------------------- the widths */
+@media (min-width: 740px) {
+  .app-stats, .tiles, .themes { gap: 12px; }
+  .vis-row { gap: 26px; }
+}
+
+@media (min-width: 900px) {
+  /* the intro grows its supporting line and its button back */
+  .intro-surface { padding-block: 44px 24px; }
+  .intro-heading { font-size: clamp(46px, 4.6vw, 62px); max-width: 16ch; }
+  .intro-tap { font-size: 18px; margin-top: 14px; }
+  .intro-wide {
+    display: block; margin: 12px 0 0; max-width: 60ch;
+    font-size: 17px; line-height: 1.6; color: var(--text-muted);
+  }
+  .intro-actions { display: flex; gap: 12px; margin-top: 20px; }
+  .app-section { padding-block: 0 44px; }
+
+  /* the eight sections become a sidebar */
+  .appwin-body { display: grid; grid-template-columns: 208px minmax(0, 1fr); }
+  .appnav {
+    flex-direction: column; overflow: visible; gap: 3px;
+    padding: 14px 12px; border-bottom: 0; border-right: 1px solid var(--hair);
+  }
+  .appnav-btn { width: 100%; text-align: left; }
+  .appmain { padding: 22px 24px 26px; }
+  .app-cue { font-size: 15px; margin-bottom: 14px; }
+  .acard-head { padding: 14px 16px; }
+  .acard-title { font-size: 17px; }
+  .acard-body { padding: 0 16px 18px; }
+  .acard-text, .app-line { font-size: 16px; }
+  .app-stat-figure { font-size: 34px; }
+  .app-cta { display: none; }
+
+  .proofstrip { padding-block: 34px; }
+  .pricing-teaser .price-heading { max-width: 22ch; }
+
+  /* copy beside the visual, and the side they sit on alternates */
+  .vis-section { padding-block: 60px; }
+  .vis-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 46px; align-items: center; }
+  .vis-copy { grid-column: 1; grid-row: 1; }
+  .vis-art { grid-column: 2; grid-row: 1; }
+  .vis-alt .vis-copy { grid-column: 2; }
+  .vis-alt .vis-art { grid-column: 1; }
+  .panel { padding: 20px; }
+  .kindgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; }
+}
+
+@media (max-width: 400px) {
+  .appmain { padding: 12px 10px 14px; }
+  .acard-head { padding: 10px 11px; }
+  .acard-body { padding: 0 11px 12px; }
+  .app-stats { grid-template-columns: 1fr; }
+}
+
+/* The frame's title and its label share one line on a phone. The title
+   wrapped to two because the label is set in tracked capitals and takes
+   the room; the label is the thing that can afford to be smaller. */
+.appwin-title { white-space: nowrap; }
+@media (max-width: 739px) {
+  .appwin-top { padding: 9px 11px; }
+  .appwin-top .tag-sample { font-size: 10px; padding: 4px 8px; letter-spacing: .07em; }
+  /* a hint that the strip of sections keeps going */
+  .appnav {
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+}
+
+/* The brand line, on About us now. It was the home page's headline in v9
+   and its closing statement in v10; the home page is the product itself
+   in v11, and a sentence about what numbers know belongs on the page
+   about why the product exists. */
+.brandline-about {
+  margin: 14px 0 0; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(21px, 4.4vw, 27px); line-height: 1.22; letter-spacing: -.008em;
+  color: var(--text); max-width: 22ch;
+}
+.brandline-about + .lead { margin-top: 14px; }
+
+/* On a phone the deep dive is nine sections one after another, so the
+   room between them matters more than the room inside them. These are
+   the savings that cost nothing: tighter section padding, the seven
+   kinds two across instead of one, and a visual that starts closer to
+   the words it illustrates. */
+@media (max-width: 739px) {
+  .vis-section { padding-block: 26px; }
+  .vis-row { gap: 14px; }
+  .vis-body { margin-top: 9px; }
+  .kindgrid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .kindgrid li { padding: 10px 11px; }
+  .kindgrid span { font-size: 13px; }
+  .kind-soon { grid-column: 1 / -1; }
+}
+
+/* At 320 the kind and the illustrative label do not fit on one line
+   inside a panel, and the pair pushed the page sideways by seven pixels.
+   The label drops under the kind rather than the panel growing. */
+@media (max-width: 420px) {
+  .panel-top { flex-wrap: wrap; row-gap: 7px; }
+  .panel-top .tag-sample { margin-left: 0; font-size: 10px; padding: 4px 8px; letter-spacing: .07em; }
+}

@@ -1,10 +1,30 @@
-/* The phone first screen is 700px tall. The pill, the headline and the
-   Request a demo button must all finish above it, at 360, 390 and 430,
-   after the fonts have loaded and with the staging banner in place.
-   A new line under the hero support text is the reason to measure again. */
+/* The phone first screen is 700px tall.
+
+   The home page is the Action Center now, so the rule is about reaching
+   it rather than about reading a hero. Above 700, at 320, 360, 390 and
+   430, after the fonts have loaded and with the staging banner in place:
+
+     - the founding pill;
+     - the headline;
+     - the top edge of the Action Center frame;
+     - the whole of its first suggestion, which is the thing the page
+       asks the visitor to tap.
+
+   A measurement that cannot find its element is a failure, not a skip:
+   a renamed class used to make this check quietly measure nothing.      */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/') + 'index.html';
+
+/* name, selector, which edge has to clear 700, and whether it must */
+const WANT = [
+  ['pill',       '.founding-pill',  'bottom', true],
+  ['headline',   '.intro-heading',  'bottom', true],
+  ['tap line',   '.intro-tap',      'bottom', false],
+  ['frame top',  '.appwin',         'top',    true],
+  ['first card', '.acards > li',    'bottom', true],
+];
+
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
   let worst = 0;
@@ -14,28 +34,31 @@ const BASE = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/')
     await pg.goto(BASE, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(500);
-    const r = await pg.evaluate(() => {
-      const pick = s => { const e = document.querySelector(s); if (!e) return null;
-        const b = e.getBoundingClientRect(); return { bottom: Math.round(b.bottom + scrollY), text: (e.textContent || '').trim().slice(0, 42) }; };
-      return {
-        pill: pick('.founding-pill'),
-        head: pick('.hero-heading'),
-        sub:  pick('.hero-sub'),
-        who:  pick('.hero-who'),
-        cta:  pick('.hero-copy .hero-actions a.btn'),
-      };
-    });
+    const r = await pg.evaluate(want => want.map(([name, sel, edge, must]) => {
+      const e = document.querySelector(sel);
+      if (!e) return { name, must, missing: true };
+      const box = e.getBoundingClientRect();
+      return { name, must, edge,
+               at: Math.round((edge === 'top' ? box.top : box.bottom) + scrollY),
+               text: (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) };
+    }), WANT);
     console.log(`\n  ${w}px, first screen 700px tall`);
-    ['pill', 'head', 'sub', 'who', 'cta'].forEach(k => {
-      const x = r[k]; if (!x) { worst++; console.log(`    ${k.padEnd(5)} MISSING, so nothing was measured`); return; }
-      const must = k !== 'sub' && k !== 'who' ? true : false;
-      const ok = x.bottom <= 700;
-      if (must && !ok) worst++;
-      console.log(`    ${k.padEnd(5)} bottom ${String(x.bottom).padStart(4)}  ${ok ? 'above the fold' : 'BELOW THE FOLD'}${must ? ' (required)' : ''}  "${x.text}"`);
+    r.forEach(x => {
+      if (x.missing) {
+        worst++;
+        console.log(`    ${x.name.padEnd(11)} MISSING, so nothing was measured`);
+        return;
+      }
+      const ok = x.at <= 700;
+      if (x.must && !ok) worst++;
+      console.log(`    ${x.name.padEnd(11)} ${x.edge.padEnd(6)} ${String(x.at).padStart(4)}  `
+        + `${ok ? 'above the fold' : 'BELOW THE FOLD'}${x.must ? ' (required)' : ''}  "${x.text}"`);
     });
     await ctx.close();
   }
   await b.close();
-  console.log(worst ? `\n  ${worst} REQUIRED THING(S) BELOW 700` : '\n  pill, headline and Request a demo all finish above 700 at every phone width');
+  console.log(worst
+    ? `\n  ${worst} REQUIRED THING(S) BELOW 700`
+    : '\n  the pill, the headline, the frame and its first suggestion are all above 700 at every phone width');
   process.exit(worst ? 1 : 0);
 })();
