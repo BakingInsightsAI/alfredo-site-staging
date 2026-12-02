@@ -1,5 +1,9 @@
 #!/bin/bash
 # The whole suite, in one command, so no check can be quietly skipped.
+#
+# With PREVIEW set it also runs the two checks that only mean something
+# against the v14 rebuild: parity against the current site, and the
+# JavaScript budget. checks/next.sh is that, with the inputs filled in.
 # Every check runs; the run does not stop at the first failure, and the exit
 # code is non zero if any of them failed.
 #
@@ -28,7 +32,15 @@ mkdir -p "$W/out"
 : "${SPEED_BASE:=http://127.0.0.1:8817/alfredo-site-staging/}"
 : "${NOSHIFT_BASE:=http://127.0.0.1:8817/alfredo-prod/}"
 : "${AI_TREE:=$W/pagesroot/alfredo-site-staging}"
+: "${AI_MACHINE_FILES:=}"        # unset means: the same tree as the pages
+: "${CSS_URL:=ember.css}"        # relative to the page motion.js is on
 : "${SITE_LABEL:=alfredo-site-staging}"
+
+# The v14 checks. parity, external and console read any build; flow needs
+# the trial to work, which both builds do; budget only means something
+# where an island is expected, so it runs with PREVIEW set.
+: "${OLD_BASE:=http://127.0.0.1:8806/alfredo-site-staging/}"
+: "${PREVIEW:=}"
 
 bash "$HERE/prodshape.sh" >/dev/null   # the production shaped copy the last checks measure
 bash "$HERE/serve.sh" >/dev/null
@@ -54,7 +66,7 @@ step examples env BASE="$BASE" node "$HERE/examples.js"      # no example on two
 step anchors  env BASE="$BASE" node "$HERE/anchors.js"       # every link with a fragment lands
 step appkeys  env BASE="$BASE" node "$HERE/appkeys.js"       # the Action Center by keyboard alone
 step rules    env BASE="$BASE" node "$HERE/rules.js"         # 12px, one record, the real figure, the loop, the tabs
-step motion   env BASE="$BASE" node "$HERE/motion.js"        # the motion, state and glass tokens
+step motion   env BASE="$BASE" CSS_URL="$CSS_URL" node "$HERE/motion.js"        # the motion, state and glass tokens
 step speed    env SPEED_BASE="$SPEED_BASE" node "$HERE/speed.js"         # LCP, INP and CLS, throttled
 step states   env BASE="$BASE" node "$HERE/states.js"        # contrast in states a sweep never reaches
 step noshift  env BASE="$NOSHIFT_BASE" node "$HERE/noshift.js"       # nothing moves while the page loads
@@ -64,7 +76,14 @@ step pixels   env BASE_ROOT="$BASE_ROOT" node "$HERE/pixels.js" "$SITE_LABEL"
 step pixopen  env BASE_ROOT="$BASE_ROOT" node "$HERE/pixels.js" "$SITE_LABEL" --open
 step focus    env BASE="$BASE" node "$HERE/focus.js"
 step form     env BASE="$BASE" node "$HERE/form_test.js"
-step ai       /usr/local/bin/python3.13 "$HERE/aicheck.py" "$AI_TREE"
+step ai       env AI_MACHINE_FILES="$AI_MACHINE_FILES" /usr/local/bin/python3.13 "$HERE/aicheck.py" "$AI_TREE"
+step flow     env BASE="$BASE" node "$HERE/flow.js"         # the whole trial, both sizes, both motion settings
+step external env BASE="$BASE" node "$HERE/external.js"     # nothing leaves this origin
+step console  env BASE="$BASE" node "$HERE/console.js"      # no errors, no hydration warnings
+if [ -n "$PREVIEW" ]; then
+  step parity env OLD="$OLD_BASE" NEW="$BASE" node "$HERE/parity.js"   # the rebuild says what the site says
+  step budget env BASE="$BASE" node "$HERE/budget.js"       # the home page's JavaScript, and no React elsewhere
+fi
 echo
 [ $fail -eq 0 ] && echo "  ALL CHECKS PASSED" || echo "  SOMETHING FAILED, see above"
 exit $fail

@@ -1,18 +1,19 @@
 ---
 /* The home page. A port of src/templates/index.html.
 
-   The Action Center is rendered here as server HTML, exactly as it is
-   today, with the first suggestion open and the newest card holding its
-   space. The behaviour still comes from the shared alfredo.js, so the
-   page works identically to the current site. Phase 3 replaces that
-   script with a React island carrying the same ids, classes and ARIA
-   shape, which is what the checks select on. Doing the two separately is
-   deliberate: this commit changes the renderer and nothing else, so a
-   parity failure here can only be a porting mistake.
+   The Action Center is the one island on the site. It is rendered on
+   the server with the first suggestion open and the newest card holding
+   its space, so the first screen is finished and usable before a line of
+   JavaScript arrives, and client:load hydrates it in place.
+
+   The checklist beside it stays here, as plain server HTML, because the
+   h1 next to it is the LCP element and does not belong inside an island.
+   The island writes the ticks into it, which is what the script did.
 
    Nothing above the fold is an image, so the first paint waits for
    nothing. */
 import Base from '../layouts/Base.astro';
+import ActionCenter from '../components/ActionCenter.jsx';
 import { home, site, record } from '../lib/data.js';
 const it = home.intro;
 const ap = home.app;
@@ -31,9 +32,13 @@ const previewSections = ap.sections.filter((s) => s.key !== 'week' && s.key !== 
           <span class="spark" aria-hidden="true"></span>
           {site.founding.label} {site.founding_spots_open} of 10 {site.founding.spots_tail}
         </a>
-        <h1 class="intro-heading">{it.heading}
-          <span class="gradient-line">{it.heading_glow}</span>
-        </h1>
+        {/* The space before the gradient span is written out. In the
+            jinja template it comes from the newline between the two,
+            which Astro strips, and the headline read "whatyour reports
+            miss." until checks/parity.js learned to compare the text
+            the browser renders rather than node by node. This is the
+            LCP element, so it is also the worst place to lose a space. */}
+        <h1 class="intro-heading">{it.heading}{' '}<span class="gradient-line">{it.heading_glow}</span></h1>
         <p class="intro-tap">{it.tap}</p>
         <p class="intro-wide">{it.wide}</p>
 
@@ -56,154 +61,14 @@ const previewSections = ap.sections.filter((s) => s.key !== 'week' && s.key !== 
       </div>
 
       <div class="hero-app" id="app">
-        <article class="appwin" id="actionCenter" data-missing={ap.date_missing}>
-          <header class="appwin-top">
-            <span class="appwin-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <h2 class="appwin-title">{ap.title}</h2>
-            <span class="appwin-updated"><i class="live-dot" aria-hidden="true"></i>{ap.updated}</span>
-            <span class="tag-sample">{ap.label}</span>
-          </header>
+        <ActionCenter client:load
+                      ap={ap}
+                      record={record}
+                      cards={ap.cards}
+                      sections={ap.sections}
+                      previews={ap.previews} />
 
-          <div class="appwin-body">
-            <div class="appnav" role="tablist" aria-label={ap.nav_label} id="appNav">
-              {ap.sections.map((s, i) => (
-                <button class="appnav-btn" type="button" role="tab" id={`tab-${s.key}`}
-                        aria-controls={`panel-${s.key}`}
-                        aria-selected={i === 0 ? 'true' : 'false'}
-                        tabindex={i === 0 ? '0' : '-1'}
-                        data-key={s.key}>{s.name}</button>
-              ))}
-            </div>
-
-            <div class="appmain">
-              <section class="apppanel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
-                <ul class="acards">
-                  {ap.cards.map((c, idx) => {
-                    const n = idx + 1;
-                    const first = idx === 0;
-                    const last = idx === ap.cards.length - 1;
-                    return (
-                      <li class={last ? 'is-newest' : undefined}>
-                        <article class={first ? 'acard is-first' : 'acard'} id={`acard-${n}`}>
-                          <h3 class="acard-h">
-                            <button class="acard-head" type="button" aria-expanded={first ? 'true' : 'false'}
-                                    aria-controls={`acard-${n}-body`} data-card={String(n)}>
-                              <span class="acard-kind">{c.kind}{last && <span class="tag-new">{ap.new_tag}</span>}</span>
-                              <span class="acard-title">{c.title}</span>
-                              <span class="acard-chev" aria-hidden="true"></span>
-                            </button>
-                          </h3>
-                          <div class="acard-body" id={`acard-${n}-body`} hidden={!first}>
-
-                            <div class="acard-step" data-step="detail">
-                              {c.art === 'ratio' ? (
-                                <div class="art art-ratio" data-art={String(n)}>
-                                  <p class="art-ratio-figure">{c.art_ratio}</p>
-                                  <p class="art-ratio-caption">{c.art_caption}</p>
-                                </div>
-                              ) : (
-                                <ul class="art art-bars" data-art={String(n)}>
-                                  {c.art_rows.map((r) => (
-                                    <li>
-                                      <span class="art-name">{r.name}</span>
-                                      <span class="art-figure">{r.figure}</span>
-                                      <span class="art-track"><i class={`art-fill art-${r.kind}`} style={`width:${r.width}%`}></i></span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              )}
-
-                              <p class="acard-label">{ap.what_label}</p>
-                              <p class="acard-text">{c.what}</p>
-                              <p class="acard-label">{ap.why_label}</p>
-                              <p class="acard-text">{c.why}</p>
-                              <p class="acard-label">{ap.do_label}</p>
-                              <p class="acard-text acard-do">{c.do}</p>
-                              <p class="acard-label">{ap.tags_label}</p>
-                              <ul class="acard-tags">
-                                {c.tags.map((t) => <li>{t}</li>)}
-                              </ul>
-                              <div class="acard-actions">
-                                <button class="small-button primary" type="button" data-try={String(n)}>{ap.try}</button>
-                                <a class="small-button" href={`product.html${c.anchor}`}>{ap.more}</a>
-                              </div>
-                            </div>
-
-                            <div class="acard-step" data-step="date" hidden>
-                              <h4 class="acard-sub">{ap.date_heading}</h4>
-                              <label class="acard-datelabel" for={`adate-${n}`}>{ap.date_label}</label>
-                              <input class="acard-date" id={`adate-${n}`} type="date" required>
-                              <button class="small-button primary" type="button" data-skip={String(n)}>{ap.date_go}</button>
-                              <p class="acard-note">{ap.date_note}</p>
-                            </div>
-
-                            <div class="acard-step" data-step="answer" hidden>
-                              <p class="acard-when">{ap.answer_label} {ap.answer_lead}
-                                <b data-when={String(n)}></b>{ap.answer_tail}</p>
-                              <p class={`acard-answer ledger-${c.phase}`}
-                                 data-action={c.title} data-answer={c.answer} data-phase={c.phase}>{c.answer}</p>
-                              <p class="acard-text">{c.result}</p>
-                              <div class="acard-actions">
-                                <button class="small-button" type="button" data-again={String(n)}>{ap.again}</button>
-                                <button class="small-button primary" type="button" data-torecord={String(n)}>{ap.to_record}</button>
-                              </div>
-                            </div>
-
-                          </div>
-                        </article>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-
-              {previewSections.map((s) => {
-                const p = ap.previews[s.key];
-                return (
-                  <section class="apppanel" id={`panel-${s.key}`} role="tabpanel" aria-labelledby={`tab-${s.key}`} tabindex="0" hidden>
-                    <p class="app-label">{p.label}</p>
-                    <h3 class="app-headline">{p.headline}</h3>
-                    <div class="app-stats">
-                      {p.stats.map((st) => (
-                        <div class="app-stat">
-                          <p class="app-stat-name">{st.name}</p>
-                          <p class="app-stat-figure">{st.figure}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <p class="app-line">{p.line}</p>
-                    <div class="acard-actions">
-                      <a class="small-button" href={`product.html${p.anchor}`}>{ap.more}</a>
-                      <button class="small-button" type="button" data-back>{ap.back}</button>
-                    </div>
-                  </section>
-                );
-              })}
-
-              <section class="apppanel" id="panel-record" role="tabpanel" aria-labelledby="tab-record" tabindex="0" hidden>
-                <p class="app-label">{record.label}</p>
-                <h3 class="app-headline">{record.heading}</h3>
-                <div class="ledger-v9" id="homeRecord">
-                  {record.rows.map((r) => (
-                    <div class="ledger-row-v9">
-                      <span class="ledger-date">{r.date}</span>
-                      <span class="ledger-action">{r.action}</span>
-                      <span class={`ledger-verdict ${r.phase}`}>{r.answer}</span>
-                    </div>
-                  ))}
-                </div>
-                <div class="acard-actions">
-                  <a class="small-button" href={`product.html${ap.record_anchor}`}>{ap.more}</a>
-                  <button class="small-button" type="button" data-back>{ap.back}</button>
-                </div>
-              </section>
-            </div>
-          </div>
-
-          <p class="sr-only" id="appStatus" role="status" aria-live="polite"></p>
-        </article>
-
-        <a class="btn app-cta" href={it.cta_href}>{it.cta}</a>
+      <a class="btn app-cta" href={it.cta_href}>{it.cta}</a>
       </div>
     </div>
   </section>
@@ -212,8 +77,7 @@ const previewSections = ap.sections.filter((s) => s.key !== 'week' && s.key !== 
     <div class="wrap">
       <p class="proofstrip-claim">{home.proof.claim}</p>
       <p class="proofstrip-day">
-        <span class="tag-real">{home.proof.real_label}</span>
-        {home.proof.day_one}
+        <span class="tag-real">{home.proof.real_label}</span>{' '}{home.proof.day_one}
       </p>
     </div>
   </section>

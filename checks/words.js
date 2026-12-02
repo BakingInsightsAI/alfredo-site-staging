@@ -69,6 +69,14 @@ const BANNED_PHRASES = [
            typed in caps, and anything set in caps at reading size. */
         const caps = [];
         document.querySelectorAll('body *').forEach(e => {
+          /* Script and style source is not copy. Every other text check
+             in this suite already says so; this one did not, and the
+             only reason it never mattered is that the site had one
+             inline script of one line with no capitals in it. Against a
+             build that inlines a hydration script it read URL and JSON
+             out of minified JavaScript and called them a copy fault.
+             The rule is unchanged: what it reads is. */
+          if (e.closest('script, style, noscript, template')) return;
           const t = [...e.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim())
             .map(n => n.nodeValue.trim()).join(' ');
           if (!t) return;
@@ -87,6 +95,8 @@ const BANNED_PHRASES = [
           const words = t.match(/\b[A-Z]{3,}\b/g) || [];
           words.filter(w => !['POS', 'FAQ', 'USPTO', 'IPA'].includes(w)).forEach(w => caps.push(w));
         });
+        /* innerText is what is laid out, so script and style never
+           reach it; the walk above needed telling. */
         return { text: document.body.innerText, alt, caps };
       });
       const hay = (r.text + ' . ' + r.alt);

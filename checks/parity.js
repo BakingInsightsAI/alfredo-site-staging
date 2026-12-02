@@ -53,13 +53,35 @@ const READ = `() => {
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     out.push(t);
   }
-  return out;
+  /* innerText, not a join of the nodes above: joining them inserts a
+     separator that hides the very thing this is for, a lost space at a
+     node boundary. innerText is what the browser lays out, so it
+     collapses whitespace the way a reader sees it collapsed. */
+  return { nodes: out, whole: (document.body.innerText || '').replace(/\s+/g, ' ').trim() };
 }`;
 
 const bag = (list) => {
   const m = new Map();
   list.forEach((s) => m.set(s, (m.get(s) || 0) + 1));
   return m;
+};
+
+/* The multiset comparison above reads text nodes one at a time, so it is
+   blind to the space BETWEEN two of them. That is not hypothetical: the
+   rebuilt h1 rendered "Alfredo finds whatyour reports miss." and every
+   string in it still matched, because "Alfredo finds what" and "your
+   reports miss." are separate nodes in both builds.
+
+   So the whole page is compared as one run of text as well. That catches
+   a lost or gained space at a node boundary, which the sets cannot, and
+   it is reported as the first difference rather than as a wall of
+   characters. */
+const firstDifference = (a, b) => {
+  const n = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < n && a[i] === b[i]) i++;
+  const from = Math.max(0, i - 48);
+  return { at: i, old: a.slice(from, i + 48), neu: b.slice(from, i + 48) };
 };
 
 let bad = 0;
@@ -76,10 +98,12 @@ let bad = 0;
   };
 
   for (const p of PAGES) {
-    const a = await read(OLD + p);
-    const c = await read(NEW + p);
-    if (!a) { console.log(`\n  CANNOT READ ${OLD + p}`); bad++; continue; }
-    if (!c) { console.log(`\n  ${p.padEnd(13)} not built yet in the rebuild`); bad++; continue; }
+    const ra = await read(OLD + p);
+    const rc = await read(NEW + p);
+    const a = ra && ra.nodes;
+    const c = rc && rc.nodes;
+    if (!ra) { console.log(`\n  CANNOT READ ${OLD + p}`); bad++; continue; }
+    if (!rc) { console.log(`\n  ${p.padEnd(13)} not built yet in the rebuild`); bad++; continue; }
 
     const A = bag(a), C = bag(c);
     const missing = [], extra = [];
@@ -90,12 +114,27 @@ let bad = 0;
     const realExtra = extra.filter(([s]) => !allowedNew.includes(s));
     const okd = extra.filter(([s]) => allowedNew.includes(s));
 
-    const clean = missing.length === 0 && realExtra.length === 0;
+    /* the same text, as one run, with the allowed additions taken out
+       so the comparison is like for like */
+    let ja = ra.whole;
+    let jc = rc.whole;
+    allowedNew.forEach((s) => { jc = jc.split(s + ' ').join('').split(s).join(''); });
+    ja = ja.replace(/\s+/g, ' ').trim();
+    jc = jc.replace(/\s+/g, ' ').trim();
+    const runMatches = ja === jc;
+
+    const clean = missing.length === 0 && realExtra.length === 0 && runMatches;
     if (!clean) bad++;
     console.log(`\n  ${clean ? 'pass' : 'FAIL'}  ${p.padEnd(13)} ${a.length} strings in the current site, ${c.length} in the rebuild`);
     okd.forEach(([s, n]) => console.log(`          allowed by the brief: "${s}"${n > 1 ? ' x' + n : ''}`));
     missing.forEach(([s, n]) => console.log(`          MISSING from the rebuild${n > 1 ? ' (x' + n + ')' : ''}: "${s.slice(0, 96)}"`));
     realExtra.forEach(([s, n]) => console.log(`          ADDED by the rebuild${n > 1 ? ' (x' + n + ')' : ''}:   "${s.slice(0, 96)}"`));
+    if (!runMatches && missing.length === 0 && realExtra.length === 0) {
+      const d = firstDifference(ja, jc);
+      console.log(`          every string matches, but the text reads differently at character ${d.at}:`);
+      console.log(`            current site: ...${d.old}...`);
+      console.log(`            the rebuild:  ...${d.neu}...`);
+    }
   }
 
   await b.close();

@@ -28,6 +28,11 @@ const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
 const CEILING = 320;
+/* Where ember.css is, relative to the page. The rebuild's pages sit one
+   directory below the stylesheets they share with the site, so this is
+   an input, not a constant: pointing the check at a different build must
+   not mean reading a different stylesheet, or no stylesheet at all. */
+const CSS = process.env.CSS_URL || 'ember.css';
 
 /* The one time arrivals of section 4, and the two ambient loops that
    were already approved. Everything else has to come in under 320ms.
@@ -127,8 +132,8 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
 
   // the hover rules are for pointers only, read off the stylesheet itself
   await go('index.html');
-  const hoverOutside = await pg.evaluate(async () => {
-    const css = await fetch('ember.css').then(r => r.text());
+  const hoverOutside = await pg.evaluate(async (CSS) => {
+    const css = await fetch(CSS).then(r => r.text());
     /* strip the blocks that are already inside @media (hover: hover),
        then look for what is left that styles :hover on the controls */
     const guarded = [];
@@ -144,7 +149,7 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     const hoverRe = /(\.acard|\.bento-tile|\.art-fill|\.art-ratio-figure)[^{};]*:hover/g;
     while ((m = hoverRe.exec(css))) { if (!inGuard(m.index)) bad.push(m[0].trim()); }
     return bad;
-  });
+  }, CSS);
   ok(hoverOutside.length === 0,
      `the card and tile hover cues are inside @media (hover: hover)${hoverOutside.length ? ': ' + hoverOutside.join(', ') + ' is not' : ''}`);
 
@@ -202,8 +207,8 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
 
   /* ------------------------------- 3. the masthead's blur has a fallback */
   console.log('\n  THE MASTHEAD BLUR HAS A SOLID FALLBACK');
-  const glass = await pg.evaluate(async () => {
-    const css = await fetch('ember.css').then(r => r.text());
+  const glass = await pg.evaluate(async (CSS) => {
+    const css = await fetch(CSS).then(r => r.text());
     const nav = document.querySelector('.nav');
     const cs = getComputedStyle(nav);
     /* the rule outside @supports has to paint a fully opaque ground, so
@@ -212,7 +217,7 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     const plain = /\.nav[^{]*\{[^}]*background:\s*var\(--s-3\)[^}]*\}/.test(css);
     const guarded = /@supports\s*\(\([^)]*backdrop-filter[^}]*\{[\s\S]*?backdrop-filter:\s*blur\(/.test(css);
     return { plain, guarded, live: cs.backdropFilter || cs.webkitBackdropFilter, bg: cs.backgroundColor };
-  });
+  }, CSS);
   ok(glass.plain, `the unguarded rule paints solid level 3 ink${glass.plain ? '' : ' (it does not)'}`);
   ok(glass.guarded, 'the blur is inside @supports, so only a browser that has it gets it');
   ok(/blur/.test(glass.live), `and this browser, which has it, is blurring (${glass.live})`);

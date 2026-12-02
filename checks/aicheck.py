@@ -6,12 +6,20 @@ Three things no amount of reading the templates proves:
   - the new page and the generated files keep the house copy rules
 """
 import json
+import os
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(sys.argv[1])
 LABEL = sys.argv[2] if len(sys.argv) > 2 else ROOT.name
+
+# robots.txt, sitemap.xml and llms.txt belong to the site, not to a
+# directory of pages: there is one set of them and it sits at the site
+# root. The v14 preview is a sibling folder of pages under /next/ and
+# correctly has none of its own, so where to read them is an input.
+# Unset, it is the same directory, which is what it has always been.
+MACHINE = pathlib.Path(os.environ.get("AI_MACHINE_FILES") or ROOT)
 PAGES = ["index.html", "product.html", "honesty.html", "pilot.html", "pricing.html", "faq.html"]
 
 BANNED = ["intelligence", "segments", "dayparts", "margin bleed", "repricing queue",
@@ -102,7 +110,7 @@ check(same, "every visible question and answer is byte for byte the one in the s
 check(not any("{" in q["acceptedAnswer"]["text"] for q in qs), "no unfilled price or count token in any answer")
 
 print("\n  THE BEACON")
-staging = "Disallow: /" in (ROOT / "robots.txt").read_text()
+staging = "Disallow: /" in (MACHINE / "robots.txt").read_text()
 for name in PAGES:
     html = (ROOT / name).read_text(encoding="utf-8")
     n = html.count("static.cloudflareinsights.com/beacon.min.js")
@@ -117,14 +125,14 @@ if not staging:
         check(token.get("token") == "ffcafa6e6d0c4d6cb2c519c7fc777fa6", f"the token is the one given: {token}")
 
 print("\n  ROBOTS AND SITEMAP")
-robots = (ROOT / "robots.txt").read_text()
+robots = (MACHINE / "robots.txt").read_text()
 if staging:
     check(robots.strip() == "User-agent: *\nDisallow: /", "staging robots blocks everything")
     check("Sitemap:" not in robots, "staging robots names no sitemap")
 else:
     check("Allow: /" in robots and "Disallow: /" not in robots, "production robots allows indexing")
     check("Sitemap: https://bakinginsightsai.com/sitemap.xml" in robots, "production robots names the sitemap")
-sm = (ROOT / "sitemap.xml").read_text()
+sm = (MACHINE / "sitemap.xml").read_text()
 locs = re.findall(r"<loc>(.*?)</loc>", sm)
 check(len(locs) == 6, f"sitemap lists six pages: {len(locs)}")
 check(all(u.startswith("https://bakinginsightsai.com") for u in locs), "every address is absolute and on the live domain")
@@ -132,7 +140,8 @@ check(not any(x in sm for x in ("board.html", "menu.html", "intel.html")), "no r
 
 print("\n  COPY RULES ON THE NEW AND GENERATED FILES")
 for name in ["faq.html", "llms.txt", "sitemap.xml", "robots.txt"]:
-    text = (ROOT / name).read_text(encoding="utf-8")
+    where = ROOT if name.endswith(".html") else MACHINE
+    text = (where / name).read_text(encoding="utf-8")
     body = re.sub(r"<[^>]+>", " ", text) if name.endswith(".html") else text
     hits = []
     for word in BANNED:
