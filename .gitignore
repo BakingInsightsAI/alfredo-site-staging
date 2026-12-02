@@ -1,7 +1,6 @@
-# The Astro preview's build output. It is produced by `npm run build` in
-# astro/ and is not committed yet: phase 5 of the v14 brief is what
-# publishes it, and that is the commit that removes this line.
-/next/
+# /next/ IS committed. GitHub Pages serves this repository's main branch
+# with the built files in it, so the preview is published by being here.
+# It is produced by `npm run build` in astro/.
 
 # node, under astro/
 astro/node_modules/
