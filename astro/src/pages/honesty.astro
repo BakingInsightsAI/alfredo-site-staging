@@ -1,0 +1,132 @@
+---
+/* Why trust it. A port of src/templates/honesty.html. No interaction on
+   this page, so it ships no JavaScript of its own. */
+import Base from '../layouts/Base.astro';
+import { pages, record } from '../lib/data.js';
+const h = pages.honesty;
+const rc = h.real;
+const q = h.quotes[0];
+---
+<Base output="honesty.html">
+  <section class="pagehead darkest split-head">
+    <div class="ember-field" aria-hidden="true">
+      <i class="ember ember-a"></i><i class="ember ember-b"></i>
+    </div>
+    <div class="wrap split-grid">
+      <div class="split-words">
+        <p class="eyebrow">{h.eyebrow}</p>
+        <h1 class="display">{h.heading}</h1>
+        <p class="lead">{h.subline}</p>
+        <p class="pagehead-bridge">{h.bridge}</p>
+      </div>
+
+      <div class="split-art">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="panel-kind">{record.label_short}</span>
+            <span class="tag-sample">{record.label}</span>
+          </div>
+          <div class="ledger-v9">
+            {record.rows.map((r) => (
+              <div class="ledger-row-v9">
+                <span class="ledger-date">{r.date}</span>
+                <span class="ledger-action">{r.action}</span>
+                <span class={`ledger-verdict ${r.phase}`}>{r.answer}</span>
+              </div>
+            ))}
+            <div class="ledger-row-v9">
+              <span class="ledger-date">{record.extra.date}</span>
+              <span class="ledger-action">{record.extra.action}</span>
+              <span class={`ledger-verdict ${record.extra.phase}`}>{record.extra.answer}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section verdicts-band darkest">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">{h.verdicts_eyebrow}</p>
+        <h2 class="h2 verdicts-title">{h.verdicts_heading}<em>{h.verdicts_heading_em}</em></h2>
+      </div>
+      <dl class="verdicts">
+        {h.verdicts.map((v) => (
+          <div class="verdict-row">
+            <dt class={`verdict-word ledger-${v.kind}`}>{v.word}</dt>
+            <dd class="verdict-meaning">{v.meaning}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="verdicts-close">{h.verdicts_close}</p>
+    </div>
+  </section>
+
+  <section class="section paper split-section">
+    <div class="wrap split-grid">
+      <div class="split-words">
+        <p class="eyebrow"><span class="tag-real">{rc.label}</span></p>
+        <h2 class="h2">{rc.heading}</h2>
+        <p class="lead">{rc.body}</p>
+      </div>
+      <div class="split-art">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="panel-kind">{rc.panel_kind}</span>
+            <span class="tag-sample">{record.label}</span>
+          </div>
+          <ul class="flags" data-flags>
+            {rc.flags.map((f) => (
+              <li class="flag" data-flag>
+                <div class="flag-head">
+                  <span class="flag-name">{f.name}</span>
+                  <span class="flag-move"><s>{f.was}</s> {f.now}</span>
+                </div>
+                <p class="flag-acts">
+                  <button class="chip-button chip-yes" type="button" data-confirm>{rc.confirm}</button>
+                  <button class="chip-button" type="button" data-dismiss>{rc.dismiss}</button>
+                  <span class="chip-state" data-state hidden></span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p class="panel-note" data-confirmed-word hidden>{rc.confirmed}</p>
+          <p class="panel-note" data-dismissed-word hidden>{rc.dismissed}</p>
+          <p class="panel-demo-note">{rc.note}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-light">
+    <div class="wrap">
+      <div class="proof-head reveal">
+        <h2 class="h2">{h.promises_heading}</h2>
+      </div>
+      <ul class="promise-grid">
+        {h.promises.map((p) => (
+          <li class="promise">
+            <h3 class="promise-name">{p.name}</h3>
+            <p class="promise-body">{p.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="body" style="margin-top:30px">{h.examples_note}</p>
+    </div>
+  </section>
+
+  <section class="section-tight paper">
+    <div class="wrap">
+      <div class="practice">
+        <div>
+          <div>
+            <p>{q.intro}</p>
+            {q.quote && <p class="p-quote">{q.quote}</p>}
+          </div>
+          <p class="p-close">{q.close}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

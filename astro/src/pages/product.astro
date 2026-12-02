@@ -1,0 +1,124 @@
+---
+/* What it does. A port of src/templates/product.html.
+
+   Eight chapters behind one tablist, with the overview above it. As on
+   the home page this is server HTML driven by the shared alfredo.js for
+   now, under the same ids the deep links and the checks use: the chapter
+   panel ids are the anchors themselves, so #costs and the rest land on a
+   real element with scripting off. */
+import Base from '../layouts/Base.astro';
+import ChapterPanel from '../components/ChapterPanel.astro';
+import BentoArt from '../components/BentoArt.astro';
+import { product as p, record } from '../lib/data.js';
+const as_ = p.ask;
+---
+<Base output="product.html">
+  <section class="pagehead darkest pagehead-short">
+    <div class="ember-field" aria-hidden="true">
+      <i class="ember ember-a"></i><i class="ember ember-b"></i>
+    </div>
+    <div class="wrap">
+      <div class="pagehead-copy">
+        <p class="eyebrow">{p.intro.eyebrow}</p>
+        <h1 class="display">{p.intro.heading}</h1>
+        <p class="lead">{p.intro.lede}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapters" id="chapters">
+    <div class="wrap">
+
+      <div class="bento-head">
+        <p class="eyebrow">{p.overview.eyebrow}</p>
+        <h2 class="h3">{p.overview.heading}</h2>
+      </div>
+      <ul class="bento">
+        {p.overview.tiles.map((t) => (
+          <li class={t.wide ? 'is-wide' : undefined}>
+            <a class="bento-tile" href={`#${t.id}`} data-bento={t.key}>
+              <span class={`bento-art bento-${t.art}`} aria-hidden="true">
+                <BentoArt art={t.art} />
+              </span>
+              <span class="bento-words">
+                <span class="bento-name">{t.name}</span>
+                <span class="bento-line">{t.line}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="chapter-frame" id="chapterFrame">
+        <div class="chapter-nav" role="tablist" aria-label={p.intro.nav_label} id="chapterNav">
+          {p.chapters.map((c, i) => (
+            <button class="chapter-tab" type="button" role="tab" id={`chtab-${c.key}`}
+                    aria-controls={c.id}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? '0' : '-1'}
+                    data-key={c.key} data-id={c.id}>{c.name}</button>
+          ))}
+        </div>
+
+        <div class="chapter-main">
+          {p.chapters.map((c) => (
+            <section class="chapter" id={c.id} role="tabpanel" aria-labelledby={`chtab-${c.key}`} tabindex="0">
+              {c.key === 'week' && (
+                <Fragment>
+                  <span class="anchor-alias" id="board"></span>
+                  <span class="anchor-alias" id="demo"></span>
+                </Fragment>
+              )}
+              {c.key === 'reviews' && <span class="anchor-alias" id="intel"></span>}
+
+              <p class="eyebrow">{c.eyebrow}</p>
+              <h2 class="chapter-head">{c.heading}</h2>
+              <p class="chapter-body">{c.body}</p>
+
+              <div class="panel">
+                <div class="panel-top">
+                  <span class="panel-kind">{c.name}</span>
+                  <span class="tag-sample">{p.label}</span>
+                </div>
+
+                <ChapterPanel c={c} label={p.label} record={record} />
+
+                <p class="panel-demo-note">{p.demo_note}</p>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight askblock" id="ask">
+    <span class="anchor-alias" id="chat"></span>
+    <div class="wrap askgrid">
+      <div>
+        <p class="eyebrow">{as_.eyebrow}</p>
+        <h2 class="h3">{as_.heading}</h2>
+        <p class="body">{as_.body}</p>
+      </div>
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-kind">{as_.eyebrow}</span>
+          <span class="tag-sample">{p.label}</span>
+        </div>
+        <p class="ask-q">{as_.question}</p>
+        <p class="ask-a">{as_.answer}</p>
+        <p class="panel-note">{as_.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-band" id="close">
+    <div class="wrap closing-inner">
+      <h2 class="closing-heading">{p.close.heading}</h2>
+      <p class="lead">{p.close.body}</p>
+      <div class="actions">
+        <a class="btn" href={p.close.cta_href}>{p.close.cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>

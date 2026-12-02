@@ -1,0 +1,58 @@
+---
+/* Questions and answers. A port of src/templates/faq.html.
+
+   Every answer is a native <details>, which is why this page needs no
+   island and ships no React: the browser already does the only thing the
+   page asks of it. */
+import Base from '../layouts/Base.astro';
+import { faq as f, site } from '../lib/data.js';
+---
+<Base output="faq.html">
+  <section class="pagehead darkest">
+    <div class="ember-field" aria-hidden="true">
+      <i class="ember ember-a"></i><i class="ember ember-b"></i>
+    </div>
+    <div class="wrap">
+      <div class="pagehead-copy">
+        <p class="eyebrow">{f.eyebrow}</p>
+        <h1 class="display">{f.heading}</h1>
+        <p class="lead">{f.lede}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-light">
+    <div class="wrap">
+      {f.sections.map((sec) => {
+        const entries = f.entries.filter((e) => e.section === sec.key);
+        return (
+          <div class="qa-group">
+            <h2 class="qa-h">{sec.heading}</h2>
+            <ul class="qa">
+              {entries.map((e, i) => (
+                <li>
+                  <details class="qa-item" open={i === 0}>
+                    <summary><h3 class="qa-q">{e.q}</h3></summary>
+                    <p class="qa-a">{e.a}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section close-band darkest">
+    <div class="wrap">
+      <div class="close-inner">
+        <h2 class="h2">{f.cta_heading}</h2>
+        <p class="lead">{f.cta_body}</p>
+        <div class="actions">
+          <a class="btn" href={site.cta.href}>{site.cta.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

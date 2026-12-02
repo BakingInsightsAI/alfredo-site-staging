@@ -1,0 +1,130 @@
+---
+/* Pricing. A port of src/templates/pricing.html.
+
+   Every price, every plan name and every line of each plan is read from
+   the data unchanged. Nothing here is restated by hand.
+
+   The two "See what is included" toggles and the four questions are
+   native <details>, so this page ships no React either. */
+import Base from '../layouts/Base.astro';
+import { pages, site } from '../lib/data.js';
+const p = pages.pricing;
+const prices = `${p.tiers[0].price}, ${p.tiers[1].price} or ${p.tiers[2].price} ${p.price_unit}`;
+---
+<Base output="pricing.html">
+  <section class="pagehead darkest split-head">
+    <div class="ember-field" aria-hidden="true">
+      <i class="ember ember-a"></i><i class="ember ember-b"></i>
+    </div>
+    <div class="wrap split-grid">
+      <div class="split-words">
+        <p class="eyebrow">{p.eyebrow}</p>
+        <h1 class="display">{p.heading}</h1>
+        <p class="lead">{p.lede}</p>
+      </div>
+      <div class="split-art">
+        <div class="founding-block" id="foundingOffer">
+          <div class="founding-content">
+            <h2 class="founding-head">{site.founding.label}</h2>
+            <p>{site.founding.body}</p>
+            <p>{p.founding_who} {site.founding.support}</p>
+            <div class="spots">
+              <span class="spot-dots" aria-hidden="true">
+                {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                  <i class={n > site.founding_spots_open ? 'is-taken' : undefined}></i>
+                ))}
+              </span>
+              <strong>{site.founding_spots_open} of 10 {site.founding.spots_tail}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <div class="tiers">
+        {p.tiers.map((t) => {
+          const keyN = t.key_n ?? 3;
+          const rest = t.features.slice(keyN);
+          return (
+            <div class={t.flag ? 'tier tier-best' : 'tier'}>
+              <p class="tier-mark">{t.flag ?? ''}</p>
+              <h2 class="tier-name">{t.name}</h2>
+              <p class="tier-price">{t.price} <span class="tier-unit">{p.price_unit}</span></p>
+              <p class="tier-for">{t.who}</p>
+              <p class="tier-day">{t.per_day}. {t.per_day_note}</p>
+              {t.lead && <p class="tier-day tier-plus">{t.lead}</p>}
+              <ul class="tier-key">
+                {t.features.slice(0, keyN).map((f) => <li>{f}</li>)}
+              </ul>
+              {rest.length > 0 && (
+                <details class="plan-details">
+                  <summary>{p.plan_details}</summary>
+                  <ul class="tier-list">
+                    {rest.map((f) => <li>{f}</li>)}
+                  </ul>
+                </details>
+              )}
+              <a class={t.cta_style !== 'primary' ? 'btn btn-ghost' : 'btn'} href={site.cta.href}>{site.cta.label}</a>
+            </div>
+          );
+        })}
+      </div>
+
+      <p class="tier-note">{p.heading_note}</p>
+
+      <p class="tier-more">{p.more_lead} <a class="textlink" href={site.cta.href}>{p.more_link}</a> {p.more_tail}</p>
+
+
+      <p class="claim claim-tight">{p.proof}
+        <span>Patent pending.</span></p>
+    </div>
+  </section>
+
+  <section class="section paper-light">
+    <div class="wrap">
+      <div class="proof-head reveal">
+        <p class="eyebrow">{p.compare_eyebrow}</p>
+        <h2 class="h2">{p.compare_heading}</h2>
+      </div>
+      <ul class="compare-rows">
+        {p.compare_rows.map((r) => <li>{r.replace('{prices}', prices)}</li>)}
+      </ul>
+      <p class="compare-note">{p.compare_note}</p>
+      <p class="claim claim-tight">{p.compare_gold}
+        <span>{p.compare_soft}</span></p>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <div class="proof-head reveal">
+        <p class="eyebrow">{p.faq_eyebrow}</p>
+        <h2 class="h2">{p.faq_heading}</h2>
+      </div>
+      <div class="faq-rows">
+        {p.faq.map((f) => (
+          <details class="faq-row">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section close-band darkest">
+    <div class="wrap">
+      <div class="close-inner">
+        <h2 class="h2">{p.cta_heading}</h2>
+        <p class="lead">{p.cta_body}</p>
+        <div class="actions">
+          <a class="btn" href={site.cta.href}>{site.cta.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

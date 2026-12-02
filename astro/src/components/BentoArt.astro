@@ -1,0 +1,11 @@
+---
+/* The seven overview glyphs, as they are drawn today. */
+const { art } = Astro.props;
+---
+{art === 'list' && <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="3" rx="1.5"/><rect x="2" y="10.5" width="14" height="3" rx="1.5"/><rect x="2" y="17" width="17" height="3" rx="1.5"/></svg>}
+{art === 'bars' && <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="6" width="9" height="4" rx="2"/><rect x="2" y="14" width="20" height="4" rx="2"/></svg>}
+{art === 'step' && <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="13" width="7" height="8" rx="2"/><rect x="14" y="4" width="7" height="17" rx="2"/></svg>}
+{art === 'dots' && <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3" opacity=".32"/></svg>}
+{art === 'split' && <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="9" width="9" height="6" rx="3"/><rect x="13" y="9" width="9" height="6" rx="3" opacity=".42"/></svg>}
+{art === 'pair' && <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" opacity=".42"/></svg>}
+{!['list','bars','step','dots','split','pair'].includes(art) && <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="4" rx="2"/><rect x="2" y="10" width="20" height="4" rx="2" opacity=".42"/><rect x="2" y="16" width="20" height="4" rx="2" opacity=".42"/></svg>}

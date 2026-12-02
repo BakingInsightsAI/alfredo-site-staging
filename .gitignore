@@ -1,0 +1,12 @@
+# The Astro preview's build output. It is produced by `npm run build` in
+# astro/ and is not committed yet: phase 5 of the v14 brief is what
+# publishes it, and that is the commit that removes this line.
+/next/
+
+# node, under astro/
+astro/node_modules/
+astro/.astro/
+
+# python leaves these behind when tools/export.py imports build.py
+__pycache__/
+*.pyc
