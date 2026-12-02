@@ -17,7 +17,7 @@
    has today, to the letter. Nine checks select on them. Not one of
    those checks was edited to fit this component; the component was
    written to fit them.                                                */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig, motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
 /* The tokens, as numbers. Nothing above 300ms except the filing flight,
@@ -41,7 +41,8 @@ const spell = (value) => {
    is-drawn is the same contract as the arrival classes: ember.css holds
    the fills at scaleX(0) without it and checks/rules.js asserts it, so
    the class says the state and Motion draws the movement. */
-function Art({ card, n, drawn }) {
+
+const Art = memo(function Art({ card, n, drawn }) {
   const reduce = useReducedMotion();
   if (card.art === 'ratio') {
     return (
@@ -70,7 +71,226 @@ function Art({ card, n, drawn }) {
       ))}
     </ul>
   );
-}
+});
+
+/* One suggestion.
+
+   Split out and compared prop by prop, because the island used to be a
+   single component: every tap re-rendered all five suggestions and all
+   five drawings, three times over for a tap that opened one. A card now
+   re-renders only when something about THAT card changed, and the four
+   values it used to read out of shared objects (its drawing, its date,
+   its wording, its answer) are passed in as plain props, since an
+   object rebuilt on every render compares unequal and would defeat the
+   comparison. */
+const Card = memo(function Card({
+  c, idx, n, isOpen, last, which, ap, press, reduce, hydrated, newestIn,
+  drawnNow, date, whenText, openCard, closeCard, tryIt, skip, again, toRecord, setDate,
+}) {
+  /* Which body is still growing, kept here rather than in the island.
+     It changes twice per open, and from the island those two changes
+     re-rendered every other card as well. */
+  const [growing, setGrowing] = useState(0);
+  const grow = reduce || !hydrated ? { duration: 0 } : { duration: T.expand, ease: EASE };
+          return (
+            <motion.li
+              key={n}
+              className={last ? 'is-newest' : undefined}
+              initial={false}
+              animate={last && hydrated && !reduce
+                ? { opacity: newestIn ? 1 : 0, y: newestIn ? 0 : 14 }
+                : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, ease: EASE, delay: hydrated && !reduce && !last ? idx * 0.04 : 0 }}
+            >
+              <article className={idx === 0 ? 'acard is-first' : 'acard'} id={`acard-${n}`}>
+                <h3 className="acard-h">
+                  <motion.button
+                    className="acard-head"
+                    type="button"
+                    aria-expanded={isOpen ? 'true' : 'false'}
+                    aria-controls={`acard-${n}-body`}
+                    data-card={String(n)}
+                    onClick={() => openCard(n, c.title)}
+                    {...press}
+                  >
+                    {/* the space before the tag is written out, as
+                        it is in the headline, for the same reason */}
+                    <span className="acard-kind">{c.kind}{last && <>{' '}<span className="tag-new">{ap.new_tag}</span></>}</span>
+                    <span className="acard-title">{c.title}</span>
+                    <span className="acard-chev" aria-hidden="true"></span>
+                  </motion.button>
+                </h3>
+                  {/* The body grows to its height when the card
+                      opens. overflow has to be hidden while it is
+                      growing, or the content spills out of a box
+                      that has not finished opening, and it has to
+                      go back to visible the moment it stops: the
+                      Try this footer inside is position sticky,
+                      and an ancestor with overflow hidden makes a
+                      scroll container that pins it to a box which
+                      never scrolls. That was the v13 bug, and
+                      checks/rules.js still watches for it. */}
+                  <motion.div
+                    className="acard-body"
+                    id={`acard-${n}-body`}
+                    hidden={!isOpen}
+                    initial={false}
+                    animate={{ height: isOpen ? 'auto' : 0 }}
+                    transition={grow}
+                    onAnimationStart={() => { if (isOpen && !reduce) setGrowing(n); }}
+                    onAnimationComplete={() => setGrowing((g) => (g === n ? 0 : g))}
+                    style={growing === n ? { overflow: 'hidden' } : (isOpen ? { height: 'auto' } : undefined)}
+                  >
+
+                  <div className="acard-step" data-step="detail" hidden={which !== 'detail'}>
+                    <Art card={c} n={n} drawn={drawnNow} />
+
+                    {/* Two blocks, in the wording that is already
+                        there: what Alfredo noticed, then what to
+                        do about it. No sentence is added, lost or
+                        rewritten to fill either one. */}
+                    <div className="acard-block">
+                      <p className="acard-label">{ap.what_label}</p>
+                      <p className="acard-text">{c.what}</p>
+                      <p className="acard-label">{ap.why_label}</p>
+                      <p className="acard-text">{c.why}</p>
+                    </div>
+                    <div className="acard-block">
+                      <p className="acard-label">{ap.do_label}</p>
+                      <p className="acard-text acard-do">{c.do}</p>
+                    </div>
+
+                    <p className="acard-label">{ap.tags_label}</p>
+                    <ul className="acard-tags">
+                      {c.tags.map((t, i) => <li key={i}>{t}</li>)}
+                    </ul>
+                    <div className="acard-actions">
+                      <motion.button className="small-button primary" type="button"
+                              data-try={String(n)}
+                              onClick={() => tryIt(n, ap.date_heading)} {...press}>{ap.try}</motion.button>
+                      <motion.button className="small-button" type="button"
+                              data-notnow={String(n)}
+                              onClick={() => closeCard(n)} {...press}>Not right now</motion.button>
+                      <a className="small-button" href={`product.html${c.anchor}`}>{ap.more}</a>
+                    </div>
+                  </div>
+
+                  <div className="acard-step" data-step="date" hidden={which !== 'date'}>
+                    <h4 className="acard-sub">{ap.date_heading}</h4>
+                    <label className="acard-datelabel" htmlFor={`adate-${n}`}>{ap.date_label}</label>
+                    <input className="acard-date" id={`adate-${n}`} type="date" required
+                           min={hydrated ? iso(new Date()) : undefined}
+                           value={date}
+                           onChange={(e) => {
+                             e.target.setCustomValidity('');
+                             const v = e.target.value;
+                             setDate(n, v);
+                           }} />
+                    <motion.button className="small-button primary" type="button"
+                            data-skip={String(n)}
+                            onClick={() => skip(n, c.answer)} {...press}>{ap.date_go}</motion.button>
+                    <p className="acard-note">{ap.date_note}</p>
+                  </div>
+
+                  <div className="acard-step" data-step="answer" hidden={which !== 'answer'}>
+                    {/* One text node, not three. JSX makes a
+                        separate node per child, and the parity
+                        check reads nodes: "Illustrative example.
+                        On" split into two strings and failed. */}
+                    <p className="acard-when">
+                      {`${ap.answer_label} ${ap.answer_lead} `}
+                      <b data-when={String(n)}>{whenText}</b>{ap.answer_tail}</p>
+                    <p className={`acard-answer ledger-${c.phase}`}
+                       data-action={c.title} data-answer={c.answer} data-phase={c.phase}>{c.answer}</p>
+                    <p className="acard-text">{c.result}</p>
+                    <div className="acard-actions">
+                      <motion.button className="small-button" type="button"
+                              data-again={String(n)}
+                              onClick={() => again(n)} {...press}>{ap.again}</motion.button>
+                      <motion.button className="small-button primary" type="button"
+                              data-torecord={String(n)}
+                              onClick={() => toRecord(n, c)} {...press}>{ap.to_record}</motion.button>
+                    </div>
+                  </div>
+
+                </motion.div>
+              </article>
+            </motion.li>
+  );
+});
+
+/* One section preview. Only the panel whose tab changed has to re-render. */
+/* shown, not tab. Handed the index of the open tab, every panel
+   re-renders whenever any tab changes, which is all of them for a tap
+   that concerns two. Handed a boolean about itself, only the panel
+   going away and the panel arriving re-render. */
+const Preview = memo(function Preview({ s, p, i, shown, ap, press, setTab, say, firstName }) {
+  return (
+        <section key={s.key} className="apppanel" id={`panel-${s.key}`} role="tabpanel"
+                 aria-labelledby={`tab-${s.key}`} tabIndex={0} hidden={!shown}>
+          <p className="app-label">{p.label}</p>
+          <h3 className="app-headline">{p.headline}</h3>
+          <div className="app-stats">
+            {p.stats.map((st, k) => (
+              <div className="app-stat" key={k}>
+                <p className="app-stat-name">{st.name}</p>
+                <p className="app-stat-figure">{st.figure}</p>
+              </div>
+            ))}
+          </div>
+          <p className="app-line">{p.line}</p>
+          <div className="acard-actions">
+            <a className="small-button" href={`product.html${p.anchor}`}>{ap.more}</a>
+            <motion.button className="small-button" type="button" data-back
+                    onClick={() => { setTab(0); say(firstName); }} {...press}>{ap.back}</motion.button>
+          </div>
+        </section>
+      );
+});
+
+/* The track record. It changes when something is filed, and not on any
+   other tap. */
+const Record = memo(function Record({ record, filed, shown, ap, press, reduce, recordAnchor, setTab, say, firstName }) {
+  return (
+            <section className="apppanel" id="panel-record" role="tabpanel"
+                     aria-labelledby="tab-record" tabIndex={0} hidden={!shown}>
+              <p className="app-label">{record.label}</p>
+              <h3 className="app-headline">{record.heading}</h3>
+              <div className="ledger-v9" id="homeRecord">
+                <AnimatePresence initial={false}>
+                  {filed.map((r) => (
+                    <motion.div
+                      key={`filed-${r.n}`}
+                      className={'ledger-row-v9' + (r.lit ? ' is-new is-landed' : '')
+                                 + (r.lit === 'settling' ? ' is-settling' : '')}
+                      data-new={String(r.n)}
+                      layoutId={reduce ? undefined : `trial-${r.n}`}
+                      initial={reduce ? false : { opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={reduce ? { duration: 0 } : { duration: T.fly, ease: EASE }}
+                    >
+                      <span className="ledger-date">{r.date}</span>
+                      <span className="ledger-action">{r.action}</span>
+                      <span className={`ledger-verdict ${r.phase}`}>{r.answer}</span>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+                {record.rows.map((r, i) => (
+                  <div className="ledger-row-v9" key={i}>
+                    <span className="ledger-date">{r.date}</span>
+                    <span className="ledger-action">{r.action}</span>
+                    <span className={`ledger-verdict ${r.phase}`}>{r.answer}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="acard-actions">
+                <a className="small-button" href={`product.html${recordAnchor}`}>{ap.more}</a>
+                <motion.button className="small-button" type="button" data-back
+                        onClick={() => { setTab(0); say(firstName); }} {...press}>{ap.back}</motion.button>
+              </div>
+            </section>
+  );
+});
 
 export default function ActionCenter({ ap, record, cards, sections, previews }) {
   const reduce = useReducedMotion();
@@ -86,7 +306,6 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
   const [arrived, setArrived] = useState(false);
   const [newestIn, setNewestIn] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const [growing, setGrowing] = useState(0);   // the card whose body is still growing
   const frameRef = useRef(null);
   const tabRefs = useRef([]);
 
@@ -135,6 +354,7 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
   }, [reduce]);
 
   const say = useCallback((words) => setSaid(words), []);
+  const setDate = useCallback((n, v) => setDates((d) => ({ ...d, [n]: v })), []);
   const tick = useCallback((key) => setDone((d) => (d[key] ? d : { ...d, [key]: true })), []);
 
   const stepOf = (n) => step[n] || 'detail';
@@ -152,7 +372,18 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
   const openRef = useRef(1);
   useEffect(() => { openRef.current = open; }, [open]);
 
-  const openCard = (n, title) => {
+  /* The same trick for the two other values a handler reads rather than
+     sets. Reading them as state would put them in the handler's
+     dependencies, the handler would be a new function on every change,
+     and every memoised card below would re-render because of it: the
+     memo would be there and do nothing. The DOM input is the real
+     source for a date; this is only the fallback. */
+  const datesRef = useRef({});
+  useEffect(() => { datesRef.current = dates; }, [dates]);
+  const filedRef = useRef([]);
+  useEffect(() => { filedRef.current = filed; }, [filed]);
+
+  const openCard = useCallback((n, title) => {
     const current = openRef.current;
     openRef.current = current === n ? 0 : n;
     if (current === n) { setOpen(0); setStep((s) => ({ ...s, [n]: 'detail' })); say(''); return; }
@@ -161,11 +392,11 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
     setDrawn((d) => (d[n] ? d : { ...d, [n]: true }));
     tick('open');
     say(title + ', open');
-  };
+  }, [tick, say]);
 
-  const closeCard = (n) => { openRef.current = 0; setOpen(0); setStep((s) => ({ ...s, [n]: 'detail' })); say(''); };
+  const closeCard = useCallback((n) => { openRef.current = 0; setOpen(0); setStep((s) => ({ ...s, [n]: 'detail' })); say(''); }, [say]);
 
-  const tryIt = (n, sub) => {
+  const tryIt = useCallback((n, sub) => {
     const soon = new Date();
     soon.setDate(soon.getDate() + 21);
     setDates((d) => (d[n] ? d : { ...d, [n]: iso(soon) }));
@@ -176,11 +407,11 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
       const el = document.getElementById(`adate-${n}`);
       if (el) el.focus();
     });
-  };
+  }, [tick, say]);
 
-  const skip = (n, answer) => {
+  const skip = useCallback((n, answer) => {
     const el = document.getElementById(`adate-${n}`);
-    const value = (el && el.value) || dates[n] || '';
+    const value = (el && el.value) || datesRef.current[n] || '';
     if (!value) {
       if (el) {
         el.setCustomValidity(ap.date_missing || 'Please choose a date.');
@@ -194,19 +425,19 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
     setStep((s) => ({ ...s, [n]: 'answer' }));
     tick('answer');
     say(answer);
-  };
+  }, [ap.date_missing, tick, say]);
 
-  const again = (n) => {
+  const again = useCallback((n) => {
     setStep((s) => ({ ...s, [n]: 'detail' }));
     say('');
     window.requestAnimationFrame(() => {
       const head = document.querySelector(`[data-card="${n}"]`);
       if (head) head.focus();
     });
-  };
+  }, [say]);
 
-  const toRecord = (n, card) => {
-    if (filed.some((r) => r.n === n)) { setTab(sections.length - 1); return; }
+  const toRecord = useCallback((n, card) => {
+    if (filedRef.current.some((r) => r.n === n)) { setTab(sections.length - 1); return; }
     setFiled((f) => [{
       n, date: spell(iso(new Date())), action: card.title,
       answer: card.answer, phase: card.phase, lit: 'landed',
@@ -229,7 +460,7 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
       const t = tabRefs.current[sections.length - 1];
       if (t) t.focus();
     });
-  };
+  }, [reduce, sections.length, say]);
 
   const onTabKey = (e, i) => {
     let next = null;
@@ -272,8 +503,9 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
     if (closing) closing.hidden = !finished;
   }, [done, ap.steps]);
 
-  const press = reduce ? {} : { whileTap: { scale: 0.98 }, transition: { duration: T.press } };
-  const grow = reduce || !hydrated ? { duration: 0 } : { duration: T.expand, ease: EASE };
+  /* The same object between renders. A fresh one each time compares
+     unequal, and every memo below it would re-render for nothing. */
+  const press = useMemo(() => (reduce ? {} : { whileTap: { scale: 0.98 }, transition: { duration: T.press } }), [reduce]);
 
   /* The frame settles from a slight tilt, once, after hydration. The
      server HTML is already upright and readable: this only runs when
@@ -337,133 +569,13 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
               <ul className="acards">
                 {cards.map((c, idx) => {
                   const n = idx + 1;
-                  const isOpen = open === n;
-                  const last = idx === lastIndex;
-                  const which = stepOf(n);
                   return (
-                    <motion.li
-                      key={n}
-                      className={last ? 'is-newest' : undefined}
-                      initial={false}
-                      animate={last && hydrated && !reduce
-                        ? { opacity: newestIn ? 1 : 0, y: newestIn ? 0 : 14 }
-                        : { opacity: 1, y: 0 }}
-                      transition={{ duration: 0.32, ease: EASE, delay: hydrated && !reduce && !last ? idx * 0.04 : 0 }}
-                    >
-                      <article className={idx === 0 ? 'acard is-first' : 'acard'} id={`acard-${n}`}>
-                        <h3 className="acard-h">
-                          <motion.button
-                            className="acard-head"
-                            type="button"
-                            aria-expanded={isOpen ? 'true' : 'false'}
-                            aria-controls={`acard-${n}-body`}
-                            data-card={String(n)}
-                            onClick={() => openCard(n, c.title)}
-                            {...press}
-                          >
-                            {/* the space before the tag is written out, as
-                                it is in the headline, for the same reason */}
-                            <span className="acard-kind">{c.kind}{last && <>{' '}<span className="tag-new">{ap.new_tag}</span></>}</span>
-                            <span className="acard-title">{c.title}</span>
-                            <span className="acard-chev" aria-hidden="true"></span>
-                          </motion.button>
-                        </h3>
-                          {/* The body grows to its height when the card
-                              opens. overflow has to be hidden while it is
-                              growing, or the content spills out of a box
-                              that has not finished opening, and it has to
-                              go back to visible the moment it stops: the
-                              Try this footer inside is position sticky,
-                              and an ancestor with overflow hidden makes a
-                              scroll container that pins it to a box which
-                              never scrolls. That was the v13 bug, and
-                              checks/rules.js still watches for it. */}
-                          <motion.div
-                            className="acard-body"
-                            id={`acard-${n}-body`}
-                            hidden={!isOpen}
-                            initial={false}
-                            animate={{ height: isOpen ? 'auto' : 0 }}
-                            transition={grow}
-                            onAnimationStart={() => { if (isOpen && !reduce) setGrowing(n); }}
-                            onAnimationComplete={() => setGrowing((g) => (g === n ? 0 : g))}
-                            style={growing === n ? { overflow: 'hidden' } : (isOpen ? { height: 'auto' } : undefined)}
-                          >
-
-                          <div className="acard-step" data-step="detail" hidden={which !== 'detail'}>
-                            <Art card={c} n={n} drawn={!!drawn[n]} />
-
-                            {/* Two blocks, in the wording that is already
-                                there: what Alfredo noticed, then what to
-                                do about it. No sentence is added, lost or
-                                rewritten to fill either one. */}
-                            <div className="acard-block">
-                              <p className="acard-label">{ap.what_label}</p>
-                              <p className="acard-text">{c.what}</p>
-                              <p className="acard-label">{ap.why_label}</p>
-                              <p className="acard-text">{c.why}</p>
-                            </div>
-                            <div className="acard-block">
-                              <p className="acard-label">{ap.do_label}</p>
-                              <p className="acard-text acard-do">{c.do}</p>
-                            </div>
-
-                            <p className="acard-label">{ap.tags_label}</p>
-                            <ul className="acard-tags">
-                              {c.tags.map((t, i) => <li key={i}>{t}</li>)}
-                            </ul>
-                            <div className="acard-actions">
-                              <motion.button className="small-button primary" type="button"
-                                      data-try={String(n)}
-                                      onClick={() => tryIt(n, ap.date_heading)} {...press}>{ap.try}</motion.button>
-                              <motion.button className="small-button" type="button"
-                                      data-notnow={String(n)}
-                                      onClick={() => closeCard(n)} {...press}>Not right now</motion.button>
-                              <a className="small-button" href={`product.html${c.anchor}`}>{ap.more}</a>
-                            </div>
-                          </div>
-
-                          <div className="acard-step" data-step="date" hidden={which !== 'date'}>
-                            <h4 className="acard-sub">{ap.date_heading}</h4>
-                            <label className="acard-datelabel" htmlFor={`adate-${n}`}>{ap.date_label}</label>
-                            <input className="acard-date" id={`adate-${n}`} type="date" required
-                                   min={hydrated ? iso(new Date()) : undefined}
-                                   value={dates[n] || ''}
-                                   onChange={(e) => {
-                                     e.target.setCustomValidity('');
-                                     const v = e.target.value;
-                                     setDates((d) => ({ ...d, [n]: v }));
-                                   }} />
-                            <motion.button className="small-button primary" type="button"
-                                    data-skip={String(n)}
-                                    onClick={() => skip(n, c.answer)} {...press}>{ap.date_go}</motion.button>
-                            <p className="acard-note">{ap.date_note}</p>
-                          </div>
-
-                          <div className="acard-step" data-step="answer" hidden={which !== 'answer'}>
-                            {/* One text node, not three. JSX makes a
-                                separate node per child, and the parity
-                                check reads nodes: "Illustrative example.
-                                On" split into two strings and failed. */}
-                            <p className="acard-when">
-                              {`${ap.answer_label} ${ap.answer_lead} `}
-                              <b data-when={String(n)}>{when[n] || ''}</b>{ap.answer_tail}</p>
-                            <p className={`acard-answer ledger-${c.phase}`}
-                               data-action={c.title} data-answer={c.answer} data-phase={c.phase}>{c.answer}</p>
-                            <p className="acard-text">{c.result}</p>
-                            <div className="acard-actions">
-                              <motion.button className="small-button" type="button"
-                                      data-again={String(n)}
-                                      onClick={() => again(n)} {...press}>{ap.again}</motion.button>
-                              <motion.button className="small-button primary" type="button"
-                                      data-torecord={String(n)}
-                                      onClick={() => toRecord(n, c)} {...press}>{ap.to_record}</motion.button>
-                            </div>
-                          </div>
-
-                        </motion.div>
-                      </article>
-                    </motion.li>
+                    <Card key={n} c={c} idx={idx} n={n} isOpen={open === n}
+                          last={idx === lastIndex} which={stepOf(n)} ap={ap} press={press}
+                          reduce={reduce} hydrated={hydrated} newestIn={newestIn}
+                          drawnNow={!!drawn[n]} date={dates[n] || ''} whenText={when[n] || ''}
+                          openCard={openCard} closeCard={closeCard} tryIt={tryIt}
+                          skip={skip} again={again} toRecord={toRecord} setDate={setDate} />
                   );
                 })}
               </ul>
@@ -473,65 +585,14 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
               const p = previews[s.key];
               const i = sections.findIndex((x) => x.key === s.key);
               return (
-                <section key={s.key} className="apppanel" id={`panel-${s.key}`} role="tabpanel"
-                         aria-labelledby={`tab-${s.key}`} tabIndex={0} hidden={tab !== i}>
-                  <p className="app-label">{p.label}</p>
-                  <h3 className="app-headline">{p.headline}</h3>
-                  <div className="app-stats">
-                    {p.stats.map((st, k) => (
-                      <div className="app-stat" key={k}>
-                        <p className="app-stat-name">{st.name}</p>
-                        <p className="app-stat-figure">{st.figure}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="app-line">{p.line}</p>
-                  <div className="acard-actions">
-                    <a className="small-button" href={`product.html${p.anchor}`}>{ap.more}</a>
-                    <motion.button className="small-button" type="button" data-back
-                            onClick={() => { setTab(0); say(sections[0].name); }} {...press}>{ap.back}</motion.button>
-                  </div>
-                </section>
+                <Preview key={s.key} s={s} p={p} i={i} shown={tab === i} ap={ap} press={press}
+                         setTab={setTab} say={say} firstName={sections[0].name} />
               );
             })}
 
-            <section className="apppanel" id="panel-record" role="tabpanel"
-                     aria-labelledby="tab-record" tabIndex={0} hidden={tab !== sections.length - 1}>
-              <p className="app-label">{record.label}</p>
-              <h3 className="app-headline">{record.heading}</h3>
-              <div className="ledger-v9" id="homeRecord">
-                <AnimatePresence initial={false}>
-                  {filed.map((r) => (
-                    <motion.div
-                      key={`filed-${r.n}`}
-                      className={'ledger-row-v9' + (r.lit ? ' is-new is-landed' : '')
-                                 + (r.lit === 'settling' ? ' is-settling' : '')}
-                      data-new={String(r.n)}
-                      layoutId={reduce ? undefined : `trial-${r.n}`}
-                      initial={reduce ? false : { opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={reduce ? { duration: 0 } : { duration: T.fly, ease: EASE }}
-                    >
-                      <span className="ledger-date">{r.date}</span>
-                      <span className="ledger-action">{r.action}</span>
-                      <span className={`ledger-verdict ${r.phase}`}>{r.answer}</span>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-                {record.rows.map((r, i) => (
-                  <div className="ledger-row-v9" key={i}>
-                    <span className="ledger-date">{r.date}</span>
-                    <span className="ledger-action">{r.action}</span>
-                    <span className={`ledger-verdict ${r.phase}`}>{r.answer}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="acard-actions">
-                <a className="small-button" href={`product.html${recordAnchor}`}>{ap.more}</a>
-                <motion.button className="small-button" type="button" data-back
-                        onClick={() => { setTab(0); say(sections[0].name); }} {...press}>{ap.back}</motion.button>
-              </div>
-            </section>
+            <Record record={record} filed={filed} shown={tab === sections.length - 1}
+                    ap={ap} press={press} reduce={reduce} recordAnchor={recordAnchor}
+                    setTab={setTab} say={say} firstName={sections[0].name} />
           </div>
         </div>
 

@@ -31,7 +31,7 @@ if [ -d "$REPO/astro/node_modules" ]; then
   ln -s "$REPO/astro/node_modules" "$W/prodshape/astro/node_modules"
   ( cd "$W/prodshape/astro" \
     && /usr/local/bin/python3.13 tools/export.py >/dev/null \
-    && npx --no-install astro build >/dev/null 2>&1 )
+    && ASTRO_BASE=/alfredo-prod/next npx --no-install astro build >/dev/null 2>&1 )
 else
   echo "  WARNING: astro/node_modules is missing, so /next/ was not built in the production shape"
 fi
@@ -44,4 +44,29 @@ if [ -f "$W/pagesroot/alfredo-prod/next/index.html" ]; then
   echo "    next  banner $(grep -c staging-bar "$W/pagesroot/alfredo-prod/next/index.html") beacon $(grep -c cloudflareinsights "$W/pagesroot/alfredo-prod/next/index.html")"
 else
   echo "    next  NOT BUILT"
+fi
+
+# Every file the preview's home page asks for has to exist inside this
+# tree. The production shaped copy is served beside the ordinary one, so
+# an island built for the wrong base still FOUND its script, in the other
+# tree, and only stopped hydrating once the two builds drifted apart. A
+# page whose island never hydrates measures like a page with no
+# JavaScript on it and reports excellent speed numbers, so this is
+# checked here rather than believed.
+root="$W/pagesroot/alfredo-prod"
+if [ -f "$root/next/index.html" ]; then
+  missing=0
+  for ref in $(grep -oE '(src|href)="[^"]*astro-assets/[^"]*"' "$root/next/index.html" | sed 's/.*="//;s/"$//'); do
+    case "$ref" in
+      /alfredo-prod/next/*) f="$root${ref#/alfredo-prod}" ;;
+      /*)                   f="MISPLACED $ref" ;;
+      *)                    f="$root/next/$ref" ;;
+    esac
+    if [ ! -f "$f" ]; then echo "    MISSING  $ref"; missing=$((missing + 1)); fi
+  done
+  if [ $missing -gt 0 ]; then
+    echo "    next  $missing ASSET(S) THE HOME PAGE ASKS FOR ARE NOT IN THIS TREE, so the island will not hydrate"
+    exit 1
+  fi
+  echo "    next  every asset the home page asks for is in this tree"
 fi

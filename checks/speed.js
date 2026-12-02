@@ -50,6 +50,16 @@ const WATCH = `
   for (const [w, h, phone, label] of [[390, 700, true, 'phone, Slow 4G, quarter speed processor'],
                                       [1440, 900, false, 'laptop, Slow 4G, quarter speed processor']]) {
     console.log(`\n  ${label}  (${w} by ${h})`);
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone, deviceScaleFactor: 1 });
+    const sharedPage = await ctx.newPage();
+    await sharedPage.bringToFront();
+    await sharedPage.addInitScript(WATCH);
+    const sessions = new WeakMap();
+    const cdpFor = (pg) => sessions.get(pg);
+    sessions.set(sharedPage, await ctx.newCDPSession(sharedPage));
+    await cdpFor(sharedPage).send('Network.enable');
+    await cdpFor(sharedPage).send('Network.emulateNetworkConditions', SLOW_4G);
+    await cdpFor(sharedPage).send('Emulation.setCPUThrottlingRate', { rate: 4 });
     for (const page of ['index.html', 'product.html']) {
       /* One page, measured once. Returned rather than judged, because
          a run that records no largest contentful paint at all gets one
@@ -63,19 +73,16 @@ const WATCH = `
          is hide a slow page, so the retry is printed, the second
          reading is the one judged, and a second miss fails. */
       const once = async () => {
-        const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone, deviceScaleFactor: 1 });
-        const pg = await ctx.newPage();
-        /* The front tab, explicitly. A page the browser treats as
-           backgrounded records no largest contentful paint at all, and
-           with one context closing as the next one opens there were runs
-           where the new page was never the active one: the last page
-           measured then reported no LCP, on a different run each time. */
-        await pg.bringToFront();
-        await pg.addInitScript(WATCH);
-        const cdp = await ctx.newCDPSession(pg);
-        await cdp.send('Network.enable');
-        await cdp.send('Network.emulateNetworkConditions', SLOW_4G);
-        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        /* One page for the whole viewport, navigated between the pages
+           and with its cache cleared, rather than a fresh context each
+           time. A context opened while the previous one was closing
+           sometimes produced a renderer that recorded no largest
+           contentful paint at all, twice in a row, on whichever page
+           happened to be second. Navigating one page that is already
+           the front tab does not. The cache clear keeps each load cold,
+           which was the only reason for a new context. */
+        const pg = sharedPage;
+        await cdpFor(pg).send('Network.clearBrowserCache');
 
         const r = await pg.goto(BASE + page, { waitUntil: 'load', timeout: 60000 });
         if (!r || r.status() !== 200) {
@@ -117,7 +124,6 @@ const WATCH = `
           n: window.__inp.length,
         }));
 
-        await ctx.close();
         return m;
       };
 
@@ -137,6 +143,7 @@ const WATCH = `
       ok(m.inp <= INP_MAX, `      INP ${m.inp}ms against 200ms, worst of ${m.n} interactions`);
       ok(m.cls <= CLS_MAX, `      CLS ${m.cls} against 0`);
     }
+    await ctx.close();
   }
 
   await b.close();

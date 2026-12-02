@@ -26,7 +26,11 @@ export default defineConfig({
 
   /* The preview lives beside the current site, not over it. The root stays
      exactly as it is until the swap is approved. */
-  base: '/alfredo-site-staging/next',
+  /* Where the preview is served from. The production shaped copy is
+     served from a different folder, and an island whose script URL
+     points outside its own tree does not hydrate: it quietly 404s and
+     the page then measures like a page with no JavaScript on it. */
+  base: process.env.ASTRO_BASE || '/alfredo-site-staging/next',
 
   /* Written straight into the repository root as /next, which is what
      GitHub Pages serves: this repository's Pages site is the main branch

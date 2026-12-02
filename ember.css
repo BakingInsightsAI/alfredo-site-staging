@@ -2285,6 +2285,15 @@ html, body,
                 background-color var(--t-hover) var(--ease-in-out),
                 color var(--t-hover) var(--ease-in-out);
   }
+
+  /* The card's own border brightens on hover, and now eases doing it.
+     It was the one cue in the frame that snapped: .acard was never in
+     the list above, so border-color jumped straight to its lit value
+     while every button next to it took 150ms. Border only, because a
+     card is not pressed and has no hover background of its own. */
+  .acard {
+    transition: border-color var(--t-hover) var(--ease-in-out);
+  }
   .btn:active, .small-button:active, .chip-button:active, .appnav-btn:active,
   .chapter-tab:active, .acard-head:active, .bento-tile:active,
   .qa-item > summary:active, .week-row:active {

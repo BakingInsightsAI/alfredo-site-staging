@@ -56,6 +56,7 @@ const SLACK = 34;
 const BAND = {
   'press':                 [50,  CEILING, 'section 3.1: a button squeezes to 0.98 over 100ms'],
   'hover a button':        [50,  CEILING, 'section 2: a button brightens over 150ms'],
+  'hover a card':          [50,  CEILING, 'section 2: a card brightens over the same 150ms'],
   'open a suggestion':     [100, CEILING, 'section 3.2: the body grows to its height over 200 to 250ms'],
   'change section':        [100, CEILING, 'section 2: a tab changes state over 150ms'],
   'the row arriving':      [160, CEILING, 'section 3.5: the answer flies to the record over 320ms'],
@@ -210,6 +211,25 @@ const WATCH = `async ({ specs, how, maxMs }) => {
          right answer, and the check says so rather than failing it. */
       if (w < 900) ok(!hv.moved, `${'hover a button'.padEnd(24)} nothing, which is right: this width has no fine pointer`);
       else judge(hv);
+
+      /* And the card's own border, which has to ease like the button's.
+         A CLOSED card: an open one already carries the lit border that
+         hover brightens to, so hovering it changes nothing. */
+      const HOVERCARD = '.acard:not(.is-first)';
+      await pg.locator(HOVERCARD).first().scrollIntoViewIfNeeded();
+      await pg.waitForTimeout(120);
+      const cbox = await pg.evaluate((sel) => {
+        const r = document.querySelector(sel).getBoundingClientRect();
+        return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
+      }, HOVERCARD);
+      await pg.mouse.move(0, 0);
+      const armedCard = pg.evaluate(eval('(' + WATCH + ')'),
+        { specs: [{ name: 'hover a card', sel: HOVERCARD, prop: 'borderColor' }],
+          how: { kind: 'none' }, maxMs: 2000 });
+      await pg.mouse.move(cbox.x, cbox.y);
+      const hc = (await armedCard).out[0];
+      if (w < 900) ok(!hc.moved, `${'hover a card'.padEnd(24)} nothing, which is right: this width has no fine pointer`);
+      else judge(hc);
       await pg.mouse.move(0, 0);
 
       // open: a suggestion grows to its height
