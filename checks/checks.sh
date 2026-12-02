@@ -83,6 +83,7 @@ step console  env BASE="$BASE" node "$HERE/console.js"      # no errors, no hydr
 if [ -n "$PREVIEW" ]; then
   step parity env OLD="$OLD_BASE" NEW="$BASE" node "$HERE/parity.js"   # the rebuild says what the site says
   step budget env BASE="$BASE" node "$HERE/budget.js"       # the home page's JavaScript, and no React elsewhere
+  step timings env BASE="$BASE" node "$HERE/timings.js"     # what the island's motion actually takes, in the browser
 fi
 echo
 [ $fail -eq 0 ] && echo "  ALL CHECKS PASSED" || echo "  SOMETHING FAILED, see above"

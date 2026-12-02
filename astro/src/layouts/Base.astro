@@ -132,5 +132,15 @@ const { canonical, jsonld: blocks } = perPage[output];
     the same code and still run on every page here. The Action Center's
     share is gone, because two things cannot own the same DOM. */}
 <script is:inline src="alfredo.js" defer></script>
+{/* Visitor counts, on the live site only. Cookieless and deferred, so it
+    is fetched after the page is usable and cannot delay it. A staging
+    visit is one of us and would be counted as a reader, which is why it
+    renders only when staging is false. The production shaped build of
+    the root carries it, so this build has to as well or the two are not
+    the same page to measure. */}
+{site.analytics_token && !site.staging && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${site.analytics_token}"}`}></script>
+)}
 </body>
 </html>

@@ -51,46 +51,91 @@ const WATCH = `
                                       [1440, 900, false, 'laptop, Slow 4G, quarter speed processor']]) {
     console.log(`\n  ${label}  (${w} by ${h})`);
     for (const page of ['index.html', 'product.html']) {
-      const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone, deviceScaleFactor: 1 });
-      const pg = await ctx.newPage();
-      await pg.addInitScript(WATCH);
-      const cdp = await ctx.newCDPSession(pg);
-      await cdp.send('Network.enable');
-      await cdp.send('Network.emulateNetworkConditions', SLOW_4G);
-      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      /* One page, measured once. Returned rather than judged, because
+         a run that records no largest contentful paint at all gets one
+         more go before it counts as a failure.
 
-      const r = await pg.goto(BASE + page, { waitUntil: 'load', timeout: 60000 });
-      if (!r || r.status() !== 200) {
-        console.log(`    CANNOT READ ${BASE + page}: HTTP ${r ? r.status() : 'no response'}`);
-        process.exit(1);
+         That miss is the browser's, not the page's: it lands on a
+         different page on each run, never the same one twice, and the
+         page it lands on reports an empty entry list as well as a
+         silent observer. Both the entry list and bringToFront were
+         tried first and neither stopped it. What a retry must not do
+         is hide a slow page, so the retry is printed, the second
+         reading is the one judged, and a second miss fails. */
+      const once = async () => {
+        const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone, deviceScaleFactor: 1 });
+        const pg = await ctx.newPage();
+        /* The front tab, explicitly. A page the browser treats as
+           backgrounded records no largest contentful paint at all, and
+           with one context closing as the next one opens there were runs
+           where the new page was never the active one: the last page
+           measured then reported no LCP, on a different run each time. */
+        await pg.bringToFront();
+        await pg.addInitScript(WATCH);
+        const cdp = await ctx.newCDPSession(pg);
+        await cdp.send('Network.enable');
+        await cdp.send('Network.emulateNetworkConditions', SLOW_4G);
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+
+        const r = await pg.goto(BASE + page, { waitUntil: 'load', timeout: 60000 });
+        if (!r || r.status() !== 200) {
+          console.log(`    CANNOT READ ${BASE + page}: HTTP ${r ? r.status() : 'no response'}`);
+          process.exit(1);
+        }
+        /* Wait for the largest contentful paint to be reported, rather
+           than for a fixed two and a half seconds and hope. On a quarter
+           speed processor over Slow 4G the entry sometimes arrived after
+           that wait and after the first interaction, which stops new
+           candidates being recorded: the page then reported no LCP at
+           all, on a different page on each run. */
+        await pg.waitForFunction(() => window.__lcp > 0, null, { timeout: 15000 }).catch(() => {});
+        await pg.waitForTimeout(2500);
+
+        /* the two interactions the brief names, driven as a person would:
+           a real pointer press, not a dispatched event */
+        if (page === 'index.html') {
+          await pg.locator('.acard-head').nth(2).click();
+          await pg.waitForTimeout(700);
+          await pg.locator('.appnav-btn').nth(3).click();
+        } else {
+          await pg.locator('.chapter-tab').nth(2).click();
+          await pg.waitForTimeout(700);
+          await pg.locator('.chapter-tab').nth(4).click();
+        }
+        await pg.waitForTimeout(1200);
+
+        const m = await pg.evaluate(() => ({
+          /* Read both ways. The observer is the live one, and the entry
+             list is what the browser kept: under throttling the observer
+             callback occasionally never ran here, on a different page
+             each time, and the page then reported no LCP at all. The
+             entry list still had it. */
+          lcp: Math.round(Math.max(window.__lcp,
+            ...performance.getEntriesByType('largest-contentful-paint').map(e => e.startTime), 0)),
+          cls: Math.round(window.__cls * 10000) / 10000,
+          inp: window.__inp.length ? Math.round(Math.max(...window.__inp.map(e => e.d))) : 0,
+          n: window.__inp.length,
+        }));
+
+        await ctx.close();
+        return m;
+      };
+
+      let m = await once();
+      if (!m.lcp) {
+        console.log(`    ${page}  (no LCP recorded on the first load, measuring it again)`);
+        m = await once();
       }
-      await pg.waitForTimeout(2500);
-
-      /* the two interactions the brief names, driven as a person would:
-         a real pointer press, not a dispatched event */
-      if (page === 'index.html') {
-        await pg.locator('.acard-head').nth(2).click();
-        await pg.waitForTimeout(700);
-        await pg.locator('.appnav-btn').nth(3).click();
-      } else {
-        await pg.locator('.chapter-tab').nth(2).click();
-        await pg.waitForTimeout(700);
-        await pg.locator('.chapter-tab').nth(4).click();
-      }
-      await pg.waitForTimeout(1200);
-
-      const m = await pg.evaluate(() => ({
-        lcp: Math.round(window.__lcp),
-        cls: Math.round(window.__cls * 10000) / 10000,
-        inp: window.__inp.length ? Math.round(Math.max(...window.__inp.map(e => e.d))) : 0,
-        n: window.__inp.length,
-      }));
-
       console.log(`    ${page}`);
-      ok(m.lcp <= LCP_MAX, `      LCP ${(m.lcp / 1000).toFixed(2)}s against 2.50s`);
+      /* A zero is not a fast page, it is a page where no largest
+         contentful paint was ever recorded, and reporting it as 0.00s
+         against 2.50s passes the gate on the strength of a measurement
+         that did not happen. */
+      ok(m.lcp > 0 && m.lcp <= LCP_MAX,
+         m.lcp > 0 ? `      LCP ${(m.lcp / 1000).toFixed(2)}s against 2.50s`
+                   : '      LCP NEVER RECORDED, so there is no number here to judge');
       ok(m.inp <= INP_MAX, `      INP ${m.inp}ms against 200ms, worst of ${m.n} interactions`);
       ok(m.cls <= CLS_MAX, `      CLS ${m.cls} against 0`);
-      await ctx.close();
     }
   }
 

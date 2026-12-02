@@ -86,6 +86,7 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
   const [arrived, setArrived] = useState(false);
   const [newestIn, setNewestIn] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [growing, setGrowing] = useState(0);   // the card whose body is still growing
   const frameRef = useRef(null);
   const tabRefs = useRef([]);
 
@@ -208,14 +209,20 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
     if (filed.some((r) => r.n === n)) { setTab(sections.length - 1); return; }
     setFiled((f) => [{
       n, date: spell(iso(new Date())), action: card.title,
-      answer: card.answer, phase: card.phase, lit: true,
+      answer: card.answer, phase: card.phase, lit: 'landed',
     }, ...f]);
-    /* The row lands lit and the light goes out, as it does today. Without
-       this it stayed amber for the rest of the visit, which reads as a
-       permanent state rather than as "this one just arrived". */
-    window.setTimeout(() => {
-      setFiled((f) => f.map((r) => (r.n === n ? { ...r, lit: false } : r)));
-    }, reduce ? 0 : 1700);
+    /* The row lands lit and the light goes out over 1.2 seconds, as it
+       does today. In two stages, not one: is-settling sets the lit
+       colours back to transparent, so a row that gets both classes on
+       the same frame has nothing to fade FROM and never lights up at
+       all. The site's own script waits two frames between them for
+       exactly this reason, and checks/timings.js measured 0ms of fade
+       until this did too. */
+    const relight = (how) => setFiled((f) => f.map((r) => (r.n === n ? { ...r, lit: how } : r)));
+    if (reduce) { relight(false); } else {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => relight('settling')));
+      window.setTimeout(() => relight(false), 1700);
+    }
     setTab(sections.length - 1);
     say(card.title + ', added to the track record');
     window.requestAnimationFrame(() => {
@@ -266,6 +273,7 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
   }, [done, ap.steps]);
 
   const press = reduce ? {} : { whileTap: { scale: 0.98 }, transition: { duration: T.press } };
+  const grow = reduce || !hydrated ? { duration: 0 } : { duration: T.expand, ease: EASE };
 
   /* The frame settles from a slight tilt, once, after hydration. The
      server HTML is already upright and readable: this only runs when
@@ -360,7 +368,27 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
                             <span className="acard-chev" aria-hidden="true"></span>
                           </motion.button>
                         </h3>
-                        <div className="acard-body" id={`acard-${n}-body`} hidden={!isOpen}>
+                          {/* The body grows to its height when the card
+                              opens. overflow has to be hidden while it is
+                              growing, or the content spills out of a box
+                              that has not finished opening, and it has to
+                              go back to visible the moment it stops: the
+                              Try this footer inside is position sticky,
+                              and an ancestor with overflow hidden makes a
+                              scroll container that pins it to a box which
+                              never scrolls. That was the v13 bug, and
+                              checks/rules.js still watches for it. */}
+                          <motion.div
+                            className="acard-body"
+                            id={`acard-${n}-body`}
+                            hidden={!isOpen}
+                            initial={false}
+                            animate={{ height: isOpen ? 'auto' : 0 }}
+                            transition={grow}
+                            onAnimationStart={() => { if (isOpen && !reduce) setGrowing(n); }}
+                            onAnimationComplete={() => setGrowing((g) => (g === n ? 0 : g))}
+                            style={growing === n ? { overflow: 'hidden' } : (isOpen ? { height: 'auto' } : undefined)}
+                          >
 
                           <div className="acard-step" data-step="detail" hidden={which !== 'detail'}>
                             <Art card={c} n={n} drawn={!!drawn[n]} />
@@ -433,7 +461,7 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
                             </div>
                           </div>
 
-                        </div>
+                        </motion.div>
                       </article>
                     </motion.li>
                   );
@@ -476,7 +504,8 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
                   {filed.map((r) => (
                     <motion.div
                       key={`filed-${r.n}`}
-                      className={r.lit ? 'ledger-row-v9 is-new is-landed is-settling' : 'ledger-row-v9'}
+                      className={'ledger-row-v9' + (r.lit ? ' is-new is-landed' : '')
+                                 + (r.lit === 'settling' ? ' is-settling' : '')}
                       data-new={String(r.n)}
                       layoutId={reduce ? undefined : `trial-${r.n}`}
                       initial={reduce ? false : { opacity: 0, y: -6 }}
