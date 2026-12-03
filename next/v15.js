@@ -323,6 +323,72 @@
     });
   }
 
+  /* ------------------------------------------------------------ form ---
+     The same endpoint, the same field names and the same messages as the
+     site at the root. Carried over from alfredo.js unchanged, because
+     the contract is the contract: checks/form_test.js drives it and a
+     request that reaches us differently is a request we answer
+     differently. Validation is the browser's; this only decides when to
+     show it. */
+var form = document.getElementById('demoForm');
+  if (form) {
+    var status = document.getElementById('formStatus');
+    var submit = form.querySelector('[type="submit"]');
+    var showError = function (field) {
+      var msg = document.getElementById(field.name + 'Error');
+      if (!msg) return;
+      msg.textContent = field.validity.valueMissing
+        ? msg.getAttribute('data-missing')
+        : msg.getAttribute('data-invalid');
+      msg.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+    };
+    var clearError = function (field) {
+      var msg = document.getElementById(field.name + 'Error');
+      if (msg) msg.hidden = true;
+      field.removeAttribute('aria-invalid');
+    };
+    [].forEach.call(form.elements, function (field) {
+      if (!field.name || field.type === 'hidden') return;
+      field.addEventListener('invalid', function (e) { e.preventDefault(); showError(field); });
+      field.addEventListener('input', function () { if (field.checkValidity()) clearError(field); });
+      field.addEventListener('change', function () { if (field.checkValidity()) clearError(field); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        var first = form.querySelector('[aria-invalid="true"], :invalid');
+        if (first && first.focus) first.focus();
+        return;
+      }
+      status.className = 'form-status working';
+      status.textContent = 'Sending your request.';
+      submit.disabled = true;
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok && data.success, data: data }; });
+      }).then(function (out) {
+        if (!out.ok) throw new Error('rejected');
+        form.hidden = true;
+        status.className = 'form-status good';
+        status.innerHTML = 'Thank you. Your request is with us, and we will reply within one business day.';
+      }).catch(function () {
+        status.className = 'form-status bad';
+        status.innerHTML = 'That did not go through. Please email ' +
+          '<a class="textlink" href="mailto:contact@bakinginsightsai.com">contact@bakinginsightsai.com</a>' +
+          ' and we will pick it up from there.';
+      }).then(function () {
+        submit.disabled = false;
+      });
+    });
+  }
+
+
   /* ------------------------------------------------------------- Ask ---- */
   var qs = $('qs');
   if (qs) {

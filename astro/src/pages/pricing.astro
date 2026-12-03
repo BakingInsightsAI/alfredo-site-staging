@@ -1,130 +1,104 @@
 ---
-/* Pricing. A port of src/templates/pricing.html.
+/* Pricing: three plans as glass cards, the founding offer as a glowing
+   band, the comparison with separate tools, and the questions as glass
+   disclosures. The price lock line lives on this page and nowhere else.
+   Every word is pages.pricing's own. */
+import V15 from '../layouts/V15.astro';
+import { site, pages, home } from '../lib/data.js';
 
-   Every price, every plan name and every line of each plan is read from
-   the data unchanged. Nothing here is restated by hand.
-
-   The two "See what is included" toggles and the four questions are
-   native <details>, so this page ships no React either. */
-import Base from '../layouts/Base.astro';
-import { pages, site } from '../lib/data.js';
-const p = pages.pricing;
-const prices = `${p.tiers[0].price}, ${p.tiers[1].price} or ${p.tiers[2].price} ${p.price_unit}`;
+const pr = pages.pricing;
+const spots = site.founding_spots_open;
 ---
-<Base output="pricing.html">
-  <section class="pagehead darkest split-head">
-    <div class="ember-field" aria-hidden="true">
-      <i class="ember ember-a"></i><i class="ember ember-b"></i>
+<V15 output="pricing.html">
+
+  <section class="phero band">
+    <div class="wrap">
+      <span class="eyebrow"><i></i>{pr.eyebrow}</span>
+      <h1 style="margin-top:12px">{pr.heading}</h1>
+      <p class="lede">{pr.lede}</p>
+      <p class="note" style="margin-top:14px">{pr.heading_note}</p>
     </div>
-    <div class="wrap split-grid">
-      <div class="split-words">
-        <p class="eyebrow">{p.eyebrow}</p>
-        <h1 class="display">{p.heading}</h1>
-        <p class="lead">{p.lede}</p>
-      </div>
-      <div class="split-art">
-        <div class="founding-block" id="foundingOffer">
-          <div class="founding-content">
-            <h2 class="founding-head">{site.founding.label}</h2>
-            <p>{site.founding.body}</p>
-            <p>{p.founding_who} {site.founding.support}</p>
-            <div class="spots">
-              <span class="spot-dots" aria-hidden="true">
-                {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                  <i class={n > site.founding_spots_open ? 'is-taken' : undefined}></i>
-                ))}
-              </span>
-              <strong>{site.founding_spots_open} of 10 {site.founding.spots_tail}</strong>
-            </div>
+  </section>
+
+  <section class="sec band">
+    <div class="wrap">
+      <div class="grid3">
+        {pr.tiers.map((t) => (
+          <div class={t.cta_style === 'primary' ? 'plan glass glass-solid is-best' : 'plan glass glass-solid'}>
+            {t.cta_style === 'primary' && <span class="plan-flag">The full picture</span>}
+            <h3>{t.name}</h3>
+            <p class="who">{t.who}</p>
+            <p class="price tabular">{t.price}<small>{pr.price_unit}</small></p>
+            <p class="note">{`${t.per_day}. ${t.per_day_note}`}</p>
+            <ul>{t.features.map((f) => <li><span>{f}</span></li>)}</ul>
+            <a class={t.cta_style === 'primary' ? 'btn pri' : 'btn'} href={site.nav_cta.href}>{site.nav_cta.label}</a>
           </div>
+        ))}
+      </div>
+      <p class="note" style="margin-top:20px">
+        {pr.more_lead} <a href={site.nav_cta.href}>{pr.more_link}</a> {pr.more_tail}
+      </p>
+      <p class="note" style="margin-top:10px">{pr.proof}</p>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------- the founding band -- */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <div class="band-offer" id="foundingOffer">
+        <span class="eyebrow"><i></i>{site.founding.label}</span>
+        <h2 style="font:500 clamp(24px,2.6vw,34px)/1.2 Newsreader,Georgia,serif;margin-top:12px">{site.founding.body}</h2>
+        <p class="lede" style="margin-top:12px">{`${spots} of 10 ${site.founding.spots_tail}. ${pr.founding_who}`}</p>
+        <div class="spots" aria-hidden="true">
+          {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
         </div>
+        {/* The price lock line. It belongs here and is on no other page. */}
+        <p class="lede" style="margin-top:16px">{site.founding.support}</p>
+        <div class="cta" style="margin-top:20px"><a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a></div>
       </div>
     </div>
   </section>
 
-  <section class="section paper">
+  {/* --------------------------------------------------- the comparison --- */}
+  <section class="sec band">
     <div class="wrap">
-      <div class="tiers">
-        {p.tiers.map((t) => {
-          const keyN = t.key_n ?? 3;
-          const rest = t.features.slice(keyN);
-          return (
-            <div class={t.flag ? 'tier tier-best' : 'tier'}>
-              <p class="tier-mark">{t.flag ?? ''}</p>
-              <h2 class="tier-name">{t.name}</h2>
-              <p class="tier-price">{t.price} <span class="tier-unit">{p.price_unit}</span></p>
-              <p class="tier-for">{t.who}</p>
-              <p class="tier-day">{t.per_day}. {t.per_day_note}</p>
-              {t.lead && <p class="tier-day tier-plus">{t.lead}</p>}
-              <ul class="tier-key">
-                {t.features.slice(0, keyN).map((f) => <li>{f}</li>)}
-              </ul>
-              {rest.length > 0 && (
-                <details class="plan-details">
-                  <summary>{p.plan_details}</summary>
-                  <ul class="tier-list">
-                    {rest.map((f) => <li>{f}</li>)}
-                  </ul>
-                </details>
-              )}
-              <a class={t.cta_style !== 'primary' ? 'btn btn-ghost' : 'btn'} href={site.cta.href}>{site.cta.label}</a>
-            </div>
-          );
-        })}
-      </div>
-
-      <p class="tier-note">{p.heading_note}</p>
-
-      <p class="tier-more">{p.more_lead} <a class="textlink" href={site.cta.href}>{p.more_link}</a> {p.more_tail}</p>
-
-
-      <p class="claim claim-tight">{p.proof}
-        <span>Patent pending.</span></p>
-    </div>
-  </section>
-
-  <section class="section paper-light">
-    <div class="wrap">
-      <div class="proof-head reveal">
-        <p class="eyebrow">{p.compare_eyebrow}</p>
-        <h2 class="h2">{p.compare_heading}</h2>
-      </div>
-      <ul class="compare-rows">
-        {p.compare_rows.map((r) => <li>{r.replace('{prices}', prices)}</li>)}
+      <span class="eyebrow"><i></i>{pr.compare_eyebrow}</span>
+      <h2 style="margin-top:12px">{pr.compare_heading}</h2>
+      <ul class="compare">
+        {pr.compare_rows.map((r) => <li class="glass glass-solid">{r}</li>)}
+        <li class="glass glass-solid compare-gold"><b>{pr.compare_gold}</b></li>
       </ul>
-      <p class="compare-note">{p.compare_note}</p>
-      <p class="claim claim-tight">{p.compare_gold}
-        <span>{p.compare_soft}</span></p>
+      <p class="note" style="margin-top:14px">{pr.compare_note}</p>
+      <p class="note" style="margin-top:6px">{pr.compare_soft}</p>
+      <p class="note" style="margin-top:6px">{home.price.note}</p>
     </div>
   </section>
 
-  <section class="section paper">
+  {/* ---------------------------------------------------- the questions --- */}
+  <section class="sec band">
     <div class="wrap">
-      <div class="proof-head reveal">
-        <p class="eyebrow">{p.faq_eyebrow}</p>
-        <h2 class="h2">{p.faq_heading}</h2>
-      </div>
-      <div class="faq-rows">
-        {p.faq.map((f) => (
-          <details class="faq-row">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
+      <span class="eyebrow"><i></i>{pr.faq_eyebrow}</span>
+      <h2 style="margin-top:12px">{pr.faq_heading}</h2>
+      <div style="margin-top:24px;max-width:860px">
+        {pr.faq.map((q) => (
+          <details class="qa glass glass-solid">
+            <summary>{q.q}<b aria-hidden="true">+</b></summary>
+            <div class="ans">{q.a}</div>
           </details>
         ))}
       </div>
-
     </div>
   </section>
 
-  <section class="section close-band darkest">
+  <section class="endcta band" id="close">
     <div class="wrap">
-      <div class="close-inner">
-        <h2 class="h2">{p.cta_heading}</h2>
-        <p class="lead">{p.cta_body}</p>
-        <div class="actions">
-          <a class="btn" href={site.cta.href}>{site.cta.label}</a>
-        </div>
+      <h2>{pr.cta_heading}</h2>
+      <p>{pr.cta_body}</p>
+      <div class="cta">
+        <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+        <a class="btn" href="product.html">{site.pages.find((x) => x.output === 'index.html').next.label}</a>
       </div>
     </div>
   </section>
-</Base>
+
+</V15>

@@ -1,192 +1,175 @@
 ---
-/* About us. A port of src/templates/pilot.html.
+/* About: why Alfredo exists, the founding offer, the three steps, the
+   demo form in glass fields, built with the people, and the places.
 
-   The form contract is fixed and is reproduced exactly: the Web3Forms
-   key, every field name, the subject, the 2x2 location pills and the
-   business placeholder. checks/form_test.js drives it with the network
-   stubbed, so nothing is ever sent.
+   The form is the one thing on this page that is not a rebuild. Same
+   endpoint, same field names, same subject, same pills, same
+   placeholders, same messages. checks/form_test.js drives it, and a
+   request that reaches us differently is a request we answer
+   differently. */
+import V15 from '../layouts/V15.astro';
+import { site, pilot, pages } from '../lib/data.js';
+import { asset as A } from '../lib/shared.js';
 
-   The photographs and the fonts are the files the current site already
-   serves, one directory up. No person is shown anywhere on this page. */
-import Base from '../layouts/Base.astro';
-import { pilot, site, pages } from '../lib/data.js';
-import { SHARED } from '../lib/shared.js';
-const pl = pilot.places;
-const A = (f) => SHARED + 'assets/' + f;
+const spots = site.founding_spots_open;
 ---
-<Base output="pilot.html">
+<V15 output="pilot.html">
   <Fragment slot="head">
     <link rel="preload" as="image" href={A('brewery-960.webp')} type="image/webp"
           imagesrcset={`${A('brewery-480.webp')} 480w, ${A('brewery-640.webp')} 640w, ${A('brewery-960.webp')} 960w`}
-          imagesizes="(max-width: 900px) 100vw, 32vw" fetchpriority="high">
+          imagesizes="(max-width: 980px) 100vw, 50vw">
   </Fragment>
 
-  <section class="pagehead darkest pagehead-short">
-    <div class="ember-field" aria-hidden="true">
-      <i class="ember ember-a"></i><i class="ember ember-b"></i>
+  <section class="phero band">
+    <div class="wrap">
+      <span class="eyebrow"><i></i>{pilot.heading}</span>
+      <h1 style="margin-top:12px">{pilot.subhead}</h1>
+      <p class="lede">{pilot.hero_line}</p>
+      <p class="lede" style="margin-top:14px;font:500 21px/1.35 Newsreader,Georgia,serif;color:var(--ink)">{pilot.brand_line}</p>
     </div>
-    <div class="wrap grid12 pagehead-grid">
-      <div class="pagehead-copy">
-        <p class="eyebrow">About us</p>
-        <h1 class="display">{pilot.heading}</h1>
-        <p class="lead">{pilot.subhead}</p>
-        <p class="body who-lead">{pilot.hero_line}</p>
-        <div class="actions">
-          <a class="btn" href="#pilot">{site.cta.label}</a>
+  </section>
+
+  {/* ------------------------------------------------ the founding offer -- */}
+  <section class="sec band" style="padding-top:0">
+    <div class="wrap">
+      <div class="band-offer">
+        <span class="eyebrow"><i></i>{site.founding.label}</span>
+        <h2 style="font:500 clamp(24px,2.6vw,34px)/1.2 Newsreader,Georgia,serif;margin-top:12px">{site.founding.body}</h2>
+        <p class="lede" style="margin-top:12px">{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience}`}</p>
+        <div class="spots" aria-hidden="true">
+          {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
         </div>
       </div>
-      <figure class="pagehead-fig">
-        <picture>
-          <source type="image/webp" sizes="(max-width: 900px) 100vw, 32vw"
-                  srcset={`${A('bar-320.webp')} 320w, ${A('bar-480.webp')} 480w, ${A('bar-640.webp')} 640w`}>
-          <img src={A('bar-640.jpg')} alt="A bar at night, a drink on the counter and bottles lit behind it."
-               width="640" height="736" fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
     </div>
   </section>
 
-  <section class="section-tight proofstrip">
-    <div class="wrap">
-      <p class="proofstrip-claim">{pilot.where[0]}</p>
-      <p class="proofstrip-day">{pilot.where[1]} {pilot.where[2]}</p>
-    </div>
-  </section>
-
-  <section class="section paper-light" id="pilot">
-    <div class="wrap form-layout">
-      <aside class="form-aside">
-        <div class="founding-block founding-slim" id="foundingOffer">
-          <div class="founding-content">
-            <h2 class="founding-head">{site.founding.label}</h2>
-            <p>{site.founding.body}</p>
-            <div class="spots">
-              <span class="spot-dots" aria-hidden="true">
-                {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                  <i class={n > site.founding_spots_open ? 'is-taken' : undefined}></i>
-                ))}
-              </span>
-              <strong>{site.founding_spots_open} of 10 {site.founding.spots_tail}</strong>
-            </div>
+  {/* -------------------------------------------------- the three steps --- */}
+  <section class="sec band">
+    <div class="wrap" style="max-width:860px">
+      <h2>{site.getting_started.heading}</h2>
+      <div class="steps-list">
+        {site.getting_started.steps.map((s) => (
+          <div class="step glass glass-solid">
+            <div><b>{s.name}</b><p>{s.body}</p></div>
           </div>
-        </div>
-
-        <h2 class="h4 steps-head">{site.getting_started.heading}</h2>
-        <ol class="steps">
-          {site.getting_started.steps.map((s) => (
-            <li><div><b>{s.name}</b> <span>{s.body}</span></div></li>
-          ))}
-        </ol>
-      </aside>
-
-      <div class="formwrap">
-        <div class="proof-head reveal" style="margin-bottom:0">
-          <h2 class="h3">{pilot.form_heading}</h2>
-          <p class="body">{pilot.form_lede}</p>
-        </div>
-        <form class="demo-form" action="https://api.web3forms.com/submit" method="POST" id="demoForm" novalidate>
-          <input type="hidden" name="access_key" value={site.web3forms_key}>
-          <input type="hidden" name="subject" value={site.form_subject}>
-          <input type="hidden" name="from_name" value="Alfredo website">
-          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-          <p class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" type="text" name="name" required autocomplete="name"
-                   placeholder="Your name" aria-describedby="nameError">
-            <span class="field-error" id="nameError" hidden
-                  data-missing="Please tell us your name." data-invalid="Please tell us your name."></span>
-          </p>
-          <p class="field">
-            <label for="f-business">Business name</label>
-            <input id="f-business" type="text" name="business" required autocomplete="organization"
-                   placeholder="Your restaurant, brewery, cafe, or bakery" aria-describedby="businessError">
-            <span class="field-error" id="businessError" hidden
-                  data-missing="Please tell us the name of your place." data-invalid="Please tell us the name of your place."></span>
-          </p>
-          <p class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" type="email" name="email" required autocomplete="email" spellcheck="false"
-                   placeholder="you@yourbusiness.com" aria-describedby="emailError">
-            <span class="field-error" id="emailError" hidden
-                  data-missing="Please add an email so we can reply." data-invalid="That email does not look right. Please check it."></span>
-          </p>
-          <p class="field">
-            <label for="f-pos">POS system</label>
-            <select id="f-pos" name="pos" required aria-describedby="posError">
-              <option value="" disabled selected>Select your POS</option>
-              <option>Toast</option>
-              <option>Clover</option>
-              <option>Square</option>
-              <option>Other</option>
-            </select>
-            <span class="field-error" id="posError" hidden
-                  data-missing="Please pick the system you run." data-invalid="Please pick the system you run."></span>
-            <span class="field-hint">{pilot.form_pos_note}</span>
-          </p>
-          <fieldset class="field field-full pillset" aria-describedby="locationsError">
-            <legend>{pilot.form_locations.legend}</legend>
-            <div class="pills">
-              {pilot.form_locations.choices.map((c, i) => (
-                <label><input type="radio" name="locations" value={c} required={i === 0}><span>{c}</span></label>
-              ))}
-            </div>
-            <span class="field-error" id="locationsError" hidden
-                  data-missing="Please choose how many locations you run." data-invalid="Please choose how many locations you run."></span>
-          </fieldset>
-          <p class="field field-full">
-            <label for="f-message">Anything you want us to know (optional)</label>
-            <textarea id="f-message" name="message" rows="3" placeholder="Optional"></textarea>
-          </p>
-
-          <p class="form-reassure">{pilot.form_reassure_lead} {pages.pricing.tiers[0].price} {pages.pricing.price_unit}. {pages.pricing.tiers[0].per_day}.</p>
-          <button type="submit" class="btn">{site.cta.label}</button>
-        </form>
-        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section paper">
-    <div class="wrap">
-      <div class="proof-head reveal">
-        <h2 class="h2">{pilot.built_heading}</h2>
-      </div>
-      <p class="body">{pilot.built_body}</p>
+  {/* ------------------------------------------------------ the form ----- */}
+  <section class="sec band" id="pilot" style="padding-top:0">
+    <div class="wrap" style="max-width:760px">
+      <h2>{pilot.form_heading}</h2>
+      <p class="lede" style="margin-top:12px">{pilot.form_lede}</p>
 
-      <h3 class="h4 sub-head">{pilot.how_heading}</h3>
-      <p class="body">{pilot.how_body}</p>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <form class="form glass glass-solid" action="https://api.web3forms.com/submit" method="POST" id="demoForm" novalidate>
+        <input type="hidden" name="access_key" value={site.web3forms_key}>
+        <input type="hidden" name="subject" value={site.form_subject}>
+        <input type="hidden" name="from_name" value="Alfredo website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-      <p class="body who-for">{pilot.how_close}</p>
-      <p class="brandline-about">{pilot.brand_line}</p>
+        <p class="field">
+          <span><label for="f-name">Name</label></span>
+          <input id="f-name" type="text" name="name" required autocomplete="name"
+                 placeholder="Your name" aria-describedby="nameError">
+          <span class="field-error field-note" id="nameError" hidden
+                data-missing="Please tell us your name." data-invalid="Please tell us your name."></span>
+        </p>
+        <p class="field">
+          <span><label for="f-business">Business name</label></span>
+          <input id="f-business" type="text" name="business" required autocomplete="organization"
+                 placeholder="Your restaurant, brewery, cafe, or bakery" aria-describedby="businessError">
+          <span class="field-error field-note" id="businessError" hidden
+                data-missing="Please tell us the name of your place." data-invalid="Please tell us the name of your place."></span>
+        </p>
+        <p class="field">
+          <span><label for="f-email">Email</label></span>
+          <input id="f-email" type="email" name="email" required autocomplete="email" spellcheck="false"
+                 placeholder="you@yourbusiness.com" aria-describedby="emailError">
+          <span class="field-error field-note" id="emailError" hidden
+                data-missing="Please add an email so we can reply." data-invalid="That email does not look right. Please check it."></span>
+        </p>
+        <p class="field">
+          <span><label for="f-pos">POS system</label></span>
+          <select id="f-pos" name="pos" required aria-describedby="posError">
+            <option value="" disabled selected>Select your POS</option>
+            <option>Toast</option>
+            <option>Clover</option>
+            <option>Square</option>
+            <option>Other</option>
+          </select>
+          <span class="field-error field-note" id="posError" hidden
+                data-missing="Please pick the system you run." data-invalid="Please pick the system you run."></span>
+          <span class="field-note">{pilot.form_pos_note}</span>
+        </p>
+        <fieldset class="field" aria-describedby="locationsError">
+          <legend>{pilot.form_locations.legend}</legend>
+          <div class="pills">
+            {pilot.form_locations.choices.map((c, i) => (
+              <label><input type="radio" name="locations" value={c} required={i === 0}><span>{c}</span></label>
+            ))}
+          </div>
+          <span class="field-error field-note" id="locationsError" hidden
+                data-missing="Please choose how many locations you run." data-invalid="Please choose how many locations you run."></span>
+        </fieldset>
+        <p class="field">
+          <span><label for="f-message">Anything you want us to know (optional)</label></span>
+          <textarea id="f-message" name="message" rows="3" placeholder="Optional"></textarea>
+        </p>
+
+        <p class="field-note">{`${pilot.form_reassure_lead} ${pages.pricing.tiers[0].price} ${pages.pricing.price_unit}. ${pages.pricing.tiers[0].per_day}.`}</p>
+        <button type="submit" class="btn pri">{site.cta.label}</button>
+      </form>
     </div>
   </section>
 
-  <section class="section places-band">
+  {/* ------------------------------------------- built with the people ---- */}
+  <section class="sec band">
+    <div class="wrap" style="max-width:860px">
+      <h2>{pilot.built_heading}</h2>
+      <p class="lede" style="margin-top:12px">{pilot.built_body}</p>
+      <h3 style="font:500 24px/1.2 Newsreader,Georgia,serif;margin-top:32px">{pilot.how_heading}</h3>
+      <p class="lede" style="margin-top:10px">{pilot.how_body}</p>
+      <p class="lede" style="margin-top:10px">{pilot.how_close}</p>
+      <h3 style="font:500 24px/1.2 Newsreader,Georgia,serif;margin-top:32px">{pilot.where_heading}</h3>
+      <ul class="compare" style="margin-top:14px">
+        {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------ the places ---- */}
+  <section class="sec band" style="padding-top:0">
     <div class="wrap">
-      <div class="places-head reveal">
-        <p class="eyebrow">{pl.eyebrow}</p>
-        <h2 class="h3">{pl.heading}</h2>
-      </div>
+      <span class="eyebrow"><i></i>{pilot.places.eyebrow}</span>
+      <h2 style="margin-top:12px">{pilot.places.heading}</h2>
       <div class="places">
-        {pl.cards.map((c) => (
-          <figure class="place">
-            <div class="place-img">
-              <picture>
-                <source type="image/webp" sizes="(max-width: 740px) 46vw, 24vw"
-                        srcset={`${A(c.stem + '-320.webp')} 320w, ${A(c.stem + '-480.webp')} 480w, ${A(c.stem + '-640.webp')} 640w`}>
-                <img src={A(c.stem + '-480.jpg')} alt={c.alt}
-                     width="480" height="640" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <figcaption>{c.label}</figcaption>
+        {pilot.places.cards.map((c) => (
+          <figure class="place glass glass-solid" style="margin:0">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 980px) 50vw, 25vw"
+                      srcset={`${A(c.stem + '-320.webp')} 320w, ${A(c.stem + '-480.webp')} 480w, ${A(c.stem + '-640.webp')} 640w`}>
+              <img src={A(c.stem + '-480.jpg')} alt={c.alt} width="480" height="320" loading="lazy" decoding="async">
+            </picture>
+            <figcaption><span>{c.label}</span></figcaption>
           </figure>
         ))}
-        <figure class="place place-words">
-          <figcaption>{pl.trucks}</figcaption>
-        </figure>
       </div>
-
+      <p class="note" style="margin-top:14px">{pilot.places.trucks}</p>
     </div>
   </section>
-</Base>
+
+  <section class="endcta band" id="close">
+    <div class="wrap">
+      <h2>{site.founding.label}</h2>
+      <p>{site.founding.body}</p>
+      <div class="cta">
+        <a class="btn pri" href="#pilot">{site.cta.label}</a>
+        <a class="btn" href="pricing.html">{pages.pricing.eyebrow}</a>
+      </div>
+    </div>
+  </section>
+
+</V15>
