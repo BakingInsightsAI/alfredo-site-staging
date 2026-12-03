@@ -1,124 +1,305 @@
 ---
-/* What it does. A port of src/templates/product.html.
+/* The product page: one part at a time.
 
-   Eight chapters behind one tablist, with the overview above it. As on
-   the home page this is server HTML driven by the shared alfredo.js for
-   now, under the same ids the deep links and the checks use: the chapter
-   panel ids are the anchors themselves, so #costs and the rest land on a
-   real element with scripting off. */
-import Base from '../layouts/Base.astro';
-import ChapterPanel from '../components/ChapterPanel.astro';
-import BentoArt from '../components/BentoArt.astro';
-import { product as p, record } from '../lib/data.js';
-const as_ = p.ask;
+   The header scrolls away here and the chapter strip is the only thing
+   that pins, flush to the top edge. Two pinned bars, or one pinned bar
+   with a gap above it, is what checks/pin.js refuses.
+
+   Every anchor the site has ever had still lands on the right part:
+   the nine ids, plus #board and #demo on This week, #intel on Reviews
+   and #chat on Ask, which were the names these parts had before.
+
+   Every example is illustrative and says so inside its own frame. The
+   one real figure, the 57 ingredient cost errors, sits outside every
+   illustrative frame, in the words column, marked as real. */
+import V15 from '../layouts/V15.astro';
+import { site, product, pages, record, home } from '../lib/data.js';
+
+const p = product;
+const byId = Object.fromEntries(p.chapters.map((c) => [c.id, c]));
+const week = byId['weekly-list'], disc = byId.discounts, costs = byId.costs;
+const guests = byId.guests, reviews = byId.reviews, pairs = byId.pairings;
+const menu = byId.menu, rec = byId['track-record'];
+const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', backfired: 'var(--backfired)', unclear: 'var(--unclear)' };
+const verdicts = pages.honesty.verdicts;
+const strip = [...p.chapters.map((c) => ({ id: c.id, name: c.name })), { id: 'ask', name: 'Ask' }];
+/* The three questions the Ask part offers. The first is the one in the
+   YAML; the other two are the questions the weekly list already answers,
+   asked in the owner's words, so no new claim is made. */
+const asks = [
+  { q: p.ask.question, a: p.ask.answer },
+  { q: 'Which dishes stopped paying for themselves?', a: costs.flags[0].note },
+  { q: 'Are my discounts under control?', a: disc.body + ' ' + disc.rows[0].note },
+];
 ---
-<Base output="product.html">
-  <section class="pagehead darkest pagehead-short">
-    <div class="ember-field" aria-hidden="true">
-      <i class="ember ember-a"></i><i class="ember ember-b"></i>
-    </div>
+<V15 output="product.html" pins="chapters">
+
+  <section class="phero band">
     <div class="wrap">
-      <div class="pagehead-copy">
-        <p class="eyebrow">{p.intro.eyebrow}</p>
-        <h1 class="display">{p.intro.heading}</h1>
-        <p class="lead">{p.intro.lede}</p>
-      </div>
+      <span class="eyebrow"><i></i>{p.intro.eyebrow}</span>
+      <h1 style="margin-top:12px">{p.intro.heading}</h1>
+      <p class="lede">{p.intro.lede}</p>
+      <p class="note" style="margin-top:14px">{p.demo_note}</p>
     </div>
   </section>
 
-  <section class="chapters" id="chapters">
-    <div class="wrap">
+  <div class="band"><div class="wrap">
 
-      <div class="bento-head">
-        <p class="eyebrow">{p.overview.eyebrow}</p>
-        <h2 class="h3">{p.overview.heading}</h2>
+    <div class="chwrap">
+      <nav class="chnav" id="chnav" aria-label={p.intro.nav_label}>
+        {strip.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
+      </nav>
+    </div>
+
+    {/* ------------------------------------------------------ this week -- */}
+    <section class="ch" id="weekly-list">
+      <span id="board" class="sr-only" aria-hidden="true"></span>
+      <span id="demo" class="sr-only" aria-hidden="true"></span>
+      <div class="txt">
+        <span class="eyebrow"><i></i>{week.name}</span>
+        <h2>{week.heading}</h2>
+        <p>{week.body}</p>
       </div>
-      <ul class="bento">
-        {p.overview.tiles.map((t) => (
-          <li class={t.wide ? 'is-wide' : undefined}>
-            <a class="bento-tile" href={`#${t.id}`} data-bento={t.key}>
-              <span class={`bento-art bento-${t.art}`} aria-hidden="true">
-                <BentoArt art={t.art} />
-              </span>
-              <span class="bento-words">
-                <span class="bento-name">{t.name}</span>
-                <span class="bento-line">{t.line}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <div class="chapter-frame" id="chapterFrame">
-        <div class="chapter-nav" role="tablist" aria-label={p.intro.nav_label} id="chapterNav">
-          {p.chapters.map((c, i) => (
-            <button class="chapter-tab" type="button" role="tab" id={`chtab-${c.key}`}
-                    aria-controls={c.id}
-                    aria-selected={i === 0 ? 'true' : 'false'}
-                    tabindex={i === 0 ? '0' : '-1'}
-                    data-key={c.key} data-id={c.id}>{c.name}</button>
-          ))}
-        </div>
-
-        <div class="chapter-main">
-          {p.chapters.map((c) => (
-            <section class="chapter" id={c.id} role="tabpanel" aria-labelledby={`chtab-${c.key}`} tabindex="0">
-              {c.key === 'week' && (
-                <Fragment>
-                  <span class="anchor-alias" id="board"></span>
-                  <span class="anchor-alias" id="demo"></span>
-                </Fragment>
-              )}
-              {c.key === 'reviews' && <span class="anchor-alias" id="intel"></span>}
-
-              <p class="eyebrow">{c.eyebrow}</p>
-              <h2 class="chapter-head">{c.heading}</h2>
-              <p class="chapter-body">{c.body}</p>
-
-              <div class="panel">
-                <div class="panel-top">
-                  <span class="panel-kind">{c.name}</span>
-                  <span class="tag-sample">{p.label}</span>
+      <div class="stage">
+        <div class="sh"><b>alfredo<i>.</i></b><span>{home.app.updated}</span></div>
+        <div data-rows="one">
+          {home.app.cards.slice(0, 3).map((c, i) => (
+            <>
+              <button class="row" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
+                <span style="font:500 18px/1.3 Newsreader,Georgia,serif">{c.title}</span>
+                <span>{c.tags.join(', ')}</span>
+              </button>
+              <div class={i === 0 ? 'det open' : 'det'}>
+                <div>
+                  <p class="tip"><small>{home.app.what_label}</small>{c.what}</p>
+                  <p class="tip"><small>{home.app.why_label}</small>{c.why}</p>
+                  <p class="tip"><small>{home.app.try}</small>{c.do}</p>
+                  <div class="acts" id={`wa${i}`}>
+                    <button class="sb go" type="button" data-try={String(i)}>{home.app.try}</button>
+                    <button class="sb" type="button" data-not={String(i)}>Not right now</button>
+                  </div>
                 </div>
-
-                <ChapterPanel c={c} label={p.label} record={record} />
-
-                <p class="panel-demo-note">{p.demo_note}</p>
               </div>
-            </section>
+            </>
+          ))}
+        </div>
+        <p class="stage-foot">{home.app.label}</p>
+      </div>
+    </section>
+
+    {/* ----------------------------------------------------- discounts --- */}
+    <section class="ch flip" id="discounts">
+      <div class="txt">
+        <span class="eyebrow"><i></i>{disc.name}</span>
+        <h2>{disc.heading}</h2>
+        <p>{disc.body}</p>
+      </div>
+      <div class="stage" data-fill>
+        <div class="sh"><span>{disc.rows_label}</span><span>{p.label}</span></div>
+        <div class="bars2">
+          {disc.bars.map((b) => (
+            <div class="b2">
+              <span>{b.name}</span><b>{b.figure}</b>
+              <span class="trk"><i class={b.kind === 'gap' ? 'cost' : undefined} style={`width:${b.width}%`}></i></span>
+            </div>
+          ))}
+        </div>
+        <p class="stage-foot" style="margin-bottom:6px">{disc.open_hint}</p>
+        <div data-rows="many">
+          {disc.rows.map((r, i) => (
+            <>
+              <button class={i === 0 ? 'row hot' : 'row'} type="button"><span>{r.name}</span><span>{r.figure}</span></button>
+              <div class="det"><div><p class="tip">{r.note}</p></div></div>
+            </>
           ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section-tight askblock" id="ask">
-    <span class="anchor-alias" id="chat"></span>
-    <div class="wrap askgrid">
-      <div>
-        <p class="eyebrow">{as_.eyebrow}</p>
-        <h2 class="h3">{as_.heading}</h2>
-        <p class="body">{as_.body}</p>
+    {/* --------------------------------------------------------- costs --- */}
+    <section class="ch" id="costs">
+      <div class="txt">
+        <span class="eyebrow"><i></i>{costs.name}</span>
+        <h2>{costs.heading}</h2>
+        <p>{costs.body}</p>
+        {/* Real, and outside every illustrative frame on this page. */}
+        <p class="proof"><b>{home.proof.real_label}.</b> {home.proof.day_one}</p>
       </div>
-      <div class="panel">
-        <div class="panel-top">
-          <span class="panel-kind">{as_.eyebrow}</span>
-          <span class="tag-sample">{p.label}</span>
+      <div class="stage" data-fill>
+        <div class="sh"><span>{costs.count_label}</span><span>{p.label}</span></div>
+        <div class="bars2">
+          {costs.flags.slice(0, 2).map((f, i) => (
+            <div class="b2">
+              <span>{`${f.name}, was ${f.was}`}</span><b>{f.now}</b>
+              <span class="trk"><i class={i === 0 ? 'cost' : undefined} style={`width:${i === 0 ? 86 : 64}%`}></i></span>
+            </div>
+          ))}
         </div>
-        <p class="ask-q">{as_.question}</p>
-        <p class="ask-a">{as_.answer}</p>
-        <p class="panel-note">{as_.note}</p>
+        <p class="tip" style="margin:20px 0 0"><small>{home.app.why_label}</small>{costs.flags[0].note}</p>
+        <div class="acts" id="costActs">
+          <button class="sb go" type="button" data-cost="flag">{costs.confirm}</button>
+          <button class="sb" type="button" data-cost="dismiss">{costs.dismiss}</button>
+        </div>
+        <p class="stage-foot" id="costMsg" data-flagged={`${costs.confirmed}. It will be on the Monday list.`}
+           data-dismissed={`${costs.dismissed}. Alfredo will not raise it again unless costs move.`}>{costs.body}</p>
+      </div>
+    </section>
+
+    {/* -------------------------------------------------------- guests --- */}
+    <section class="ch flip" id="guests">
+      <div class="txt">
+        <span class="eyebrow"><i></i>{guests.name}</span>
+        <h2>{guests.heading}</h2>
+        <p>{guests.body}</p>
+      </div>
+      <div class="stage" data-fill>
+        <div class="sh"><span>{guests.quiet_name}</span><span>{p.label}</span></div>
+        <div class="kp">
+          {guests.tiles.map((t) => <div><small>{t.name}</small><b>{t.figure}</b><small>{t.note}</small></div>)}
+        </div>
+        <div class="bars2">
+          <div class="b2">
+            <span>{guests.quiet_name}</span><b>{guests.quiet_figure}</b>
+            <span class="trk"><i class="cost" style="width:34%"></i></span>
+          </div>
+        </div>
+        <p class="tip" style="margin:18px 0 0"><small>{guests.quiet_name}</small>{guests.quiet_note}</p>
+        <p class="stage-foot">{guests.who_note}</p>
+      </div>
+    </section>
+
+    {/* --------------------------------- reviews and places nearby ------- */}
+    <section class="ch" id="reviews">
+      <span id="intel" class="sr-only" aria-hidden="true"></span>
+      <div class="txt">
+        <span class="eyebrow"><i></i>{`${reviews.name} and places nearby`}</span>
+        <h2>{reviews.heading}</h2>
+        <p>{reviews.body}</p>
+      </div>
+      <div class="stage">
+        <div class="seg" id="rvSeg" role="group" aria-label={reviews.switch_label}>
+          <button type="button" data-side="you" aria-pressed="true">{reviews.you_label}</button>
+          <button type="button" data-side="near" aria-pressed="false">{reviews.near_label}</button>
+        </div>
+        <div class="chipset" data-chips="you">
+          {reviews.pairs.flatMap((pr) => pr.themes_you).slice(0, 5).map((t) => <span class="chip g">{t}</span>)}
+        </div>
+        <div class="chipset" data-chips="near" hidden>
+          {reviews.pairs.flatMap((pr) => pr.themes_near).slice(0, 5).map((t) => <span class="chip r">{t}</span>)}
+        </div>
+        <p class="vs" data-says="you">{`${reviews.themes_label}, ${reviews.you_label.toLowerCase()}: ${reviews.pairs[0].you} out of 5 on ${reviews.pairs[0].name.toLowerCase()}.`}</p>
+        <p class="vs" data-says="near" hidden>{`${reviews.themes_label}, ${reviews.near_label.toLowerCase()}: ${reviews.pairs[0].near} out of 5 on ${reviews.pairs[0].name.toLowerCase()}.`}</p>
+        <p class="tip" style="margin:18px 0 0"><small>{home.app.try}</small>{home.app.cards[2].do}</p>
+        <p class="stage-foot">{p.label}</p>
+      </div>
+    </section>
+
+    {/* ------------------------------------------------------ pairings --- */}
+    <section class="ch flip" id="pairings">
+      <div class="txt">
+        <span class="eyebrow"><i></i>{pairs.name}</span>
+        <h2>{pairs.heading}</h2>
+        <p>{pairs.body}</p>
+      </div>
+      <div class="stage">
+        <div class="sh"><span>{pairs.rate_label}</span><span>{p.label}</span></div>
+        <div class="pair">
+          <span class="pill">{pairs.rows[0].pair.split(' and ')[0]}</span>
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="pill">{pairs.rows[0].pair.split(' and ')[1]}</span>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i class="o"></i></div>
+        <p style="text-align:center;color:var(--stage-mute)">{`${pairs.rows[0].rate} of them, and ${pairs.rows[0].missed} where the second one is never offered.`}</p>
+        <p class="tip" style="margin:18px 0 0"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
+      </div>
+    </section>
+
+    {/* ---------------------------------------------------------- menu --- */}
+    <section class="ch" id="menu">
+      <div class="txt">
+        <span class="eyebrow"><i></i>{menu.name}</span>
+        <h2>{menu.heading}</h2>
+        <p>{menu.body}</p>
+      </div>
+      <div class="stage">
+        <div class="sh"><span>{menu.score_name}</span><span>{p.label}</span></div>
+        <div class="kp">
+          <div><small>{menu.score_name}</small><b>{menu.score}</b></div>
+          <div><small>{menu.score_note}</small><b>{menu.bundle_together}</b></div>
+        </div>
+        <div id="mn">
+          {menu.rows.map((r, i) => (
+            <button class="mi" type="button" aria-pressed={i < 2 ? 'true' : 'false'}>
+              <span>{`${r.name}, ${r.price}`}</span>
+              <span class={i < 2 ? 'tag f' : 'tag'} data-on={menu.featured_state} data-off={menu.demoted_state}>
+                {i < 2 ? menu.featured_state : menu.demoted_state}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div class="acts"><button class="sb go" type="button" id="mnOk">{menu.approve}</button></div>
+        <p class="stage-foot" id="mnMsg" data-dirty="Not saved yet. Approve when it looks right."
+           data-approved={menu.approved}>{`${menu.feature} or ${menu.demote.toLowerCase()}, then approve.`}</p>
+      </div>
+    </section>
+
+    {/* -------------------------------------------------- track record --- */}
+    <section class="ch flip" id="track-record">
+      <div class="txt">
+        <span class="eyebrow"><i></i>{rec.name}</span>
+        <h2>{rec.heading}</h2>
+        <p>{rec.body}</p>
+      </div>
+      <div class="stage">
+        <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span>{record.label}</span></div>
+        <div class="ans4" id="a4">
+          {verdicts.map((v, i) => {
+            const row = record.rows.find((r) => r.answer === v.word);
+            return (
+              <button class="a4" type="button" style={`--c:${COLOUR[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
+                      data-example={row ? `${row.action}. ${row.answer}: ${row.note}` : v.meaning}>
+                <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
+                <span>{v.meaning}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p class="a4ex" id="a4ex">{`${record.rows[0].action}. ${record.rows[0].answer}: ${record.rows[0].note}`}</p>
+      </div>
+    </section>
+
+    {/* ----------------------------------------------------------- ask --- */}
+    <section class="ch" id="ask">
+      <span id="chat" class="sr-only" aria-hidden="true"></span>
+      <div class="txt">
+        <span class="eyebrow"><i></i>{p.ask.eyebrow}</span>
+        <h2>{p.ask.heading}</h2>
+        <p>{p.ask.body}</p>
+        <p style="margin-top:12px">{p.ask.note}</p>
+      </div>
+      <div class="stage">
+        <div class="chat" id="chat-log">
+          <p class="bub al">{`${p.ask.body} ${p.label}.`}</p>
+        </div>
+        <div class="qs" id="qs">
+          {asks.map((a) => (
+            <button class="sb" type="button" data-question={a.q} data-answer={a.a}>{a.q}</button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+  </div></div>
+
+  <section class="endcta band" id="close">
+    <div class="wrap">
+      <h2>{p.close.heading}</h2>
+      <p>{p.close.body}</p>
+      <div class="cta">
+        <a class="btn pri" href={p.close.cta_href}>{p.close.cta}</a>
+        <a class="btn" href="pricing.html">{home.price.link}</a>
       </div>
     </div>
   </section>
 
-  <section class="closing-band" id="close">
-    <div class="wrap closing-inner">
-      <h2 class="closing-heading">{p.close.heading}</h2>
-      <p class="lead">{p.close.body}</p>
-      <div class="actions">
-        <a class="btn" href={p.close.cta_href}>{p.close.cta}</a>
-      </div>
-    </div>
-  </section>
-</Base>
+</V15>

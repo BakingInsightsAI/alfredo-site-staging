@@ -326,7 +326,7 @@
   /* ------------------------------------------------------------- Ask ---- */
   var qs = $('qs');
   if (qs) {
-    var chat = $('chat');
+    var chat = $('chat-log');
     qs.addEventListener('click', function (e) {
       var b = e.target.closest('[data-answer]');
       if (!b || !chat) return;
