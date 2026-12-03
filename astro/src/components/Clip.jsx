@@ -29,7 +29,7 @@ const W = 900, H = 562;   // the laptop drawing, and the fallback before the sty
    a film, not a state change, and it runs once. */
 const BEAT = { settle: 400, tab: 450, click: 550, rest: 550, pull: 500, light: 600, open: 500, row: 160 };
 
-export default function Clip({ v15, cards, label }) {
+export default function Clip({ v15, cards, label, logoViewBox }) {
   const screens = v15.clip_screens;
   const findings = cards.slice(0, 3);
 
@@ -228,7 +228,12 @@ export default function Clip({ v15, cards, label }) {
               the three findings appear in the hero. */}
           <div className="alf">
             <div className="ah">
-              <b>alfredo<i>.</i></b>
+              {/* The same symbol the rest of the page uses, defined
+                  once in the layout. The screen inside the frame stays
+                  dark ember in both themes, so this one is not given a
+                  light variant. */}
+              <span className="sr-only">alfredo</span>
+              <svg className="lg" viewBox={logoViewBox} aria-hidden="true" focusable="false"><use href="#alfLogo" /></svg>
               <span>This week, <em>{v15.clip_count}</em></span>
             </div>
             <div>

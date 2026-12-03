@@ -423,8 +423,29 @@ html[data-theme="light"] .hdr::after {
   padding: 0 max(12px, calc(50% - 500px + 20px));
   padding-left: 20px; padding-right: 8px;
 }
-.wordmark { display: inline-flex; align-items: center; min-height: 44px; font: 500 26px/1 Newsreader, Georgia, serif; letter-spacing: -.04em; text-decoration: none; color: var(--ink); }
-.wordmark b { color: var(--accent-ink); font-weight: 500; }
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); }
+
+/* ------------------------------------------------------- the logo ---
+   One drawing, used in five places, read from the file at the root at
+   build time. The letters take currentColor and the dot takes --dot,
+   so a logo picks up whatever it is sitting in rather than being
+   switched between two files.
+
+   The screens inside the product, which is the clip's list, the
+   diagram's core and the stages on the product page, stay dark ember in
+   both themes, so they are left alone below: only the header and the
+   hero follow the page into light. */
+.lg { display: block; width: auto; overflow: visible; aspect-ratio: 3830 / 770; color: #F7F8FB; --dot: #F4A340; }
+.wordmark .lg { height: 26px; }
+.ah .lg, .sh .lg { height: 24px; }
+.brain .lg { height: 30px; margin: 0 auto 6px; }
+/* The hero one is sized by width, because it is the thing the eye lands
+   on and it has to hold its share of the column at every size rather
+   than track a font. */
+.word .lg { width: min(100%, 560px); height: auto; }
+@media (max-width: 980px) { .word .lg { width: min(100%, 420px); } }
+@media (max-width: 640px)  { .word .lg { width: min(100%, 320px); } }
+html[data-theme="light"] .wordmark .lg, html[data-theme="light"] .word .lg { color: #241A1D; --dot: #D9A441; }
 .navr { display: flex; gap: 18px; align-items: center; font-size: 14px; }
 .navr a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; transition: color var(--t-hover) var(--ease-in-out); }
 @media (hover: hover) { .navr a:not(.btn):hover { color: var(--ink); } }
@@ -469,6 +490,15 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
 .sheet-card .btn { width: 100%; margin-top: 8px; }
 
 @media (max-width: 900px) {
+  /* The real logo is wider than the word was when it was set in a
+     serif, and on a phone the header has no room to spare: at 390 it
+     took enough of the row that Book a call wrapped onto three lines.
+     checks/header.js caught that. The logo comes down a little and the
+     button's sides come in, which is enough for the four things in the
+     row to sit on one line with room over. */
+  .wordmark .lg { height: 20px; }
+  .hdr .navr .btn { padding-left: 16px; padding-right: 16px; }
+
   /* .hdr is on the front of this so it outweighs the rule that lays the
      links out, which is `.navr a:not(.btn)`. That one counts two classes
      and an element, this one counted two classes, so the links stayed on
@@ -512,16 +542,12 @@ html[data-theme="light"] .hero::before { display: none; }
 .hero-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 56px; align-items: center; }
 .intro-word { font: 500 clamp(24px, 2.4vw, 32px)/1 Newsreader, Georgia, serif; color: var(--gold); }
 html[data-theme="light"] .intro-word { color: var(--plum); }
-.word {
-  font: 500 clamp(88px, 11vw, 160px)/.82 Newsreader, Georgia, serif;
-  letter-spacing: -.06em; margin: 10px 0 0;
-}
-/* The optical pull left, only where there is room for it. A big serif
-   set flush to its box looks inset, so it is nudged out by four pixels.
-   On a phone the gutter is twenty and four of them is a quarter of it,
-   which is a letter sitting in the margin rather than a correction. */
-@media (min-width: 641px) { .word { margin-left: -4px; } }
-.word b { font-weight: 500; -webkit-text-fill-color: var(--accent-ink); color: var(--accent-ink); }
+/* The name here is the real logo, not the word set in a serif. The
+   heading carries the name as visually hidden text so it is still read
+   and still indexed; the drawing beside it is what is seen. The box is
+   the drawing's own, so there is no line height to leave a gap above
+   or below it. */
+.word { margin: 14px 0 0; font-size: 0; line-height: 0; }
 .hero .lede { margin-top: 26px; max-width: 36ch; }
 .hero .cta { margin-top: 30px; }
 .proofline { margin-top: 20px; font-size: 14px; color: var(--mute); max-width: 46ch; }
@@ -748,6 +774,7 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 /* phone: a width, not a class the script adds after the fact */
 @media (max-width: 639px) {
   .screen { --dw: 360; --dh: 660; }
+  .ah .lg { height: 22px; }
   .dev .lid { border-radius: 40px; padding: 10px; max-width: 360px; margin: 0 auto; }
   .dev .base { display: none; }
   .dev .screen { aspect-ratio: 9/16.5; border-radius: 30px; }

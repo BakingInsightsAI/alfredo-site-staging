@@ -14,6 +14,7 @@
    illustrative frame, in the words column, marked as real. */
 import V15 from '../layouts/V15.astro';
 import { site, product, pages, record, home } from '../lib/data.js';
+import Logo from '../components/Logo.astro';
 
 const p = product;
 const byId = Object.fromEntries(p.chapters.map((c) => [c.id, c]));
@@ -65,7 +66,7 @@ const asks = [
         <p>{week.body}</p>
       </div>
       <div class="stage">
-        <div class="sh"><b>alfredo<i>.</i></b><span>{home.app.updated}</span></div>
+        <div class="sh"><span class="sr-only">alfredo</span><Logo /><span>{home.app.updated}</span></div>
         <div data-rows="one">
           {home.app.cards.slice(0, 3).map((c, i) => (
             <>

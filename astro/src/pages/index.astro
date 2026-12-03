@@ -12,6 +12,8 @@
 import V15 from '../layouts/V15.astro';
 import Clip from '../components/Clip.jsx';
 import { site, home } from '../lib/data.js';
+import Logo from '../components/Logo.astro';
+import { LOGO_VIEWBOX } from '../lib/logo.js';
 
 const v = home.v15;
 const spots = site.founding_spots_open;
@@ -65,7 +67,7 @@ const fromList = (a) => {
     <div class="wrap hero-grid">
       <div>
         <p class="intro-word">{v.intro_word}</p>
-        <h1 class="word gradline">alfredo<b>.</b></h1>
+        <h1 class="word"><span class="sr-only">alfredo</span><Logo /></h1>
         <p class="lede">{v.lede}</p>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
@@ -77,7 +79,7 @@ const fromList = (a) => {
           Action Center is not on this page any more, but the anchor has
           to keep working, and the clip is what shows the product here. */}
       <div id="app">
-      <Clip client:load v15={clipData} cards={clipCards} label={v.clip_label} />
+      <Clip client:load v15={clipData} cards={clipCards} label={v.clip_label} logoViewBox={LOGO_VIEWBOX} />
       </div>
     </div>
   </section>
@@ -103,7 +105,7 @@ const fromList = (a) => {
 
         <div class="brain" id="brainEl">
           <div class="ring" aria-hidden="true"></div>
-          <b>alfredo<i>.</i></b>
+          <span class="sr-only">alfredo</span><Logo />
           <span>{v.brain_line}</span>
         </div>
 

@@ -104,13 +104,37 @@ const LOOK = (THIN) => {
     }
   }
 
+  /* The hero logo against the two runs of text it sits between, and
+     against its own box: a drawing that has overflowed its container
+     is as wrong as one that lands on a word. */
+  const logo = hero.querySelector('.word .lg');
+  const logoTrouble = [];
+  if (logo) {
+    const lb = logo.getBoundingClientRect();
+    const vis = visiblePart(logo);
+    if (Math.round(vis.bottom - vis.top) < Math.round(lb.height) - 1 ||
+        Math.round(vis.right - vis.left) < Math.round(lb.width) - 1) {
+      logoTrouble.push(`the logo is cut off: ${Math.round(lb.width)}x${Math.round(lb.height)} but only ${Math.round(vis.right - vis.left)}x${Math.round(vis.bottom - vis.top)} is drawn`);
+    }
+    for (const sel of ['.intro-word', '.lede']) {
+      const el = hero.querySelector(sel);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      const x = Math.min(lb.right, r.right) - Math.max(lb.left, r.left);
+      const y = Math.min(lb.bottom, r.bottom) - Math.max(lb.top, r.top);
+      if (x > 1 && y > 1) {
+        logoTrouble.push(`the logo overlaps ${sel} by ${Math.round(y)}px`);
+      }
+    }
+  }
+
   const hits = [];
   for (const L of lines) for (const t of texts) {
     const x = Math.min(L.right, t.right) - Math.max(L.left, t.left);
     const y = Math.min(L.bottom, t.bottom) - Math.max(L.top, t.top);
     if (x > 1 && y > 0) hits.push(`${L.name} (${Math.round(L.w)}x${Math.round(L.h)} at y ${Math.round(L.top)}) crosses "${t.t}"`);
   }
-  return { lines: lines.length, texts: texts.length, hits };
+  return { lines: lines.length, texts: texts.length, hits, logo: !!logo, logoTrouble };
 };
 
 (async () => {
@@ -131,6 +155,11 @@ const LOOK = (THIN) => {
       if (r.none) { console.log(`    ----  ${p.padEnd(13)} has no hero`); continue; }
       ok(r.hits.length === 0,
          `${p.padEnd(13)} ${r.lines} line(s) over ${r.texts} runs of text, none crossing${r.hits.length ? ': ' + r.hits.slice(0, 3).join(' | ') : ''}`);
+      if (p === 'index.html') {
+        ok(r.logo, `${p.padEnd(13)} the hero carries the logo`);
+        ok(r.logoTrouble.length === 0,
+           `${p.padEnd(13)} and it is clear of Introducing and the lede, and none of it is cut off${r.logoTrouble.length ? ', BUT ' + r.logoTrouble.join(' | ') : ''}`);
+      }
     }
     await ctx.close();
   }

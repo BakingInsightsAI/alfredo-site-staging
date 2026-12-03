@@ -13,6 +13,8 @@
    pins instead. Never both, which is what checks/pin.js holds. */
 import { site, perPage } from '../lib/data.js';
 import { SHARED } from '../lib/shared.js';
+import LogoSymbol from '../components/LogoSymbol.astro';
+import Logo from '../components/Logo.astro';
 
 const { output, pins = 'header' } = Astro.props;
 const page = site.pages.find((p) => p.output === output);
@@ -62,11 +64,12 @@ const nav = site.nav_v15;
 <body class={pins === 'chapters' ? 'pins-chapters' : undefined}>
 {site.staging && <p class="staging-bar">Staging preview. Not the live site.</p>}
 <a class="skip" href="#main">Skip to content</a>
+<LogoSymbol />
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="hdr band" id="hdr">
   <nav class="nav-inner wrap" aria-label="Main">
-    <a class="wordmark" href="index.html">alfredo<b>.</b></a>
+    <a class="wordmark" href="index.html" aria-label="alfredo, home"><span class="sr-only">alfredo</span><Logo /></a>
     <div class="navr">
       {nav.map((item) => (
         <a class="nav-link" href={item.href} aria-current={item.href === output ? 'page' : undefined}>{item.label}</a>
@@ -100,7 +103,7 @@ const nav = site.nav_v15;
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <a class="wordmark" href="index.html">alfredo<b>.</b></a>
+        <a class="wordmark" href="index.html" aria-label="alfredo, home"><span class="sr-only">alfredo</span><Logo /></a>
         <p class="note" style="margin-top:10px;max-width:34ch">{site.plain_sentence}</p>
       </div>
       <nav aria-label="Footer">
