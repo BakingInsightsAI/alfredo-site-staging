@@ -25,6 +25,20 @@ import { MotionConfig, motion, AnimatePresence, useReducedMotion } from 'motion/
 const T = { press: 0.1, hover: 0.15, expand: 0.2, panel: 0.25, fly: 0.32 };
 const EASE = [0.16, 1, 0.3, 1];
 
+/* The load sequence.
+
+   How late the island may take over and still play it, measured from
+   the first contentful paint. Later than this and the reader has
+   already started on a finished page, and movement then reads as the
+   page jumping about rather than as the page arriving.
+
+   Transform only, and nothing carrying text changes opacity. The
+   longest path is the fourth card: three staggers of 40ms and then
+   300ms of its own, which is 420ms, inside the 600ms the sequence is
+   allowed in total. */
+const SETTLE_WINDOW = 500;
+const SETTLE = { frame: 0.28, card: 0.3, stagger: 0.04 };
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -84,13 +98,17 @@ const Art = memo(function Art({ card, n, drawn }) {
    object rebuilt on every render compares unequal and would defeat the
    comparison. */
 const Card = memo(function Card({
-  c, idx, n, isOpen, last, which, ap, press, reduce, hydrated, newestIn,
+  c, idx, n, isOpen, last, which, ap, press, reduce, hydrated, newestIn, settle,
   drawnNow, date, whenText, openCard, closeCard, tryIt, skip, again, toRecord, setDate,
 }) {
   /* Which body is still growing, kept here rather than in the island.
      It changes twice per open, and from the island those two changes
      re-rendered every other card as well. */
   const [growing, setGrowing] = useState(0);
+  /* The same array until settle changes. A fresh [8, 0] on every render
+     is a new animation target to Motion, and the card would slide again
+     on any tap that re-rendered it. */
+  const settleY = useMemo(() => (settle ? [8, 0] : 0), [settle]);
   const grow = reduce || !hydrated ? { duration: 0 } : { duration: T.expand, ease: EASE };
           return (
             <motion.li
@@ -99,8 +117,19 @@ const Card = memo(function Card({
               initial={false}
               animate={last && hydrated && !reduce
                 ? { opacity: newestIn ? 1 : 0, y: newestIn ? 0 : 14 }
-                : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.32, ease: EASE, delay: hydrated && !reduce && !last ? idx * 0.04 : 0 }}
+                : { opacity: 1, y: settleY }}
+              transition={last
+                ? { duration: 0.32, ease: EASE }
+                : { duration: SETTLE.card, ease: EASE, delay: settle ? idx * SETTLE.stagger : 0 }}
+              /* The stylesheet has its own version of this arrival, with
+                 the same translate and a fade. Two mechanisms on one
+                 element is one too many: a CSS transition on transform
+                 restarts on every frame Motion writes, which turns a
+                 300ms slide into a crawl. Motion owns it, so the CSS
+                 transition is switched off here. The opacity above is a
+                 constant, not an animation: it holds the card visible
+                 against the stylesheet's fade, which is on text. */
+              style={{ transition: 'none' }}
             >
               <article className={idx === 0 ? 'acard is-first' : 'acard'} id={`acard-${n}`}>
                 <h3 className="acard-h">
@@ -315,7 +344,20 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
   /* Hydration is when the motion may start, not before: the server HTML
      is already the finished first screen and must not be animated into
      place a second time. */
-  useEffect(() => { setHydrated(true); }, []);
+  const [settle, setSettle] = useState(false);
+  useEffect(() => {
+    setHydrated(true);
+    /* Once per page load, and only if the island took over soon enough
+       after the first paint. matchMedia rather than the hook, because
+       the hook can read false on the first render and the decision is
+       made here once and never revisited. No paint entry yet means
+       hydration beat the first paint, which is as early as it goes. */
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const paint = performance.getEntriesByType('paint')
+      .find((e) => e.name === 'first-contentful-paint');
+    if (paint && performance.now() - paint.startTime > SETTLE_WINDOW) return;
+    setSettle(true);
+  }, []);
 
   /* The newest suggestion arrives a beat after the frame is on screen,
      once. Its space is held from the first paint, so nothing moves. */
@@ -507,14 +549,20 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
      unequal, and every memo below it would re-render for nothing. */
   const press = useMemo(() => (reduce ? {} : { whileTap: { scale: 0.98 }, transition: { duration: T.press } }), [reduce]);
 
-  /* The frame settles from a slight tilt, once, after hydration. The
-     server HTML is already upright and readable: this only runs when
-     React takes over, and never under reduced motion. */
-  const frameMotion = reduce || !hydrated ? {} : {
-    initial: { rotateX: 8, opacity: 0.001 },
-    animate: { rotateX: 0, opacity: 1 },
-    transition: { duration: 0.28, ease: EASE },
-  };
+  /* The frame settles from a slight tilt.
+
+     Keyframes, not an initial. initial only applies on mount, and the
+     island mounts before it knows whether the sequence may play, so an
+     initial is read and thrown away and the frame never tilts: that is
+     what went wrong the first time. A two step animate runs whenever
+     the target changes, which is once.
+
+     rotateX only. The frame is full of text and the page heading sits
+     outside it and does not move at all. */
+  const frameMotion = useMemo(() => (reduce || !settle ? {} : {
+    animate: { rotateX: [6, 0] },
+    transition: { duration: SETTLE.frame, ease: EASE },
+  }), [reduce, settle]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -572,7 +620,7 @@ export default function ActionCenter({ ap, record, cards, sections, previews }) 
                   return (
                     <Card key={n} c={c} idx={idx} n={n} isOpen={open === n}
                           last={idx === lastIndex} which={stepOf(n)} ap={ap} press={press}
-                          reduce={reduce} hydrated={hydrated} newestIn={newestIn}
+                          reduce={reduce} hydrated={hydrated} newestIn={newestIn} settle={settle}
                           drawnNow={!!drawn[n]} date={dates[n] || ''} whenText={when[n] || ''}
                           openCard={openCard} closeCard={closeCard} tryIt={tryIt}
                           skip={skip} again={again} toRecord={toRecord} setDate={setDate} />

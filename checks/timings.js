@@ -61,6 +61,7 @@ const BAND = {
   'change section':        [100, CEILING, 'section 2: a tab changes state over 150ms'],
   'the row arriving':      [160, CEILING, 'section 3.5: the answer flies to the record over 320ms'],
   'the filed row settling': [600, 1400,   'section 4.3: the row lands lit and the light goes out over 1.2s'],
+  'the load sequence':     [150, 600,    'the frame settles from rotateX 6 and cards 1 to 4 stagger in, transform only, once per page load'],
 };
 /* Anything above 320ms is an exception and has to be named here. */
 const LONGER = Object.entries(BAND).filter(([, v]) => v[1] > CEILING);
@@ -142,12 +143,38 @@ const WATCH = `async ({ specs, how, maxMs }) => {
         deviceScaleFactor: 1, reducedMotion: motion,
       });
       const pg = await ctx.newPage();
+
+      /* The load sequence has to be watched from before the page runs,
+         not after it has settled, so the sampler is planted in the
+         document rather than armed around a tap. It records the frame
+         and the last staggered card, and the sequence is the span from
+         the first of them to move to the last of them to stop. */
+      await pg.addInitScript(`
+        window.__seq = [];
+        (function () {
+          const t0 = performance.now();
+          const watch = [['frame', '.appwin'], ['card4', '.acards > li:nth-child(4)']];
+          const seen = {};
+          const tick = () => {
+            watch.forEach(([k, sel]) => {
+              const el = document.querySelector(sel);
+              if (!el) return;
+              const t = getComputedStyle(el).transform;
+              if (seen[k] !== t) { seen[k] = t; window.__seq.push([k, performance.now(), t]); }
+            });
+            if (performance.now() - t0 < 3000) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        })();
+      `);
+
       const r = await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
       if (!r || r.status() !== 200) {
         console.log(`  CANNOT READ ${BASE}index.html: HTTP ${r ? r.status() : 'no response'}`);
         process.exit(1);
       }
       await pg.waitForTimeout(2400);          // past the load sequence and the newest card
+
 
       /* Every interaction below is one the brief says is animated, so
          "nothing moved" is a failure, not a pass. */
@@ -162,7 +189,7 @@ const WATCH = `async ({ specs, how, maxMs }) => {
           ok(m.ms >= band[0] && m.ms <= band[1] + SLACK,
              `${m.name.padEnd(24)} ${String(m.ms).padStart(4)}ms, wanted ${band[0]} to ${band[1]}ms`
              + (m.ms > band[1] ? ` (inside the ${SLACK}ms of sampling slack)` : '')
-             + (m.delay > 40 ? `, starting ${m.delay}ms after the press` : ''));
+             + (m.delay > 40 ? `, starting ${m.delay}ms after ${m.from || 'the press'}` : ''));
         }
       };
       const run = async (args) => {
@@ -171,6 +198,21 @@ const WATCH = `async ({ specs, how, maxMs }) => {
         if (process.env.RAW) console.log("      RAW " + JSON.stringify(got.out));
         got.out.forEach(judge);
       };
+
+      /* The first reading of each element is its starting value, not a
+         change, so the movement is everything after the first reading
+         of whichever moved first. */
+      {
+        const seq = await pg.evaluate(() => window.__seq);
+        const firstOf = {};
+        const moves = seq.filter(([k, t]) => { if (firstOf[k] === undefined) { firstOf[k] = t; return false; } return true; });
+        const m = moves.length
+          ? { name: 'the load sequence', moved: true,
+              from: 'the page started', ms: Math.round(moves[moves.length - 1][1] - moves[0][1]),
+              delay: Math.round(moves[0][1]) }
+          : { name: 'the load sequence', moved: false, ms: 0, delay: 0 };
+        judge(m);
+      }
 
       // press: a button squeezes and comes back
       await run({ specs: [{ name: 'press', sel: '.acard-body:not([hidden]) [data-try]', prop: 'transform' }],
