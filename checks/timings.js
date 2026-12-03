@@ -54,14 +54,13 @@ const SLACK = 34;
    frame boundary and a slow machine, tight enough that an interaction
    with no animation at all cannot pass. */
 const BAND = {
-  'press':                 [50,  CEILING, 'section 3.1: a button squeezes to 0.98 over 100ms'],
+  'press a button':        [50,  CEILING, 'section 2: a button squeezes to 0.97 over 100ms'],
   'hover a button':        [50,  CEILING, 'section 2: a button brightens over 150ms'],
-  'hover a card':          [50,  CEILING, 'section 2: a card brightens over the same 150ms'],
-  'open a suggestion':     [100, CEILING, 'section 3.2: the body grows to its height over 200 to 250ms'],
-  'change section':        [100, CEILING, 'section 2: a tab changes state over 150ms'],
-  'the row arriving':      [160, CEILING, 'section 3.5: the answer flies to the record over 320ms'],
-  'the filed row settling': [600, 1400,   'section 4.3: the row lands lit and the light goes out over 1.2s'],
-  'the load sequence':     [150, 600,    'the frame settles from rotateX 6 and cards 1 to 4 stagger in, transform only, once per page load'],
+  'open a suggestion':     [100, CEILING, 'section 2: a body grows to its height over 200ms'],
+  'open a discount line':  [100, CEILING, 'the same, on the other list that opens in place'],
+  'change the review side':[50,  CEILING, 'section 2: a tab changes state over 150ms'],
+  'the bars filling':      [120, CEILING, 'section 2: a panel changes over 250ms'],
+  'the clip':              [1500, 6000,   'the one named sequence, measured from the dissolve to the last finding'],
 };
 /* Anything above 320ms is an exception and has to be named here. */
 const LONGER = Object.entries(BAND).filter(([, v]) => v[1] > CEILING);
@@ -153,16 +152,17 @@ const WATCH = `async ({ specs, how, maxMs }) => {
         window.__seq = [];
         (function () {
           const t0 = performance.now();
-          const watch = [['frame', '.appwin'], ['card4', '.acards > li:nth-child(4)']];
+          const watch = [['screen', '.screen'], ['list', '.alf'], ['lastRow', '.alf .ar:last-child']];
           const seen = {};
           const tick = () => {
             watch.forEach(([k, sel]) => {
               const el = document.querySelector(sel);
               if (!el) return;
-              const t = getComputedStyle(el).transform;
+              const cs = getComputedStyle(el);
+              const t = cs.transform + '|' + cs.clipPath + '|' + cs.opacity + '|' + el.className;
               if (seen[k] !== t) { seen[k] = t; window.__seq.push([k, performance.now(), t]); }
             });
-            if (performance.now() - t0 < 3000) requestAnimationFrame(tick);
+            if (performance.now() - t0 < 9000) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
         })();
@@ -173,7 +173,10 @@ const WATCH = `async ({ specs, how, maxMs }) => {
         console.log(`  CANNOT READ ${BASE}index.html: HTTP ${r ? r.status() : 'no response'}`);
         process.exit(1);
       }
-      await pg.waitForTimeout(2400);          // past the load sequence and the newest card
+      /* The clip is on screen only once the hero has been scrolled to
+         on a phone, and it runs for about four seconds. */
+      await pg.locator('#app').scrollIntoViewIfNeeded();
+      await pg.waitForTimeout(7500);
 
 
       /* Every interaction below is one the brief says is animated, so
@@ -199,118 +202,103 @@ const WATCH = `async ({ specs, how, maxMs }) => {
         got.out.forEach(judge);
       };
 
-      /* The first reading of each element is its starting value, not a
-         change, so the movement is everything after the first reading
-         of whichever moved first. */
-      {
-        const seq = await pg.evaluate(() => window.__seq);
+      /* ------------------------------------------------- the clip ----
+         The one sequence that is allowed to be long. It is measured end
+         to end: from the first thing that moves to the last, which is
+         the reader's four seconds. */
+      if (motion === 'reduce') {
+        /* Nothing to time: with reduced motion the clip does not play,
+           it is simply at its list. What is left is two React commits a
+           few frames apart, which is settling rather than movement.
+           checks/clip.js is what holds that it never animates. */
+        console.log(`    pass  ${'the clip'.padEnd(24)} does not play at all, which checks/clip.js holds`);
+      } else {
+        const seq = await pg.evaluate(() => window.__seq || []);
         const firstOf = {};
         const moves = seq.filter(([k, t]) => { if (firstOf[k] === undefined) { firstOf[k] = t; return false; } return true; });
         const m = moves.length
-          ? { name: 'the load sequence', moved: true,
-              from: 'the page started', ms: Math.round(moves[moves.length - 1][1] - moves[0][1]),
+          ? { name: 'the clip', moved: true, from: 'the page started',
+              ms: Math.round(moves[moves.length - 1][1] - moves[0][1]),
               delay: Math.round(moves[0][1]) }
-          : { name: 'the load sequence', moved: false, ms: 0, delay: 0 };
+          : { name: 'the clip', moved: false, ms: 0, delay: 0 };
         judge(m);
       }
 
-      // press: a button squeezes and comes back
-      await run({ specs: [{ name: 'press', sel: '.acard-body:not([hidden]) [data-try]', prop: 'transform' }],
-                  how: { kind: 'pointerdown', on: '.acard-body:not([hidden]) [data-try]' } });
-      await pg.mouse.up().catch(() => {});
+      /* ------------------------------------------- the product page --- */
+      await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+      await pg.waitForTimeout(600);
 
-      /* hover: a card's border brightens. The sampler is armed, then a
-         real pointer is moved onto the card. */
-      /* Hover, measured on a button.
+      /* press: a real mouse down, because :active is a real press and a
+         dispatched pointerdown does not make it true. Measured on the
+         Dismiss in the Costs stage, which is a button and not a link:
+         pressing a link navigates, and the first version of this walked
+         itself off the page it was about to measure. */
+      {
+        await pg.evaluate(() => document.querySelector('#costActs .sb:last-child').scrollIntoView({ block: 'center' }));
+        await pg.waitForTimeout(400);
+        const box = await pg.evaluate(() => {
+          const r = document.querySelector('#costActs .sb:last-child').getBoundingClientRect();
+          return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
+        });
+        await pg.mouse.move(box.x, box.y);
+        await pg.waitForTimeout(250);
+        const armed = pg.evaluate(eval('(' + WATCH + ')'),
+          { specs: [{ name: 'press a button', sel: '#costActs .sb:last-child', prop: 'transform' }],
+            how: { kind: 'none' }, maxMs: 1500 });
+        await pg.mouse.down();
+        judge((await armed).out[0]);
+        await pg.mouse.up();
+        await pg.mouse.move(0, 0);
+      }
 
-         The card's own border does brighten on hover, but instantly:
-         .acard is not in the stylesheet's transition list, so there is
-         no eased cue on it to time, here or on the site this was
-         ported from. The 150ms hover token covers the buttons, which
-         are in that list, so that is what gets measured. Changing the
-         card rule would mean editing the site's stylesheet, which this
-         work does not do.
+      /* hover: a real pointer onto a suggestion row, whose cue is a
+         colour rather than a gradient. A gradient between two gradients
+         does interpolate, but reading it back frame by frame is reading
+         a string that changes shape, and a colour is simply a colour. */
+      {
+        const HOVER = '#weekly-list .row';
+        const box = await pg.evaluate((sel) => {
+          document.querySelector(sel).scrollIntoView({ block: 'center' });
+          const r = document.querySelector(sel).getBoundingClientRect();
+          return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
+        }, HOVER);
+        await pg.waitForTimeout(350);
+        await pg.mouse.move(0, 0);
+        const armed = pg.evaluate(eval('(' + WATCH + ')'),
+          { specs: [{ name: 'hover a button', sel: HOVER, prop: 'backgroundColor' }],
+            how: { kind: 'none' }, maxMs: 2000 });
+        await pg.mouse.move(box.x, box.y);
+        const hv = (await armed).out[0];
+        /* The cue sits inside @media (hover: hover) on purpose, so on a
+           touch phone nothing moving IS the right answer. */
+        if (w < 900) ok(!hv.moved, `${'hover a button'.padEnd(24)} nothing, which is right: this width has no fine pointer`);
+        else judge(hv);
+        await pg.mouse.move(0, 0);
+      }
 
-         The pointer can only hover what is in the viewport, so the
-         button is scrolled to first: without that the move landed on
-         empty page below the fold at 1440 and the cue read as missing.
-      */
-      const HOVER = '.acard-body:not([hidden]) [data-try]';
-      await pg.locator(HOVER).first().scrollIntoViewIfNeeded();
-      await pg.waitForTimeout(120);
-      const box = await pg.evaluate((sel) => {
-        const r = document.querySelector(sel).getBoundingClientRect();
-        return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
-      }, HOVER);
-      await pg.mouse.move(0, 0);
-      const armed = pg.evaluate(eval('(' + WATCH + ')'),
-        { specs: [{ name: 'hover a button', sel: HOVER, prop: 'borderColor' }],
-          how: { kind: 'none' }, maxMs: 2000 });
-      await pg.mouse.move(box.x, box.y);
-      const hv = (await armed).out[0];
-      /* The hover cue sits inside @media (hover: hover) and (pointer:
-         fine) on purpose, so on a touch phone nothing moving IS the
-         right answer, and the check says so rather than failing it. */
-      if (w < 900) ok(!hv.moved, `${'hover a button'.padEnd(24)} nothing, which is right: this width has no fine pointer`);
-      else judge(hv);
+      await run({ specs: [{ name: 'open a suggestion', sel: '#weekly-list .row:not([aria-expanded="true"]) + .det', prop: 'box' }],
+                  how: { kind: 'click', on: '#weekly-list .row:not([aria-expanded="true"])' } });
 
-      /* And the card's own border, which has to ease like the button's.
-         A CLOSED card: an open one already carries the lit border that
-         hover brightens to, so hovering it changes nothing. */
-      const HOVERCARD = '.acard:not(.is-first)';
-      await pg.locator(HOVERCARD).first().scrollIntoViewIfNeeded();
-      await pg.waitForTimeout(120);
-      const cbox = await pg.evaluate((sel) => {
-        const r = document.querySelector(sel).getBoundingClientRect();
-        return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
-      }, HOVERCARD);
-      await pg.mouse.move(0, 0);
-      const armedCard = pg.evaluate(eval('(' + WATCH + ')'),
-        { specs: [{ name: 'hover a card', sel: HOVERCARD, prop: 'borderColor' }],
-          how: { kind: 'none' }, maxMs: 2000 });
-      await pg.mouse.move(cbox.x, cbox.y);
-      const hc = (await armedCard).out[0];
-      if (w < 900) ok(!hc.moved, `${'hover a card'.padEnd(24)} nothing, which is right: this width has no fine pointer`);
-      else judge(hc);
-      await pg.mouse.move(0, 0);
+      await pg.evaluate(() => document.getElementById('discounts').scrollIntoView({ block: 'center' }));
+      await pg.waitForTimeout(350);
+      await run({ specs: [{ name: 'open a discount line', sel: '#discounts .row + .det', prop: 'box' }],
+                  how: { kind: 'click', on: '#discounts .row' } });
 
-      // open: a suggestion grows to its height
-      await run({ specs: [{ name: 'open a suggestion', sel: '.acard:not(.is-first) .acard-body', prop: 'box' }],
-                  how: { kind: 'click', on: '.acard-head[aria-expanded="false"]' } });
+      await pg.evaluate(() => document.getElementById('reviews').scrollIntoView({ block: 'center' }));
+      await pg.waitForTimeout(350);
+      await run({ specs: [{ name: 'change the review side', sel: '#rvSeg [data-side="near"]', prop: 'backgroundColor' }],
+                  how: { kind: 'click', on: '#rvSeg [data-side="near"]' } });
 
-      /* The section change: the tab's own state, not the panel's box.
-         The panel swaps in one frame and always has, here and on the
-         site it was ported from, so measuring the panel measured an
-         instant swap and called it a missing animation. What the 150ms
-         token actually covers is the tab going from muted to selected,
-         and that is a real transition on a stable element. */
-      await run({ specs: [{ name: 'change section', sel: '.appnav-btn:nth-of-type(2)', prop: 'backgroundColor' }],
-                  how: { kind: 'click', on: '.appnav-btn:nth-of-type(2)' } });
-
-      /* The filing flight, and the light going out on the row it lands
-         as. Both are started by the same press, so both samplers are
-         armed before it, and the one that is still waiting 1.7 seconds
-         later keeps watching. */
-      await pg.evaluate(() => document.querySelectorAll('.appnav-btn')[0].click());
-      await pg.waitForTimeout(320);
-      await pg.evaluate(() => {
-        if (!document.querySelector('.acard-head[aria-expanded="true"]')) document.querySelector('.acard-head').click();
-      });
-      await pg.waitForTimeout(320);
-      await pg.locator('.acard-body:not([hidden]) [data-try]').click();
-      await pg.waitForTimeout(260);
-      await pg.locator('.acard-body:not([hidden]) [data-skip]').click();
-      await pg.waitForTimeout(320);
-      /* The row is what to watch, not the list's box: the list changes
-         size the instant the row is inserted and then stops, which
-         reported 9ms however long the row itself took to arrive. */
-      await run({
-        specs: [{ name: 'the row arriving', sel: '#homeRecord .ledger-row-v9', prop: 'opacity' },
-                { name: 'the filed row settling', sel: '#homeRecord .ledger-row-v9',
-                  prop: 'backgroundColor', still: 320 }],
-        how: { kind: 'click', on: '.acard-body:not([hidden]) [data-torecord]' },
-        maxMs: 4200,
-      });
+      /* the bars, which fill once when their stage is seen */
+      {
+        await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+        await pg.waitForTimeout(400);
+        const armed = pg.evaluate(eval('(' + WATCH + ')'),
+          { specs: [{ name: 'the bars filling', sel: '#costs .trk i', prop: 'transform' }],
+            how: { kind: 'none' }, maxMs: 2500 });
+        await pg.evaluate(() => document.getElementById('costs').scrollIntoView({ block: 'center' }));
+        judge((await armed).out[0]);
+      }
 
       await ctx.close();
     }

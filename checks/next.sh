@@ -12,7 +12,7 @@
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PREVIEW=1
 export BASE="http://127.0.0.1:8806/alfredo-site-staging/next/"
-export BASE_ROOT="http://127.0.0.1:8806/"
+export BASE_ROOT="http://127.0.0.1:8810/next/"
 export SITE_LABEL="alfredo-site-staging/next"
 export SPEED_BASE="http://127.0.0.1:8817/alfredo-prod/next/"
 export NOSHIFT_BASE="http://127.0.0.1:8817/alfredo-prod/next/"
@@ -21,7 +21,7 @@ export AI_TREE="$HERE/.work/pagesroot/alfredo-site-staging/next"
 # set of them, at the root. The preview is a sibling folder of pages and
 # correctly has none of its own.
 export AI_MACHINE_FILES="$HERE/.work/pagesroot/alfredo-site-staging"
-# the preview's pages sit one directory below the stylesheets they share
-export CSS_URL="../ember.css"
-export OLD_BASE="http://127.0.0.1:8806/alfredo-site-staging/"
+# v15 serves one stylesheet of its own, beside the pages
+export CSS_URL="v15.css"
 exec bash "$HERE/checks.sh"
+

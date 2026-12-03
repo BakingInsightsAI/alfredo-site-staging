@@ -1,20 +1,18 @@
-/* The trial, driven the way a person drives it, at both sizes and under
-   both motion settings.
+/* The journey a reader actually takes, driven with real presses.
 
-   Open a card, press Try this, keep the date it suggests, see the
-   answer, file it, find the row on the track record, then follow "See
-   more details" and land on the right chapter.
+   Not one control at a time: the whole way through, at both sizes and
+   with motion on and off, because the faults this catches are the ones
+   that only appear in sequence. A card that opens fine on its own but
+   not after the clip has run. A date field that is there at 1440 and
+   under the chapter strip at 390. A step that works with motion and
+   waits forever for a transition that reduced motion removed.
 
-   It uses real pointer presses, not dispatched events, and it never
-   reaches past the interface: everything it asserts is something a
-   visitor could see. Running it again with reduced motion on is the
-   point of it, because that is the path where an animation that never
-   resolves would otherwise leave a card stuck half open and no check
-   would say so.
+   v15: the trial loop moved from the home page to the product page's
+   This week part, and the home page now opens with the clip and the
+   scene. The journey follows it.
 
        node checks/flow.js
-       BASE=http://127.0.0.1:8806/alfredo-site-staging/next/ node checks/flow.js
-*/
+       BASE=.../next/ node checks/flow.js                              */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
@@ -26,108 +24,116 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
 
   for (const motion of ['no-preference', 'reduce']) {
-    for (const [w, h] of [[390, 700], [1440, 900]]) {
+    for (const [w, h, phone] of [[390, 844, true], [1440, 900, false]]) {
       console.log(`\n  ${w} by ${h}, reduced motion ${motion}`);
       const ctx = await b.newContext({
-        viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900,
+        viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone,
         deviceScaleFactor: 1, reducedMotion: motion,
       });
       const pg = await ctx.newPage();
-      const errs = [];
-      pg.on('pageerror', (e) => errs.push(String(e).slice(0, 140)));
-      const r = await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
-      if (!r || r.status() !== 200) { console.log(`    CANNOT READ ${BASE}index.html`); process.exit(1); }
-      await pg.waitForTimeout(700);
+      const tap = async (sel) => {
+        const el = pg.locator(sel).first();
+        await el.scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(160);
+        await el.click({ timeout: 8000 });
+        await pg.waitForTimeout(motion === 'reduce' ? 160 : 380);
+      };
 
-      // the first card is open before anything is pressed
-      const start = await pg.evaluate(() => ({
-        open: [...document.querySelectorAll('.acard-head')].filter((x) => x.getAttribute('aria-expanded') === 'true').length,
-        title: (document.querySelector('.acard-head[aria-expanded="true"] .acard-title') || {}).textContent,
+      /* --------------------------------------------- the home page --- */
+      await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+      /* The clip starts when it is on screen, and on a phone the frame
+         is taller than the window, so it has to be scrolled to before
+         it has seen enough of itself to begin. */
+      await pg.locator('#app').scrollIntoViewIfNeeded();
+      await pg.waitForTimeout(motion === 'reduce' ? 700 : 6000);
+
+      const clip = await pg.evaluate(() => ({
+        open: /is-open/.test(document.querySelector('.screen').className),
+        rows: document.querySelectorAll('.alf .ar.is-in').length,
       }));
-      ok(start.open === 1, `one suggestion is open on arrival: "${start.title}"`);
+      ok(clip.open && clip.rows === 3, `the clip arrives at its three findings (${clip.rows})`);
 
-      // open the second one, with a real press
-      await pg.locator('.acard-head').nth(1).click();
-      await pg.waitForTimeout(350);
-      const opened = await pg.evaluate(() => ({
-        open: [...document.querySelectorAll('.acard-head')].filter((x) => x.getAttribute('aria-expanded') === 'true').length,
-        shown: [...document.querySelectorAll('.acard-body')].filter((x) => !x.hidden).length,
-        which: (document.querySelector('.acard-head[aria-expanded="true"] .acard-title') || {}).textContent,
+      await tap('.out >> nth=2');
+      const picked = await pg.evaluate(() => ({
+        open: document.querySelectorAll('.out')[2].getAttribute('aria-expanded'),
+        lit: document.querySelectorAll('.node.on').length,
+        wires: document.querySelectorAll('#wires path[stroke*="amber"]').length,
       }));
-      ok(opened.open === 1 && opened.shown === 1, `pressing another opens it, and only it: "${opened.which}"`);
+      ok(picked.open === 'true', 'a finding in the scene opens when it is tapped');
+      ok(picked.lit > 0, `and lights the ${picked.lit} source(s) it came from`);
+      ok(picked.wires > 0, `with the wires between them drawn (${picked.wires})`);
 
-      // Try this, keep the suggested date, see the answer
-      await pg.locator('.acard-body:not([hidden]) [data-try]').click();
-      await pg.waitForTimeout(350);
-      const dated = await pg.evaluate(() => {
-        const d = document.querySelector('.acard-body:not([hidden]) .acard-date');
-        const step = document.querySelector('.acard-body:not([hidden]) .acard-step:not([hidden])');
-        return { step: step.getAttribute('data-step'), value: d.value, min: d.min };
+      /* ------------------------------------------ the product page --- */
+      await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+      await pg.waitForTimeout(500);
+
+      await tap('#weekly-list .row >> nth=1');
+      const opened = await pg.evaluate(() =>
+        document.querySelectorAll('#weekly-list .row')[1].getAttribute('aria-expanded'));
+      ok(opened === 'true', 'a suggestion opens on the product page');
+
+      await tap('#weekly-list .det.open [data-try]');
+      const trial = await pg.evaluate(() => {
+        const det = document.querySelector('#weekly-list .det.open');
+        const d = det.querySelector('input[type="date"]');
+        const bar = document.querySelector('.chwrap').getBoundingClientRect();
+        const box = d ? d.getBoundingClientRect() : null;
+        return { date: !!d, says: /Suggested date/.test(det.textContent),
+                 clear: box ? box.top >= bar.bottom - 1 : false,
+                 top: box ? Math.round(box.top) : null, under: Math.round(bar.bottom) };
       });
-      ok(dated.step === 'date', 'Try this moves to the date step');
-      ok(!!dated.value && dated.value >= dated.min,
-         `with a date the owner can change, never in the past (${dated.value}, min ${dated.min})`);
+      ok(trial.date, 'Try this offers a date to check back on');
+      ok(trial.says, 'and says it is a suggestion you can change');
+      ok(trial.clear, `the date sits clear of the chapter strip (${trial.top} against ${trial.under})`);
 
-      await pg.locator('.acard-body:not([hidden]) [data-skip]').click();
-      await pg.waitForTimeout(400);
-      const answered = await pg.evaluate(() => {
-        const step = document.querySelector('.acard-body:not([hidden]) .acard-step:not([hidden])');
-        const a = step.querySelector('.acard-answer');
-        return { step: step.getAttribute('data-step'), answer: a && a.textContent,
-                 action: a && a.getAttribute('data-action'),
-                 said: document.getElementById('appStatus').textContent };
+      await tap('#weekly-list .det.open [data-file]');
+      const filed = await pg.evaluate(() =>
+        /track record/i.test(document.querySelector('#weekly-list .det.open').textContent));
+      ok(filed, 'filing it says it is on the track record');
+
+      /* the other live examples, each driven once */
+      await tap('#discounts .row >> nth=2');
+      ok(await pg.evaluate(() => [...document.querySelectorAll('#discounts .det')].some(d => d.classList.contains('open'))),
+         'a discount line opens');
+
+      await tap('#costActs [data-cost="flag"]');
+      ok(await pg.evaluate(() => /Monday list/.test(document.getElementById('costMsg').textContent)),
+         'a cost can be flagged');
+
+      await tap('#rvSeg [data-side="near"]');
+      ok(await pg.evaluate(() => !document.querySelector('[data-chips="near"]').hidden),
+         'the reviews switch to the places nearby');
+
+      await tap('#mn .mi >> nth=2');
+      await tap('#mnOk');
+      ok(await pg.evaluate(() => /menu draft|Approved/i.test(document.getElementById('mnMsg').textContent)),
+         'a menu change can be approved');
+
+      await tap('#a4 .a4 >> nth=2');
+      ok(await pg.evaluate(() => document.querySelectorAll('#a4 .a4')[2].getAttribute('aria-pressed') === 'true'),
+         'one of the four answers can be chosen');
+
+      await tap('#qs [data-answer] >> nth=1');
+      await pg.waitForTimeout(motion === 'reduce' ? 120 : 900);
+      ok(await pg.evaluate(() => document.querySelectorAll('#chat-log .bub').length >= 3),
+         'and a question in Ask gets an answer');
+
+      /* --------------------------------- a deep link lands on its part */
+      await pg.goto(BASE + 'product.html#pairings', { waitUntil: 'networkidle' });
+      await pg.waitForTimeout(600);
+      const deep = await pg.evaluate(() => {
+        const part = document.getElementById('pairings').getBoundingClientRect();
+        const bar = document.querySelector('.chwrap').getBoundingClientRect();
+        return { top: Math.round(part.top), under: Math.round(bar.bottom) };
       });
-      ok(answered.step === 'answer', `and the answer is shown: "${answered.answer}"`);
-      ok(answered.said === answered.answer, 'and announced in the live region');
+      ok(deep.top >= -60 && deep.top < 400,
+         `a deep link lands on its part, under the strip (${deep.top} against ${deep.under})`);
 
-      // file it
-      const before = await pg.evaluate(() => document.querySelectorAll('#homeRecord .ledger-row-v9').length);
-      await pg.locator('.acard-body:not([hidden]) [data-torecord]').click();
-      await pg.waitForTimeout(700);
-      const after = await pg.evaluate(() => {
-        const rows = [...document.querySelectorAll('#homeRecord .ledger-row-v9')];
-        const pane = document.querySelector('.apppanel:not([hidden])');
-        return { count: rows.length, pane: pane.id,
-                 top: rows[0] ? rows[0].querySelector('.ledger-action').textContent.trim() : null,
-                 said: document.getElementById('appStatus').textContent };
-      });
-      ok(after.count === before + 1, `filing adds a row (${before} then ${after.count})`);
-      ok(after.pane === 'panel-record', `and the track record is showing (${after.pane})`);
-      ok(after.top === answered.action, `with the trial at the top: "${after.top}"`);
-      ok(/track record/.test(after.said), `and announced: "${after.said}"`);
-
-      /* And "See more details" lands on the right chapter. A card that
-         has just been filed is sitting on its answer step, where there
-         is no such link, so this opens one that has not been used. */
-      await pg.locator('.appnav-btn').first().click();
-      await pg.waitForTimeout(300);
-      await pg.locator('.acard-head').nth(3).click();
-      await pg.waitForTimeout(350);
-      const href = await pg.evaluate(() => {
-        const step = document.querySelector('.acard-body:not([hidden]) .acard-step:not([hidden])');
-        if (!step || step.getAttribute('data-step') !== 'detail') {
-          throw new Error('the card opened on its ' + (step && step.getAttribute('data-step')) + ' step, not its detail');
-        }
-        return step.querySelector('a.small-button').getAttribute('href');
-      });
-      await pg.goto(BASE + href, { waitUntil: 'networkidle' });
-      await pg.waitForTimeout(700);
-      const landed = await pg.evaluate((h) => {
-        const id = h.split('#')[1];
-        const showing = [...document.querySelectorAll('.chapter')].filter((c) => !c.hidden);
-        const tab = document.querySelector('.chapter-tab[aria-selected="true"]');
-        return { want: id, got: showing[0] ? showing[0].id : null, n: showing.length,
-                 tab: tab ? tab.textContent.trim() : null };
-      }, href);
-      ok(landed.n === 1 && landed.got === landed.want,
-         `"See more details" (${href}) opens "${landed.tab}"`);
-
-      ok(errs.length === 0, `no script errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
       await ctx.close();
     }
   }
 
   await b.close();
-  console.log(bad ? `\n  ${bad} STEP(S) OF THE TRIAL DO NOT WORK` : '\n  the whole trial works, at both sizes, with motion on and off');
+  console.log(bad ? `\n  ${bad} STEP(S) OF THE JOURNEY BROKE` : '\n  the whole journey works at both sizes, with motion on and off');
   process.exit(bad ? 1 : 0);
 })();

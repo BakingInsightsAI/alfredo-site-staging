@@ -53,7 +53,7 @@ step () {
   # Case sensitive on purpose: these harnesses shout in capitals when they
   # fail, and write the same words in lower case when they pass ("0 below the
   # floor"). Matching either way would mark every passing run as a failure.
-  grep -qE 'BELOW THE FLOOR|FAIL|OPACITY 0|BELOW THE FOLD|Traceback|MISSING|OVER WHAT IS ALLOWED|TOKEN RULE\(S\) BROKEN|SPEED NUMBER|MOVED MORE THAN|RULE\(S\) BROKEN|CARD LAYOUT FAULT|CANNOT|KEYBOARD CANNOT|need work|ANCHOR\(S\) MISSING' "$log" && bad=1
+  grep -qE 'BELOW THE FLOOR|FAIL|OPACITY 0|BELOW THE FOLD|Traceback|MISSING|OVER WHAT IS ALLOWED|TOKEN RULE\(S\) BROKEN|SPEED NUMBER|MOVED MORE THAN|RULE\(S\) BROKEN|CARD LAYOUT FAULT|CANNOT|KEYBOARD CANNOT|need work|ANCHOR\(S\) MISSING|PINNED BAR PROBLEM|WRONG WITH THE|OUTSIDE THEIR BAND|MISSING WORDS' "$log" && bad=1
   if [ $bad -eq 0 ]; then tail -4 "$log"
   else fail=1; echo "  FAILED. Full output in $log"; tail -25 "$log"; fi
 }
@@ -64,8 +64,8 @@ step fold     env BASE="$BASE" node "$HERE/fold.js"          # the 700px phone f
 step cards    env BASE="$BASE" node "$HERE/cards.js"         # the plan cards keep out of each other's way
 step examples env BASE="$BASE" node "$HERE/examples.js"      # no example on two pages
 step anchors  env BASE="$BASE" node "$HERE/anchors.js"       # every link with a fragment lands
-step appkeys  env BASE="$BASE" node "$HERE/appkeys.js"       # the Action Center by keyboard alone
-step rules    env BASE="$BASE" node "$HERE/rules.js"         # 12px, one record, the real figure, the loop, the tabs
+step appkeys  env BASE="$BASE" node "$HERE/appkeys.js"       # every control, by keyboard alone
+step rules    env BASE="$BASE" node "$HERE/rules.js"         # 12px, one record, the real figure, the loop, the anchors
 step motion   env BASE="$BASE" CSS_URL="$CSS_URL" node "$HERE/motion.js"        # the motion, state and glass tokens
 step speed    env SPEED_BASE="$SPEED_BASE" node "$HERE/speed.js"         # LCP, INP and CLS, throttled
 step states   env BASE="$BASE" node "$HERE/states.js"        # contrast in states a sweep never reaches
@@ -77,13 +77,16 @@ step pixopen  env BASE_ROOT="$BASE_ROOT" node "$HERE/pixels.js" "$SITE_LABEL" --
 step focus    env BASE="$BASE" node "$HERE/focus.js"
 step form     env BASE="$BASE" node "$HERE/form_test.js"
 step ai       env AI_MACHINE_FILES="$AI_MACHINE_FILES" /usr/local/bin/python3.13 "$HERE/aicheck.py" "$AI_TREE"
-step flow     env BASE="$BASE" node "$HERE/flow.js"         # the whole trial, both sizes, both motion settings
+step flow     env BASE="$BASE" node "$HERE/flow.js"         # the whole journey, both sizes, both motion settings
+step theme    env BASE="$BASE" node "$HERE/theme.js"        # the toggle works, is kept, survives no storage
+step clip     env BASE="$BASE" node "$HERE/clip.js"         # plays once, skips, replays, list in the server HTML
+step pin      env BASE="$BASE" node "$HERE/pin.js"          # one pinned bar at a time, flush to the top edge
 step external env BASE="$BASE" node "$HERE/external.js"     # nothing leaves this origin
 step console  env BASE="$BASE" node "$HERE/console.js"      # no errors, no hydration warnings
 if [ -n "$PREVIEW" ]; then
-  step parity env OLD="$OLD_BASE" NEW="$BASE" node "$HERE/parity.js"   # the rebuild says what the site says
+  step parity env BASE="$BASE" node "$HERE/parity.js"       # every page still says what its YAML says
   step budget env BASE="$BASE" node "$HERE/budget.js"       # the home page's JavaScript, and no React elsewhere
-  step timings env BASE="$BASE" node "$HERE/timings.js"     # what the island's motion actually takes, in the browser
+  step timings env BASE="$BASE" node "$HERE/timings.js"     # what the motion actually takes, in the browser
 fi
 echo
 [ $fail -eq 0 ] && echo "  ALL CHECKS PASSED" || echo "  SOMETHING FAILED, see above"

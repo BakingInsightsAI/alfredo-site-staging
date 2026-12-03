@@ -1,190 +1,168 @@
-/* The Action Center, driven by the keyboard alone.
+/* Everything you can press, pressed with a keyboard.
 
-   The home page is the product now, so the product has to be usable
-   without a pointer. This check never calls click(): it walks in with
-   Tab, moves between the eight sections with the arrow keys, opens a
-   suggestion with Enter, starts it, types a date, and reads the answer
-   back. Anything it cannot reach by key is a failure.
+   The Action Center this used to drive is not on any page now. Its
+   tablist, its five cards and its three step checklist are gone, and
+   with them the rules about arrow keys moving between tabs. What
+   replaced them is a set of plainer controls, and plainer is only
+   better if they are actually operable:
 
-   It also checks the things that make that walk mean something: the
-   tablist carries one tab in the tab order at a time, a card says
-   whether it is open, only one is open at once, and the state changes
-   are announced in a live region.
+   1. The chapter strip on the product page is links. Tab reaches every
+      one, and Enter moves the page to that part.
+   2. Every suggestion in This week is a button that says whether it is
+      open, opens on Enter and on Space, and the detail that appears is
+      in the tab order after it.
+   3. The whole trial can be done without a pointer: open, try, set the
+      date, file it.
+   4. The findings on the home page are buttons that say whether they
+      are open, and the four answers on the product page are buttons
+      that say which one is pressed.
+   5. There is a live region, so a change of state is spoken rather than
+      only drawn.
+   6. Nothing is reachable that cannot be seen, and nothing visible is
+      skipped: no positive tabindex anywhere.
 
-   Usage: node checks/appkeys.js [width ...]                            */
+       node checks/appkeys.js
+       BASE=.../next/ node checks/appkeys.js                           */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const WIDTHS = process.argv.slice(2).map(Number).filter(Boolean);
-const USE = WIDTHS.length ? WIDTHS : [390, 1440];
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
-
-/* Tab until the focused element matches, so the walk is a real one and
-   not a focus() the script granted itself. */
-const tabTo = async (pg, selector, limit) => {
-  for (let i = 0; i < (limit || 40); i++) {
-    const here = await pg.evaluate(s => document.activeElement.matches(s), selector);
-    if (here) return i;
-    await pg.keyboard.press('Tab');
-  }
-  return -1;
-};
+const here = (pg) => pg.evaluate(() => {
+  const a = document.activeElement;
+  return { tag: a.tagName, cls: (a.className || '').toString().split(' ')[0],
+           text: (a.textContent || '').trim().slice(0, 34), id: a.id };
+});
 
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
-  for (const motion of ['no-preference', 'reduce']) {
-    for (const w of USE) {
-      const ctx = await b.newContext({
-        viewport: { width: w, height: w <= 430 ? 700 : 900 },
-        isMobile: w < 900, hasTouch: w < 900, deviceScaleFactor: 1, reducedMotion: motion,
-      });
-      const pg = await ctx.newPage();
-      const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 120)));
-      await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
-      await pg.waitForTimeout(400);
-      console.log(`\n  ${w}px, reduced motion ${motion}`);
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  const pg = await ctx.newPage();
 
-      // the frame is whole before anything is pressed
-      const built = await pg.evaluate(() => ({
-        tabs: document.querySelectorAll('.appnav-btn').length,
-        panels: document.querySelectorAll('.apppanel').length,
-        cards: document.querySelectorAll('.acard-head').length,
-        inTabOrder: [...document.querySelectorAll('.appnav-btn')].filter(t => t.tabIndex === 0).length,
-        live: !!document.querySelector('#appStatus[aria-live]'),
-      }));
-      ok(built.tabs === 8 && built.panels === 8, `eight sections and eight panels (${built.tabs}, ${built.panels})`);
-      ok(built.cards === 5, `five suggestions (${built.cards})`);
-      ok(built.inTabOrder === 1, `one section is in the tab order at a time (${built.inTabOrder})`);
-      ok(built.live, 'there is a live region for state changes');
+  /* ----------------------------------------- 1. the chapter strip */
+  console.log('\n  THE CHAPTER STRIP');
+  await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(400);
+  const strip = await pg.evaluate(() => {
+    const links = [...document.querySelectorAll('#chnav a')];
+    return { n: links.length, hrefs: links.map(a => a.getAttribute('href')),
+             focusable: links.every(a => a.tabIndex >= 0) };
+  });
+  ok(strip.n === 9, `nine parts in the strip (${strip.n})`);
+  ok(strip.focusable, 'every one of them is in the tab order');
+  await pg.evaluate(() => document.querySelector('#chnav a[href="#costs"]').focus());
+  await pg.keyboard.press('Enter');
+  await pg.waitForTimeout(700);
+  const landed = await pg.evaluate(() => {
+    const part = document.getElementById('costs').getBoundingClientRect();
+    const bar = document.querySelector('.chwrap').getBoundingClientRect();
+    return { top: Math.round(part.top), under: Math.round(bar.bottom) };
+  });
+  ok(landed.top >= -40 && landed.top < 400,
+     `Enter on a part moves the page to it (Costs at ${landed.top}, strip ends at ${landed.under})`);
 
-      /* The first suggestion is open before anything is pressed, so a
-         visitor sees a finished insight without touching the page. The
-         keyboard walk therefore proves two things: Enter shuts the one
-         that is open, and Enter opens another. */
-      const started = await pg.evaluate(() => ({
-        open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
-        which: (document.querySelector('.acard-head[aria-expanded="true"] .acard-title') || {}).textContent,
-      }));
-      ok(started.open === 1, `one suggestion is open before anything is pressed: "${started.which}"`);
+  /* -------------------------------- 2, 3. This week, by keyboard alone */
+  console.log('\n  THE WHOLE TRIAL, WITHOUT A POINTER');
+  await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(400);
+  const rows = await pg.evaluate(() => {
+    const rs = [...document.querySelectorAll('#weekly-list .row')];
+    return { n: rs.length, says: rs.every(r => r.hasAttribute('aria-expanded')),
+             open: rs.filter(r => r.getAttribute('aria-expanded') === 'true').length };
+  });
+  ok(rows.n >= 3, `${rows.n} suggestions`);
+  ok(rows.says, 'each one says whether it is open');
+  ok(rows.open === 1, `one of them is open before anything is pressed (${rows.open})`);
 
-      await pg.evaluate(() => document.body.focus());
-      const steps = await tabTo(pg, '.acard-head');
-      ok(steps >= 0, `the first suggestion is reachable with Tab (${steps} presses)`);
-      await pg.keyboard.press('Enter');
-      await pg.waitForTimeout(160);
-      let st = await pg.evaluate(() => ({
-        open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
-      }));
-      ok(st.open === 0, `Enter shuts the one that was open (${st.open} open)`);
-
-      await pg.keyboard.press('Tab');
-      await pg.keyboard.press('Enter');
-      await pg.waitForTimeout(160);
-      st = await pg.evaluate(() => ({
-        open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
-        shown: [...document.querySelectorAll('.acard-body')].filter(b => !b.hidden).length,
-        said: document.getElementById('appStatus').textContent,
-      }));
-      ok(st.open === 1 && st.shown === 1, `Enter on the next one opens it, and only it (${st.open} open)`);
-      ok(/open$/.test(st.said), `and it is announced: "${st.said}"`);
-
-      // Try this, then a date, then the answer, all by key
-      ok((await tabTo(pg, '[data-try]')) >= 0, 'Try this is reachable with Tab');
-      await pg.keyboard.press('Enter');
-      await pg.waitForTimeout(160);
-      st = await pg.evaluate(() => {
-        const body = document.querySelector('.acard-body:not([hidden])');
-        const date = body.querySelector('.acard-date');
-        return { step: body.querySelector('.acard-step:not([hidden])').getAttribute('data-step'),
-                 focused: document.activeElement === date, value: date.value, min: date.min };
-      });
-      ok(st.step === 'date', 'Try this moves to the date step');
-      ok(st.focused, 'and the date field takes focus');
-      ok(!!st.value && st.value >= st.min, `with a suggested date the owner can change (${st.value}, never before ${st.min})`);
-
-      // change the date by typing, not by clicking a picker
-      await pg.keyboard.press('Control+a');
-      await pg.keyboard.type('12/24/2026');
-      ok((await tabTo(pg, '[data-skip]')) >= 0, 'Set and skip ahead is reachable with Tab');
-      await pg.keyboard.press('Enter');
-      await pg.waitForTimeout(200);
-      st = await pg.evaluate(() => {
-        const body = document.querySelector('.acard-body:not([hidden])');
-        const step = body.querySelector('.acard-step:not([hidden])');
-        return { step: step.getAttribute('data-step'),
-                 when: (step.querySelector('.acard-when') || {}).textContent,
-                 answer: (step.querySelector('.acard-answer') || {}).textContent,
-                 said: document.getElementById('appStatus').textContent };
-      });
-      ok(st.step === 'answer', 'and it shows the answer');
-      ok(/Dec 24/.test(st.when || ''), `on the date that was typed: "${(st.when || '').trim()}"`);
-      ok(!!st.answer, `with one of the four answers: "${st.answer}"`);
-      ok(st.said === st.answer, 'and the answer is announced');
-
-      // the eight sections, by arrow key
-      await pg.evaluate(() => document.querySelector('.appnav-btn[aria-selected="true"]').focus());
-      await pg.keyboard.press('ArrowRight');
-      await pg.waitForTimeout(160);
-      let nav = await pg.evaluate(() => {
-        const on = document.querySelector('.appnav-btn[aria-selected="true"]');
-        const pane = document.querySelector('.apppanel:not([hidden])');
-        return { name: on.textContent.trim(), focused: document.activeElement === on, pane: pane.id,
-                 shown: document.querySelectorAll('.apppanel:not([hidden])').length,
-                 stillOpen: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length };
-      });
-      ok(nav.focused && nav.shown === 1, `the right arrow moves to "${nav.name}" and shows ${nav.pane}`);
-      /* A card left open stays open. In v11 nothing was open by default
-         and leaving the section reset it; in v12 one is open from the
-         start, so coming back has to look like what the visitor left,
-         not like a page that forgot them. */
-      await pg.keyboard.press('ArrowLeft');
-      await pg.waitForTimeout(180);
-      const back = await pg.evaluate(() => ({
-        pane: document.querySelector('.apppanel:not([hidden])').id,
-        open: [...document.querySelectorAll('.acard-head')].filter(h => h.getAttribute('aria-expanded') === 'true').length,
-      }));
-      ok(back.pane === 'panel-week' && back.open === 1,
-         `coming back to This week shows the card still open (${back.open} open)`);
-
-      await pg.keyboard.press('End');
-      await pg.waitForTimeout(160);
-      nav = await pg.evaluate(() => ({
-        name: document.querySelector('.appnav-btn[aria-selected="true"]').textContent.trim(),
-        rows: document.querySelectorAll('.apppanel:not([hidden]) .ledger-row-v9').length,
-        answers: [...document.querySelectorAll('.apppanel:not([hidden]) .ledger-verdict')].map(v => v.textContent.trim()),
-      }));
-      ok(nav.rows === 4, `End reaches "${nav.name}", with four rows`);
-      ok(new Set(nav.answers).size === 4, `one row an answer: ${nav.answers.join(', ')}`);
-
-      await pg.keyboard.press('Home');
-      await pg.waitForTimeout(160);
-      nav = await pg.evaluate(() => document.querySelector('.appnav-btn[aria-selected="true"]').textContent.trim());
-      ok(nav === 'This week', `Home comes back to "${nav}"`);
-
-      // every tab stop inside the frame shows a focus ring
-      const noRing = await pg.evaluate(() => {
-        const out = [];
-        document.querySelectorAll('#actionCenter button, #actionCenter a, #actionCenter input').forEach(el => {
-          if (el.closest('[hidden]')) return;
-          el.focus();
-          const cs = getComputedStyle(el);
-          const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0)
-            || cs.boxShadow !== 'none';
-          if (!ring) out.push(el.className || el.tagName);
-        });
-        return out;
-      });
-      ok(noRing.length === 0, `every control in the frame shows a focus ring${noRing.length ? ': ' + noRing.join(', ') : ''}`);
-
-      ok(errs.length === 0, `no script errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
-      await ctx.close();
-    }
+  /* Space, then Enter: both have to work on a button that is a
+     disclosure, because readers use both and a handler bound to one
+     leaves the other doing nothing. */
+  for (const key of [' ', 'Enter']) {
+    await pg.evaluate(() => {
+      document.querySelectorAll('#weekly-list .det.open').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('#weekly-list .row').forEach(r => r.setAttribute('aria-expanded', 'false'));
+      document.querySelectorAll('#weekly-list .row')[1].focus();
+    });
+    await pg.keyboard.press(key === ' ' ? 'Space' : 'Enter');
+    await pg.waitForTimeout(350);
+    const opened = await pg.evaluate(() =>
+      document.querySelectorAll('#weekly-list .row')[1].getAttribute('aria-expanded'));
+    ok(opened === 'true', `${key === ' ' ? 'Space' : 'Enter'} opens a suggestion`);
   }
+
+  /* From the open suggestion, Tab has to reach Try this. */
+  let reached = -1;
+  for (let i = 0; i < 6; i++) {
+    await pg.keyboard.press('Tab');
+    const a = await here(pg);
+    if (/data-try/.test(await pg.evaluate(() => document.activeElement.outerHTML.slice(0, 120)))) { reached = i + 1; break; }
+  }
+  ok(reached > 0, `Try this is ${reached > 0 ? reached + ' Tab(s) after the suggestion' : 'NOT REACHABLE by Tab'}`);
+  await pg.keyboard.press('Enter');
+  await pg.waitForTimeout(350);
+  const dated = await pg.evaluate(() => {
+    const det = document.querySelector('#weekly-list .det.open');
+    return { date: !!det.querySelector('input[type="date"]'), file: !!det.querySelector('[data-file]') };
+  });
+  ok(dated.date && dated.file, 'and it offers a date and a File it');
+  /* Tab to File it and press it. */
+  let filed = false;
+  for (let i = 0; i < 5; i++) {
+    await pg.keyboard.press('Tab');
+    const isFile = await pg.evaluate(() => document.activeElement.hasAttribute('data-file'));
+    if (isFile) { await pg.keyboard.press('Enter'); await pg.waitForTimeout(350); filed = true; break; }
+  }
+  const done = await pg.evaluate(() => /track record/i.test(document.querySelector('#weekly-list .det.open').textContent));
+  ok(filed && done, 'and the whole trial finishes with no pointer at all');
+
+  /* ------------------------------- 4. the findings and the four answers */
+  console.log('\n  THE FINDINGS AND THE FOUR ANSWERS');
+  const answers = await pg.evaluate(() => {
+    const a = [...document.querySelectorAll('#a4 .a4')];
+    return { n: a.length, says: a.every(x => x.hasAttribute('aria-pressed')),
+             one: a.filter(x => x.getAttribute('aria-pressed') === 'true').length };
+  });
+  ok(answers.n === 4, `four answers (${answers.n})`);
+  ok(answers.says && answers.one === 1, `each says whether it is the one shown, and one is (${answers.one})`);
+  await pg.evaluate(() => document.querySelectorAll('#a4 .a4')[2].focus());
+  await pg.keyboard.press('Enter');
+  await pg.waitForTimeout(300);
+  const picked = await pg.evaluate(() => ({
+    pressed: document.querySelectorAll('#a4 .a4')[2].getAttribute('aria-pressed'),
+    example: document.getElementById('a4ex').textContent.trim().slice(0, 40) }));
+  ok(picked.pressed === 'true', `Enter picks one ("${picked.example}")`);
+
+  await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  const finds = await pg.evaluate(() => {
+    const o = [...document.querySelectorAll('.out')];
+    return { n: o.length, says: o.every(x => x.hasAttribute('aria-expanded')), tag: o[0] && o[0].tagName };
+  });
+  ok(finds.n === 4, `four findings in the scene (${finds.n})`);
+  ok(finds.tag === 'BUTTON' && finds.says, 'each is a button that says whether it is open');
+  await pg.evaluate(() => document.querySelectorAll('.out')[3].focus());
+  await pg.keyboard.press('Enter');
+  await pg.waitForTimeout(350);
+  const chosen = await pg.evaluate(() => document.querySelectorAll('.out')[3].getAttribute('aria-expanded'));
+  ok(chosen === 'true', 'and Enter opens the one you are on');
+
+  /* ------------------------------------------------ 5. a live region */
+  console.log('\n  A CHANGE OF STATE IS SPOKEN, NOT ONLY DRAWN');
+  const live = await pg.evaluate(() => !!document.querySelector('[aria-live]'));
+  ok(live, 'the home page has a live region');
+
+  /* ------------------------------------------- 6. no positive tabindex */
+  console.log('\n  NOTHING JUMPS THE QUEUE');
+  for (const p of ['index.html', 'product.html', 'honesty.html', 'pilot.html', 'pricing.html', 'faq.html']) {
+    await pg.goto(BASE + p, { waitUntil: 'networkidle' });
+    const positive = await pg.evaluate(() =>
+      [...document.querySelectorAll('[tabindex]')].filter(e => +e.getAttribute('tabindex') > 0)
+        .map(e => e.tagName + '.' + (e.className || '').toString().split(' ')[0]));
+    ok(positive.length === 0, `${p.padEnd(13)} no positive tabindex${positive.length ? ': ' + positive.join(', ') : ''}`);
+  }
+
   await b.close();
-  console.log(bad
-    ? `\n  ${bad} THING(S) THE KEYBOARD CANNOT DO`
-    : '\n  the Action Center works by keyboard alone, at every width and under reduced motion');
+  console.log(bad ? `\n  ${bad} KEYBOARD PROBLEM(S)` : '\n  every control can be reached and used with a keyboard alone');
   process.exit(bad ? 1 : 0);
 })();
