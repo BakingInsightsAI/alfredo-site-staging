@@ -1,125 +1,140 @@
 ---
-/* The home page. A port of src/templates/index.html.
+/* The homepage.
 
-   The Action Center is the one island on the site. It is rendered on
-   the server with the first suggestion open and the newest card holding
-   its space, so the first screen is finished and usable before a line of
-   JavaScript arrives, and client:load hydrates it in place.
+   Four moves: the hero, the clip, the one place that sees the whole
+   business, and the close.
 
-   The checklist beside it stays here, as plain server HTML, because the
-   h1 next to it is the LCP element and does not belong inside an island.
-   The island writes the ticks into it, which is what the script did.
+   The old Action Center, the guided checklist, the proof strip and the
+   pricing teaser are gone from this page. None of their words are gone
+   from the site: the Action Center is now the This week part of the
+   product page, the proof line is in the hero, and pricing has its own
+   page. Nothing was deleted from the YAML. */
+import V15 from '../layouts/V15.astro';
+import Clip from '../components/Clip.jsx';
+import { site, home } from '../lib/data.js';
 
-   Nothing above the fold is an image, so the first paint waits for
-   nothing. */
-import Base from '../layouts/Base.astro';
-import ActionCenter from '../components/ActionCenter.jsx';
-import { home, site, record } from '../lib/data.js';
-const it = home.intro;
-const ap = home.app;
-const pr = home.price;
-const previewSections = ap.sections.filter((s) => s.key !== 'week' && s.key !== 'record');
+const v = home.v15;
+const spots = site.founding_spots_open;
+/* The findings are the cards' own "what" lines, which is the observation
+   rather than the action. One of them opens with "It", because on the
+   card it sits under a title that says what "it" is. Here there is no
+   title above it, so a line that starts with a pronoun has nothing to
+   point at: those are skipped rather than reworded. */
+const standsAlone = (c) => !/^(It|They|Those|These) /.test(c.what);
+const findings = home.app.cards.filter(standsAlone).slice(0, 4);
+/* Only what the clip reads. Astro serialises an island's props into the
+   page so it can hydrate, so handing it the whole card list would put a
+   second copy of the cards, art rows and all, into the HTML of every
+   visit. */
+const clipCards = home.app.cards.filter(standsAlone).slice(0, 3).map((c) => ({ what: c.what, do: c.do, tags: c.tags, anchor: c.anchor }));
+const clipData = {
+  clip_title: v.clip_title, clip_stamp: v.clip_stamp, clip_when: v.clip_when,
+  clip_count: v.clip_count, clip_nav: v.clip_nav, clip_screens: v.clip_screens,
+  clip_captions: v.clip_captions, clip_skip: v.clip_skip, clip_replay: v.clip_replay,
+};
+const nameOf = Object.fromEntries(v.sources.map((s) => [s.key, s.name]));
+/* Which sources each finding draws on. The cards carry their own tags;
+   these are the five the scene draws, in the cards' own order. */
+const FROM = {
+  '#discounts': ['sales', 'costs'],
+  '#guests': ['sales', 'guests'],
+  '#reviews': ['sales', 'reviews', 'nearby'],
+  '#costs': ['costs', 'sales'],
+  '#pairings': ['sales', 'guests'],
+};
+/* The close headline is one line in the YAML. The last word is set in
+   gold, so it is split here rather than written twice in the markup. */
+const back = v.close_back.trim();
+const cut = back.lastIndexOf(' ');
+const backHead = back.slice(0, cut + 1);
+const backTail = back.slice(cut + 1);
+const fromList = (a) => {
+  const names = (FROM[a] || ['sales']).map((k) => nameOf[k]);
+  return names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+};
 ---
-<Base output="index.html">
-  <section class="hero-split" id="hero">
-    <div class="ember-field" aria-hidden="true">
-      <i class="ember ember-a"></i><i class="ember ember-b"></i>
-    </div>
+<V15 output="index.html">
+
+  <section class="hero band">
     <div class="wrap hero-grid">
-
-      <div class="hero-words">
-        <a class="founding-pill" href={it.pill_href}>
-          <span class="spark" aria-hidden="true"></span>
-          {site.founding.label} {site.founding_spots_open} of 10 {site.founding.spots_tail}
-        </a>
-        {/* The space before the gradient span is written out. In the
-            jinja template it comes from the newline between the two,
-            which Astro strips, and the headline read "whatyour reports
-            miss." until checks/parity.js learned to compare the text
-            the browser renders rather than node by node. This is the
-            LCP element, so it is also the worst place to lose a space. */}
-        <h1 class="intro-heading">{it.heading}{' '}<span class="gradient-line">{it.heading_glow}</span></h1>
-        <p class="intro-tap">{it.tap}</p>
-        <p class="intro-wide">{it.wide}</p>
-
-        <div class="guide" id="guideSteps" data-done="0">
-          <p class="guide-label">{ap.steps_label}</p>
-          <ol class="guide-list">
-            {ap.steps.map((s, i) => (
-              <li class="guide-step" data-step={s.key}>
-                <span class="guide-mark" aria-hidden="true">{i + 1}</span>
-                <span class="guide-name">{s.name}</span>
-              </li>
-            ))}
-          </ol>
-          <p class="guide-done" id="guideDone" hidden>{ap.steps_done}</p>
+      <div>
+        <p class="intro-word">{v.intro_word}</p>
+        <h1 class="word gradline">alfredo<b>.</b></h1>
+        <p class="lede">{v.lede}</p>
+        <div class="cta">
+          <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
+          <a class="btn" href="#scene">{v.cta_think}</a>
         </div>
-
-        <div class="hero-actions">
-          <a class="btn" href={it.cta_href}>{it.cta}</a>
-        </div>
+        <p class="proofline">{`${home.proof.claim} ${v.proof_tail}`}</p>
       </div>
-
-      <div class="hero-app" id="app">
-        <ActionCenter client:load
-                      ap={ap}
-                      record={record}
-                      cards={ap.cards}
-                      sections={ap.sections}
-                      previews={ap.previews} />
-
-      <a class="btn app-cta" href={it.cta_href}>{it.cta}</a>
-      </div>
+      <Clip client:load v15={clipData} cards={clipCards} label={v.clip_label} />
     </div>
   </section>
 
-  <section class="section-tight proofstrip">
+  {/* ----------------------------------------- one place that sees it all --
+      Five sources in, Alfredo, four findings out. Every finding and every
+      source is in the markup; the script adds the wires and the walk. */}
+  <section class="scene band" id="scene">
     <div class="wrap">
-      <p class="proofstrip-claim">{home.proof.claim}</p>
-      <p class="proofstrip-day">
-        <span class="tag-real">{home.proof.real_label}</span>{' '}{home.proof.day_one}
+      <h2 class="display">{v.scene_heading}</h2>
+      <p class="say">{v.scene_say}</p>
+
+      <div class="bw" id="bw">
+        <svg id="wires" aria-hidden="true"></svg>
+
+        <div class="srcs">
+          {v.sources.map((s) => (
+            <div class="node" data-src={s.key}>
+              <b>{s.name}</b><small>{s.line}</small>
+            </div>
+          ))}
+        </div>
+
+        <div class="brain" id="brainEl">
+          <div class="ring" aria-hidden="true"></div>
+          <b>alfredo<i>.</i></b>
+          <span>{v.brain_line}</span>
+        </div>
+
+        <div class="outs">
+          {findings.map((c, i) => (
+            <button class="out" type="button" data-from={(FROM[c.anchor] || ['sales']).join(' ')}
+                    aria-expanded={i === 0 ? 'true' : 'false'}>
+              <strong>{c.what}</strong>
+              <small>{`From ${fromList(c.anchor)}`}</small>
+              <span class="do"><span><i>{`Try this: ${c.do}`}</i></span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p class="steps">
+        {findings.map(() => <i aria-hidden="true"></i>)}
+        <span>{home.app.label}</span>
       </p>
     </div>
   </section>
 
-  <section class="section pricing-teaser" id="price">
+  {/* ------------------------------------------------------------- close -- */}
+  <section class="close band" id="close">
     <div class="wrap">
-      <h2 class="price-heading">{pr.heading}</h2>
-      <div class="cost-tiles">
-        {pr.tiles.map((t) => (
-          <div class={t.ours ? 'cost-tile cost-tile-ours' : 'cost-tile'}>
-            <p class="cost-name">{t.name}</p>
-            <p class="cost-figure">{t.figure}</p>
-            <p class="cost-unit">{t.unit}</p>
-          </div>
-        ))}
-      </div>
-      <p class="cost-note">{pr.note}</p>
+      <h2 class="back">{backHead}<i>{backTail}</i></h2>
+      <p class="lead">{v.close_lead}</p>
 
-      <div class="founding-block founding-slim" id="foundingOffer">
-        <div class="founding-content">
-          <h3 class="founding-head">{site.founding.label}</h3>
-          <p>{site.founding.body}</p>
-          <div class="spots">
-            <span class="spot-dots" aria-hidden="true">
-              {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                <i class={n > site.founding_spots_open ? 'is-taken' : undefined}></i>
-              ))}
-            </span>
-            <strong>{site.founding_spots_open} of 10 {site.founding.spots_tail}</strong>
+      <div class="offer" id="foundingOffer">
+        <div>
+          <h3>{site.founding.body}</h3>
+          <p>{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience} ${site.founding.support}`}</p>
+          <div class="spots" aria-hidden="true">
+            {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
           </div>
-          <p class="founding-link"><a class="textlink" href={pr.link_href}>{pr.link}</a></p>
+          <p class="note" style="margin-top:12px">{v.price_line}</p>
+        </div>
+        <div class="cta">
+          <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="closing-band" id="close">
-    <div class="wrap closing-inner">
-      <h2 class="closing-heading">{home.close.heading}</h2>
-      <div class="actions">
-        <a class="btn" href={home.close.cta_href}>{home.close.cta}</a>
-      </div>
-    </div>
-  </section>
-</Base>
+</V15>

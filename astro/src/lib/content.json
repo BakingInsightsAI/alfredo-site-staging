@@ -448,6 +448,313 @@
         "heading": "See what Alfredo finds in your numbers.",
         "cta": "Request a demo",
         "cta_href": "pilot.html#pilot"
+      },
+      "v15": {
+        "intro_word": "Introducing",
+        "lede": "The last table left an hour ago, and you are still in the reports. Alfredo looks across all of it and hands you the few changes worth making this week.",
+        "lede_strong": "Alfredo looks across all of it and hands you the few changes worth making this week.",
+        "cta_call": "Book a 30 minute call",
+        "cta_think": "See how it thinks",
+        "proof_tail": "Patent pending.",
+        "clip_label": "A short illustrative clip, from a late night report to Monday morning",
+        "clip_captions": [
+          "11:42 pm. Still in the reports.",
+          "Alfredo looks across all of it.",
+          "Monday, 8:00 am. Three things worth your time."
+        ],
+        "clip_skip": "Skip",
+        "clip_replay": "Replay",
+        "scene_heading": "One place that sees the whole business.",
+        "scene_say": "Each finding comes from more than one place. Tap one to see where it came from.",
+        "brain_line": "Looks across all of it, every week",
+        "close_back": "Back to your guests.",
+        "close_lead": "Your team stays with guests. Alfredo keeps track of the business decisions.",
+        "price_line": "From $99 a month for the whole business",
+        "sources": [
+          {
+            "key": "sales",
+            "name": "Sales",
+            "line": "Every check, item and hour"
+          },
+          {
+            "key": "costs",
+            "name": "Costs",
+            "line": "Invoices and recipe costs"
+          },
+          {
+            "key": "guests",
+            "name": "Guests",
+            "line": "Who comes back, and when"
+          },
+          {
+            "key": "reviews",
+            "name": "Reviews",
+            "line": "What guests say about you"
+          },
+          {
+            "key": "nearby",
+            "name": "Places nearby",
+            "line": "What their guests say"
+          }
+        ],
+        "clip_title": "Demo Taproom and Kitchen",
+        "clip_stamp": "Thursday, updated 11:42 pm",
+        "clip_when": "Monday, 8:00 am",
+        "clip_count": "3 worth your time",
+        "clip_nav": [
+          "Sales summary",
+          "Product mix",
+          "Discounts and comps",
+          "Labor",
+          "Payments",
+          "Menu",
+          "Invoices",
+          "Reviews"
+        ],
+        "clip_screens": [
+          {
+            "name": "Sales summary",
+            "chart": "Net sales by hour",
+            "kpis": [
+              [
+                "Net sales",
+                "$6",
+                842
+              ],
+              [
+                "Guests",
+                "214"
+              ],
+              [
+                "Average check",
+                "$31.97"
+              ],
+              [
+                "Comps",
+                "$188"
+              ]
+            ],
+            "bars": [
+              2,
+              3,
+              5,
+              14,
+              22,
+              18,
+              9,
+              7,
+              10,
+              19,
+              27,
+              24,
+              16,
+              8
+            ],
+            "head": [
+              "Item",
+              "Qty",
+              "Net"
+            ],
+            "rows": [
+              [
+                "House lager",
+                "96",
+                "$672"
+              ],
+              [
+                "Burger",
+                "58",
+                "$986"
+              ],
+              [
+                "Cheese plate",
+                "31",
+                "$434"
+              ],
+              [
+                "Mushroom tart",
+                "24",
+                "$312"
+              ],
+              [
+                "Fries",
+                "71",
+                "$497"
+              ],
+              [
+                "Wings",
+                "40",
+                "$560"
+              ],
+              [
+                "Pale ale",
+                "64",
+                "$448"
+              ]
+            ]
+          },
+          {
+            "name": "Product mix",
+            "chart": "Units by category",
+            "kpis": [
+              [
+                "Items sold",
+                "612"
+              ],
+              [
+                "Categories",
+                "9"
+              ],
+              [
+                "Modifiers",
+                "188"
+              ],
+              [
+                "Voids",
+                "14"
+              ]
+            ],
+            "bars": [
+              14,
+              11,
+              9,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              4,
+              3,
+              3,
+              2,
+              2
+            ],
+            "head": [
+              "Item",
+              "Qty",
+              "Share"
+            ],
+            "rows": [
+              [
+                "Burger",
+                "58",
+                "14.4%"
+              ],
+              [
+                "House lager",
+                "96",
+                "9.8%"
+              ],
+              [
+                "Wings",
+                "40",
+                "8.2%"
+              ],
+              [
+                "Fries",
+                "71",
+                "7.3%"
+              ],
+              [
+                "Cheese plate",
+                "31",
+                "6.3%"
+              ],
+              [
+                "Mushroom tart",
+                "24",
+                "4.6%"
+              ],
+              [
+                "Sourdough board",
+                "12",
+                "1.6%"
+              ]
+            ]
+          },
+          {
+            "name": "Discounts and comps",
+            "chart": "Discounts by day",
+            "kpis": [
+              [
+                "Recorded discounts",
+                "$1",
+                900
+              ],
+              [
+                "Comps",
+                "$188"
+              ],
+              [
+                "Voids",
+                "14"
+              ],
+              [
+                "Prices changed by hand",
+                "41"
+              ]
+            ],
+            "bars": [
+              6,
+              8,
+              5,
+              9,
+              12,
+              7,
+              6,
+              10,
+              8,
+              11,
+              9,
+              7,
+              13,
+              9
+            ],
+            "head": [
+              "Reason",
+              "Count",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "Happy hour",
+                "212",
+                "$920"
+              ],
+              [
+                "Manager comp",
+                "38",
+                "$410"
+              ],
+              [
+                "Staff meal",
+                "44",
+                "$330"
+              ],
+              [
+                "Loyalty",
+                "19",
+                "$240"
+              ],
+              [
+                "Industry",
+                "27",
+                "$210"
+              ],
+              [
+                "Wrong item",
+                "11",
+                "$140"
+              ],
+              [
+                "Open price",
+                "41",
+                "Not tracked"
+              ]
+            ]
+          }
+        ]
       }
     },
     "pages": {
@@ -1229,6 +1536,32 @@
             "body": "If you want to go ahead, we plan the setup together and connect your POS."
           }
         ]
+      },
+      "nav_v15": [
+        {
+          "label": "Product",
+          "href": "product.html"
+        },
+        {
+          "label": "Pricing",
+          "href": "pricing.html"
+        },
+        {
+          "label": "Why trust it",
+          "href": "honesty.html"
+        },
+        {
+          "label": "About",
+          "href": "pilot.html"
+        },
+        {
+          "label": "FAQ",
+          "href": "faq.html"
+        }
+      ],
+      "nav_cta": {
+        "label": "Book a call",
+        "href": "pilot.html#pilot"
       }
     }
   },

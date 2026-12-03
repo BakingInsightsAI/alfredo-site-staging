@@ -1,0 +1,349 @@
+/* v15, everything on the page that is not the clip.
+
+   The clip in the homepage hero is a React island because it is a timed
+   sequence with a lot of state. Nothing else here needs React, and a
+   second island would be a second copy of the runtime, so the rest is
+   plain script: the theme, the header, the menu, the whole business
+   scene, and the live examples on the product page.
+
+   Every one of these blocks ENHANCES markup that is already complete.
+   The server HTML carries the finished, readable content, so a reader
+   with no script still gets the words, the findings and the examples.
+   Nothing here builds content out of a data structure in this file. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduced = function () {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+
+  /* ------------------------------------------------------------- theme --
+     The choice is read before first paint by the inline script in the
+     head. This only has to write it. Storage can throw in a private
+     window, and a theme toggle that throws takes the rest of the page
+     with it, so every touch of it is wrapped. */
+  var themeT = $('themeT');
+  if (themeT) {
+    themeT.addEventListener('click', function () {
+      var h = document.documentElement;
+      var next = h.dataset.theme === 'light' ? 'dark' : 'light';
+      h.dataset.theme = next;
+      try { localStorage.setItem('alfredo-theme', next); } catch (e) {}
+      window.dispatchEvent(new Event('resize'));
+    });
+  }
+
+  /* ------------------------------------------------------- the header ---
+     The floating pill snaps flush to the top edge once the page moves.
+     On the product page the header is not fixed at all, so this does
+     nothing there and the chapter strip is the only pinned bar. */
+  var hdr = $('hdr');
+  if (hdr && !document.body.classList.contains('pins-chapters')) {
+    var snap = function () { hdr.classList.toggle('is-stuck', window.scrollY > 20); };
+    addEventListener('scroll', snap, { passive: true });
+    snap();
+  }
+
+  /* --------------------------------------------------- the menu sheet ---
+     The same links as the header, in a glass sheet. */
+  var menuT = $('menuT'), sheet = $('sheet');
+  if (menuT && sheet) {
+    var setSheet = function (open) {
+      sheet.toggleAttribute('open', open);
+      menuT.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { var a = sheet.querySelector('a'); if (a) a.focus(); } else { menuT.focus(); }
+    };
+    menuT.addEventListener('click', function () { setSheet(!sheet.hasAttribute('open')); });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) setSheet(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.hasAttribute('open')) setSheet(false); });
+  }
+
+  /* ------------------------------------------ the whole business scene --
+     Five sources, Alfredo, four findings. The wires are drawn from where
+     the boxes actually are, so they follow the layout at every width
+     rather than being guessed at one.
+
+     It walks through the findings on its own once it is on screen, and
+     stops walking the moment a reader picks one: an animation that keeps
+     moving under a finger is an animation arguing with its reader. It is
+     not scroll scrubbed. */
+  var bw = $('bw');
+  if (bw) {
+    var wires = $('wires');
+    var brain = $('brainEl');
+    var nodes = all('.node', bw);
+    var outs = all('.out', bw);
+    var dots = all('.steps i', document);
+    var act = -1, lit = [], auto = true, timer = 0;
+
+    var sourcesOf = function (o) { return (o.dataset.from || '').split(' ').filter(Boolean); };
+    var narrow = function () { return getComputedStyle(bw).gridTemplateColumns.split(' ').length < 2; };
+    var pt = function (el, side) {
+      var r = el.getBoundingClientRect(), b = bw.getBoundingClientRect();
+      var x = side[0] === 'l' ? r.left : side[0] === 'r' ? r.right : (r.left + r.right) / 2;
+      var y = side[1] === 't' ? r.top : side[1] === 'b' ? r.bottom : (r.top + r.bottom) / 2;
+      return [x - b.left, y - b.top];
+    };
+    var curve = function (a, c, vertical) {
+      return vertical
+        ? 'M' + a[0] + ' ' + a[1] + ' C ' + a[0] + ' ' + (a[1] + c[1]) / 2 + ', ' + c[0] + ' ' + (a[1] + c[1]) / 2 + ', ' + c[0] + ' ' + c[1]
+        : 'M' + a[0] + ' ' + a[1] + ' C ' + (a[0] + c[0]) / 2 + ' ' + a[1] + ', ' + (a[0] + c[0]) / 2 + ' ' + c[1] + ', ' + c[0] + ' ' + c[1];
+    };
+
+    var draw = function () {
+      if (!wires || !brain) return;
+      var n = narrow(), lines = [];
+      nodes.forEach(function (nd) {
+        var on = act >= 0 && sourcesOf(outs[act]).indexOf(nd.dataset.src) >= 0;
+        lines.push({ d: curve(n ? pt(nd, 'cb') : pt(nd, 'rm'), n ? pt(brain, 'ct') : pt(brain, 'lm'), n), on: on });
+      });
+      outs.forEach(function (o, i) {
+        var d;
+        if (n) {
+          var a = pt(brain, 'cb'), c = pt(o, 'lm'), g = 6;
+          d = 'M' + a[0] + ' ' + a[1] + ' C ' + a[0] + ' ' + (a[1] + 30) + ', ' + g + ' ' + (a[1] + 10) + ', ' + g + ' ' + (a[1] + 50) +
+              ' L ' + g + ' ' + (c[1] - 12) + ' Q ' + g + ' ' + c[1] + ', ' + c[0] + ' ' + c[1];
+        } else { d = curve(pt(brain, 'rm'), pt(o, 'lm'), false); }
+        lines.push({ d: d, on: i === act });
+      });
+      var svg = '';
+      lines.forEach(function (l) {
+        svg += '<path d="' + l.d + '" fill="none" stroke="' + (l.on ? 'var(--amber)' : 'currentColor') +
+               '" stroke-opacity="' + (l.on ? '.9' : act >= 0 ? '.08' : '.2') +
+               '" stroke-width="' + (l.on ? 2.2 : 1.2) + '"/>';
+      });
+      wires.innerHTML = svg + '<g id="sparks"></g>';
+      lit = all('path', wires).filter(function (p, i) { return lines[i].on; });
+    };
+
+    var setAct = function (i) {
+      if (i === act) return;
+      act = i;
+      bw.classList.toggle('is-act', i >= 0);
+      nodes.forEach(function (nd) {
+        nd.classList.toggle('on', i >= 0 && sourcesOf(outs[i]).indexOf(nd.dataset.src) >= 0);
+      });
+      outs.forEach(function (o, j) {
+        o.classList.toggle('on', j === i);
+        o.setAttribute('aria-expanded', j === i ? 'true' : 'false');
+      });
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      draw();
+    };
+
+    outs.forEach(function (o, i) {
+      o.addEventListener('click', function () {
+        auto = false;
+        if (timer) { clearTimeout(timer); timer = 0; }
+        setAct(i);
+      });
+    });
+
+    /* Light travelling along the wires that are lit. One frame loop, and
+       only while something is lit and motion is wanted. */
+    var spark = function (t) {
+      var g = wires && wires.querySelector('#sparks');
+      if (g) {
+        var h = '';
+        lit.forEach(function (p, j) {
+          var L = p.getTotalLength();
+          for (var m = 0; m < 2; m++) {
+            var u = ((t / 2000) + m / 2 + j * 0.17) % 1;
+            var q = p.getPointAtLength(u * L);
+            h += '<circle cx="' + q.x + '" cy="' + q.y + '" r="3" fill="var(--gold)"/>';
+          }
+        });
+        g.innerHTML = h;
+      }
+      requestAnimationFrame(spark);
+    };
+
+    var walk = function () {
+      if (!auto) return;
+      setAct((act + 1) % outs.length);
+      if (!reduced()) timer = setTimeout(walk, 3200);
+    };
+
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(bw);
+    addEventListener('resize', draw);
+    draw();
+    if (!reduced()) requestAnimationFrame(spark);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, o) {
+        if (es[0].isIntersecting) { o.disconnect(); walk(); }
+      }, { threshold: 0.3 }).observe(bw);
+    } else { walk(); }
+  }
+
+  /* ----------------------------------------------- the chapter strip ----
+     The strip follows the page. It never pins at the same time as the
+     header: on this page the header is not fixed at all. */
+  var chnav = $('chnav');
+  if (chnav && 'IntersectionObserver' in window) {
+    var links = all('a', chnav);
+    var follow = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('on', on);
+          if (on) {
+            a.setAttribute('aria-current', 'true');
+            chnav.scrollTo({ left: a.offsetLeft - chnav.clientWidth / 2 + a.clientWidth / 2,
+                             behavior: reduced() ? 'auto' : 'smooth' });
+          } else {
+            a.removeAttribute('aria-current');
+          }
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    all('.ch').forEach(function (s) { follow.observe(s); });
+  }
+
+  /* Bars fill once, when their stage is on screen. */
+  if ('IntersectionObserver' in window) {
+    var fill = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-seen'); fill.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    all('[data-fill]').forEach(function (el) { fill.observe(el); });
+  } else {
+    all('[data-fill]').forEach(function (el) { el.classList.add('is-seen'); });
+  }
+
+  /* --------------------------------------------- open and close a row ---
+     Used by This week and by Discounts. The detail is in the markup and
+     readable with no script; this only collapses it and lets a tap open
+     one at a time. */
+  all('[data-rows]').forEach(function (list) {
+    var one = list.dataset.rows === 'one';
+    all('.row', list).forEach(function (row) {
+      var det = row.nextElementSibling;
+      if (!det || !det.classList.contains('det')) return;
+      row.setAttribute('aria-expanded', det.classList.contains('open') ? 'true' : 'false');
+      row.addEventListener('click', function () {
+        var open = !det.classList.contains('open');
+        if (one) {
+          all('.det', list).forEach(function (d) { d.classList.remove('open'); });
+          all('.row', list).forEach(function (r) { r.setAttribute('aria-expanded', 'false'); });
+        }
+        det.classList.toggle('open', open);
+        row.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  });
+
+  /* ------------------------------------- This week: try, date, file it --
+     The same three steps the product has: you try it, you pick the date
+     Alfredo checks back on, and it goes on the track record. The date is
+     a suggestion and says so. */
+  all('[data-try]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = $('wa' + btn.dataset.try);
+      if (!box) return;
+      var d = new Date();
+      d.setDate(d.getDate() + 21);
+      var iso = d.toISOString().slice(0, 10);
+      box.innerHTML =
+        '<label class="field-note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Check back on ' +
+        '<input class="wdate" type="date" value="' + iso + '" min="' + new Date().toISOString().slice(0, 10) + '"></label>' +
+        '<button class="sb go" type="button" data-file="' + btn.dataset.try + '">File it</button>' +
+        '<span class="field-note" style="width:100%">Suggested date. You can change it.</span>';
+      var f = box.querySelector('[data-file]');
+      f.addEventListener('click', function () {
+        box.innerHTML = '<span style="color:var(--worked);font-size:14px">On your track record. Alfredo checks back on the date you picked.</span>';
+      });
+    });
+  });
+  all('[data-not]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var det = btn.closest('.det');
+      if (det) det.classList.remove('open');
+      var row = det && det.previousElementSibling;
+      if (row) { row.setAttribute('aria-expanded', 'false'); row.focus(); }
+    });
+  });
+
+  /* ------------------------------------------- Costs: flag or dismiss --- */
+  var costActs = $('costActs');
+  if (costActs) {
+    costActs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cost]');
+      if (!b) return;
+      var msg = $('costMsg');
+      if (!msg) return;
+      var ok = b.dataset.cost === 'flag';
+      msg.textContent = ok ? msg.dataset.flagged : msg.dataset.dismissed;
+      msg.style.color = ok ? 'var(--worked)' : '';
+    });
+  }
+
+  /* ------------------------------------ Reviews: yours or those nearby -- */
+  var seg = $('rvSeg');
+  if (seg) {
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-side]');
+      if (!b) return;
+      var side = b.dataset.side;
+      all('[data-side]', seg).forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.side === side)); });
+      all('[data-chips]').forEach(function (g) { g.hidden = g.dataset.chips !== side; });
+      all('[data-says]').forEach(function (p) { p.hidden = p.dataset.says !== side; });
+    });
+  }
+
+  /* --------------------------------- Menu: feature or leave as is ------- */
+  var mn = $('mn');
+  if (mn) {
+    mn.addEventListener('click', function (e) {
+      var b = e.target.closest('.mi');
+      if (!b) return;
+      var tag = b.querySelector('.tag');
+      var on = tag.classList.toggle('f');
+      tag.textContent = on ? tag.dataset.on : tag.dataset.off;
+      b.setAttribute('aria-pressed', String(on));
+      var msg = $('mnMsg');
+      if (msg) { msg.textContent = msg.dataset.dirty; msg.style.color = ''; }
+    });
+    var ok = $('mnOk');
+    if (ok) ok.addEventListener('click', function () {
+      var msg = $('mnMsg');
+      if (msg) { msg.textContent = msg.dataset.approved; msg.style.color = 'var(--worked)'; }
+    });
+  }
+
+  /* ------------------------------------------------- the four answers --- */
+  var a4 = $('a4');
+  if (a4) {
+    var ex = $('a4ex');
+    a4.addEventListener('click', function (e) {
+      var b = e.target.closest('.a4');
+      if (!b || !ex) return;
+      all('.a4', a4).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      ex.textContent = b.dataset.example;
+    });
+  }
+
+  /* ------------------------------------------------------------- Ask ---- */
+  var qs = $('qs');
+  if (qs) {
+    var chat = $('chat');
+    qs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-answer]');
+      if (!b || !chat) return;
+      var mine = document.createElement('div');
+      mine.className = 'bub me';
+      mine.textContent = b.dataset.question;
+      var theirs = document.createElement('div');
+      theirs.className = 'bub al';
+      chat.appendChild(mine);
+      chat.appendChild(theirs);
+      if (reduced()) {
+        theirs.textContent = b.dataset.answer;
+      } else {
+        theirs.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+        setTimeout(function () { theirs.textContent = b.dataset.answer; }, 700);
+      }
+      while (chat.children.length > 5) chat.removeChild(chat.firstChild);
+    });
+  }
+})();
