@@ -469,7 +469,13 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
 .sheet-card .btn { width: 100%; margin-top: 8px; }
 
 @media (max-width: 900px) {
-  .navr .nav-link { display: none; }
+  /* .hdr is on the front of this so it outweighs the rule that lays the
+     links out, which is `.navr a:not(.btn)`. That one counts two classes
+     and an element, this one counted two classes, so the links stayed on
+     at every width: on a phone they were squeezed to about 20px each
+     with their words hanging out of them, over the wordmark, and Book a
+     call wrapped onto three lines. checks/header.js measures that now. */
+  .hdr .navr .nav-link { display: none; }
   .menuT { display: grid; }
   .hdr nav.nav-inner { padding-left: 16px; padding-right: 6px; }
   .navr { gap: 8px; }
