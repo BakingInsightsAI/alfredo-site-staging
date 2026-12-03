@@ -121,6 +121,12 @@
   --ease-leave: cubic-bezier(.4, 0, 1, 1);
   --ease-in-out: cubic-bezier(.4, 0, .2, 1);
 
+  /* The page's own gutter, declared so a check can read it rather than
+     guess. 5vw everywhere it is wider than this floor; never less than
+     20px, because 16 is close enough to the edge of a phone that a
+     thumb resting on the screen covers the first letter. */
+  --gutter: 20px;
+
   /* the dark product stage, which keeps its ember whichever theme is on */
   --stage-ink: #f6eef0;
   --stage-mute: #bfb1ba;
@@ -188,8 +194,8 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
 
 /* --------------------------------------------------- 4. layout and text -- */
 .band {
-  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
-  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+  padding-left: max(5vw, var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, var(--gutter), env(safe-area-inset-right, 0px));
 }
 .wrap { max-width: 1280px; margin: 0 auto; width: 100%; }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
@@ -242,6 +248,10 @@ html[data-theme="light"] .gradline { background: none; color: var(--ink); -webki
 }
 .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); }
 .note { font-size: 13px; color: var(--mute); }
+/* A link inside a sentence still has to be big enough to press. Padding
+   on an inline box grows the box a finger hits without changing the
+   line it sits on, which is the only way to have both. */
+.note a, .lede a, .ans a, .compare a { padding: 14px 2px; }
 
 /* ------------------------------------------------------------ 5. buttons --
    Pill shaped glass. The primary one in the dark carries an ember edge
@@ -336,45 +346,65 @@ html[data-theme="light"] .btn.pri {
    A floating glass pill. Once the page scrolls it snaps flush to the top
    edge as a full width strip: never a pinned bar with a gap above it,
    and never two pinned bars at once. checks/pin.js holds both. */
+/* The header is always the full width of the window and always at the
+   top edge. What changes on scroll is which of its two skins is showing:
+   a floating pill inset from the edges, or a strip flush to them. They
+   crossfade, and neither of them ever moves.
+
+   This is the only way to have both the design and a layout shift of
+   zero. Moving the bar itself, or narrowing it, moves the links inside
+   it, and a bar that rearranges itself while a reader scrolls past is
+   counted against the page even though no text changed. Opacity is
+   painted; position is laid out. */
 .hdr {
-  position: fixed; z-index: 40;
-  top: 14px; left: 50%; transform: translateX(-50%);
-  width: min(calc(100vw - 24px), 1000px);
-  border-radius: 999px;
-  padding: 0 8px 0 20px;
-  background: rgba(10, 9, 12, .5);
+  position: fixed; z-index: 40; top: 0; left: 0; right: 0;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
+.hdr::before, .hdr::after {
+  content: ""; position: absolute; z-index: -1;
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: opacity var(--t-panel) var(--ease-in-out);
+}
+/* the pill */
+.hdr::before {
+  inset: calc(14px + env(safe-area-inset-top, 0px)) max(12px, calc(50% - 500px)) 0;
+  border-radius: 999px;
+  background: rgba(10, 9, 12, .5);
   border: 1px solid var(--glass-edge);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 30px rgba(0,0,0,.45);
-  transition: top var(--t-panel) var(--ease-in-out),
-              width var(--t-panel) var(--ease-in-out),
-              border-radius var(--t-panel) var(--ease-in-out),
-              background var(--t-panel) var(--ease-in-out);
+  opacity: 1;
 }
-.hdr.is-stuck {
-  top: 0; width: 100%; border-radius: 0;
-  border-width: 0 0 1px 0;
-  padding-top: env(safe-area-inset-top, 0px);
+/* the strip */
+.hdr::after {
+  inset: 0;
   background: rgba(10, 9, 12, .78);
+  border-bottom: 1px solid var(--glass-edge);
+  opacity: 0;
 }
-html[data-theme="light"] .hdr {
+.hdr.is-stuck::before { opacity: 0; }
+.hdr.is-stuck::after { opacity: 1; }
+html[data-theme="light"] .hdr::before {
   background: rgba(255, 255, 255, .62);
   border-color: rgba(255, 255, 255, .95);
   box-shadow: 0 0 0 1px rgba(20,17,23,.06), 0 10px 30px rgba(70,40,60,.12);
 }
-html[data-theme="light"] .hdr.is-stuck { background: rgba(255, 255, 255, .86); }
+html[data-theme="light"] .hdr::after {
+  background: rgba(255, 255, 255, .86);
+  border-bottom-color: rgba(20, 17, 23, .1);
+}
 @supports not (backdrop-filter: blur(1px)) {
-  .hdr { background: #0a090c; }
-  html[data-theme="light"] .hdr { background: #fbf9f6; }
+  .hdr::before { background: #0a090c; }
+  .hdr::after { background: #0a090c; }
+  html[data-theme="light"] .hdr::before, html[data-theme="light"] .hdr::after { background: #fbf9f6; }
 }
 .hdr nav.nav-inner {
   display: flex; justify-content: space-between; align-items: center;
   height: 58px; gap: 16px;
+  max-width: 1000px; margin: 0 auto;
+  padding: 0 max(12px, calc(50% - 500px + 20px));
+  padding-left: 20px; padding-right: 8px;
 }
-.hdr.is-stuck nav.nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 max(5vw, 16px); }
-/* Every link is a tap target before it is a link: 44px of height, even
-   where the words are short. checks/qa.js measures all of them. */
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; font: 500 26px/1 Newsreader, Georgia, serif; letter-spacing: -.04em; text-decoration: none; color: var(--ink); }
 .wordmark b { color: var(--amber); font-weight: 500; }
 .navr { display: flex; gap: 18px; align-items: center; font-size: 14px; }
@@ -405,7 +435,7 @@ html[data-theme="light"] .menuT { background: rgba(255,255,255,.7); border-color
 .sheet {
   position: fixed; inset: 0; z-index: 45;
   display: none; align-items: flex-start; justify-content: center;
-  padding: 84px max(5vw, 16px) 24px;
+  padding: 84px max(5vw, var(--gutter)) 24px;
   background: rgba(0, 0, 0, .5);
 }
 .sheet[open] { display: flex; }
@@ -423,7 +453,7 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
 @media (max-width: 900px) {
   .navr .nav-link { display: none; }
   .menuT { display: grid; }
-  .hdr { padding: 0 6px 0 16px; }
+  .hdr nav.nav-inner { padding-left: 16px; padding-right: 6px; }
   .navr { gap: 8px; }
 }
 
@@ -456,8 +486,13 @@ html[data-theme="light"] .hero::before, html[data-theme="light"] .hero::after { 
 html[data-theme="light"] .intro-word { color: var(--plum); }
 .word {
   font: 500 clamp(88px, 11vw, 160px)/.82 Newsreader, Georgia, serif;
-  letter-spacing: -.06em; margin: 10px 0 0 -4px;
+  letter-spacing: -.06em; margin: 10px 0 0;
 }
+/* The optical pull left, only where there is room for it. A big serif
+   set flush to its box looks inset, so it is nudged out by four pixels.
+   On a phone the gutter is twenty and four of them is a quarter of it,
+   which is a letter sitting in the margin rather than a correction. */
+@media (min-width: 641px) { .word { margin-left: -4px; } }
 .word b { font-weight: 500; -webkit-text-fill-color: var(--amber); color: var(--amber); }
 .hero .lede { margin-top: 26px; max-width: 36ch; }
 .hero .cta { margin-top: 30px; }
@@ -495,7 +530,13 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 }
 .screen.is-dark { background: #120c14; }
 .pos {
-  position: absolute; left: 0; top: 0; width: 900px; height: 562px;
+  /* The drawing's own size, declared here rather than set by script.
+     It used to be a class the island added after it mounted, which
+     changed the frame's aspect ratio one frame into the visit: a 0.139
+     layout shift on a phone, and the only one on the site. The script
+     reads these back and scales to them. */
+  --dw: 900; --dh: 562;
+  position: absolute; left: 0; top: 0; width: calc(var(--dw) * 1px); height: calc(var(--dh) * 1px);
   transform-origin: 0 0; transform: scale(var(--k, 1));
   display: grid; grid-template-columns: 168px 1fr;
   font: 13px/1.35 Inter, system-ui, sans-serif; color: #1f2430;
@@ -509,14 +550,28 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 .ptop b { font-size: 17px; }
 .ptop span { font-size: 12px; color: #6b7280; }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.kpi { background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px; }
-.kpi small { display: block; color: #6b7280; font-size: 11.5px; }
-.kpi b { font-size: 19px; font-variant-numeric: tabular-nums; }
+.kpi {
+  background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px;
+  /* A fixed height, because the labels are different lengths and a
+     label that wraps on one report and not the next moves the chart
+     under it every time the clip changes screen. */
+  height: 58px; overflow: hidden;
+}
+.kpi small { display: block; color: #6b7280; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row2 { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 10px; min-height: 0; }
 .cardx { background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; overflow: hidden; }
 .cardx .cardx-h { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; }
 .pbars { flex: 1; display: flex; align-items: flex-end; gap: 5px; }
-.pbars i { flex: 1; background: #4f6bed; border-radius: 3px 3px 0 0; transition: height var(--t-panel) var(--ease-arrive); }
+.pbars i {
+  flex: 1; height: 100%; background: #4f6bed; border-radius: 3px 3px 0 0;
+  /* scaleY, not height. A bar that grows by changing its height
+     relayouts the chart around it, and every one of those counts
+     against the page's layout shift even though it is a drawing inside
+     a frame that never moves. Scale is painted, not laid out. */
+  transform-origin: bottom; transform: scaleY(var(--h, 0));
+  transition: transform var(--t-panel) var(--ease-arrive);
+}
 .tr { display: grid; grid-template-columns: 1fr 54px 74px; gap: 6px; padding: 5px 2px; border-bottom: 1px solid #f1f2f5; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .tr span:not(:first-child) { text-align: right; }
 .tr.h { color: #6b7280; }
@@ -579,28 +634,46 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
   filter: drop-shadow(0 2px 3px #0006); pointer-events: none;
 }
 .is-pull .cur { opacity: 0; }
-.cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; font-size: 13px; color: var(--mute); flex-wrap: wrap; }
-.cap-text { flex: 1 1 100%; }
-@media (min-width: 720px) { .cap-text { flex: 0 1 auto; } }
+.cap {
+  /* A grid, not a flex row. The caption changes with every beat of the
+     clip, and in a flex row a longer caption squeezes the progress line
+     beside it: a layout shift three times a visit, for nothing. In a
+     grid the columns are fixed shares and the text changes inside its
+     own box. */
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+  gap: 8px 12px; margin-top: 22px; font-size: 13px; color: var(--mute);
+}
+.cap .prog { grid-column: 1 / -1; order: 3; }
+@media (min-width: 720px) {
+  .cap { grid-template-columns: minmax(0, 18em) 1fr auto auto; }
+  .cap .prog { grid-column: auto; order: 0; }
+}
+/* Room for the longest caption, reserved. The three captions are
+   different lengths and the last one wraps where the first does not, so
+   without this the row grows by a line part way through the clip. */
+.cap-text { min-width: 0; display: flex; align-items: center; min-height: 2.9em; }
 .prog { flex: 1; min-width: 80px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--plum), var(--rasp), var(--amber)); }
 .clipbtn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--mute); padding: 10px 8px; min-height: 44px; border-radius: 999px; }
 @media (hover: hover) { .clipbtn:hover { color: var(--ink); } }
 
-/* phone */
-.dev.is-phone .lid { border-radius: 40px; padding: 10px; max-width: 360px; margin: 0 auto; }
-.dev.is-phone .base { display: none; }
-.dev.is-phone .screen { aspect-ratio: 9/16.5; border-radius: 30px; }
-.dev.is-phone .pos { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-.dev.is-phone .side { display: flex; gap: 6px; padding: 40px 10px 10px; overflow: hidden; }
-.dev.is-phone .loc { display: none; }
-.dev.is-phone .si { white-space: nowrap; flex: none; }
-.dev.is-phone .kpis { grid-template-columns: 1fr 1fr; }
-.dev.is-phone .kpi:nth-child(n+3) { display: none; }
-.dev.is-phone .row2 { grid-template-columns: 1fr; grid-template-rows: 120px 1fr; }
-.dev.is-phone .alf { padding: 44px 18px 18px; }
-.dev.is-phone .ah { flex-wrap: wrap; gap: 6px; }
-.dev.is-phone .ar strong { font-size: 19px; }
+/* phone: a width, not a class the script adds after the fact */
+@media (max-width: 639px) {
+  .pos { --dw: 360; --dh: 660; }
+  .dev .lid { border-radius: 40px; padding: 10px; max-width: 360px; margin: 0 auto; }
+  .dev .base { display: none; }
+  .dev .screen { aspect-ratio: 9/16.5; border-radius: 30px; }
+  .dev .pos { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .dev .side { display: flex; gap: 6px; padding: 40px 10px 10px; overflow: hidden; }
+  .dev .loc { display: none; }
+  .dev .si { white-space: nowrap; flex: none; }
+  .dev .kpis { grid-template-columns: 1fr 1fr; }
+  .dev .kpi:nth-child(n+3) { display: none; }
+  .dev .row2 { grid-template-columns: 1fr; grid-template-rows: 120px 1fr; }
+  .dev .alf { padding: 44px 18px 18px; }
+  .dev .ah { flex-wrap: wrap; gap: 6px; }
+  .dev .ar strong { font-size: 19px; }
+}
 
 /* ------------------------------------------ 10. the whole business scene -- */
 .scene { position: relative; padding-block: clamp(72px, 9vw, 128px); background: radial-gradient(40% 50% at 50% 55%, rgba(123,42,107,.14), transparent 70%); }
@@ -651,7 +724,7 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
 .out .do > span { overflow: hidden; display: block; font-size: 13.5px; }
 .out .do > span i { display: block; margin-top: 8px; font-style: normal; padding: 8px 11px; border-radius: 9px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); }
 .out.on { border-color: var(--amber); }
-.out.on .do { grid-template-rows: 1fr; }
+.out.is-picked .do { grid-template-rows: 1fr; }
 .bw.is-act .out:not(.on) { filter: brightness(.6); }
 html[data-theme="light"] .out.on { border-color: var(--rasp); box-shadow: 0 0 0 1px var(--rasp), 0 14px 34px rgba(216,67,106,.18); }
 html[data-theme="light"] .bw.is-act .out:not(.on) { filter: none; opacity: .5; }
@@ -704,7 +777,7 @@ body.pins-chapters .hdr, body.pins-chapters .hdr.is-stuck { position: absolute; 
 .chwrap {
   position: sticky; top: 0; z-index: 30;
   margin: 0 calc(50% - 50vw);
-  padding: calc(10px + env(safe-area-inset-top, 0px)) max(5vw, 16px) 10px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(5vw, var(--gutter)) 10px;
   background: rgba(8, 7, 10, .82);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -959,8 +1032,9 @@ html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
 /* Staging only, and it is a bar at the very top of the document, so the
    floating header has to start below it rather than on top of it. */
 .staging-bar { margin: 0; padding: 10px 16px; text-align: center; font-size: 13px; background: var(--plum); color: #fff; position: relative; z-index: 50; }
-body:has(.staging-bar) .hdr { top: 54px; }
-body:has(.staging-bar) .hdr.is-stuck { top: 0; }
+body:has(.staging-bar) .hdr { padding-top: calc(54px + env(safe-area-inset-top, 0px)); }
+body:has(.staging-bar) .hdr::before { top: calc(54px + env(safe-area-inset-top, 0px)); }
+body:has(.staging-bar) .hdr::after { top: 40px; }
 
 /* ------------------------------------------------------------- widths ---- */
 @media (max-width: 980px) {

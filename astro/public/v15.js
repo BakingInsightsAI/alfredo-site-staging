@@ -117,8 +117,12 @@
       lit = all('path', wires).filter(function (p, i) { return lines[i].on; });
     };
 
-    var setAct = function (i) {
-      if (i === act) return;
+    /* picked is a tap. The walk lights the sources a finding came from
+       and leaves its Try this closed, because opening a panel nobody
+       asked to open moves everything under it, and a layout shift with
+       no input behind it is the kind the page is judged on. */
+    var setAct = function (i, picked) {
+      if (i === act && !picked) return;
       act = i;
       bw.classList.toggle('is-act', i >= 0);
       nodes.forEach(function (nd) {
@@ -126,7 +130,8 @@
       });
       outs.forEach(function (o, j) {
         o.classList.toggle('on', j === i);
-        o.setAttribute('aria-expanded', j === i ? 'true' : 'false');
+        o.classList.toggle('is-picked', picked && j === i);
+        o.setAttribute('aria-expanded', picked && j === i ? 'true' : 'false');
       });
       dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
       draw();
@@ -136,7 +141,7 @@
       o.addEventListener('click', function () {
         auto = false;
         if (timer) { clearTimeout(timer); timer = 0; }
-        setAct(i);
+        setAct(i, true);
       });
     });
 
@@ -161,7 +166,7 @@
 
     var walk = function () {
       if (!auto) return;
-      setAct((act + 1) % outs.length);
+      setAct((act + 1) % outs.length, false);
       if (!reduced()) timer = setTimeout(walk, 3200);
     };
 

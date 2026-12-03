@@ -98,16 +98,21 @@ const WATCH = `
         await pg.waitForFunction(() => window.__lcp > 0, null, { timeout: 15000 }).catch(() => {});
         await pg.waitForTimeout(2500);
 
-        /* the two interactions the brief names, driven as a person would:
-           a real pointer press, not a dispatched event */
+        /* The two interactions the brief names, driven as a person
+           would: a real pointer press, not a dispatched event. v15: on
+           the home page that is picking a finding in the scene, and on
+           the product page it is opening a suggestion and then a part
+           from the chapter strip. */
         if (page === 'index.html') {
-          await pg.locator('.acard-head').nth(2).click();
+          await pg.locator('#scene').scrollIntoViewIfNeeded();
+          await pg.waitForTimeout(400);
+          await pg.locator('.out').nth(1).click();
           await pg.waitForTimeout(700);
-          await pg.locator('.appnav-btn').nth(3).click();
+          await pg.locator('.out').nth(3).click();
         } else {
-          await pg.locator('.chapter-tab').nth(2).click();
+          await pg.locator('#weekly-list .row').nth(1).click();
           await pg.waitForTimeout(700);
-          await pg.locator('.chapter-tab').nth(4).click();
+          await pg.locator('.chnav a').nth(3).click();
         }
         await pg.waitForTimeout(1200);
 

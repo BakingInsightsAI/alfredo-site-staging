@@ -22,8 +22,7 @@
    report is home.v15.clip_screens. Nothing is written here.           */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-const W = 900, H = 562;
-const PHONE_W = 360, PHONE_H = 660;
+const W = 900, H = 562;   // the laptop drawing, and the fallback before the stylesheet is read
 
 /* The clip's own arrivals. They are longer than the 320ms ceiling on
    purpose and each is named in checks/motion.js with its reason: this is
@@ -37,10 +36,16 @@ export default function Clip({ v15, cards, label }) {
   const [screen, setScreen] = useState(0);     // which report is up
   const [phase, setPhase] = useState('report'); // report | pull | lit | open
   const [shown, setShown] = useState(0);        // how many findings have arrived
-  const [first, setFirst] = useState(false);    // the first finding's Try this
+  /* The first finding's Try this is open from the start and stays open.
+     It used to open at the end of the clip, which grew the row and
+     pushed everything under it down: the largest layout shift on the
+     site, and all of it after the reader had settled. The list is
+     clipped away until the clip gets there, so nobody ever sees it
+     closed, and this way nothing moves. */
+  const first = true;
   const [caption, setCaption] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [phone, setPhone] = useState(false);
+
 
   const devRef = useRef(null);
   const screenRef = useRef(null);
@@ -53,15 +58,20 @@ export default function Clip({ v15, cards, label }) {
     typeof window !== 'undefined' && window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Fit the fixed drawing to whatever width the frame ended up. */
+  /* Fit the drawing to whatever width the frame ended up. Its own size
+     comes from the stylesheet, which is what decides whether this is a
+     laptop or a phone; nothing here changes the layout, so nothing here
+     can shift it. */
+  const size = () => {
+    const pos = posRef.current;
+    if (!pos) return [W, H];
+    const cs = getComputedStyle(pos);
+    return [parseFloat(cs.getPropertyValue('--dw')) || W, parseFloat(cs.getPropertyValue('--dh')) || H];
+  };
   const fit = useCallback(() => {
     const sc = screenRef.current, pos = posRef.current;
     if (!sc || !pos) return;
-    const small = window.innerWidth < 640;
-    setPhone(small);
-    const w = small ? PHONE_W : W;
-    pos.style.width = w + 'px';
-    pos.style.height = (small ? PHONE_H : H) + 'px';
+    const [w] = size();
     pos.style.setProperty('--k', String(sc.clientWidth / w));
   }, []);
 
@@ -79,7 +89,7 @@ export default function Clip({ v15, cards, label }) {
     const sc = screenRef.current;
     if (!sc || !el) return [W / 2, H / 2];
     const s = sc.getBoundingClientRect(), r = el.getBoundingClientRect();
-    const k = sc.clientWidth / (phone ? PHONE_W : W) || 1;
+    const k = sc.clientWidth / size()[0] || 1;
     return [(r.left + r.width / 2 - s.left) / k, (r.top + r.height / 2 - s.top) / k];
   };
 
@@ -89,7 +99,6 @@ export default function Clip({ v15, cards, label }) {
     setScreen(screens.length - 1);
     setPhase('open');
     setShown(findings.length);
-    setFirst(true);
     setCaption(2);
     setProgress(100);
     setCur((c) => ({ ...c, gone: true }));
@@ -98,7 +107,7 @@ export default function Clip({ v15, cards, label }) {
   const play = useCallback(async () => {
     const me = ++run.current;
     const alive = () => me === run.current;
-    setPhase('report'); setScreen(0); setShown(0); setFirst(false);
+    setPhase('report'); setScreen(0); setShown(0);
     setCaption(0); setProgress(0);
     setCur({ x: W * 0.62, y: H * 0.6, click: false, gone: false });
     if (reduced()) { end(); return; }
@@ -122,7 +131,7 @@ export default function Clip({ v15, cards, label }) {
 
     /* Each piece is told where the point is before anything moves, so
        they all travel to the same place from wherever they happen to be. */
-    const w = phone ? PHONE_W : W, h = phone ? PHONE_H : H;
+    const [w, h] = size();
     if (posRef.current) {
       posRef.current.querySelectorAll('.px').forEach((el) => {
         const [x, y] = centre(el);
@@ -142,9 +151,7 @@ export default function Clip({ v15, cards, label }) {
       setShown(i);
       await wait(BEAT.row); if (!alive()) return;
     }
-    await wait(BEAT.open); if (!alive()) return;
-    setFirst(true);
-  }, [screens.length, findings.length, phone, end]);
+  }, [screens.length, findings.length, end]);
 
   /* Once, when it is on screen. */
   useEffect(() => {
@@ -168,7 +175,7 @@ export default function Clip({ v15, cards, label }) {
     phase === 'open' ? 'is-open' : ''].filter(Boolean).join(' ');
 
   return (
-    <div className={phone ? 'dev is-phone' : 'dev'} ref={devRef} aria-label={label}>
+    <div className="dev" ref={devRef} aria-label={label}>
       <div className="lid">
         <div className={cls} ref={screenRef}>
           <div className="pos" ref={posRef}>
@@ -182,15 +189,19 @@ export default function Clip({ v15, cards, label }) {
             <div className="pmain">
               <div className="ptop"><b>{r.name}</b><br /><span>{v15.clip_stamp}</span></div>
               <div className="kpis">
-                {r.kpis.map((k) => (
-                  <div className="kpi px" key={k[0]}><small>{k[0]}</small><b>{k[1]}</b></div>
+                {/* keyed by position, not by label. Keyed by label,
+                    React throws the boxes away and builds new ones every
+                    time the clip changes report, and the frame they are
+                    gone for is a layout shift. */}
+                {r.kpis.map((k, i) => (
+                  <div className="kpi px" key={i}><small>{k[0]}</small><b>{k[1]}</b></div>
                 ))}
               </div>
               <div className="row2">
                 <div className="cardx">
                   <p className="cardx-h px">{r.chart}</p>
                   <div className="pbars">
-                    {r.bars.map((b, i) => <i className="px" style={{ height: (b / maxBar * 100) + '%' }} key={i} />)}
+                    {r.bars.map((b, i) => <i className="px" style={{ '--h': b / maxBar }} key={i} />)}
                   </div>
                 </div>
                 <div className="cardx" data-detail>

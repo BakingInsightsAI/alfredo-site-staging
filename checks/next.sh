@@ -12,7 +12,7 @@
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PREVIEW=1
 export BASE="http://127.0.0.1:8806/alfredo-site-staging/next/"
-export BASE_ROOT="http://127.0.0.1:8810/next/"
+export BASE_ROOT="http://127.0.0.1:8806/"
 export SITE_LABEL="alfredo-site-staging/next"
 export SPEED_BASE="http://127.0.0.1:8817/alfredo-prod/next/"
 export NOSHIFT_BASE="http://127.0.0.1:8817/alfredo-prod/next/"

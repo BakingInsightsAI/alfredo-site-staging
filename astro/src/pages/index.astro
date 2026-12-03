@@ -104,7 +104,7 @@ const fromList = (a) => {
         <div class="outs">
           {findings.map((c, i) => (
             <button class="out" type="button" data-from={(FROM[c.anchor] || ['sales']).join(' ')}
-                    aria-expanded={i === 0 ? 'true' : 'false'}>
+                    aria-expanded="false">
               <strong>{c.what}</strong>
               <small>{`From ${fromList(c.anchor)}`}</small>
               <span class="do"><span><i>{`Try this: ${c.do}`}</i></span></span>

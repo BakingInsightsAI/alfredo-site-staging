@@ -10,7 +10,7 @@ bash "$HERE/lightcopy.sh"
 export PREVIEW=1
 export THEME=light
 export BASE="http://127.0.0.1:8806/alfredo-site-staging/next-light/"
-export BASE_ROOT="http://127.0.0.1:8810/next-light/"
+export BASE_ROOT="http://127.0.0.1:8806/"
 export SITE_LABEL="alfredo-site-staging/next-light"
 export SPEED_BASE="http://127.0.0.1:8817/alfredo-prod/next-light/"
 export NOSHIFT_BASE="http://127.0.0.1:8817/alfredo-prod/next-light/"

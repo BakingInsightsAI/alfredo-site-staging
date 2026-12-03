@@ -52,7 +52,11 @@ let bad=0;
           // a text box must not start inside the gutter or run past it
           if (!inScroller && (b.left < gut - 2 || b.right > W - gut + 2)) {
             // the skip link lives off screen until it takes focus
-            if (!e.closest('.staging-bar, .hero-chapter, .place-img, .hero-photo, .invite-photo, .skip'))
+            /* The header and the phone sheet float over the page with an
+               inset of their own, and their padding is what keeps their
+               contents off their edges. They are furniture, not the
+               page's text, and the page's gutter is not theirs. */
+            if (!e.closest('.staging-bar, .hero-chapter, .place-img, .hero-photo, .invite-photo, .skip, .hdr, .sheet'))
               out.edge.push(`${e.tagName}.${(e.className||'').toString().split(' ')[0]} "${t.slice(0,24)}" l${Math.round(b.left)} r${Math.round(W-b.right)}`);
           }
         });
