@@ -1,91 +1,143 @@
-/* What is pinned to the top of the window, on every page, at both sizes.
+/* What is pinned to the top of the window, as a reader meets it.
 
-   Two rules, both of which this site has broken:
+   1. Never two pinned bars at once.
+   2. A pinned bar is FLUSH to the top edge, plus the safe area inset on
+      a phone. A bar that pins with a gap above it shows a stripe of the
+      page sliding past over the top of it.
 
-   1. At most ONE bar is pinned at a time. The product page used to have
-      a floating header and a chapter strip, and scrolling gave you both,
-      one under the other, eating a third of a phone screen.
-   2. A pinned bar sits FLUSH to the top edge. A bar that pins with a gap
-      above it shows a stripe of the page sliding past over the top of
-      it, which reads as a rendering fault rather than a design.
+   The second rule is why this was rewritten. It used to read the bar's
+   own getBoundingClientRect().top, and for the header that is always 0:
+   the header is a fixed box that starts at the top edge and pushes its
+   glass down with padding. With the staging banner present that padding
+   was 54px and the painted strip began 40px down, so the bar a reader
+   sees floated about a hundred pixels below the top with the page
+   sliding past above it, and the check called it flush.
 
-   A bar is anything fixed or sticky that is wide, tall enough to hold
-   words, and near the top once the page has moved. Decoration is not a
-   bar: the drifting light is fixed and full height and takes no
-   pointer, and the grain is a fixed overlay with no box of its own.
+   So it measures the PAINTED top: the highest edge of anything that
+   actually draws, the bar's own background and its ::before and
+   ::after, whichever of them is visible. That is the edge a reader
+   sees.
+
+   It runs at five scroll positions on every page, in both themes, at
+   390 and 1440, and against both builds: the staging one with the
+   banner and the production shaped one without it. The banner may
+   scroll away with the page; it may never push a pinned bar down.
 
        node checks/pin.js
-       BASE=.../next/ node checks/pin.js                               */
-const { chromium } = require('playwright');
-const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
+       ENGINE=webkit BASE=.../next/ node checks/pin.js                 */
+const { ENGINE, launch } = require('./engine.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
+const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pricing.html,pilot.html,faq.html').split(',');
+const THEMES = (process.env.PIN_THEMES || 'dark,light').split(',');
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
 
-/* Runs in the page: everything pinned near the top, as a reader meets it. */
-const BARS = `() => {
+/* Runs in the page. Everything pinned near the top, with the edge that
+   is actually painted rather than the edge of the box. */
+const LOOK = () => {
+  const paints = (cs) => {
+    if (cs.content === 'none') return false;
+    if (+cs.opacity === 0 || cs.visibility === 'hidden' || cs.display === 'none') return false;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') return true;
+    const m = (cs.backgroundColor || '').match(/rgba?\(([^)]+)\)/);
+    if (m) { const p = m[1].split(',').map(Number); if (p.length < 4 || p[3] > 0.02) return true; }
+    return parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+  };
+  /* A pseudo element's own top edge, in page coordinates. For the
+     absolutely positioned ones used here getComputedStyle gives used
+     pixel values, so this is measured and not guessed. */
+  const pseudoTop = (el, which) => {
+    const cs = getComputedStyle(el, which);
+    if (!paints(cs)) return null;
+    if (cs.position !== 'absolute' && cs.position !== 'fixed') return null;
+    const t = parseFloat(cs.top);
+    if (!isFinite(t)) return null;
+    const base = el.getBoundingClientRect();
+    return base.top + t;
+  };
   const out = [];
-  document.querySelectorAll('body *').forEach(el => {
+  for (const el of document.querySelectorAll('header, .hdr, .chwrap, [data-pinned]')) {
     const cs = getComputedStyle(el);
-    if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
-    if (cs.visibility === 'hidden' || cs.display === 'none') return;
-    if (parseFloat(cs.opacity) < 0.05) return;
-    /* Decoration, not a bar: it takes no pointer and carries no text. */
-    if (cs.pointerEvents === 'none') return;
+    if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
     const r = el.getBoundingClientRect();
-    if (r.width < innerWidth * 0.5) return;        // a bar spans the window
-    if (r.height < 24 || r.height > innerHeight * 0.5) return;
-    if (r.top > 120 || r.bottom < 0) return;        // near the top, or not a bar
-    /* A bar inside another bar is the same bar. */
-    out.push({
-      name: (el.className || '').toString().split(' ')[0] || el.tagName.toLowerCase(),
-      top: Math.round(r.top), height: Math.round(r.height),
-      el: el,
-    });
-  });
-  const kept = out.filter(a => !out.some(b2 => b2.el !== a.el && b2.el.contains(a.el)));
-  return kept.map(k => ({ name: k.name, top: k.top, height: k.height }));
-}`;
+    if (r.bottom < 0) continue;                        // scrolled past
+    if (r.height < 8) continue;                        // not a bar
+    /* Is it actually pinned yet? A fixed bar always is. A sticky one is
+       only pinned once the page has carried it up to the offset it
+       sticks at; before that it is an ordinary thing in the flow that
+       happens to be near the top, and asking it to be flush is asking
+       the wrong question. The first version of this used "within 160px
+       of the top", and so called the product page's chapter strip a
+       floating pinned bar while it was still 127px down the page on its
+       way up. */
+    const stickAt = parseFloat(cs.top) || 0;
+    const pinned = cs.position === 'fixed' ? true : r.top <= stickAt + 1;
+    if (!pinned) continue;
+    const edges = [];
+    if (paints(cs)) edges.push(r.top);
+    for (const w of ['::before', '::after']) { const t = pseudoTop(el, w); if (t !== null) edges.push(t); }
+    /* Nothing of this element paints at all, so a reader sees no bar
+       here and there is nothing to be flush with. */
+    if (!edges.length) continue;
+    out.push({ name: (el.className || el.tagName).toString().split(' ')[0],
+               boxTop: Math.round(r.top), paintedTop: Math.round(Math.min(...edges)) });
+  }
+  return out;
+};
 
 (async () => {
-  const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
-
-  for (const [w, h, phone] of [[390, 844, true], [1440, 900, false]]) {
-    console.log(`\n  ${w} by ${h}`);
-    for (const p of PAGES) {
-      const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone, deviceScaleFactor: 1 });
+  const b = await launch();
+  console.log(`\n  engine: ${ENGINE}   base: ${BASE}`);
+  for (const theme of THEMES) {
+    for (const [w, h, phone] of [[390, 844, true], [1440, 900, false]]) {
+      console.log(`\n  ${theme.toUpperCase()}, ${w} BY ${h}`);
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone });
+      await ctx.addInitScript(`try { localStorage.setItem('alfredo-theme', '${theme}'); } catch (e) {}`);
       const pg = await ctx.newPage();
-      await pg.goto(BASE + p, { waitUntil: 'networkidle' });
-      await pg.waitForTimeout(400);
-
-      /* Partway down, which is where a page has both of them if it is
-         ever going to, and then further down again.
-
-         Not at rest: before the page moves, the header is a pill
-         floating under the top edge on purpose, and that is the design
-         rather than a pinned bar with a gap. The rule is about what
-         happens once a reader scrolls, which is when a bar stops being
-         part of the page and starts being furniture over it. */
-      const sawTwo = [];
-      const floating = [];
-      for (const y of [600, 1600, 3000]) {
-        await pg.evaluate((d) => scrollTo(0, d), y);
-        await pg.waitForTimeout(450);
-        const bars = await pg.evaluate(eval('(' + BARS + ')'));
-        if (bars.length > 1) sawTwo.push(`${y}px: ` + bars.map(x => `.${x.name} at ${x.top}`).join(' and '));
-        bars.filter(x => x.top > 1).forEach(x => floating.push(`${y}px: .${x.name} pinned ${x.top}px below the top edge`));
+      for (const p of PAGES) {
+        await pg.goto(BASE + p, { waitUntil: 'networkidle' });
+        await pg.waitForTimeout(350);
+        const inset = await pg.evaluate(() => {
+          const d = document.createElement('div');
+          d.style.cssText = 'position:fixed;top:env(safe-area-inset-top,0px)';
+          document.body.appendChild(d);
+          const v = d.getBoundingClientRect().top; d.remove(); return v;
+        });
+        const two = [], floating = [];
+        /* Five positions, not one: a bar can be flush at one depth and
+           not at the next, which is exactly what the banner did. */
+        const height = await pg.evaluate(() => document.body.scrollHeight);
+        const stops = [300, 700, 1200, Math.round(height * 0.5), Math.max(300, height - h - 10)];
+        for (const y of stops) {
+          /* Jump, do not glide. The site scrolls smoothly, and a check
+             that reads the page part way through a glide measures a bar
+             that is still on its way: in WebKit that reported a header
+             27px down which was simply mid flight. Wait for the scroll
+             to stop moving before reading anything. */
+          await pg.evaluate((d) => {
+            document.documentElement.style.scrollBehavior = 'auto';
+            scrollTo(0, d);
+          }, y);
+          await pg.waitForFunction(() => {
+            const n = Math.round(scrollY);
+            if (window.__lastY === n) return true;
+            window.__lastY = n; return false;
+          }, null, { timeout: 5000 }).catch(() => {});
+          await pg.waitForTimeout(420);
+          const bars = await pg.evaluate(LOOK);
+          if (bars.length > 1) two.push(`${y}px: ` + bars.map((x) => `.${x.name}`).join(' and '));
+          bars.filter((x) => x.paintedTop > inset + 1)
+              .forEach((x) => floating.push(`${y}px: .${x.name} painted ${x.paintedTop}px down (box says ${x.boxTop})`));
+        }
+        ok(two.length === 0, `${p.padEnd(13)} never two pinned bars${two.length ? ': ' + two.slice(0, 2).join(' | ') : ''}`);
+        ok(floating.length === 0,
+           `${p.padEnd(13)} flush to the top edge at ${stops.length} depths${floating.length ? ', BUT ' + floating.slice(0, 3).join(' | ') : ''}`);
       }
-      ok(sawTwo.length === 0,
-         `${p.padEnd(13)} one bar at a time${sawTwo.length ? ', BUT ' + sawTwo.join(' | ') : ''}`);
-      ok(floating.length === 0,
-         `${p.padEnd(13)} flush to the top edge${floating.length ? ', BUT ' + floating.join(' | ') : ''}`);
       await ctx.close();
     }
   }
-
   await b.close();
-  console.log(bad ? `\n  ${bad} PINNED BAR PROBLEM(S)` : '\n  never two pinned bars, and never one with a gap above it');
+  console.log(bad ? `\n  ${bad} PINNED BAR PROBLEM(S)` : '\n  one bar at a time, always flush to the top edge');
   process.exit(bad ? 1 : 0);
 })();

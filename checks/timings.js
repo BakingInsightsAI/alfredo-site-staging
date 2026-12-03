@@ -152,14 +152,25 @@ const WATCH = `async ({ specs, how, maxMs }) => {
         window.__seq = [];
         (function () {
           const t0 = performance.now();
-          const watch = [['screen', '.screen'], ['list', '.alf'], ['lastRow', '.alf .ar:last-child']];
+          /* Each of these is watched on the properties the clip itself
+             animates, and on nothing else. The list is watched without
+             its transform on purpose: that transform is how the list is
+             fitted to the screen it is drawn on, it is written once
+             when the island mounts, about 190ms into the page, and
+             counting it started the sequence there instead of at the
+             dissolve. The clip had not got slower; the clock had been
+             started early. */
+          const watch = [
+            ['screen',  '.screen',             (cs, el) => el.className],
+            ['list',    '.alf',                (cs, el) => cs.clipPath + '|' + cs.opacity + '|' + el.className],
+            ['lastRow', '.alf .ar:last-child', (cs, el) => cs.transform + '|' + cs.opacity + '|' + el.className],
+          ];
           const seen = {};
           const tick = () => {
-            watch.forEach(([k, sel]) => {
+            watch.forEach(([k, sel, read]) => {
               const el = document.querySelector(sel);
               if (!el) return;
-              const cs = getComputedStyle(el);
-              const t = cs.transform + '|' + cs.clipPath + '|' + cs.opacity + '|' + el.className;
+              const t = read(getComputedStyle(el), el);
               if (seen[k] !== t) { seen[k] = t; window.__seq.push([k, performance.now(), t]); }
             });
             if (performance.now() - t0 < 9000) requestAnimationFrame(tick);

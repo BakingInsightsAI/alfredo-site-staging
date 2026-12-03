@@ -51,7 +51,7 @@ step () {
   # Case sensitive on purpose: these harnesses shout in capitals when they
   # fail, and write the same words in lower case when they pass ("0 below the
   # floor"). Matching either way would mark every passing run as a failure.
-  grep -qE 'BELOW THE FLOOR|FAIL|OPACITY 0|BELOW THE FOLD|Traceback|MISSING|OVER WHAT IS ALLOWED|TOKEN RULE\(S\) BROKEN|SPEED NUMBER|MOVED MORE THAN|RULE\(S\) BROKEN|CARD LAYOUT FAULT|CANNOT|KEYBOARD CANNOT|need work|ANCHOR\(S\) MISSING|PINNED BAR PROBLEM|WRONG WITH THE|OUTSIDE THEIR BAND|MISSING WORDS|HEADER FAULT|CONTROL\(S\) CAN BE TABBED' "$log" && bad=1
+  grep -qE 'BELOW THE FLOOR|FAIL|OPACITY 0|BELOW THE FOLD|Traceback|MISSING|OVER WHAT IS ALLOWED|TOKEN RULE\(S\) BROKEN|SPEED NUMBER|MOVED MORE THAN|RULE\(S\) BROKEN|CARD LAYOUT FAULT|CANNOT|KEYBOARD CANNOT|need work|ANCHOR\(S\) MISSING|PINNED BAR PROBLEM|WRONG WITH THE|OUTSIDE THEIR BAND|MISSING WORDS|HEADER FAULT|CONTROL\(S\) CAN BE TABBED|DECORATION CROSSES|LIST IS CUT OFF' "$log" && bad=1
   if [ $bad -eq 0 ]; then tail -4 "$log"
   else fail=1; echo "  FAILED. Full output in $log"; tail -25 "$log"; fi
 }
@@ -104,6 +104,18 @@ step theme    env BASE="$BASE" node "$HERE/theme.js"        # the toggle works, 
 step clip     env BASE="$BASE" node "$HERE/clip.js"         # plays once, skips, replays, list in the server HTML
 step pin      env BASE="$BASE" node "$HERE/pin.js"          # one pinned bar at a time, flush to the top edge
 step header   env BASE="$BASE" node "$HERE/header.js"       # the header is one clean row at 390 and 1440
+# The banner is the thing that used to push the header down, so the bar
+# has to be measured both with it and without it. NOSHIFT_BASE is the
+# production shaped tree, which has no banner.
+step pin-prod env BASE="$NOSHIFT_BASE" node "$HERE/pin.js"
+step heroline env BASE="$BASE" node "$HERE/heroline.js"     # nothing decorative drawn across any words
+step clipfit  env BASE="$BASE" node "$HERE/clipfit.js"      # the final list fits inside the screen
+# Safari is what the site is read in, and it is not Chromium: the header
+# transition that left a pinned bar mid flight only showed up here.
+step pin-wk      env ENGINE=webkit BASE="$BASE" node "$HERE/pin.js"
+step header-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/header.js"
+step heroline-wk env ENGINE=webkit BASE="$BASE" node "$HERE/heroline.js"
+step clipfit-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/clipfit.js"
 step external env BASE="$BASE" node "$HERE/external.js"     # nothing leaves this origin
 step console  env BASE="$BASE" node "$HERE/console.js"      # no errors, no hydration warnings
 if [ -n "$PREVIEW" ]; then

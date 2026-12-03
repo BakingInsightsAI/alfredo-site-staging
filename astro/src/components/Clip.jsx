@@ -72,7 +72,13 @@ export default function Clip({ v15, cards, label }) {
     const sc = screenRef.current, pos = posRef.current;
     if (!sc || !pos) return;
     const [w] = size();
-    pos.style.setProperty('--k', String(sc.clientWidth / w));
+    /* On the screen, not on the report. Alfredo's list is the report's
+       sibling, not its child, and it has to scale by exactly the same
+       amount: it was laid out at one fixed size whatever the screen's
+       height turned out to be, so on a narrow laptop the third finding
+       fell off the bottom and was cut off. Setting the scale on their
+       shared parent means both read the same number. */
+    sc.style.setProperty('--k', String(sc.clientWidth / w));
   }, []);
 
   useEffect(() => {

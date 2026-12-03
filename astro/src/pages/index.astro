@@ -36,7 +36,13 @@ const nameOf = Object.fromEntries(v.sources.map((s) => [s.key, s.name]));
 /* Which sources each finding draws on. The cards carry their own tags;
    these are the five the scene draws, in the cards' own order. */
 const FROM = {
-  '#discounts': ['sales', 'costs'],
+  /* Discounts, not costs. This finding is about money coming off list
+     prices at the register, which has nothing to do with what an
+     ingredient costs, and the card's own tags in home.yaml say Sales,
+     Menu prices and Discounts. The five sources the scene draws are
+     the five in home.yaml and Discounts is not one of them, so the
+     honest label here is the one source it really reads. */
+  '#discounts': ['sales'],
   '#guests': ['sales', 'guests'],
   '#reviews': ['sales', 'reviews', 'nearby'],
   '#costs': ['costs', 'sales'],

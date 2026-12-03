@@ -418,3 +418,19 @@ var form = document.getElementById('demoForm');
     });
   }
 })();
+
+/* ---------------------------------------- the staging banner's height
+   The header floats below the banner while the page is at the top, and
+   is flush once it pins. The offset is a transform driven by this
+   custom property rather than padding, so that the painted bar is never
+   pushed down once pinned. It is measured because the banner's line
+   wraps on a narrow phone, which a hard coded height would get wrong. */
+(function () {
+  var bar = document.querySelector('.staging-bar');
+  if (!bar) return;
+  var set = function () {
+    document.documentElement.style.setProperty('--banner-h', bar.offsetHeight + 'px');
+  };
+  set();
+  addEventListener('resize', set, { passive: true });
+})();
