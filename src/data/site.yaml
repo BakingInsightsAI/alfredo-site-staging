@@ -138,3 +138,22 @@ getting_started:
       body: "We show you Alfredo and what you would get from it."
     - name: "Up and running in about two weeks."
       body: "If you want to go ahead, we plan the setup together and connect your POS."
+
+# ---------------------------------------------------------------- v15 ----
+# The navigation and the call to action the v15 theme asks for. New keys,
+# not edits: src/templates/ does not read them, so the site at the root
+# builds byte for byte as before.
+nav_v15:
+  - label: Product
+    href: product.html
+  - label: Pricing
+    href: pricing.html
+  - label: Why trust it
+    href: honesty.html
+  - label: About
+    href: pilot.html
+  - label: FAQ
+    href: faq.html
+nav_cta:
+  label: Book a call
+  href: pilot.html#pilot
