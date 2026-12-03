@@ -5,11 +5,8 @@
 # already on <html>, which is the one difference between the two runs.
 # Every check, every threshold and every rule is the same.
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-bash "$HERE/sync.sh" >/dev/null
-# sync rebuilds pagesroot, so the production shaped tree is rebuilt too,
-# and only then is there anything to make a light copy of.
-bash "$HERE/prodshape.sh" | tail -2
-bash "$HERE/lightcopy.sh"
+# The copies are made inside checks.sh, after it has rebuilt the trees
+# they are copied from. THEME is what tells it to.
 export PREVIEW=1
 export THEME=light
 export BASE="http://127.0.0.1:8806/alfredo-site-staging/next-light/"

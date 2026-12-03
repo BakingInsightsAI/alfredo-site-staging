@@ -1037,7 +1037,14 @@ html[data-theme="light"] .step::before { color: #8a4c12; border-color: rgba(138,
   transition: border-color var(--t-hover) var(--ease-in-out), background var(--t-hover) var(--ease-in-out);
 }
 html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .field textarea { background: rgba(255,255,255,.78); }
+/* Typing in a field lights its border. That is the writing state, not
+   the focus cue: it was taking outline off as well, which took the ring
+   with it, and a field reached by Tab had nothing to see but a 1px line
+   changing colour. The ring goes back on for a keyboard arrival. */
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--amber); outline: none; background: rgba(255,255,255,.1); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--amber); outline-offset: 2px;
+}
 html[data-theme="light"] .field input:focus, html[data-theme="light"] .field select:focus, html[data-theme="light"] .field textarea:focus { background: #fff; }
 .field textarea { min-height: 110px; resize: vertical; }
 .field-note { font-size: 13px; color: var(--mute); }

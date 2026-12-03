@@ -42,8 +42,6 @@ mkdir -p "$W/out"
 : "${OLD_BASE:=http://127.0.0.1:8806/alfredo-site-staging/}"
 : "${PREVIEW:=}"
 
-bash "$HERE/prodshape.sh" >/dev/null   # the production shaped copy the last checks measure
-bash "$HERE/serve.sh" >/dev/null
 fail=0
 step () {
   local name="$1"; shift
@@ -57,7 +55,31 @@ step () {
   if [ $bad -eq 0 ]; then tail -4 "$log"
   else fail=1; echo "  FAILED. Full output in $log"; tail -25 "$log"; fi
 }
+# Build first, copy second, serve third, check last. The order matters and
+# used to be wrong: the trees the checks read were copied out before the
+# preview was rebuilt, so every run measured the build before the one under
+# test. A stylesheet fix would be reported as not working, and, worse, a
+# fix that really did not work would have been reported as working as soon
+# as the next run picked it up.
 step build    /usr/local/bin/python3.13 "$REPO/build.py" --check
+# The preview is built by Astro, not by build.py, so build.py --check says
+# nothing about it. Without this the whole PREVIEW suite could pass against
+# a tree that was last built hours and several edits ago.
+if [ -n "$PREVIEW" ]; then step astro bash "$HERE/astrobuild.sh"; fi
+# And copy what was just built to where the servers read it. sync.sh says
+# in its own header to run it after every edit, and nothing did: it was a
+# command a person had to remember, so the tree on 8806, which is the one
+# almost every check reads, held whatever was last copied there by hand.
+# That is the same fault as the one above and a wider one, so it is a step
+# now rather than an instruction.
+step sync     bash "$HERE/sync.sh"
+
+bash "$HERE/prodshape.sh" >/dev/null   # the production shaped copy the last checks measure
+# prodshape rebuilds that tree from scratch, which takes the light copy
+# of it with it. So the copy is made here, after, rather than by whoever
+# called this: the speed gate reads it two steps later.
+if [ "$THEME" = light ]; then bash "$HERE/lightcopy.sh" >/dev/null; fi
+bash "$HERE/serve.sh" >/dev/null
 step words    env BASE="$BASE" node "$HERE/words.js"        # every copy rule, on every page
 step visible  env BASE="$BASE" node "$HERE/visible.js" --shots   # nothing with text left at opacity 0
 step fold     env BASE="$BASE" node "$HERE/fold.js"          # the 700px phone first screen

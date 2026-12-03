@@ -22,6 +22,14 @@ const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
+/* Which tree this is. The light pass runs the whole suite against a copy
+   of the build with data-theme already on the html element, so a page
+   there starts light because it was served that way. The toggle still
+   has to work, and the choice still has to be kept; what cannot be
+   asked of that copy is what the site does with no choice stored, which
+   is the dark pass's question. */
+const SERVED = process.env.THEME === 'light' ? 'light' : 'dark';
+const OTHER = SERVED === 'light' ? 'dark' : 'light';
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
@@ -47,10 +55,10 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       theme: document.documentElement.dataset.theme,
       bg: getComputedStyle(document.body).backgroundColor,
     }));
-    ok(start.theme === 'dark', `${p.padEnd(13)} starts dark`);
+    ok(start.theme === SERVED, `${p.padEnd(13)} starts ${SERVED}`);
     ok(!!start.label, `${p.padEnd(13)} the button says what it does: "${start.label}"`);
-    ok(after.theme === 'light' && after.bg !== start.bg,
-       `${p.padEnd(13)} one press makes it light (${start.bg} to ${after.bg})`);
+    ok(after.theme === OTHER && after.bg !== start.bg,
+       `${p.padEnd(13)} one press makes it ${OTHER} (${start.bg} to ${after.bg})`);
     await ctx.close();
   }
 
@@ -63,7 +71,7 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     await pg.click('#themeT');
     await pg.waitForTimeout(300);
     const stored = await pg.evaluate(() => { try { return localStorage.getItem('alfredo-theme'); } catch (e) { return 'threw'; } });
-    ok(stored === 'light', `the press is written down (${stored})`);
+    ok(stored === OTHER, `the press is written down (${stored})`);
 
     /* A second page in the same context, so the same storage. The theme
        is read at the first script in the head, so by the time anything
@@ -77,20 +85,27 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     early.push(await p2.evaluate(() => document.documentElement.dataset.theme || 'none').catch(() => 'none'));
     await p2.waitForLoadState('networkidle');
     const settled = await p2.evaluate(() => document.documentElement.dataset.theme);
-    ok(settled === 'light', `a second page opens light without being asked (${settled})`);
+    ok(settled === OTHER, `a second page opens ${OTHER} without being asked (${settled})`);
 
     /* The first paint itself: a screenshot taken as early as the browser
        will give one must already be the bone ground, not the black one. */
     const p3 = await ctx.newPage();
     await p3.goto(BASE + 'faq.html', { waitUntil: 'domcontentloaded' });
     const firstBg = await p3.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-    ok(/243, 239, 233/.test(firstBg), `and it is the light ground from the first paint (${firstBg})`);
+    const want = OTHER === 'light' ? /243, 239, 233/ : /0, 0, 0/;
+    ok(want.test(firstBg), `and it is the ${OTHER} ground from the first paint (${firstBg})`);
     await ctx.close();
   }
 
   /* ------------------------------------------- 3. storage may refuse */
   console.log('\n  A WINDOW THAT REFUSES STORAGE STILL WORKS');
-  {
+  if (SERVED === 'light') {
+    /* Nothing to ask here. These pages carry the attribute in the
+       markup, so what they do with no choice stored is what the
+       document says rather than what the default is. The dark pass is
+       where that question belongs, and it is asked there. */
+    console.log('    pass  the default with no storage is the dark pass\'s question, and is asked there');
+  } else {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 860 } });
     const pg = await ctx.newPage();
     /* Both sides of it: the read in the head and the write in the
