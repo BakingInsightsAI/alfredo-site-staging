@@ -19,7 +19,7 @@ import { site, faq } from '../lib/data.js';
     <div class="wrap" style="max-width:880px">
       {faq.sections.map((s) => (
         <div class="qa-group">
-          <h3>{s.heading}</h3>
+          <h2>{s.heading}</h2>
           {faq.entries.filter((e) => e.section === s.key).map((e) => (
             <details class="qa glass glass-solid">
               <summary>{e.q}<b aria-hidden="true">+</b></summary>

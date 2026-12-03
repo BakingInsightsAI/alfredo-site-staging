@@ -254,7 +254,9 @@ const asks = [
         <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span>{record.label}</span></div>
         <div class="ans4" id="a4">
           {verdicts.map((v, i) => {
-            const row = record.rows.find((r) => r.answer === v.word);
+            /* The four answers are written with a full stop in pages.yaml and the
+               record's rows are not, so they are matched on the words. */
+            const row = record.rows.find((r) => r.answer === v.word.replace(/\.$/, ''));
             return (
               <button class="a4" type="button" style={`--c:${COLOUR[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
                       data-example={row ? `${row.action}. ${row.answer}: ${row.note}` : v.meaning}>

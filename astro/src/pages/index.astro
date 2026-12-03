@@ -67,7 +67,12 @@ const fromList = (a) => {
         </div>
         <p class="proofline">{`${home.proof.claim} ${v.proof_tail}`}</p>
       </div>
+      {/* #app is where the Action Center used to be anchored. The
+          Action Center is not on this page any more, but the anchor has
+          to keep working, and the clip is what shows the product here. */}
+      <div id="app">
       <Clip client:load v15={clipData} cards={clipCards} label={v.clip_label} />
+      </div>
     </div>
   </section>
 

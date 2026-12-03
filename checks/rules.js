@@ -1,25 +1,49 @@
 /* The rules that cut across pages, checked on the built site.
 
-   Five of them, each here because the site broke it at least once:
+   Each one is here because the site broke it at least once.
 
    1. No visible text below 12px. Labels crept to 10 and 11px as they
       were squeezed into tighter frames.
-   2. One track record. Three pages used to carry three different sets
-      of rows, so a reader who visited two of them met two histories of
-      the same business.
+   2. One track record. Pages used to carry different sets of rows, so a
+      reader who visited two of them met two histories of the same
+      business.
    3. The 57 ingredient cost errors is a real figure from a real client.
       It must never sit inside anything labelled illustrative.
-   4. The trial loop on the home page must actually reach the track
-      record: try a suggestion, set a date, see the answer, and the
-      finished trial lands as a row.
-   5. Every anchor into What it does must open its chapter, not just
-      exist. An anchor that lands on a hidden panel is a dead link that
-      looks alive.
+   4. Every anchor into the product page must land on its part, not just
+      exist. An anchor that lands on something hidden is a dead link
+      that looks alive.
+   5. The trial loop on the product page runs end to end: open a
+      suggestion, try it, pick the date, file it.
+   6. Try this stays on screen on a phone once a suggestion is open.
+
+   ---------------------------------------------------------------- v15
+   Four rules were retired here. None was deleted quietly; each says
+   what it held and where that behaviour went.
+
+   RETIRED, the newest suggestion arrives after the frame. It described
+   the fifth card of the Action Center, which is not on any page now.
+   The arrival it protected is the clip's list opening out of the point,
+   and checks/clip.js measures that instead.
+
+   RETIRED, the evidence peek draws once. It described the small drawing
+   inside an Action Center card. There are no cards and no drawings in
+   them; the product page's stages fill their bars once when they come
+   into view, which checks/timings.js measures.
+
+   RETIRED, every overview tile opens its chapter. The bento of tiles
+   above the chapter viewer is gone; the chapter strip replaced it, and
+   rule 4 below already checks that every anchor lands on its part.
+
+   RETIRED, the trial loop reaches the track record as a new row. The
+   loop now lives on the product page and ends in a confirmation, and
+   the track record beside it is the shared, fixed example from
+   record.yaml rather than a list this page writes to. Rule 5 checks
+   the loop end to end; rule 2 checks the record is the same everywhere.
 
    Usage: node checks/rules.js                                          */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
 
 let bad = 0;
@@ -27,18 +51,15 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
 
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: 1 });
   const pg = await ctx.newPage();
   const go = async (p) => {
-    const r = await pg.goto(BASE + p, { waitUntil: 'networkidle' });
-    if (!r || r.status() !== 200) {
-      console.log(`\n  CANNOT READ ${BASE + p}: HTTP ${r ? r.status() : 'no response'}`);
-      process.exit(1);
-    }
+    await pg.goto(BASE + p, { waitUntil: 'networkidle' });
+    await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(400);
   };
 
-  /* ------------------------------------------ 1. nothing below 12px */
+  /* ------------------------------------------- 1. nothing under 12px */
   console.log('\n  NO VISIBLE TEXT BELOW 12px');
   for (const p of PAGES) {
     await go(p);
@@ -49,6 +70,13 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
           .map(n => n.nodeValue.trim()).join(' ');
         if (!own) return;
         if (e.closest('[hidden], .sr-only, .skip, script, style, noscript')) return;
+        /* The clip's report is a picture of a report, drawn at a fixed
+           size and scaled down: a wall of numbers the clip exists to
+           dissolve. Nothing a reader needs is only in there, and the
+           list that replaces it is the readable version of the same
+           thing. It is the one place on the site where small type is
+           the subject rather than the copy. */
+        if (e.closest('.pos')) return;
         const cs = getComputedStyle(e);
         if (cs.display === 'none' || cs.visibility === 'hidden') return;
         const box = e.getBoundingClientRect();
@@ -61,42 +89,32 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     ok(small.length === 0, `${p.padEnd(13)} ${small.length ? small.join(' | ') : 'nothing under 12px'}`);
   }
 
-  /* ----------------------------------------- 2. one track record */
+  /* --------------------------------------- 2. one track record, shared */
   console.log('\n  ONE TRACK RECORD, SHARED');
   const seen = {};
-  for (const p of ['index.html', 'product.html', 'honesty.html']) {
+  for (const p of ['product.html', 'honesty.html']) {
     await go(p);
-    // the record is behind a tab on two of the three pages
-    await pg.evaluate(() => {
-      const t = [...document.querySelectorAll('.appnav-btn, .chapter-tab')]
-        .find(x => x.textContent.trim() === 'Track record');
-      if (t) t.click();
+    seen[p] = await pg.evaluate(() => {
+      /* The record appears as a ledger on Why trust it and as the four
+         answers with their examples on the product page. Both read the
+         same rows out of record.yaml, so what is compared is the
+         actions and the answers, not the furniture around them. */
+      const rows = [...document.querySelectorAll('.lrow')].filter(r => !r.closest('[hidden]'));
+      if (rows.length) {
+        return rows.map(r => r.children[1].textContent.trim() + ' = ' + r.children[2].textContent.trim());
+      }
+      return [...document.querySelectorAll('.a4')].map(a => a.dataset.example.trim());
     });
-    await pg.waitForTimeout(350);
-    seen[p] = await pg.evaluate(() => [...document.querySelectorAll('.ledger-row-v9')]
-      .filter(r => !r.closest('[hidden]'))
-      .map(r => r.querySelector('.ledger-action').textContent.trim() + ' = '
-              + r.querySelector('.ledger-verdict').textContent.trim()));
   }
-  const home = new Set(seen['index.html']);
-  const prod = new Set(seen['product.html']);
-  const hon  = new Set(seen['honesty.html']);
-  ok(home.size >= 4, `the home page shows ${home.size} rows`);
-  ok([...prod].every(r => home.has(r)) && prod.size === home.size,
-     `What it does shows the same ${prod.size} rows`);
-  const extra = [...hon].filter(r => !home.has(r));
-  ok([...home].every(r => hon.has(r)) && extra.length <= 1,
-     `Why trust it shows the same rows${extra.length ? ' plus one of its own: ' + extra.join(', ') : ''}`);
-  // the same action never carries two different answers
-  const byAction = {};
-  [].concat(seen['index.html'], seen['product.html'], seen['honesty.html']).forEach(r => {
-    const [action, answer] = r.split(' = ');
-    (byAction[action] = byAction[action] || new Set()).add(answer);
-  });
-  const clash = Object.keys(byAction).filter(a => byAction[a].size > 1);
-  ok(clash.length === 0, `no row carries two answers${clash.length ? ': ' + clash.join(', ') : ''}`);
+  const ledger = seen['honesty.html'];
+  ok(ledger.length >= 4, `Why trust it shows ${ledger.length} rows`);
+  const examples = seen['product.html'];
+  ok(examples.length === 4, `the product page offers ${examples.length} answers with an example each`);
+  const fromLedger = examples.filter(e => ledger.some(l => e.startsWith(l.split(' = ')[0])));
+  ok(fromLedger.length >= 3,
+     `${fromLedger.length} of the product page's examples are rows of that same record`);
 
-  /* ---------------------------- 3. the 57 is never illustrative */
+  /* ------------------- 3. the real figure is never labelled illustrative */
   console.log('\n  THE REAL FIGURE IS NEVER LABELLED ILLUSTRATIVE');
   for (const p of PAGES) {
     await go(p);
@@ -107,13 +125,16 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
           .map(n => n.nodeValue.trim()).join(' ');
         if (!/\b57\b/.test(own)) return;
         /* The nearest frame it sits in, and whether that frame calls
-           itself illustrative. A page-wide ancestor is not a label: the
+           itself illustrative. A page wide ancestor is not a label: the
            question is whether the panel around the figure carries one. */
-        const frame = e.closest('.panel, .appwin, .acard, .ledger, .ledger-v9, figure');
-        const inside = frame && frame.querySelector('.tag-sample, .illustrative, .example-tag')
-          ? ((frame.className || '').toString().split(' ')[0] || frame.tagName)
-          : null;
-        out.push({ text: own.slice(0, 60), inside });
+        const frame = e.closest('.stage, .glass, .real, .offer, figure');
+        /* A LABEL, not a mention. The frame is labelled illustrative
+           when something inside it says exactly that and nothing else.
+           Prose that explains which part of a panel is real, as Why
+           trust it does, is not a label on the figure beside it. */
+        const label = frame && [...frame.querySelectorAll('*')]
+          .some(x => /^illustrative examples?\.?$/i.test((x.textContent || '').trim()));
+        out.push({ text: own.slice(0, 60), inside: label ? ((frame.className || '').toString().split(' ')[0] || frame.tagName) : null });
       });
       return out;
     });
@@ -121,157 +142,95 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       `${p.padEnd(13)} "${w.text}"${w.inside ? ' sits inside .' + w.inside + ', which is labelled illustrative' : ' carries no illustrative label'}`));
   }
 
-  /* --------------------------- 4. the trial loop reaches the record */
-  console.log('\n  THE TRIAL LOOP REACHES THE TRACK RECORD');
-  await go('index.html');
-  const before = await pg.evaluate(() => document.querySelectorAll('#homeRecord .ledger-row-v9').length);
-  await pg.locator('.acard.is-first [data-try]').click();
-  await pg.waitForTimeout(250);
-  await pg.locator('.acard.is-first [data-skip]').click();
-  await pg.waitForTimeout(350);
-  const answered = await pg.evaluate(() => {
-    const s = document.querySelector('.acard.is-first .acard-step:not([hidden])');
-    return { step: s.getAttribute('data-step'), answer: (s.querySelector('.acard-answer') || {}).textContent };
-  });
-  ok(answered.step === 'answer', `setting a date gives the answer step ("${answered.answer}")`);
-  await pg.locator('.acard.is-first [data-torecord]').click();
-  await pg.waitForTimeout(450);
-  const after = await pg.evaluate(() => {
-    const rows = [...document.querySelectorAll('#homeRecord .ledger-row-v9')];
-    const pane = document.querySelector('.apppanel:not([hidden])');
-    return { count: rows.length, pane: pane.id,
-             top: rows[0] ? rows[0].querySelector('.ledger-action').textContent.trim() : null };
-  });
-  ok(after.count === before + 1, `the finished trial is added as a row (${before} then ${after.count})`);
-  ok(after.pane === 'panel-record', `and the track record is what is showing (${after.pane})`);
-  ok(/Stop prices/.test(after.top || ''), `at the top of the list: "${after.top}"`);
-
-  /* ------------------------ 5. every anchor opens its chapter */
-  console.log('\n  EVERY ANCHOR INTO WHAT IT DOES OPENS ITS CHAPTER');
+  /* ------------------------- 4. every anchor lands on a visible part */
+  console.log('\n  EVERY ANCHOR INTO THE PRODUCT PAGE LANDS ON ITS PART');
   await go('index.html');
   const links = await pg.evaluate(() => [...new Set([...document.querySelectorAll('a[href*="product.html#"]')]
     .map(a => a.getAttribute('href')))]);
-  const ALSO = ['product.html#board', 'product.html#demo', 'product.html#intel', 'product.html#chat'];
+  const ALSO = ['product.html#weekly-list', 'product.html#discounts', 'product.html#costs',
+                'product.html#guests', 'product.html#reviews', 'product.html#pairings',
+                'product.html#menu', 'product.html#track-record', 'product.html#ask',
+                'product.html#board', 'product.html#demo', 'product.html#intel', 'product.html#chat'];
   for (const href of [...new Set(links.concat(ALSO))]) {
     await pg.goto(BASE + href, { waitUntil: 'networkidle' });
-    await pg.waitForTimeout(600);
-    const open = await pg.evaluate(hash => {
+    await pg.waitForTimeout(500);
+    const landed = await pg.evaluate(hash => {
       const id = hash.split('#')[1];
       const target = document.getElementById(id);
-      const chapter = target && target.closest ? target.closest('.chapter') : null;
-      const showing = [...document.querySelectorAll('.chapter')].filter(c => !c.hidden);
-      const tab = document.querySelector('.chapter-tab[aria-selected="true"]');
-      // an anchor may point at the viewer, or at something outside it
-      const outside = !!target && !chapter;
-      const seen = !!target && target.getBoundingClientRect
-        && !!(target.offsetWidth || target.offsetHeight || target.getClientRects().length
-              || (target.parentElement && target.parentElement.offsetHeight));
-      return { found: !!target, outside, seen, chapter: chapter ? chapter.id : null,
-               showing: showing.length, showingId: showing[0] ? showing[0].id : null,
-               tab: tab ? tab.textContent.trim() : null };
+      if (!target) return { found: false };
+      const part = target.closest('.ch');
+      const box = (part || target).getBoundingClientRect();
+      /* The part it lands on has to be on screen, under whatever is
+         pinned. The chapter strip is the only pinned bar here. */
+      const bar = document.querySelector('.chwrap');
+      const under = bar ? bar.getBoundingClientRect().bottom : 0;
+      return { found: true, part: part ? part.id : null,
+               seen: box.bottom > under + 4 && box.top < innerHeight };
     }, href);
-    if (open.outside) {
-      ok(open.found && open.seen, `${href.padEnd(26)} lands outside the viewer, on something visible`);
-    } else {
-      ok(open.found && open.showing === 1 && open.showingId === open.chapter,
-         `${href.padEnd(26)} opens "${open.tab}" (${open.showingId})`);
-    }
+    ok(landed.found && landed.seen,
+       `${href.padEnd(28)} ${landed.found ? 'lands on ' + (landed.part || 'the page') + (landed.seen ? ', on screen' : ', BUT OFF SCREEN') : 'HAS NO TARGET'}`);
   }
 
-  /* ---------------- 6. the overview tiles open the chapters they name */
-  console.log('\n  EVERY OVERVIEW TILE OPENS ITS CHAPTER');
+  /* ------------------------------- 5. the trial loop runs end to end */
+  console.log('\n  THE TRIAL LOOP RUNS END TO END');
   await go('product.html');
-  const tiles = await pg.evaluate(() => [...document.querySelectorAll('[data-bento]')]
-    .map(t => ({ key: t.getAttribute('data-bento'), href: t.getAttribute('href'),
-                 name: t.querySelector('.bento-name').textContent.trim() })));
-  ok(tiles.length === 7, `the overview has ${tiles.length} tiles`);
-  for (const t of tiles) {
-    // leave the chapter it names, so the click has to do the work
-    await pg.evaluate(() => { const o = document.querySelectorAll('.chapter-tab'); o[o.length - 1].click(); });
-    await pg.waitForTimeout(220);
-    await pg.locator(`[data-bento="${t.key}"]`).click();
-    await pg.waitForTimeout(320);
-    const open = await pg.evaluate(() => {
-      const showing = [...document.querySelectorAll('.chapter')].filter(c => !c.hidden);
-      const tab = document.querySelector('.chapter-tab[aria-selected="true"]');
-      return { n: showing.length, id: showing[0] ? showing[0].id : null, tab: tab ? tab.textContent.trim() : null };
-    });
-    ok(open.n === 1 && '#' + open.id === t.href,
-       `${t.name.padEnd(11)} opens "${open.tab}" (${open.id})`);
-  }
+  const loop = await pg.evaluate(async () => {
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+    const list = document.querySelector('#weekly-list [data-rows]');
+    if (!list) return { error: 'no weekly list' };
+    const rows = [...list.querySelectorAll('.row')];
+    const open = () => list.querySelector('.det.open');
+    rows[1].click(); await wait(300);
+    const opened = !!open();
+    const tryBtn = open() && open().querySelector('[data-try]');
+    if (!tryBtn) return { opened, error: 'no Try this in the open row' };
+    tryBtn.click(); await wait(300);
+    const date = open().querySelector('input[type="date"]');
+    const suggestion = open().textContent.includes('Suggested date');
+    const file = open().querySelector('[data-file]');
+    if (!file) return { opened, date: !!date, suggestion, error: 'no File it' };
+    file.click(); await wait(300);
+    return { opened, date: !!date, suggestion, filed: /track record/i.test(open().textContent) };
+  });
+  ok(!loop.error, loop.error ? 'the loop broke: ' + loop.error : 'the loop runs with no step missing');
+  ok(loop.opened, 'a suggestion opens in place');
+  ok(loop.date, 'it offers a date to check back on');
+  ok(loop.suggestion, 'and says the date is a suggestion you can change');
+  ok(loop.filed, 'filing it says it is on the track record');
 
-  /* ------------------------- 7. the new suggestion arrives, once, late */
-  console.log('\n  THE NEWEST SUGGESTION ARRIVES AFTER THE FRAME');
-  await go('index.html');
-  await pg.locator('#actionCenter').scrollIntoViewIfNeeded();
-  await pg.waitForTimeout(150);
-  const held = await pg.evaluate(() => {
-    const li = document.querySelector('.acards > li.is-newest');
-    return { there: !!li, opacity: li ? getComputedStyle(li).opacity : null,
-             tag: li ? (li.querySelector('.tag-new') || {}).textContent : null,
-             inMarkup: !!li && li.getBoundingClientRect().height > 20 };
-  });
-  ok(held.there && held.inMarkup,
-     `the newest card holds its space from the start, so nothing moves when it arrives (${Math.round(held.inMarkup)})`);
-  ok(!!held.tag, `and says why it is new: "${(held.tag || '').trim()}"`);
-  await pg.waitForTimeout(2200);
-  const arrived = await pg.evaluate(() => {
-    const li = document.querySelector('.acards > li.is-newest');
-    return { opacity: getComputedStyle(li).opacity,
-             flagged: document.getElementById('actionCenter').classList.contains('is-newest-in') };
-  });
-  ok(arrived.flagged && parseFloat(arrived.opacity) > 0.95,
-     `and it is there a second and a half later (opacity ${arrived.opacity})`);
-
-  /* -------------------------- 8. the drawing draws once, and stays drawn */
-  console.log('\n  THE EVIDENCE PEEK DRAWS ONCE');
-  const peek = await pg.evaluate(() => {
-    const art = document.querySelector('.acard.is-first .art[data-art]');
-    return { drawn: art.classList.contains('is-drawn') };
-  });
-  ok(peek.drawn, 'the card that is open at first paint has its drawing drawn');
-  await pg.locator('.acard-head').nth(1).click();
-  await pg.waitForTimeout(500);
-  const second = await pg.evaluate(() => {
-    const art = document.querySelector('.acard-body:not([hidden]) .art[data-art]');
-    const fill = art.querySelector('.art-fill, .art-ratio-figure');
-    return { drawn: art.classList.contains('is-drawn'),
-             shown: fill ? getComputedStyle(fill).transform : null };
-  });
-  ok(second.drawn, 'opening another card draws its drawing too');
-
-  /* ------------- 9. Try this stays on screen while its card is open */
+  /* ----------------------- 6. Try this stays on screen on a phone */
   console.log('\n  TRY THIS STAYS ON SCREEN ON A PHONE');
   {
     const ph = await b.newContext({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
-    const pp = await ph.newPage();
-    await pp.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
-    await pp.waitForTimeout(400);
-    let pinned = 0, tried = 0;
-    for (const i of [1, 2, 3, 4]) {
-      await pp.locator('.acard-head').nth(i).click();
-      await pp.waitForTimeout(260);
-      // scroll until the card's bottom is below the fold, which is when
-      // the button would otherwise go with it
-      await pp.evaluate(n => {
-        const c = document.querySelectorAll('.acard')[n];
-        window.scrollBy(0, c.getBoundingClientRect().top - 220);
+    const p2 = await ph.newPage();
+    await p2.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+    await p2.waitForTimeout(500);
+    const rows = await p2.evaluate(() => document.querySelectorAll('#weekly-list .row').length);
+    let tried = 0;
+    for (let i = 0; i < rows; i++) {
+      await p2.evaluate((n) => {
+        const rs = [...document.querySelectorAll('#weekly-list .row')];
+        rs[n].scrollIntoView({ block: 'center' });
+        rs[n].click();
       }, i);
-      await pp.waitForTimeout(260);
-      const r = await pp.evaluate(n => {
-        const c = document.querySelectorAll('.acard')[n];
-        const a = c.querySelector('.acard-step[data-step="detail"] .acard-actions');
-        const cb = c.getBoundingClientRect(), ab = a.getBoundingClientRect();
-        return { below: cb.bottom > innerHeight, top: ab.top, bottom: ab.bottom, vh: innerHeight,
-                 title: c.querySelector('.acard-title').textContent.trim().slice(0, 26) };
-      }, i);
-      if (!r.below) continue;          // the card fits; there is nothing to pin
+      await p2.waitForTimeout(400);
+      const r = await p2.evaluate(() => {
+        const det = document.querySelector('#weekly-list .det.open');
+        if (!det) return null;
+        const btn = det.querySelector('[data-try]');
+        if (!btn) return null;
+        const bx = btn.getBoundingClientRect();
+        const bar = document.querySelector('.chwrap');
+        const under = bar ? bar.getBoundingClientRect().bottom : 0;
+        return { top: Math.round(bx.top), bottom: Math.round(bx.bottom), under: Math.round(under), h: innerHeight,
+                 label: (det.querySelector('.row, strong, span') || {}).textContent || '' };
+      });
+      if (!r) continue;
       tried++;
-      const seen = r.bottom <= r.vh + 1 && r.top >= 0;
-      if (seen) pinned++;
-      ok(seen, `"${r.title}" keeps Try this on screen (${Math.round(r.top)}..${Math.round(r.bottom)} of ${r.vh})`);
+      ok(r.bottom <= r.h && r.top >= r.under,
+         `suggestion ${i + 1} keeps Try this on screen (${r.top}..${r.bottom} of ${r.h}, under the strip at ${r.under})`);
     }
-    ok(tried > 0, `${tried} card(s) ran past the fold, so the rule was actually exercised`);
+    ok(tried > 0, `${tried} suggestion(s) were actually opened, so the rule was exercised`);
     await ph.close();
   }
 

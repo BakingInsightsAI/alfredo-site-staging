@@ -25,19 +25,33 @@
    Usage: node checks/motion.js                                        */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
 const CEILING = 320;
 /* Where ember.css is, relative to the page. The rebuild's pages sit one
    directory below the stylesheets they share with the site, so this is
    an input, not a constant: pointing the check at a different build must
    not mean reading a different stylesheet, or no stylesheet at all. */
-const CSS = process.env.CSS_URL || 'ember.css';
+const CSS = process.env.CSS_URL || 'v15.css';
 
 /* The one time arrivals of section 4, and the two ambient loops that
    were already approved. Everything else has to come in under 320ms.
    Each is a [selector, property, ms, why] and each is printed. */
 const ALLOWED = [
+  /* v15, the clip. It is a film that runs once: four seconds from a
+     late night report to Monday morning. Each beat is named. */
+  ['.px',       'transform',  800, 'the clip: every piece of the report is pulled into one point'],
+  ['.px',       'opacity',    700, 'the clip: the same pieces fading as they go'],
+  ['.alf',      'clip-path',  800, 'the clip: Alfredo list opening out of the point'],
+  ['.cur',      'transform',  550, 'the clip: the cursor crossing the screen to the next report'],
+  ['.prog i',   'width',     1500, 'the clip: the progress line, which is how long is left of the film'],
+  /* v15, the ambient loops. None of them is a state change: they are
+     the page breathing, and they never move anything a reader reads. */
+  ['.orbs i',   'drift',    24000, 'the drifting colour light behind the glass'],
+  ['.btn.pri',  'emberTurn', 6000, 'the ember edge turning on the primary button'],
+  ['.ring',     'ringOut',   3000, 'the ring around Alfredo in the scene'],
+  ['.core',     'coreBeat',  1000, 'the point of light the report is pulled into'],
+  ['.typing i', 'typeDot',   1000, 'the three dots while an answer is being written'],
   ['.ledger-row-v9.is-settling', 'background-color', 1200, 'section 4.3: the filed answer is lit, then the light fades out'],
   ['.ledger-row-v9.is-settling', 'box-shadow',       1200, 'section 4.3: the same fade, on the edge mark'],
   ['.live-dot',                  'liveBeat',         2600, 'the status dot, which is the system saying it is current'],
@@ -146,16 +160,16 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
     }
     const inGuard = at => guarded.some(g => at >= g[0] && at < g[1]);
     const bad = [];
-    const hoverRe = /(\.acard|\.bento-tile|\.art-fill|\.art-ratio-figure)[^{};]*:hover/g;
+    const hoverRe = /(\.btn|\.row|\.out|\.node|\.chnav a|\.qa summary|\.sb|\.mi|\.a4|\.themeT|\.navr a|\.foot a|\.sheet-card a)[^{};]*:hover/g;
     while ((m = hoverRe.exec(css))) { if (!inGuard(m.index)) bad.push(m[0].trim()); }
     return bad;
   }, CSS);
   ok(hoverOutside.length === 0,
-     `the card and tile hover cues are inside @media (hover: hover)${hoverOutside.length ? ': ' + hoverOutside.join(', ') + ' is not' : ''}`);
+     `every hover cue is inside @media (hover: hover)${hoverOutside.length ? ': ' + hoverOutside.join(', ') + ' is not' : ''}`);
 
   // the ring, measured on a real focused control
   const ring = await pg.evaluate(() => {
-    const el = document.querySelector('.acard-head');
+    const el = document.querySelector('.out');
     el.focus();
     const cs = getComputedStyle(el);
     return { w: cs.outlineWidth, off: cs.outlineOffset, colour: cs.outlineColor, style: cs.outlineStyle };
@@ -168,37 +182,31 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
      which gave a keyboard user on a touch screen the ring and none of
      the rest: the one visitor the cue is most for. */
   {
+    /* v15: the controls that react to a pointer are the glass ones, and
+       the reaction is a lift in the fill or the border rather than a
+       drawing brightening. Measured on a suggestion row on the product
+       page, which is the densest of them. */
     const touch = await b.newContext({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
     const tp = await touch.newPage();
-    await tp.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
-    await tp.waitForTimeout(400);
-    await tp.evaluate(() => {
-      document.querySelectorAll('.acard-head[aria-expanded="true"]').forEach(h => h.click());
-      document.querySelectorAll('.acard-head')[1].click();
+    await tp.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+    await tp.waitForTimeout(500);
+    const read = () => tp.evaluate(() => {
+      const r = document.querySelectorAll('#weekly-list .row')[1];
+      return { bg: getComputedStyle(r).backgroundColor, ring: getComputedStyle(document.activeElement).outlineColor };
     });
-    await tp.waitForTimeout(400);
-    const before = await tp.evaluate(() => {
-      const c = document.querySelectorAll('.acard')[1];
-      return { border: getComputedStyle(c).borderColor,
-               fill: getComputedStyle(c.querySelector('.art-fill')).filter };
-    });
-    await tp.evaluate(() => document.querySelectorAll('.acard-head')[1].focus());
-    await tp.waitForTimeout(350);
-    const after = await tp.evaluate(() => {
-      const c = document.querySelectorAll('.acard')[1];
-      return { border: getComputedStyle(c).borderColor,
-               fill: getComputedStyle(c.querySelector('.art-fill')).filter,
-               ring: getComputedStyle(document.activeElement).outlineColor };
-    });
-    ok(before.fill !== after.fill,
-       `on a touch screen, keyboard focus still reacts the drawing (${before.fill} to ${after.fill})`);
+    const before = await read();
+    await tp.evaluate(() => document.querySelectorAll('#weekly-list .row')[1].focus());
+    await tp.waitForTimeout(300);
+    const after = await read();
+    ok(before.bg !== after.bg,
+       `on a touch screen, keyboard focus still reacts the control (${before.bg} to ${after.bg})`);
     ok(/244, 163, 64/.test(after.ring), `and shows the ring (${after.ring})`);
     await touch.close();
   }
 
   // press, in the state that has it
   const press = await pg.evaluate(() => {
-    const el = document.querySelector('.acard-head');
+    const el = document.querySelector('.btn');
     const cs = getComputedStyle(el);
     return { dur: cs.transitionDuration, props: cs.transitionProperty };
   });
@@ -209,19 +217,22 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
   console.log('\n  THE MASTHEAD BLUR HAS A SOLID FALLBACK');
   const glass = await pg.evaluate(async (CSS) => {
     const css = await fetch(CSS).then(r => r.text());
-    const nav = document.querySelector('.nav');
-    const cs = getComputedStyle(nav);
-    /* the rule outside @supports has to paint a fully opaque ground, so
-       a browser with no backdrop-filter gets solid ink rather than a
-       translucent bar over whatever scrolls past */
-    const plain = /\.nav[^{]*\{[^}]*background:\s*var\(--s-3\)[^}]*\}/.test(css);
-    const guarded = /@supports\s*\(\([^)]*backdrop-filter[^}]*\{[\s\S]*?backdrop-filter:\s*blur\(/.test(css);
-    return { plain, guarded, live: cs.backdropFilter || cs.webkitBackdropFilter, bg: cs.backgroundColor };
+    const hdr = document.querySelector('.hdr');
+    const cs = getComputedStyle(hdr);
+    /* The header is glass over whatever scrolls under it. A browser with
+       no backdrop-filter has to get a solid ground instead, or the links
+       sit on the page going past. v15 states that in a @supports NOT
+       block rather than in the base rule, which is the same promise
+       written the other way round: the fallback is what a browser
+       without the feature is given. */
+    const fallback = /@supports\s+not\s*\(backdrop-filter[\s\S]*?\.hdr\s*\{[^}]*background:\s*#/.test(css);
+    const guarded = /\.hdr\s*\{[^}]*backdrop-filter:\s*blur\(/.test(css);
+    return { fallback, guarded, live: cs.backdropFilter || cs.webkitBackdropFilter, bg: cs.backgroundColor };
   }, CSS);
-  ok(glass.plain, `the unguarded rule paints solid level 3 ink${glass.plain ? '' : ' (it does not)'}`);
-  ok(glass.guarded, 'the blur is inside @supports, so only a browser that has it gets it');
+  ok(glass.fallback, `a browser with no backdrop-filter is given a solid ground${glass.fallback ? '' : ' (it is not)'}`);
+  ok(glass.guarded, 'the header asks for the blur');
   ok(/blur/.test(glass.live), `and this browser, which has it, is blurring (${glass.live})`);
-  ok(/0\.8[5-9]|0\.9/.test(glass.bg) || /rgba/.test(glass.bg),
+  ok(/rgba/.test(glass.bg) && !/, 1\)$/.test(glass.bg),
      `the glass is translucent ink, not a wash (${glass.bg})`);
 
   await b.close();

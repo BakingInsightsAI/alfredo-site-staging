@@ -26,7 +26,7 @@ const spots = site.founding_spots_open;
         {pr.tiers.map((t) => (
           <div class={t.cta_style === 'primary' ? 'plan glass glass-solid is-best' : 'plan glass glass-solid'}>
             {t.cta_style === 'primary' && <span class="plan-flag">The full picture</span>}
-            <h3>{t.name}</h3>
+            <h2>{t.name}</h2>
             <p class="who">{t.who}</p>
             <p class="price tabular">{t.price}<small>{pr.price_unit}</small></p>
             <p class="note">{`${t.per_day}. ${t.per_day_note}`}</p>

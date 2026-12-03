@@ -17,34 +17,42 @@ const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64
 const BASE = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/') + 'index.html';
 
 /* name, selector, which edge has to clear the fold, and whether it must.
-   On a phone the first suggestion's own header is what has to be
-   reachable; its opened body is taller than a phone screen and is not
-   expected to fit. */
+
+   v15: the first screen is the hero, not the Action Center. What has to
+   be there before anything is touched is what the page is introducing
+   and how to act on it: the word Introducing, the wordmark, the lede,
+   the call, and the top of the frame the clip plays in. The clip's own
+   list arrives later and is not expected to fit. */
 const PHONE = [
-  ['pill',       '.founding-pill',     'bottom', true],
-  ['headline',   '.intro-heading',     'bottom', true],
-  ['tap line',   '.intro-tap',         'bottom', false],
-  ['frame top',  '.appwin',            'top',    true],
-  ['first card', '.acard.is-first .acard-head', 'bottom', true],
+  ['introducing', '.intro-word',        'bottom', true],
+  ['wordmark',    '.word',              'bottom', true],
+  ['lede',        '.hero .lede',        'bottom', false],
+  ['the call',    '.hero .cta .btn.pri', 'bottom', true],
+  ['frame top',   '.dev .lid',          'top',    true],
 ];
 
-/* On a laptop the whole of the open first card has to be there, because
-   the point of opening it is that a visitor sees a finished insight
-   without touching anything. 1301 by 793 is the tighter of the two. */
+/* On a laptop the proof line under the buttons has to be there too:
+   it is the one claim on the page and it belongs with the call. */
 const LAPTOP = [
-  ['headline',   '.intro-heading',            'bottom', true],
-  ['frame top',  '.appwin',                   'top',    true],
-  ['open card',  '.acard.is-first .acard-body', 'bottom', true],
-  ['steps',      '.guide',                    'bottom', false],
-  ['cta',        '.hero-actions .btn',        'bottom', false],
+  ['wordmark',    '.word',              'bottom', true],
+  ['lede',        '.hero .lede',        'bottom', true],
+  ['the call',    '.hero .cta .btn.pri', 'bottom', true],
+  ['proof line',  '.proofline',         'bottom', false],
+  ['frame top',   '.dev .lid',          'top',    true],
 ];
 
-/* The other heroes fill the laptop first screen too: each one has its
-   words on the left and something worth looking at on the right. */
+/* The other heroes have to be readable on the first screen too. */
+/* v15: the other pages lead with a hero that is words, not words beside
+   a picture. The rule that each one has something worth looking at on
+   the right no longer describes the design, so what is checked instead
+   is that each page says what it is before anything is scrolled: its
+   one heading and its opening line. */
 const OTHERS = [
-  ['honesty.html', '.split-art .panel'],
-  ['pilot.html',   '.pagehead-fig'],
-  ['pricing.html', '.split-art .founding-block'],
+  ['product.html', '.phero .lede'],
+  ['honesty.html', '.phero .lede'],
+  ['pilot.html',   '.phero .lede'],
+  ['pricing.html', '.phero .lede'],
+  ['faq.html',     '.phero .lede'],
 ];
 
 const ROOT = (process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/');

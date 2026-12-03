@@ -15,8 +15,8 @@ const spots = site.founding_spots_open;
 ---
 <V15 output="pilot.html">
   <Fragment slot="head">
-    <link rel="preload" as="image" href={A('brewery-960.webp')} type="image/webp"
-          imagesrcset={`${A('brewery-480.webp')} 480w, ${A('brewery-640.webp')} 640w, ${A('brewery-960.webp')} 960w`}
+    <link rel="preload" as="image" href={A('assets/brewery-960.webp')} type="image/webp"
+          imagesrcset={`${A('assets/brewery-480.webp')} 480w, ${A('assets/brewery-640.webp')} 640w, ${A('assets/brewery-960.webp')} 960w`}
           imagesizes="(max-width: 980px) 100vw, 50vw">
   </Fragment>
 
@@ -150,8 +150,8 @@ const spots = site.founding_spots_open;
           <figure class="place glass glass-solid" style="margin:0">
             <picture>
               <source type="image/webp" sizes="(max-width: 980px) 50vw, 25vw"
-                      srcset={`${A(c.stem + '-320.webp')} 320w, ${A(c.stem + '-480.webp')} 480w, ${A(c.stem + '-640.webp')} 640w`}>
-              <img src={A(c.stem + '-480.jpg')} alt={c.alt} width="480" height="320" loading="lazy" decoding="async">
+                      srcset={`${A('assets/' + c.stem + '-320.webp')} 320w, ${A('assets/' + c.stem + '-480.webp')} 480w, ${A('assets/' + c.stem + '-640.webp')} 640w`}>
+              <img src={A('assets/' + c.stem + '-480.jpg')} alt={c.alt} width="480" height="320" loading="lazy" decoding="async">
             </picture>
             <figcaption><span>{c.label}</span></figcaption>
           </figure>

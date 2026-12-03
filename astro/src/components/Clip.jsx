@@ -188,13 +188,13 @@ export default function Clip({ v15, cards, label }) {
               </div>
               <div className="row2">
                 <div className="cardx">
-                  <h5 className="px">{r.chart}</h5>
+                  <p className="cardx-h px">{r.chart}</p>
                   <div className="pbars">
                     {r.bars.map((b, i) => <i className="px" style={{ height: (b / maxBar * 100) + '%' }} key={i} />)}
                   </div>
                 </div>
                 <div className="cardx" data-detail>
-                  <h5 className="px">Detail</h5>
+                  <p className="cardx-h px">Detail</p>
                   <div className="tr h px">{r.head.map((x) => <span key={x}>{x}</span>)}</div>
                   {r.rows.map((row, i) => (
                     <div className="tr px" key={i}>{row.map((c, j) => <span key={j}>{c}</span>)}</div>

@@ -104,14 +104,14 @@ const nav = site.nav_v15;
         <p class="note" style="margin-top:10px;max-width:34ch">{site.plain_sentence}</p>
       </div>
       <nav aria-label="Footer">
-        <h4>Pages</h4>
+        <h3>Pages</h3>
         <ul>
           {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
           <li><a href={site.app_url}>Log in</a></li>
         </ul>
       </nav>
       <div>
-        <h4>Get in touch</h4>
+        <h3>Get in touch</h3>
         <ul>
           <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
           <li><a class="social" href={site.contact.instagram_href} target="_blank" rel="noopener" aria-label="Alfredo on Instagram">

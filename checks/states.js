@@ -32,7 +32,8 @@ const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 
 /* Everything below runs in the page: the two captures never leave it. */
-const INPAGE = `async (shots) => {
+const INPAGE = `async (args) => {
+  const shots = args[0], ROOT = args[1];
   const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   const L = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   const cr = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -67,7 +68,7 @@ const INPAGE = `async (shots) => {
     return r.width > 2 && r.height > 2;
   }).map(el => ({ el, r: el.getBoundingClientRect() }));
 
-  document.querySelectorAll('#actionCenter *').forEach(e => {
+  document.querySelectorAll(ROOT + ' *').forEach(e => {
     if (e.closest('[hidden], .skip, .sr-only, script, style')) return;
     let o = 1, n = e;
     while (n && n.nodeType === 1) {
@@ -164,6 +165,7 @@ const INPAGE = `async (shots) => {
   let measured = 0, failed = 0, worst = 99;
   const report = [];
 
+  let root = 'main';
   const look = async (pg, label) => {
     await pg.waitForTimeout(170);
     const litShot = (await pg.screenshot()).toString('base64');
@@ -172,7 +174,7 @@ const INPAGE = `async (shots) => {
     await pg.waitForTimeout(90);
     const darkShot = (await pg.screenshot()).toString('base64');
     await pg.evaluate(el => el.remove(), tag);
-    const runs = await pg.evaluate(eval('(' + INPAGE + ')'), { lit: litShot, dark: darkShot });
+    const runs = await pg.evaluate(eval('(' + INPAGE + ')'), [{ lit: litShot, dark: darkShot }, root]);
     runs.forEach(r => {
       measured++;
       if (r.ratio < worst) worst = r.ratio;
@@ -183,46 +185,150 @@ const INPAGE = `async (shots) => {
     });
   };
 
-  for (const [w, h, mob] of [[390, 700, true], [1440, 900, false]]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: mob, deviceScaleFactor: 1 });
-    const pg = await ctx.newPage();
-    const r = await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
-    if (!r || r.status() !== 200) {
-      console.log(`\n  CANNOT READ ${BASE}index.html: HTTP ${r ? r.status() : 'no response'}`);
-      process.exit(1);
-    }
-    await pg.locator('#actionCenter').scrollIntoViewIfNeeded();
-    await pg.waitForTimeout(260);
+  /* v15: the states a sweep of the page at rest never sees are the
+     product page's live examples and the homepage's scene. Each one is
+     driven into every state it has, in both themes, and measured there.
 
-    const cards = await pg.evaluate(() => document.querySelectorAll('.acard-head').length);
-    if (!cards) { console.log('\n  MISSING: there are no suggestions in the Action Center'); process.exit(1); }
-    for (let i = 0; i < cards; i++) {
-      /* One card is open from the start, so a click is not the same as
-         "open this one". Shut whatever is open, then open this one. */
-      await pg.evaluate(n => {
-        document.querySelectorAll('.acard-head[aria-expanded="true"]').forEach(function (h) { h.click(); });
-        document.querySelectorAll('.acard-head')[n].click();
-      }, i);
-      await pg.locator('#actionCenter').scrollIntoViewIfNeeded();
-      await look(pg, `${w}px card ${i + 1} open`);
-      await pg.evaluate(() => document.querySelector('.acard-body:not([hidden]) [data-try]').click());
-      await look(pg, `${w}px card ${i + 1} date`);
-      await pg.evaluate(() => document.querySelector('.acard-body:not([hidden]) [data-skip]').click());
-      await look(pg, `${w}px card ${i + 1} answer`);
-      await pg.evaluate(n => {
-        var h = document.querySelectorAll('.acard-head')[n];
-        if (h.getAttribute('aria-expanded') === 'true') { h.click(); }
-      }, i);
-    }
+     The Action Center this used to drive is not on any page now. What
+     replaced it is nine stages on the product page and four findings on
+     the homepage, so that is what gets driven. */
+  for (const theme of ['dark', 'light']) {
+    for (const [w, h, mob] of [[390, 700, true], [1440, 900, false]]) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: mob, deviceScaleFactor: 1 });
+      const pg = await ctx.newPage();
+      await pg.addInitScript(`try { localStorage.setItem('alfredo-theme', '${theme}'); } catch (e) {}`);
 
-    const tabs = await pg.evaluate(() => [...document.querySelectorAll('.appnav-btn')].map(t => t.textContent.trim()));
-    for (let i = 0; i < tabs.length; i++) {
-      await pg.evaluate(n => document.querySelectorAll('.appnav-btn')[n].click(), i);
-      await pg.locator('#actionCenter').scrollIntoViewIfNeeded();
-      await look(pg, `${w}px section ${tabs[i]}`);
+      /* ---------------------------------------- the product page ---- */
+      root = 'main';
+      let r = await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
+      if (!r || r.status() !== 200) {
+        console.log(`\n  CANNOT READ ${BASE}product.html: HTTP ${r ? r.status() : 'no response'}`);
+        process.exit(1);
+      }
+      await pg.waitForTimeout(500);
+
+      const parts = await pg.evaluate(() => [...document.querySelectorAll('.ch')].map(c => c.id));
+      for (const id of parts) {
+        await pg.evaluate((x) => document.getElementById(x).scrollIntoView({ block: 'center' }), id);
+        await pg.waitForTimeout(260);
+        root = '#' + id;
+        await look(pg, `${theme} ${w}px ${id}`);
+      }
+
+      /* every row of This week, opened */
+      const rows = await pg.evaluate(() => document.querySelectorAll('#weekly-list .row').length);
+      for (let i = 0; i < rows; i++) {
+        await pg.evaluate((n) => {
+          const rs = [...document.querySelectorAll('#weekly-list .row')];
+          rs[n].scrollIntoView({ block: 'center' }); rs[n].click();
+        }, i);
+        await pg.waitForTimeout(320);
+        root = '#weekly-list';
+        await look(pg, `${theme} ${w}px this week, row ${i + 1} open`);
+      }
+      /* and the row that has been tried, with its date */
+      await pg.evaluate(() => {
+        const d = document.querySelector('#weekly-list .det.open [data-try]');
+        if (d) d.click();
+      });
+      await pg.waitForTimeout(320);
+      await look(pg, `${theme} ${w}px this week, a date to choose`);
+
+      /* each discount line open */
+      await pg.evaluate(() => document.getElementById('discounts').scrollIntoView({ block: 'center' }));
+      await pg.waitForTimeout(260);
+      const lines = await pg.evaluate(() => document.querySelectorAll('#discounts .row').length);
+      for (let i = 0; i < lines; i++) {
+        await pg.evaluate((n) => document.querySelectorAll('#discounts .row')[n].click(), i);
+        await pg.waitForTimeout(280);
+        root = '#discounts';
+        await look(pg, `${theme} ${w}px discounts, line ${i + 1} open`);
+      }
+
+      /* costs, flagged and dismissed */
+      for (const which of ['flag', 'dismiss']) {
+        await pg.evaluate((k) => {
+          document.getElementById('costs').scrollIntoView({ block: 'center' });
+          const btn = document.querySelector(`#costActs [data-cost="${k}"]`);
+          if (btn) btn.click();
+        }, which);
+        await pg.waitForTimeout(280);
+        root = '#costs';
+        await look(pg, `${theme} ${w}px costs, ${which}`);
+      }
+
+      /* reviews, both sides */
+      for (const side of ['you', 'near']) {
+        await pg.evaluate((k) => {
+          document.getElementById('reviews').scrollIntoView({ block: 'center' });
+          const btn = document.querySelector(`#rvSeg [data-side="${k}"]`);
+          if (btn) btn.click();
+        }, side);
+        await pg.waitForTimeout(280);
+        root = '#reviews';
+        await look(pg, `${theme} ${w}px reviews, ${side}`);
+      }
+
+      /* the menu, toggled and approved */
+      await pg.evaluate(() => {
+        document.getElementById('menu').scrollIntoView({ block: 'center' });
+        const m = document.querySelector('#mn .mi');
+        if (m) m.click();
+        const ok2 = document.getElementById('mnOk');
+        if (ok2) ok2.click();
+      });
+      await pg.waitForTimeout(280);
+      root = '#menu';
+      await look(pg, `${theme} ${w}px menu, approved`);
+
+      /* every one of the four answers */
+      const answers = await pg.evaluate(() => document.querySelectorAll('#a4 .a4').length);
+      for (let i = 0; i < answers; i++) {
+        await pg.evaluate((n) => {
+          document.getElementById('track-record').scrollIntoView({ block: 'center' });
+          document.querySelectorAll('#a4 .a4')[n].click();
+        }, i);
+        await pg.waitForTimeout(280);
+        root = '#track-record';
+        await look(pg, `${theme} ${w}px track record, answer ${i + 1}`);
+      }
+
+      /* an answer in the Ask part */
+      await pg.evaluate(() => {
+        document.getElementById('ask').scrollIntoView({ block: 'center' });
+        const q = document.querySelector('#qs [data-answer]');
+        if (q) q.click();
+      });
+      await pg.waitForTimeout(900);
+      root = '#ask';
+      await look(pg, `${theme} ${w}px ask, answered`);
+
+      /* -------------------------------------------- the home page --- */
+      await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+      await pg.waitForTimeout(600);
+      await pg.evaluate(() => document.getElementById('scene').scrollIntoView({ block: 'start' }));
+      await pg.waitForTimeout(400);
+      const outs = await pg.evaluate(() => document.querySelectorAll('.out').length);
+      for (let i = 0; i < outs; i++) {
+        await pg.evaluate((n) => document.querySelectorAll('.out')[n].click(), i);
+        await pg.waitForTimeout(320);
+        root = '#scene';
+        await look(pg, `${theme} ${w}px the scene, finding ${i + 1}`);
+      }
+
+      /* the clip, once it has run */
+      await pg.evaluate(() => {
+        const skip = [...document.querySelectorAll('.clipbtn')].find(x => /skip/i.test(x.textContent));
+        if (skip) { document.getElementById('app').scrollIntoView({ block: 'center' }); skip.click(); }
+      });
+      await pg.waitForTimeout(500);
+      root = '#app';
+      await look(pg, `${theme} ${w}px the clip, at its list`);
+
+      await ctx.close();
     }
-    await ctx.close();
   }
+
   await b.close();
 
   console.log(`\n  ${measured} runs measured in states the page sweep never reaches`);

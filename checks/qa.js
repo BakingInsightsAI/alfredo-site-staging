@@ -165,31 +165,34 @@ const CONTRAST = `window.__sweep = function () {
   /* --------------------------------------------------------- menu ------ */
   console.log('\n  THE MENU at 390');
   {
+    /* v15: the phone menu is a glass sheet, not a list that unfolds in
+       the header. Same contract, different furniture: a button that says
+       whether it is open, items that are tap sized, and Escape that
+       closes it and gives the focus back. */
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const pg = await ctx.newPage(); await stubBeacon(pg);
     await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
     await pg.waitForTimeout(600);
-    const before = await pg.evaluate(() => ({
-      expanded: document.getElementById('navToggle').getAttribute('aria-expanded'),
-      shown: getComputedStyle(document.getElementById('navLinks')).display }));
-    await pg.click('#navToggle');
+    const read = () => pg.evaluate(() => ({
+      expanded: document.getElementById('menuT').getAttribute('aria-expanded'),
+      shown: getComputedStyle(document.getElementById('sheet')).display,
+      links: [...document.querySelectorAll('#sheet a')].map(a => a.textContent.trim()),
+      tall: Math.min(...[...document.querySelectorAll('#sheet a')].map(a => Math.round(a.getBoundingClientRect().height)), 999),
+      focused: document.activeElement.id,
+    }));
+    const before = await read();
+    await pg.click('#menuT');
     await pg.waitForTimeout(350);
-    const open = await pg.evaluate(() => ({
-      expanded: document.getElementById('navToggle').getAttribute('aria-expanded'),
-      shown: getComputedStyle(document.getElementById('navLinks')).display,
-      links: [...document.querySelectorAll('#navLinks a')].map(a => a.textContent.trim()),
-      tall: Math.min(...[...document.querySelectorAll('#navLinks a')].map(a => Math.round(a.getBoundingClientRect().height))) }));
+    const open = await read();
     await pg.keyboard.press('Escape');
     await pg.waitForTimeout(300);
-    const closed = await pg.evaluate(() => ({
-      expanded: document.getElementById('navToggle').getAttribute('aria-expanded'),
-      focused: document.activeElement.id }));
+    const closed = await read();
     ok(before.expanded === 'false' && before.shown === 'none', 'closed to start, aria-expanded false');
     ok(open.expanded === 'true' && open.shown !== 'none', 'opens on press, aria-expanded true');
-    ok(open.links.join(', ') === 'What it does, Why trust it, About us, Pricing, Log in',
-      'the story order, with Log in: ' + open.links.join(', '));
+    ok(open.links.join(', ') === 'Product, Pricing, Why trust it, About, FAQ, Log in, Book a call',
+      'the story order, with Log in and the call: ' + open.links.join(', '));
     ok(open.tall >= 44, 'every item is at least 44px tall (' + open.tall + 'px)');
-    ok(closed.expanded === 'false' && closed.focused === 'navToggle', 'Escape closes it and gives the focus back');
+    ok(closed.expanded === 'false' && closed.focused === 'menuT', 'Escape closes it and gives the focus back');
     await ctx.close();
   }
 

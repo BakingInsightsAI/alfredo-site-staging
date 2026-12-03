@@ -32,13 +32,13 @@ let fails = 0;
 const ok = (c, m) => { console.log('    ' + (c ? 'pass  ' : 'FAIL  ') + m); if (!c) fails++; };
 
 const look = `() => {
-  const cards = [...document.querySelectorAll('.tiers > .tier')];
+  const cards = [...document.querySelectorAll('.grid3 > .plan')];
   const box = e => { const b = e.getBoundingClientRect();
     return { left: b.left + scrollX, right: b.right + scrollX, top: b.top + scrollY, bottom: b.bottom + scrollY,
              w: b.width, h: b.height }; };
   return cards.map((c, i) => ({
     i,
-    name: (c.querySelector('.tier-name') || {}).textContent || ('card ' + i),
+    name: (c.querySelector('h2') || {}).textContent || ('card ' + i),
     box: box(c),
     button: c.querySelector('.btn') ? box(c.querySelector('.btn')) : null,
     // everything inside the card that paints something
@@ -61,9 +61,9 @@ const look = `() => {
     for (const state of ['closed', 'open']) {
       await pg.goto(BASE + 'pricing.html', { waitUntil: 'networkidle' });
       if (state === 'open') {
-        await pg.evaluate(() => document.querySelectorAll('.tiers details').forEach(d => { d.open = true; }));
+        await pg.evaluate(() => document.querySelectorAll('.grid3 details').forEach(d => { d.open = true; }));
       }
-      await pg.evaluate(() => { const t = document.querySelector('.tiers'); if (t) t.scrollIntoView(); });
+      await pg.evaluate(() => { const t = document.querySelector('.grid3'); if (t) t.scrollIntoView(); });
       await pg.waitForTimeout(700);
       const cards = await pg.evaluate(eval('(' + look + ')'));
       if (!cards.length) { ok(false, `${w}px ${state}: no plan cards found at all`); continue; }

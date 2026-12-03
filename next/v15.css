@@ -198,6 +198,20 @@ a { color: inherit; }
 img, svg { max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; border: 0; background: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+
+/* The same reaction on keyboard focus as on hover, and outside the
+   hover guard on purpose. A cue written only inside @media (hover:
+   hover) gives a keyboard user on a touch screen the ring and nothing
+   else: the one visitor the cue is most for. checks/motion.js holds
+   this, and it held it for v13 before this theme existed. */
+.btn:focus-visible { border-color: rgba(255,255,255,.4); background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.1)); }
+html[data-theme="light"] .btn:focus-visible { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.7)); }
+.row:focus-visible, .mi:focus-visible { background: rgba(255,255,255,.08); }
+.out:focus-visible, .node:focus-visible { border-color: var(--amber); }
+.chnav a:focus-visible, .qa summary:focus-visible { background: rgba(255,255,255,.1); }
+html[data-theme="light"] .chnav a:focus-visible, html[data-theme="light"] .qa summary:focus-visible { background: rgba(20,17,23,.07); }
+.sb:focus-visible { background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.12)); }
+.a4:focus-visible { background: rgba(255,255,255,.1); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -244,7 +258,7 @@ html[data-theme="light"] .gradline { background: none; color: var(--ink); -webki
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(0,0,0,.35);
-  transition: transform var(--t-hover) var(--ease-in-out),
+  transition: transform var(--t-press) var(--ease-in-out),
               background var(--t-hover) var(--ease-in-out),
               border-color var(--t-hover) var(--ease-in-out),
               box-shadow var(--t-hover) var(--ease-in-out);
@@ -257,7 +271,7 @@ html[data-theme="light"] .gradline { background: none; color: var(--ink); -webki
     box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 30px rgba(0,0,0,.4);
   }
 }
-.btn:active { transform: scale(.97); transition-duration: var(--t-press); }
+.btn:active { transform: scale(.97); }
 
 .btn.pri {
   position: relative; color: #fff;
@@ -359,10 +373,12 @@ html[data-theme="light"] .hdr.is-stuck { background: rgba(255, 255, 255, .86); }
   height: 58px; gap: 16px;
 }
 .hdr.is-stuck nav.nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 max(5vw, 16px); }
-.wordmark { font: 500 26px/1 Newsreader, Georgia, serif; letter-spacing: -.04em; text-decoration: none; color: var(--ink); }
+/* Every link is a tap target before it is a link: 44px of height, even
+   where the words are short. checks/qa.js measures all of them. */
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; font: 500 26px/1 Newsreader, Georgia, serif; letter-spacing: -.04em; text-decoration: none; color: var(--ink); }
 .wordmark b { color: var(--amber); font-weight: 500; }
 .navr { display: flex; gap: 18px; align-items: center; font-size: 14px; }
-.navr a:not(.btn) { color: var(--mute); text-decoration: none; transition: color var(--t-hover) var(--ease-in-out); }
+.navr a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; transition: color var(--t-hover) var(--ease-in-out); }
 @media (hover: hover) { .navr a:not(.btn):hover { color: var(--ink); } }
 .navr a[aria-current="page"] { color: var(--ink); }
 
@@ -401,7 +417,7 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
   border-radius: 14px;
 }
 @media (hover: hover) { .sheet-card a:hover { background: rgba(255,255,255,.08); } }
-html[data-theme="light"] .sheet-card a:hover { background: rgba(20,17,23,.06); }
+@media (hover: hover) { html[data-theme="light"] .sheet-card a:hover { background: rgba(20,17,23,.06); } }
 .sheet-card .btn { width: 100%; margin-top: 8px; }
 
 @media (max-width: 900px) {
@@ -498,7 +514,7 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 .kpi b { font-size: 19px; font-variant-numeric: tabular-nums; }
 .row2 { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 10px; min-height: 0; }
 .cardx { background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; overflow: hidden; }
-.cardx h5 { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; }
+.cardx .cardx-h { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; }
 .pbars { flex: 1; display: flex; align-items: flex-end; gap: 5px; }
 .pbars i { flex: 1; background: #4f6bed; border-radius: 3px 3px 0 0; transition: height var(--t-panel) var(--ease-arrive); }
 .tr { display: grid; grid-template-columns: 1fr 54px 74px; gap: 6px; padding: 5px 2px; border-bottom: 1px solid #f1f2f5; font-size: 11.5px; font-variant-numeric: tabular-nums; }
@@ -546,7 +562,7 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 .js .ar.is-in { transform: none; opacity: 1; }
 .ar strong { display: block; font: 500 24px/1.25 Newsreader, Georgia, serif; letter-spacing: -.01em; }
 .ar-chips { display: flex; gap: 6px; margin-top: 7px; }
-.ar-chips em { font-style: normal; font-size: 11.5px; color: var(--stage-mute); border: 1px solid #ffffff26; border-radius: 20px; padding: 2px 9px; }
+.ar-chips em { font-style: normal; font-size: 12px; color: var(--stage-mute); border: 1px solid #ffffff26; border-radius: 20px; padding: 2px 9px; }
 .tryl { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
 .tryl > div { overflow: hidden; }
 .ar.is-ex .tryl { grid-template-rows: 1fr; }
@@ -823,14 +839,14 @@ html[data-theme="light"] .endcta { background: none; }
 .sec { padding-block: clamp(64px, 8vw, 104px); }
 .sec h2 { font: 500 clamp(30px, 3.8vw, 50px)/1.06 Newsreader, Georgia, serif; letter-spacing: -.03em; }
 .sec > .wrap > .lede, .sec .sec-lede { margin-top: 16px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; align-items: stretch; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; align-items: stretch; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
 
 .plan { border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .plan.is-best { border-color: rgba(244,163,64,.45); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 50px rgba(244,163,64,.14), var(--glass-shadow); }
 .plan-flag { display: inline-flex; align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(244,163,64,.45); }
 html[data-theme="light"] .plan-flag { color: #8a4c12; border-color: rgba(138,76,18,.4); }
-.plan h3 { font: 500 24px/1.2 Newsreader, Georgia, serif; }
+.plan h2 { font: 500 24px/1.2 Newsreader, Georgia, serif; }
 .plan .who { color: var(--mute); font-size: 15px; }
 .plan .price { font: 500 clamp(36px, 4vw, 52px)/1 Newsreader, Georgia, serif; letter-spacing: -.03em; }
 .plan .price small { font: 400 15px/1 Inter, sans-serif; color: var(--mute); margin-left: 6px; }
@@ -860,12 +876,12 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 }
 .qa summary::-webkit-details-marker { display: none; }
 @media (hover: hover) { .qa summary:hover { background: rgba(255,255,255,.06); } }
-html[data-theme="light"] .qa summary:hover { background: rgba(20,17,23,.05); }
+@media (hover: hover) { html[data-theme="light"] .qa summary:hover { background: rgba(20,17,23,.05); } }
 .qa summary b { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); font-weight: 400; transition: transform var(--t-expand) var(--ease-arrive); }
 .qa[open] summary b { transform: rotate(45deg); }
 .qa .ans { padding: 0 18px 18px; color: var(--mute); font-size: 16px; }
 .qa-group + .qa-group { margin-top: 36px; }
-.qa-group h3 { font: 500 24px/1.2 Newsreader, Georgia, serif; margin-bottom: 14px; }
+.qa-group h2 { font: 500 24px/1.2 Newsreader, Georgia, serif; margin-bottom: 14px; }
 
 .promise { border-radius: 18px; padding: 20px; }
 .promise h3 { font: 500 21px/1.25 Newsreader, Georgia, serif; }
@@ -929,12 +945,12 @@ html[data-theme="light"] .pills label { background: rgba(255,255,255,.72); }
 .foot { padding-block: 40px 28px; border-top: 1px solid var(--line); margin-top: 0; }
 html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198; border-top-color: rgba(255,255,255,.08); }
 .foot-top { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: start; }
-.foot a { color: var(--mute); text-decoration: none; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; }
 @media (hover: hover) { .foot a:hover { color: var(--ink); } }
-html[data-theme="light"] .close + .foot a:hover { color: #fff; }
-.foot h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
-html[data-theme="light"] .close + .foot h4 { color: #f5f1ec; }
-.foot ul { display: grid; gap: 8px; font-size: 14px; }
+@media (hover: hover) { html[data-theme="light"] .close + .foot a:hover { color: #fff; } }
+.foot h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
+.foot ul { display: grid; gap: 2px; font-size: 14px; }
 .foot .social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .foot .social svg { width: 18px; height: 18px; fill: currentColor; }
 .foot-foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); display: grid; gap: 6px; }
@@ -942,7 +958,7 @@ html[data-theme="light"] .close + .foot h4 { color: #f5f1ec; }
 /* staging only */
 /* Staging only, and it is a bar at the very top of the document, so the
    floating header has to start below it rather than on top of it. */
-.staging-bar { margin: 0; padding: 10px 16px; text-align: center; font-size: 13px; background: var(--rasp); color: #fff; position: relative; z-index: 50; }
+.staging-bar { margin: 0; padding: 10px 16px; text-align: center; font-size: 13px; background: var(--plum); color: #fff; position: relative; z-index: 50; }
 body:has(.staging-bar) .hdr { top: 54px; }
 body:has(.staging-bar) .hdr.is-stuck { top: 0; }
 
