@@ -1143,7 +1143,8 @@ html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
    the bar is flush. A transform also moves nothing in the layout, so
    this costs no shift. --banner-h is measured by v15.js, because the
    line wraps on a narrow phone; with no script it is zero, and a
-   header flush to the top edge is the safe way to be wrong. */
+   header flush to the top edge is the safe way to be wrong.
+
    The move itself is not animated. WebKit caught why: with a 250ms
    transition on it, there is a quarter of a second during which the bar
    has pinned and is still sliding up, and for that quarter second it is

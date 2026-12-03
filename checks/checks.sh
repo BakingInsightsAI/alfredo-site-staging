@@ -51,7 +51,7 @@ step () {
   # Case sensitive on purpose: these harnesses shout in capitals when they
   # fail, and write the same words in lower case when they pass ("0 below the
   # floor"). Matching either way would mark every passing run as a failure.
-  grep -qE 'BELOW THE FLOOR|FAIL|OPACITY 0|BELOW THE FOLD|Traceback|MISSING|OVER WHAT IS ALLOWED|TOKEN RULE\(S\) BROKEN|SPEED NUMBER|MOVED MORE THAN|RULE\(S\) BROKEN|CARD LAYOUT FAULT|CANNOT|KEYBOARD CANNOT|need work|ANCHOR\(S\) MISSING|PINNED BAR PROBLEM|WRONG WITH THE|OUTSIDE THEIR BAND|MISSING WORDS|HEADER FAULT|CONTROL\(S\) CAN BE TABBED|DECORATION CROSSES|LIST IS CUT OFF' "$log" && bad=1
+  grep -qE 'BELOW THE FLOOR|FAIL|OPACITY 0|BELOW THE FOLD|Traceback|MISSING|OVER WHAT IS ALLOWED|TOKEN RULE\(S\) BROKEN|SPEED NUMBER|MOVED MORE THAN|RULE\(S\) BROKEN|CARD LAYOUT FAULT|CANNOT|KEYBOARD CANNOT|need work|ANCHOR\(S\) MISSING|PINNED BAR PROBLEM|WRONG WITH THE|OUTSIDE THEIR BAND|MISSING WORDS|HEADER FAULT|CONTROL\(S\) CAN BE TABBED|DECORATION CROSSES|LIST IS CUT OFF|WRONG WITH THE STYLESHEET|WERE SWALLOWED' "$log" && bad=1
   if [ $bad -eq 0 ]; then tail -4 "$log"
   else fail=1; echo "  FAILED. Full output in $log"; tail -25 "$log"; fi
 }
@@ -108,6 +108,7 @@ step header   env BASE="$BASE" node "$HERE/header.js"       # the header is one 
 # has to be measured both with it and without it. NOSHIFT_BASE is the
 # production shaped tree, which has no banner.
 step pin-prod env BASE="$NOSHIFT_BASE" node "$HERE/pin.js"
+step css      env BASE="$BASE" node "$HERE/css.js"          # the stylesheet parses and nothing was swallowed
 step heroline env BASE="$BASE" node "$HERE/heroline.js"     # nothing decorative drawn across any words
 step clipfit  env BASE="$BASE" node "$HERE/clipfit.js"      # the final list fits inside the screen
 # Safari is what the site is read in, and it is not Chromium: the header

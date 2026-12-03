@@ -67,9 +67,36 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
           const y = Math.min(a.b, c.b) - Math.max(a.t, c.t);
           if (x > 1 && y > 1) over.push(`${a.name} over ${c.name}`);
         }
+        /* Anything above the header in the stacking order that sits
+           over the top of it. The banner is the one that does this. */
+        let covered = null;
+        const hz = +getComputedStyle(hdr).zIndex || 0;
+        const hTop = Math.min(...bs.map((x) => x.t), hdr.getBoundingClientRect().top);
+        for (const el of document.querySelectorAll('body > *')) {
+          if (el === hdr || el.contains(hdr)) continue;
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          const z = +cs.zIndex || 0;
+          if (z <= hz) continue;
+          const b = el.getBoundingClientRect();
+          if (b.height < 1 || b.width < 1) continue;
+          /* On screen, and actually over the header rather than merely
+             at the same height somewhere else. The skip to content
+             link is parked at left -999px until it is focused, and a
+             test that only compared vertical edges called that a
+             covered header. */
+          if (b.right <= 0 || b.left >= innerWidth) continue;
+          const hBox = hdr.getBoundingClientRect();
+          const across = Math.min(b.right, hBox.right) - Math.max(b.left, hBox.left);
+          if (across <= 1) continue;
+          if (b.bottom > hTop + 1 && b.top < hTop + 1) {
+            covered = `.${(el.className || el.tagName).toString().split(' ')[0]} reaches ${Math.round(b.bottom)}px, over a header that starts at ${Math.round(hTop)}px`;
+            break;
+          }
+        }
         const spilled = bs.filter((x) => x.spill > 1).map((x) => `${x.name} needs ${x.need}px in ${x.w}px`);
         const tall = bs.filter((x) => x.h > 56).map((x) => `${x.name} is ${Math.round(x.h)}px tall`);
-        return { n: bs.length, over, spilled, tall };
+        return { n: bs.length, over, spilled, tall, covered };
       });
       if (r.none) { ok(false, `${p.padEnd(13)} has no header at all`); continue; }
       ok(r.over.length === 0,
@@ -78,6 +105,14 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
          `${p.padEnd(13)} and every label fits the box holding it${r.spilled.length ? ', BUT: ' + r.spilled.slice(0, 4).join(' | ') : ''}`);
       ok(r.tall.length === 0,
          `${p.padEnd(13)} and nothing has wrapped onto a second line${r.tall.length ? ', BUT: ' + r.tall.slice(0, 4).join(' | ') : ''}`);
+      /* At rest, nothing else may be drawn over the header. The staging
+         banner is at the top of the document with a higher stacking
+         order than the header, so if the header is not moved clear of
+         it the banner covers the wordmark and half the navigation. That
+         happened, and no check saw it: pin.js only judges a bar that
+         has pinned, and at the top of the page this one has not. */
+      ok(!r.covered,
+         `${p.padEnd(13)} and nothing is drawn over it at rest${r.covered ? ', BUT ' + r.covered : ''}`);
     }
     await ctx.close();
   }
