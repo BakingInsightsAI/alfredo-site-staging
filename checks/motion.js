@@ -225,9 +225,14 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
        block rather than in the base rule, which is the same promise
        written the other way round: the fallback is what a browser
        without the feature is given. */
-    const fallback = /@supports\s+not\s*\(backdrop-filter[\s\S]*?\.hdr\s*\{[^}]*background:\s*#/.test(css);
-    const guarded = /\.hdr\s*\{[^}]*backdrop-filter:\s*blur\(/.test(css);
-    return { fallback, guarded, live: cs.backdropFilter || cs.webkitBackdropFilter, bg: cs.backgroundColor };
+    /* v15: the header's glass is on its two skins, ::before and
+       ::after, because the pill and the strip crossfade rather than one
+       bar changing shape. So the blur and its fallback are on those. */
+    const fallback = /@supports\s+not\s*\(backdrop-filter[\s\S]*?\.hdr::before\s*\{[^}]*background:\s*#/.test(css);
+    const guarded = /\.hdr::before,\s*\.hdr::after\s*\{[^}]*backdrop-filter:\s*blur\(/.test(css);
+    const skin = getComputedStyle(hdr, '::before');
+    return { fallback, guarded, live: skin.backdropFilter || skin.webkitBackdropFilter,
+             bg: skin.backgroundColor };
   }, CSS);
   ok(glass.fallback, `a browser with no backdrop-filter is given a solid ground${glass.fallback ? '' : ' (it is not)'}`);
   ok(glass.guarded, 'the header asks for the blur');

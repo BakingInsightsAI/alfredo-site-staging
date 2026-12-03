@@ -13,7 +13,7 @@ import collections, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 LOCK = HERE.parent / "package-lock.json"
 OUT = HERE.parent.parent / "LICENSES.md"
-SHIPPED = ["astro", "react", "react-dom", "motion", "@astrojs/react"]
+SHIPPED = ["astro", "react", "react-dom", "@astrojs/react"]
 
 
 def licence(info):

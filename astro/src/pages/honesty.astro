@@ -6,7 +6,11 @@ import V15 from '../layouts/V15.astro';
 import { site, pages, record, home } from '../lib/data.js';
 
 const h = pages.honesty;
+/* The answer as a light, and the same answer as ink. On a bone ground
+   the light colours are unreadable as letters, so a row carries both
+   and the stylesheet takes whichever it needs. */
 const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', backfired: 'var(--backfired)', unclear: 'var(--unclear)' };
+const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', backfired: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
 ---
 <V15 output="honesty.html">
 
@@ -25,7 +29,7 @@ const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', backfired: 'v
       <h2 style="margin-top:12px">{h.verdicts_heading}<span class="gradline">{h.verdicts_heading_em}</span></h2>
       <div class="verdicts">
         {h.verdicts.map((v) => (
-          <div class="verdict glass glass-solid" style={`--c:${COLOUR[v.kind]}`}>
+          <div class="verdict glass glass-solid" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`}>
             <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
             <p>{v.meaning}</p>
           </div>
@@ -44,7 +48,7 @@ const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', backfired: 'v
       <div class="ledger glass glass-solid" style="margin-top:22px;padding:8px 18px;border-radius:18px">
         {[...record.rows, record.extra].map((r) => (
           <>
-            <div class="lrow" style={`--c:${COLOUR[r.phase]}`}>
+            <div class="lrow" style={`--c:${COLOUR[r.phase]};--c-ink:${INK[r.phase]}`}>
               <span class="date">{r.date}</span>
               <span>{r.action}</span>
               <span class="verdict-word">{r.answer}</span>

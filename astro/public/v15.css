@@ -94,12 +94,25 @@
   --rasp: #D8436A;
   --amber: #F4A340;
   --gold: #F9C47D;
+  /* The accent as INK. Amber is a light on a black ground and a smudge
+     on a bone one: #F4A340 on #f3efe9 is 1.8 to 1, and the wordmark's
+     dot is text. The brand colour stays the brand colour everywhere it
+     is a light, a border or a dot; this is the one for letters. */
+  --accent-ink: #F4A340;
 
   /* the four answers, unchanged from v13 */
   --worked: #83E1B6;
   --noeffect: #D9DFE9;
   --backfired: #FFAB96;
   --unclear: #C9B6F0;
+  /* The same four answers as INK. The colours above are lights: a dot,
+     a border, a rule along the top of a card. Set as letters on a bone
+     ground they measure 1.3 to 1.8 against a floor of 4.5, so the word
+     itself takes these and the colour stays the identity. */
+  --worked-ink: var(--worked);
+  --noeffect-ink: var(--noeffect);
+  --backfired-ink: var(--backfired);
+  --unclear-ink: var(--unclear);
 
   /* glass */
   --glass-fill: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
@@ -135,6 +148,11 @@
 
 html[data-theme="light"] {
   color-scheme: light;
+  --accent-ink: #8a4c12;
+  --worked-ink: #10674a;
+  --noeffect-ink: #4a525c;
+  --backfired-ink: #a33c22;
+  --unclear-ink: #5c42a0;
   --bg: #f3efe9;
   --bg-2: #ebe6de;
   --ink: #141117;
@@ -406,7 +424,7 @@ html[data-theme="light"] .hdr::after {
   padding-left: 20px; padding-right: 8px;
 }
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; font: 500 26px/1 Newsreader, Georgia, serif; letter-spacing: -.04em; text-decoration: none; color: var(--ink); }
-.wordmark b { color: var(--amber); font-weight: 500; }
+.wordmark b { color: var(--accent-ink); font-weight: 500; }
 .navr { display: flex; gap: 18px; align-items: center; font-size: 14px; }
 .navr a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; transition: color var(--t-hover) var(--ease-in-out); }
 @media (hover: hover) { .navr a:not(.btn):hover { color: var(--ink); } }
@@ -493,7 +511,7 @@ html[data-theme="light"] .intro-word { color: var(--plum); }
    On a phone the gutter is twenty and four of them is a quarter of it,
    which is a letter sitting in the margin rather than a correction. */
 @media (min-width: 641px) { .word { margin-left: -4px; } }
-.word b { font-weight: 500; -webkit-text-fill-color: var(--amber); color: var(--amber); }
+.word b { font-weight: 500; -webkit-text-fill-color: var(--accent-ink); color: var(--accent-ink); }
 .hero .lede { margin-top: 26px; max-width: 36ch; }
 .hero .cta { margin-top: 30px; }
 .proofline { margin-top: 20px; font-size: 14px; color: var(--mute); max-width: 46ch; }
@@ -514,7 +532,10 @@ html[data-theme="light"] .intro-word { color: var(--plum); }
   filter: blur(14px); pointer-events: none;
 }
 html[data-theme="light"] .dev::before { background: radial-gradient(closest-side, rgba(244,163,64,.35), transparent); }
-html[data-theme="light"] .dev::after { background: radial-gradient(closest-side, rgba(70,40,60,.22), transparent); }
+/* Shorter and lighter in light mode: at the mockup's size and strength
+   it reached under the caption row below the laptop, and grey text on a
+   grey wash measures 1.07 to 1. */
+html[data-theme="light"] .dev::after { bottom: -14px; height: 34px; background: radial-gradient(closest-side, rgba(70,40,60,.14), transparent); }
 .lid {
   border-radius: 18px 18px 8px 8px; padding: 10px;
   background: linear-gradient(160deg, #2c2c31, #0c0c0e 45%, #1d1d22);
@@ -522,6 +543,14 @@ html[data-theme="light"] .dev::after { background: radial-gradient(closest-side,
   box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 50px 120px #000, 0 -20px 80px rgba(249,196,125,.12);
 }
 .base { height: 14px; margin: 0 -4%; border-radius: 0 0 16px 16px; background: linear-gradient(#2a2a2f, #0e0e10); box-shadow: 0 20px 40px #0009; }
+/* The laptop keeps its dark ember in light mode, because it is a
+   drawing of the product and the product is dark. Its shadow does not:
+   a 120px black one is invisible on a black page and is the ground
+   under the caption on a bone one, where grey text on it measures 1.14
+   to 1. */
+html[data-theme="light"] .lid {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 16px 34px rgba(40,20,35,.18), 0 0 0 1px rgba(0,0,0,.14);
+}
 html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); box-shadow: 0 20px 40px rgba(40,20,35,.2); }
 .screen {
   position: relative; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden;
@@ -604,7 +633,18 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
   font: 14px/1.4 Inter, system-ui, sans-serif;
   display: flex; flex-direction: column;
 }
-.js .alf { clip-path: circle(0 at 50% 50%); }
+/* visibility as well as the clip. A sweep that measures contrast off
+   the rendered pixels cannot tell that a clip-path has taken the text
+   away, so it reads the ground twice and calls a ratio of 1.14 a
+   failure. visibility is the one way of hiding that every tool
+   understands, and it comes back the moment the clip opens. */
+.js .alf { clip-path: circle(0 at 50% 50%); visibility: hidden; }
+.js .is-open .alf { visibility: visible; }
+/* Once the list is open the report has been pulled into the point and
+   is behind it at opacity zero. Taking it out of sight as well means a
+   pixel sweep does not try to read a ratio off letters that are not
+   there. */
+.js .is-open .pos { visibility: hidden; }
 .js .is-open .alf { clip-path: circle(140% at 50% 50%); }
 .ah { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #ffffff1a; }
 .ah b { font: 500 34px/1 Newsreader, Georgia, serif; letter-spacing: -.04em; }
@@ -635,13 +675,14 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 }
 .is-pull .cur { opacity: 0; }
 .cap {
+  position: relative;
   /* A grid, not a flex row. The caption changes with every beat of the
      clip, and in a flex row a longer caption squeezes the progress line
      beside it: a layout shift three times a visit, for nothing. In a
      grid the columns are fixed shares and the text changes inside its
      own box. */
   display: grid; grid-template-columns: 1fr auto auto; align-items: center;
-  gap: 8px 12px; margin-top: 22px; font-size: 13px; color: var(--mute);
+  gap: 8px 12px; margin-top: 30px; font-size: 13px; color: var(--mute);
 }
 .cap .prog { grid-column: 1 / -1; order: 3; }
 @media (min-width: 720px) {
@@ -961,7 +1002,7 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 .promise p { margin-top: 8px; color: var(--mute); font-size: 15px; }
 .verdicts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 28px; }
 .verdict { border-radius: 16px; padding: 18px; border-top: 3px solid var(--c); }
-.verdict b { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.verdict b { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--c-ink, var(--ink)); }
 .verdict b i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .verdict b i.h { background: transparent; border: 2px solid var(--c); }
 .verdict p { margin-top: 8px; font-size: 14.5px; color: var(--mute); }
@@ -971,8 +1012,12 @@ html[data-theme="light"] .real .figure { color: #156a49; }
 .ledger { display: grid; gap: 2px; margin-top: 18px; }
 .lrow { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: 16px; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: baseline; }
 .lrow .date { color: var(--mute); font-variant-numeric: tabular-nums; }
-.lrow .verdict-word { font-weight: 600; color: var(--c); white-space: nowrap; }
-.lnote { grid-column: 2 / -1; color: var(--mute); font-size: 14px; margin-top: -8px; padding-bottom: 12px; }
+.lrow .verdict-word { font-weight: 600; color: var(--c-ink, var(--c)); white-space: nowrap; }
+/* A shade lighter than the muted token. At 14px over glass the token
+   measures 4.30 and 4.43 against a floor of 4.5, which is the kind of
+   miss that only a sweep of the rendered pixels finds. */
+.lnote { grid-column: 2 / -1; color: #b3aeb7; font-size: 14px; margin-top: -8px; padding-bottom: 12px; }
+html[data-theme="light"] .lnote { color: var(--mute); }
 
 .steps-list { display: grid; gap: 14px; margin-top: 24px; counter-reset: s; }
 .step { border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
@@ -1056,6 +1101,15 @@ body:has(.staging-bar) .hdr::after { top: 40px; }
   .verdicts { grid-template-columns: 1fr 1fr; }
   .places { grid-template-columns: 1fr 1fr; }
   .foot-top { grid-template-columns: 1fr; gap: 24px; }
+}
+/* On the narrowest phones the top of the frame has to be on the first
+   screen: the clip is what the page is introducing, and a hero that
+   fills seven hundred pixels with words alone asks the reader to take
+   it on trust. Thirty pixels, taken from the padding and the gaps. */
+@media (max-width: 640px) {
+  .hero { padding-top: 92px; }
+  .hero-grid { gap: 28px; }
+  .proofline { margin-top: 14px; }
 }
 @media (max-width: 620px) {
   .grid2 { grid-template-columns: minmax(0, 1fr); }

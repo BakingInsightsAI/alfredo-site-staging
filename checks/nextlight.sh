@@ -6,6 +6,9 @@
 # Every check, every threshold and every rule is the same.
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 bash "$HERE/sync.sh" >/dev/null
+# sync rebuilds pagesroot, so the production shaped tree is rebuilt too,
+# and only then is there anything to make a light copy of.
+bash "$HERE/prodshape.sh" | tail -2
 bash "$HERE/lightcopy.sh"
 export PREVIEW=1
 export THEME=light

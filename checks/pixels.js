@@ -64,6 +64,20 @@ function cr(a, b) { const hi = Math.max(a, b), lo = Math.min(a, b); return (hi +
         window.scrollTo(0, 0);
       });
       await pg.waitForTimeout(900);
+      /* Settle anything that is still moving, using the page's own
+         controls rather than freezing it from outside. The clip plays
+         for four seconds and the scene walks through its findings on a
+         timer, so two captures taken a moment apart are two different
+         pages, and the difference between them reads as text with no
+         contrast. Skip ends the clip where it would have ended, and a
+         tap on a finding is what stops the walk. */
+      await pg.evaluate(() => {
+        const skip = [...document.querySelectorAll('.clipbtn')].find(x => /skip/i.test(x.textContent));
+        if (skip) skip.click();
+        const out = document.querySelector('.out');
+        if (out) out.click();
+      });
+      await pg.waitForTimeout(900);
 
       // page coordinates, so they line up with a full page capture
       const runs = await pg.evaluate(() => {

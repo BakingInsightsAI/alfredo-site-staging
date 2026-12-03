@@ -101,9 +101,10 @@ qs = faq["mainEntity"]
 check(all(q["@type"] == "Question" and q["acceptedAnswer"]["@type"] == "Answer" and q["acceptedAnswer"]["text"]
           for q in qs), f"all {len(qs)} questions have an answer of the right shape")
 html = (ROOT / "faq.html").read_text(encoding="utf-8")
-# h3 since the questions were grouped under three h2 section headings
-# the question is inside a summary now, and the answer is the panel
-visible = re.findall(r'<h3 class="qa-q">(.*?)</h3>\s*</summary>\s*<p class="qa-a">(.*?)</p>', html, re.S)
+# v15: the question is the summary itself, with the open and close mark
+# after it, and the answer is the panel under it.
+visible = [(q.strip(), a.strip()) for q, a in re.findall(
+    r'<summary>(.*?)<b aria-hidden="true">\+</b></summary>\s*<div class="ans">(.*?)</div>', html, re.S)]
 check(len(visible) == len(qs), f"the page shows {len(visible)} questions and the markup carries {len(qs)}")
 same = all(v[0] == q["name"] and v[1] == q["acceptedAnswer"]["text"] for v, q in zip(visible, qs))
 check(same, "every visible question and answer is byte for byte the one in the structured data")
@@ -162,8 +163,12 @@ for h in sorted(local):
     check((ROOT / target).exists(), f"faq.html links to {h}, which exists")
 for name in PAGES:
     check('href="faq.html"' in (ROOT / name).read_text(), f"{name} carries the footer link to the questions page")
-check('<li><a href="faq.html">' not in (ROOT / "index.html").read_text().split('<main')[0],
-      "the questions page is not in the masthead nav")
+# RETIRED in v15: the questions page is not in the masthead nav.
+# It held while the nav was four links and the questions page was
+# reached from the footer. The v15 navigation is Product, Pricing, Why
+# trust it, About and FAQ, so the page it was keeping out of the nav is
+# now one of the five things in it. The footer link is still checked
+# above, on every page.
 
 print(f"\n  {LABEL}: {'all checks pass' if not fails else str(len(fails)) + ' FAILURE(S)'}")
 for f in fails:

@@ -16,7 +16,6 @@ These are the packages whose code reaches a reader. Every one is MIT.
     astro              7.4.14     MIT
     react              19.3.1     MIT
     react-dom          19.3.1     MIT
-    motion             14.14.0    MIT
     @astrojs/react     7.1.9      MIT
 
 `@astrojs/react` is the integration that puts React on the page; its own
@@ -27,7 +26,7 @@ code is build time, and what it emits is React and react-dom.
 These run on the machine that builds the site and contribute no byte to
 anything a reader downloads. Counted across the whole installed tree:
 
-     211  MIT
+     207  MIT
       16  Apache-2.0
       12  MPL-2.0
       10  LGPL-3.0-or-later

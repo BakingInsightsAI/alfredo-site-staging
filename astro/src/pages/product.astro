@@ -20,7 +20,11 @@ const byId = Object.fromEntries(p.chapters.map((c) => [c.id, c]));
 const week = byId['weekly-list'], disc = byId.discounts, costs = byId.costs;
 const guests = byId.guests, reviews = byId.reviews, pairs = byId.pairings;
 const menu = byId.menu, rec = byId['track-record'];
+/* The answer as a light, and the same answer as ink. On a bone ground
+   the light colours are unreadable as letters, so a row carries both
+   and the stylesheet takes whichever it needs. */
 const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', backfired: 'var(--backfired)', unclear: 'var(--unclear)' };
+const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', backfired: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
 const verdicts = pages.honesty.verdicts;
 const strip = [...p.chapters.map((c) => ({ id: c.id, name: c.name })), { id: 'ask', name: 'Ask' }];
 /* The three questions the Ask part offers. The first is the one in the
@@ -258,7 +262,7 @@ const asks = [
                record's rows are not, so they are matched on the words. */
             const row = record.rows.find((r) => r.answer === v.word.replace(/\.$/, ''));
             return (
-              <button class="a4" type="button" style={`--c:${COLOUR[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
+              <button class="a4" type="button" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
                       data-example={row ? `${row.action}. ${row.answer}: ${row.note}` : v.meaning}>
                 <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
                 <span>{v.meaning}</span>
