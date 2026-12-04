@@ -56,7 +56,7 @@ const BANNED_PHRASES = [
   {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
     const pg = await ctx.newPage();
-    const found = { banned: [], phrase: [], contraction: [], dash: [], arrow: [], caps: [] };
+    const found = { banned: [], phrase: [], contraction: [], dash: [], arrow: [], caps: [] , braces: [] };
     for (const p of ALL) {
       await pg.goto(BASE + p, { waitUntil: 'networkidle' });
       await pg.waitForTimeout(400);
@@ -76,6 +76,7 @@ const BANNED_PHRASES = [
            ever wanted again it goes in the YAML as capitals, where the
            reader of the YAML can see it. */
         const caps = [];
+        const braces = [];
         document.querySelectorAll('body *').forEach(e => {
           /* Script and style source is not copy. Every other text check
              in this suite already says so; this one did not, and the
@@ -89,6 +90,7 @@ const BANNED_PHRASES = [
             .map(n => n.nodeValue.trim()).join(' ');
           if (!t) return;
           const cs = getComputedStyle(e);
+          if (/[{}]/.test(t)) braces.push('"' + t.slice(0, 60) + '"');
           if (cs.textTransform === 'uppercase') {
             caps.push('[set in caps by the stylesheet, ' + parseFloat(cs.fontSize) + 'px] "' + t.slice(0, 40) + '"');
           }
@@ -97,7 +99,7 @@ const BANNED_PHRASES = [
         });
         /* innerText is what is laid out, so script and style never
            reach it; the walk above needed telling. */
-        return { text: document.body.innerText, alt, caps };
+        return { text: document.body.innerText, alt, caps , braces };
       });
       const hay = (r.text + ' . ' + r.alt);
       BANNED.forEach(w => {
@@ -116,6 +118,7 @@ const BANNED_PHRASES = [
       (hay.match(/[–—]/g) || []).forEach(() => found.dash.push(p));
       (hay.match(/[→←↓↑➤➜]/g) || []).forEach(x => found.arrow.push(p + ': ' + x));
       r.caps.forEach(x => found.caps.push(p + ': ' + x));
+      r.braces.forEach(x => found.braces.push(p + ': ' + x));
     }
     ok(!found.banned.length, 'no banned word on any page' + (found.banned.length ? ': ' + found.banned.join(', ') : ''));
     ok(!found.phrase.length, 'no banned phrase on any page, so no starting point, baseline, fixed number of weeks or counting'
@@ -123,6 +126,10 @@ const BANNED_PHRASES = [
     ok(!found.contraction.length, 'no contractions' + (found.contraction.length ? ': ' + found.contraction.join(', ') : ''));
     ok(!found.dash.length, 'no em or en dashes' + (found.dash.length ? ': ' + [...new Set(found.dash)].join(', ') : ''));
     ok(!found.arrow.length, 'no arrows' + (found.arrow.length ? ': ' + found.arrow.join(', ') : ''));
+    /* A brace on the page means a token the build was supposed to fill
+       and did not. build.py used to walk faq.yaml alone, so {prices} in
+       pages.yaml reached the reader as the word. */
+    ok(!found.braces.length, 'no page shows a placeholder the build should have filled' + (found.braces.length ? ': ' + [...new Set(found.braces)].slice(0, 5).join(' | ') : ''));
     ok(!found.caps.length, 'nothing is set in capitals, by the copy or by the stylesheet' + (found.caps.length ? ': ' + [...new Set(found.caps)].slice(0,5).join(' | ') : ''));
     await ctx.close();
   }

@@ -292,7 +292,7 @@ const asks = [
             so the themes carry the part. */}
         <p class="vs" data-says="you">{`${reviews.themes_label}, ${reviews.you_label.toLowerCase()}.`}</p>
         <p class="vs" data-says="near" hidden>{`${reviews.themes_label}, ${reviews.near_label.toLowerCase()}.`}</p>
-        <p class="tip" style="margin:18px 0 0"><small>{home.app.try}</small>{home.app.cards[2].do}</p>
+        <p class="tip" style="margin:18px 0 0"><small>{home.app.try}</small>{nx.product.reviews_try}</p>
         <p class="stage-foot">{p.label}</p>
       </div>
     </section>
@@ -358,7 +358,8 @@ const asks = [
       </div>
       <div class="stage">
         <div class="chat" id="chat-log">
-          <p class="bub al">{`${p.ask.body} ${p.label}.`}</p>
+          {/* The reply, not the part's own paragraph said again. */}
+          <p class="bub al">{p.ask.answer}</p>
         </div>
         <div class="qs" id="qs">
           {asks.map((a) => (

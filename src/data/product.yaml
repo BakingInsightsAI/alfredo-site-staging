@@ -354,3 +354,7 @@ next:
   chart_note: "When your area is busy, from public data about places nearby. Illustrative example."
   # The stage footer says what the buttons will do, before they are used.
   costs_foot_idle: "Confirm it to put it on the Monday list, or dismiss it."
+  # The Reviews part borrowed the weekly list's third card, so the same
+  # Try this appeared twice on the page. Illustrative, like the rest of
+  # this page, and about what Reviews actually shows.
+  reviews_try: "Reply to the three slowest service reviews this week, and say what you changed."

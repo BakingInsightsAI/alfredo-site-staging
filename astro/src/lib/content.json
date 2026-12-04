@@ -1103,6 +1103,7 @@
       "form_lede": "Tell us a little about your place.",
       "form_pos_note": "Choose your system. We will confirm your setup on the demo call.",
       "form_reassure_lead": "Plans from",
+      "close_heading": "Take one of the 10 spots.",
       "form_aside_heading": "What happens next",
       "form_aside": [
         "We reply within one business day.",
@@ -1574,7 +1575,8 @@
         },
         "pairings_together": "Two in three orders with the cheese plate also include the sourdough board, and about 60 a week go out without it.",
         "chart_note": "When your area is busy, from public data about places nearby. Illustrative example.",
-        "costs_foot_idle": "Confirm it to put it on the Monday list, or dismiss it."
+        "costs_foot_idle": "Confirm it to put it on the Monday list, or dismiss it.",
+        "reviews_try": "Reply to the three slowest service reviews this week, and say what you changed."
       }
     },
     "record": {

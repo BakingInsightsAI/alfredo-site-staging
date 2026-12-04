@@ -192,8 +192,9 @@ const spots = site.founding_spots_open;
 
   <section class="endcta band" id="close">
     <div class="wrap">
-      <h2>{site.founding.label}</h2>
-      <p>{site.founding.body}</p>
+      {/* The offer itself is made once, in the hero. This asks. */}
+      <h2>{pilot.close_heading ?? site.founding.label}</h2>
+      <p>{nx.foundingSupport}</p>
       <div class="cta">
         <a class="btn pri" href="#pilot">{nx.cta}</a>
         <a class="btn" href="pricing.html">{pages.pricing.eyebrow}</a>

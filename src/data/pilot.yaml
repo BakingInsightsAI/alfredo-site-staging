@@ -34,6 +34,7 @@ form_pos_note: "Choose your system. We will confirm your setup on the demo call.
 form_reassure_lead: "Plans from"
 # What an owner wants to know before they fill the form in. It sits
 # beside the form in the five columns the form does not use.
+close_heading: "Take one of the 10 spots."
 form_aside_heading: "What happens next"
 form_aside:
   - "We reply within one business day."
