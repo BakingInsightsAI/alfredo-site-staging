@@ -62,12 +62,60 @@ const INK = () => {
     note(Math.min(q.right, clipRight(e)), '<' + e.tagName.toLowerCase() + '>');
   }
 
-  const hb = hero.getBoundingClientRect();
+  /* The gap below the hero, measured the same way as the gap beside it:
+     between the ink, not the boxes. The hero's box ends exactly where
+     its last line of text does, because its bottom padding is zero, so
+     box to box read 0px on a pricing page that opened with a hundred
+     and forty pixels of nothing under the lede. Boxes said there was no
+     gap at all while the reader was looking straight at one. */
+  const inkEdge = (root, which) => {
+    let v = which === 'bottom' ? -1e9 : 1e9;
+    let at = null;
+    const keep = (q, el) => {
+      if (q.width < 1 || q.height < 1) return;
+      const better = which === 'bottom' ? q.bottom > v : q.top < v;
+      if (!better) return;
+      v = which === 'bottom' ? q.bottom : q.top;
+      at = el;
+    };
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.nodeValue.trim()) continue;
+      const par = n.parentElement;
+      if (!par || par.closest('.sr-only') || par.getAttribute('aria-hidden') === 'true') continue;
+      const cs = getComputedStyle(par);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      const rg = document.createRange();
+      rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) keep(q, par);
+    }
+    for (const e of root.querySelectorAll('svg, img, canvas, [class*="glass"], .spots, .chipset')) {
+      const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      if (e.closest('.sr-only')) continue;
+      keep(e.getBoundingClientRect(), e);
+    }
+    return { px: v, at };
+  };
+
   const next = hero.nextElementSibling;
+  const padOf = (el, side) => (el ? parseFloat(getComputedStyle(el)['padding' + side]) || 0 : 0);
+  const heroInk = inkEdge(hero, 'bottom');
+  const nextInk = next ? inkEdge(next, 'top') : heroInk;
+  /* One section's worth of spacing, and no more. .sec is the page's
+     normal at 104px; a section that asks for more (the homepage scene
+     asks for 128) is taken at its word. Sixteen on top is the first
+     line's leading, since ink starts below the top of its line box.
+     Anything past that came from somewhere other than the page's
+     spacing scale, which is what the pricing hole was: a margin meant
+     to clear a heading that was not there, 36px laid on top of the
+     section's own 104. */
+  const budget = padOf(hero, 'Bottom') + Math.max(padOf(next, 'Top'), 104) + 16;
   return {
     wrapW: Math.round(wb.width), inkW: Math.round(right - wb.left),
     emptyPct: Math.round((1 - (right - wb.left) / wb.width) * 100),
-    gapToNext: next ? Math.round(next.getBoundingClientRect().top - hb.bottom) : 0,
+    gapToNext: next && Math.abs(nextInk.px) < 1e8 ? Math.round(nextInk.px - heroInk.px) : 0,
+    gapBudget: Math.round(budget),
     furthest,
   };
 };
@@ -84,9 +132,12 @@ const INK = () => {
     if (r.none) { ok(false, `${p.padEnd(13)} has no hero`); continue; }
     ok(r.emptyPct <= MOST_EMPTY,
        `${p.padEnd(13)} the hero fills its width: ${r.inkW} of ${r.wrapW}px, ${r.emptyPct}% empty against ${MOST_EMPTY}% allowed${r.emptyPct > MOST_EMPTY ? `, and the last thing drawn is ${r.furthest}` : ''}`);
-    /* And no trench between the hero and whatever comes next. */
-    ok(r.gapToNext <= 48,
-       `${p.padEnd(13)} and runs into the next section (${r.gapToNext}px)`);
+    /* And no trench between the hero and whatever comes next. One
+       section's worth of spacing is the page's normal; more than that
+       is a hole. .sec tops out at 104px, so that plus a little for a
+       first line's leading is the whole allowance. */
+    ok(r.gapToNext <= r.gapBudget,
+       `${p.padEnd(13)} and runs into the page below it: ${r.gapToNext}px against the ${r.gapBudget}px one section's spacing accounts for${r.gapToNext > r.gapBudget ? `, so ${r.gapToNext - r.gapBudget}px of it is a hole` : ''}`);
   }
   await ctx.close();
   await b.close();

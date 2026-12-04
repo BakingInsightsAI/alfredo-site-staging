@@ -1049,8 +1049,9 @@ html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
 .b2 { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; font-size: 14px; color: var(--stage-mute); }
 .b2 b { color: var(--stage-ink); font-weight: 600; white-space: nowrap; }
 .trk { grid-column: 1/-1; height: 12px; border-radius: 12px; background: rgba(255,255,255,.08); overflow: hidden; }
-.trk i { display: block; height: 100%; border-radius: 12px; background: linear-gradient(90deg, var(--plum), var(--rasp), var(--amber)); transform-origin: left; transform: scaleX(0); transition: transform var(--t-panel) var(--ease-arrive); }
-.is-seen .trk i { transform: scaleX(1); }
+.trk i { display: block; height: 100%; border-radius: 12px; background: linear-gradient(90deg, var(--plum), var(--rasp), var(--amber)); transform-origin: left; transition: transform var(--t-panel) var(--ease-arrive); }
+.js .trk i { transform: scaleX(0); }
+.js .is-seen .trk i { transform: scaleX(1); }
 .trk i.cost { background: linear-gradient(90deg, var(--rasp), var(--backfired)); }
 .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); margin: 6px 0 16px; }
 .seg button { padding: 10px 15px; min-height: 44px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--stage-mute); transition: background var(--t-hover) var(--ease-in-out), color var(--t-hover) var(--ease-in-out); }
@@ -1107,6 +1108,9 @@ html[data-theme="light"] .endcta { background: none; }
 .sec h2 { font: 500 clamp(30px, 3.8vw, 50px)/1.06 Newsreader, Georgia, serif; letter-spacing: -.03em; }
 .sec > .wrap > .lede, .sec .sec-lede { margin-top: 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; align-items: stretch; }
+/* The margin above clears a heading. A grid that is the first
+   thing in its section has no heading to clear. */
+.sec > .wrap > .grid3:first-child { margin-top: 0; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
 
 .plan { border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
@@ -1229,23 +1233,34 @@ html[data-theme="light"] .pills label { background: rgba(255,255,255,.72); }
    that gap is the whole point of the part. */
 .area {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
-  align-items: end; height: 170px; margin-top: 14px; position: relative;
+  align-items: end; height: 170px; margin-top: 36px; position: relative;
 }
 .area .col { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .area .a {
   position: absolute; bottom: 0; left: 0; right: 0; border-radius: 6px 6px 0 0;
   background: rgba(249,196,125,.22);
-  transform-origin: bottom; transform: scaleY(0);
+  transform-origin: bottom;
   transition: transform .8s var(--ease-arrive);
 }
 .area .y {
   position: relative; width: 46%; border-radius: 4px 4px 0 0; background: var(--rasp);
-  transform-origin: bottom; transform: scaleY(0);
+  transform-origin: bottom;
   transition: transform .8s var(--ease-arrive) .15s;
 }
-.is-seen .area .a, .is-seen .area .y { transform: scaleY(1); }
+/* Drawn is the resting state. Only a page whose script is running may
+   start the bars collapsed, because only that page can put is-seen on
+   the stage and let them grow back. With no script there is nothing to
+   restore them, so they are never taken away. */
+.js .area .a, .js .area .y { transform: scaleY(0); }
+.js .is-seen .area .a, .js .is-seen .area .y { transform: scaleY(1); }
 .area .gap .a { background: rgba(249,196,125,.45); box-shadow: 0 0 18px rgba(244,163,64,.35); }
-.gapnote { position: absolute; top: 0; font-size: 12.5px; color: var(--gold); white-space: nowrap; }
+/* Above the chart, not across it. The note sat at the top of the plot
+   area, which was empty only because the bars were never drawn. With
+   the chart working, the two bars it points at reach to within 14px
+   of the top and carry an 18px glow, so gold text over them measured
+   3.19 against a floor of 4.5. The note belongs on the stage, clear
+   of the bars; the plot area gives it the room. */
+.gapnote { position: absolute; top: -24px; font-size: 12.5px; color: var(--gold); white-space: nowrap; }
 .hrs {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
   font-size: 12px; color: var(--stage-mute); text-align: center; margin-top: 6px;
@@ -1265,7 +1280,6 @@ html[data-theme="light"] .pills label { background: rgba(255,255,255,.72); }
   .np { flex-direction: column; gap: 2px; }
   .np span:last-child { text-align: left; }
 }
-@media (prefers-reduced-motion: reduce) { .area .a, .area .y { transition: none; } }
 
 /* -------------------------------------------------------- 14. the footer - */
 .foot { padding-block: 40px 28px; border-top: 1px solid var(--line); margin-top: 0; }
@@ -1322,7 +1336,16 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .offer .cta { justify-content: flex-start; }
   .ch { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .ch.flip .txt { order: 0; }
-  .phero { padding-top: 118px; }
+  .phero { padding-top: 104px; }
+  .phero-grid { gap: 22px; }
+  .phero .lede { margin-top: 16px; font-size: 17px; }
+  .phero .note { margin-top: 12px !important; }
+  /* The figure card stays, smaller. It is the one real number on the
+     page and it earns its place; it does not earn a third of a phone
+     screen. */
+  .vis-real { padding: 14px 16px; border-radius: 14px; }
+  .vis-real .figure { font-size: 25px; line-height: 1.14; margin-top: 8px !important; }
+  .vis-real p { margin-top: 8px; font-size: 14px; }
   .stage { padding: 18px; min-height: 0; }
   .grid3 { grid-template-columns: minmax(0, 1fr); }
   .verdicts { grid-template-columns: 1fr 1fr; }
@@ -1368,5 +1391,6 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   }
   .orbs i { animation: none !important; transform: none !important; }
   .js .ar { transform: none; opacity: 1; }
-  .trk i { transform: scaleX(1); }
+  .js .trk i { transform: scaleX(1); }
+  .js .area .a, .js .area .y { transform: scaleY(1); transition: none; }
 }

@@ -1,6 +1,6 @@
 # The checks that live with the site
 
-Seven checks. Four are here because each one exists to stop a bug that
+Eight checks. Four are here because each one exists to stop a bug that
 reached a review, and cards.js because one of those reached the live
 site. words.js is here because it holds the rules the site is written
 to, and pixels.js because it spent weeks measuring a 404 page and
@@ -252,3 +252,38 @@ the same page measures LCP 144ms with no throttling, 1052ms at Slow 4G with
 
     node checks/speed.js
     SPEED_BASE=http://127.0.0.1:8817/alfredo-site-staging/ node checks/speed.js
+
+## charts.js
+
+motion.js knew the Around you chart's bars by name. They were in its list
+of allowed arrivals, with a duration and an easing, and motion.js passed.
+The chart still drew nothing: every bar sat at `scaleY(0)` and zero height,
+at 1440 and at 390, in both themes, in both engines. The stage holding them
+had never been given `data-fill`, so the observer in v15.js never put
+`is-seen` on it and the rule that grows the bars never matched.
+
+motion.js reads the stylesheet. Nothing read the page. A declared animation
+is not a drawn chart.
+
+This one reads the page. For each chart it scrolls the part into view, waits
+for the bars to settle on two identical measurements, and asks how tall or
+wide the biggest one actually is. Under 20px is not a drawn chart. It asks
+three times, because a chart that only draws one way is still a chart that
+does not draw:
+
+    motion      the bars grow when the part comes into view
+    reduced     they are already at full size, with no growing
+    no script   they are at full size, because nothing can add a class
+
+The last two fail silently in the wild. No console error, no missing file,
+just an empty box where a chart was. Both were broken when this was written:
+the reduced-motion rule only cancelled the transition and left the bars at
+nothing, and with scripting off the track bars on the product page were
+zero width too.
+
+    node checks/charts.js
+    ENGINE=webkit BASE=.../next/ node checks/charts.js
+
+It exits non-zero when a chart is not drawn. To see it catch the original
+bug, take `data-fill` off `#areaStage` in astro/src/pages/product.astro,
+rebuild, and run it again.

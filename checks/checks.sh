@@ -114,6 +114,7 @@ step clipfit  env BASE="$BASE" node "$HERE/clipfit.js"      # the final list fit
 step logo     env BASE="$BASE" node "$HERE/logo.js"         # the logo on the page is the file in the repository
 step heroes   env BASE="$BASE" node "$HERE/heroes.js"       # no hero is half empty, none has a trench under it
 step answers  env BASE="$BASE" node "$HERE/answers.js"      # every verdict draws its dot and its own colour
+step charts   env BASE="$BASE" node "$HERE/charts.js"       # every chart that fills is really drawn, scripted or not
 # Safari is what the site is read in, and it is not Chromium: the header
 # transition that left a pinned bar mid flight only showed up here.
 step pin-wk      env ENGINE=webkit BASE="$BASE" node "$HERE/pin.js"
@@ -123,6 +124,7 @@ step clipfit-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/clipfit.js"
 step logo-wk     env ENGINE=webkit BASE="$BASE" node "$HERE/logo.js"
 step heroes-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/heroes.js"
 step answers-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/answers.js"
+step charts-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/charts.js"
 step external env BASE="$BASE" node "$HERE/external.js"     # nothing leaves this origin
 step console  env BASE="$BASE" node "$HERE/console.js"      # no errors, no hydration warnings
 if [ -n "$PREVIEW" ]; then
