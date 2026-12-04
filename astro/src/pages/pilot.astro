@@ -26,7 +26,7 @@ const spots = site.founding_spots_open;
         <span class="eyebrow"><i></i>{pilot.heading}</span>
         <h1 style="margin-top:12px">{pilot.subhead}</h1>
         <p class="lede">{pilot.hero_line}</p>
-        <p class="lede" style="margin-top:14px;font:500 21px/1.35 Newsreader,Georgia,serif;color:var(--ink)">{pilot.brand_line}</p>
+        <p class="lede t-h3" style="margin-top:14px;color:var(--ink)">{pilot.brand_line}</p>
       </div>
       {/* The three steps, which are further down this page as well.
           Here they say how little there is to it. */}
@@ -48,7 +48,7 @@ const spots = site.founding_spots_open;
     <div class="wrap">
       <div class="band-offer">
         <span class="eyebrow"><i></i>{site.founding.label}</span>
-        <h2 style="font:500 clamp(24px,2.6vw,34px)/1.2 Newsreader,Georgia,serif;margin-top:12px">{site.founding.body}</h2>
+        <h2 class="t-h2" style="margin-top:12px">{site.founding.body}</h2>
         <p class="lede" style="margin-top:12px">{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience}`}</p>
         <div class="spots" aria-hidden="true">
           {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
@@ -144,10 +144,10 @@ const spots = site.founding_spots_open;
     <div class="wrap" style="max-width:860px">
       <h2>{pilot.built_heading}</h2>
       <p class="lede" style="margin-top:12px">{pilot.built_body}</p>
-      <h3 style="font:500 24px/1.2 Newsreader,Georgia,serif;margin-top:32px">{pilot.how_heading}</h3>
+      <h3 class="t-h3" style="margin-top:32px">{pilot.how_heading}</h3>
       <p class="lede" style="margin-top:10px">{pilot.how_body}</p>
       <p class="lede" style="margin-top:10px">{pilot.how_close}</p>
-      <h3 style="font:500 24px/1.2 Newsreader,Georgia,serif;margin-top:32px">{pilot.where_heading}</h3>
+      <h3 class="t-h3" style="margin-top:32px">{pilot.where_heading}</h3>
       <ul class="compare" style="margin-top:14px">
         {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
       </ul>

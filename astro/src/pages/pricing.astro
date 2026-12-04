@@ -62,7 +62,7 @@ const spots = site.founding_spots_open;
     <div class="wrap">
       <div class="band-offer" id="foundingOffer">
         <span class="eyebrow"><i></i>{site.founding.label}</span>
-        <h2 style="font:500 clamp(24px,2.6vw,34px)/1.2 Newsreader,Georgia,serif;margin-top:12px">{site.founding.body}</h2>
+        <h2 class="t-h2" style="margin-top:12px">{site.founding.body}</h2>
         <p class="lede" style="margin-top:12px">{`${spots} of 10 ${site.founding.spots_tail}. ${pr.founding_who}`}</p>
         <div class="spots" aria-hidden="true">
           {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
@@ -84,8 +84,9 @@ const spots = site.founding_spots_open;
         <li class="glass glass-solid compare-gold"><b>{pr.compare_gold}</b></li>
       </ul>
       <p class="note" style="margin-top:14px">{pr.compare_note}</p>
+      {/* home.price.note said "Published prices, checked November 2026.",
+          which compare_note above already says in full. One note, not two. */}
       <p class="note" style="margin-top:6px">{pr.compare_soft}</p>
-      <p class="note" style="margin-top:6px">{home.price.note}</p>
     </div>
   </section>
 

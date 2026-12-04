@@ -97,16 +97,34 @@ def resolve_faq(data):
         "{unit}": pricing["price_unit"],
         "{spots}": str(data["site"]["founding_spots_open"]),
     }
-    for entry in data["faq"]["entries"]:
-        text = entry["a"]
-        for token, value in fill.items():
-            text = text.replace(token, value)
-        if "{" in text or "}" in text:
-            raise SystemExit(
-                "faq.yaml: an answer still has a brace in it after"
-                f" substitution, so a token is misspelt:\n  {text}"
-            )
-        entry["a"] = text
+    # The pricing page's comparison row carries the three prices as one
+    # phrase, so the range is written here and nowhere else.
+    fill["{prices}"] = f"{tiers['counter']} to {tiers['group']} {pricing['price_unit']}"
+
+    # Every string in the data, not only the FAQ answers. This used to walk
+    # faq.yaml alone, which is why "{prices}" in pages.yaml was never filled
+    # AND never caught: the guard below that calls an unfilled brace a build
+    # failure was inside the same loop, so it only ever guarded one file.
+    # A placeholder is worth having only if it resolves wherever it is written.
+    def pour(node, where):
+        if isinstance(node, str):
+            text = node
+            for token, value in fill.items():
+                text = text.replace(token, value)
+            if "{" in text or "}" in text:
+                raise SystemExit(
+                    f"{where}: a brace survived substitution, so a token is"
+                    f" misspelt or unknown:\n  {text}"
+                )
+            return text
+        if isinstance(node, list):
+            return [pour(v, f"{where}[{i}]") for i, v in enumerate(node)]
+        if isinstance(node, dict):
+            return {k: pour(v, f"{where}.{k}") for k, v in node.items()}
+        return node
+
+    for key in list(data):
+        data[key] = pour(data[key], key)
 
 
 def amount(price):

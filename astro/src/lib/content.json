@@ -1011,12 +1011,12 @@
         "compare_rows": [
           "Food costing alone, as an add-on from a POS company: $179 to $279 a month, per location.",
           "Food costing, guest and review tools bought separately: about $800 a month, per location.",
-          "Alfredo: {prices} for your whole business, up to ten locations.",
-          "A consultant: a one-off report, priced per project."
+          "Alfredo: $99 to $299 a month for your whole business, up to ten locations.",
+          "A consultant: a one time report, priced per project."
         ],
         "compare_note": "Separate tools for food costing, guest insights and review monitoring, at published prices, per location. Checked November 2026.",
         "compare_soft": "A consultant gives you a one time report.",
-        "compare_gold": "Alfredo tells you what to try every week, then tells you whether it worked, for a fraction of the cost.",
+        "compare_gold": "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost.",
         "faq_eyebrow": "Questions",
         "faq_heading": "What owners ask first.",
         "faq": [

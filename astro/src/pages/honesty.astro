@@ -63,7 +63,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   {/* ------------------------------------------------------ the record --- */}
   <section class="sec band" style="padding-top:0">
     <div class="wrap">
-      <h2 style="font:500 clamp(24px,2.6vw,34px)/1.2 Newsreader,Georgia,serif">{record.heading}</h2>
+      <h2 class="t-h2">{record.heading}</h2>
       <p class="lede" style="margin-top:12px">{record.intro}</p>
       <div class="ledger glass glass-solid" style="margin-top:22px;padding:8px 18px;border-radius:18px">
         {[...record.rows, record.extra].map((r) => (
@@ -120,12 +120,12 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   {/* --------------------------------------------- the pairing story ----- */}
   <section class="sec band" style="padding-top:0">
     <div class="wrap">
-      <h2 style="font:500 clamp(24px,2.6vw,34px)/1.2 Newsreader,Georgia,serif">{h.quotes_heading}</h2>
+      <h2 class="t-h2">{h.quotes_heading}</h2>
       <div class="grid2" style="margin-top:24px">
         {h.quotes.map((q) => (
           <blockquote class="glass glass-solid" style="padding:22px;border-radius:18px;margin:0">
             <p class="note">{q.intro}</p>
-            <p style="font:500 21px/1.35 Newsreader,Georgia,serif;margin-top:10px">{q.quote}</p>
+            <p class="t-h3" style="margin-top:10px">{q.quote}</p>
             <p class="note" style="margin-top:10px">{q.gloss}</p>
             <p style="margin-top:10px">{q.close}</p>
           </blockquote>
@@ -138,7 +138,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   {/* ---------------------------------------------------- why we built --- */}
   <section class="sec band" style="padding-top:0">
     <div class="wrap" style="max-width:860px">
-      <h2 style="font:500 clamp(24px,2.6vw,34px)/1.2 Newsreader,Georgia,serif">{h.bridge_heading}</h2>
+      <h2 class="t-h2">{h.bridge_heading}</h2>
       <p class="lede" style="margin-top:12px">{h.bridge}</p>
     </div>
   </section>

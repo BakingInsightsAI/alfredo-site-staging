@@ -97,7 +97,7 @@ const asks = [
           {home.app.cards.slice(0, 3).map((c, i) => (
             <>
               <button class="row" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
-                <span style="font:500 18px/1.3 Newsreader,Georgia,serif">{c.title}</span>
+                <span class="t-strong">{c.title}</span>
                 <span>{c.tags.join(', ')}</span>
               </button>
               <div class={i === 0 ? 'det open' : 'det'}>
