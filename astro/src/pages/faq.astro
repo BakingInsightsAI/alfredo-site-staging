@@ -3,7 +3,7 @@
    and the answers are faq.yaml's own, with the braces already resolved
    by build.py's pipeline. */
 import V15 from '../layouts/V15.astro';
-import { site, faq } from '../lib/data.js';
+import { site, faq, nx } from '../lib/data.js';
 ---
 <V15 output="faq.html">
 
@@ -44,7 +44,7 @@ import { site, faq } from '../lib/data.js';
           {faq.entries.filter((e) => e.section === s.key).map((e) => (
             <details class="qa glass glass-solid">
               <summary>{e.q}<b aria-hidden="true">+</b></summary>
-              <div class="ans">{e.a}</div>
+              <div class="ans">{nx.faqAnswer(e.q, e.a)}</div>
             </details>
           ))}
         </div>
@@ -58,7 +58,7 @@ import { site, faq } from '../lib/data.js';
       <h2>{faq.cta_heading}</h2>
       <p>{faq.cta_body}</p>
       <div class="cta">
-        <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+        <a class="btn pri" href={site.nav_cta.href}>{nx.navCta}</a>
         <a class="btn" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
       </div>
     </div>

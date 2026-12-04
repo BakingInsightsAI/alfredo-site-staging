@@ -96,10 +96,18 @@ def resolve_faq(data):
         "{group}": tiers["group"],
         "{unit}": pricing["price_unit"],
         "{spots}": str(data["site"]["founding_spots_open"]),
+        "{prices_range}": "",  # filled below, once tiers are known
     }
     # The pricing page's comparison row carries the three prices as one
     # phrase, so the range is written here and nowhere else.
-    fill["{prices}"] = f"{tiers['counter']} to {tiers['group']} {pricing['price_unit']}"
+    # The three prices as one phrase, worded the way the published site
+    # already words them, so filling the token everywhere cannot change
+    # what the frozen root pages say.
+    fill["{prices}"] = (
+        f"{tiers['counter']}, {tiers['house']} or {tiers['group']}"
+        f" {pricing['price_unit']}"
+    )
+    fill["{prices_range}"] = f"{tiers['counter']} to {tiers['group']} {pricing['price_unit']}"
 
     # Every string in the data, not only the FAQ answers. This used to walk
     # faq.yaml alone, which is why "{prices}" in pages.yaml was never filled

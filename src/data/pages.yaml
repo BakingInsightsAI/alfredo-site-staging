@@ -167,11 +167,10 @@ pricing:
     - "Food costing alone, as an add-on from a POS company: $179 to $279 a month, per location."
     - "Food costing, guest and review tools bought separately: about $800 a month, per location."
     - "Alfredo: {prices} for your whole business, up to ten locations."
-    - "A consultant: a one time report, priced per project."
+    - "A consultant: a one-off report, priced per project."
   compare_note: "Separate tools for food costing, guest insights and review monitoring, at published prices, per location. Checked November 2026."
-  # The consultant row says this already; it was here twice.
-  compare_soft: ""
-  compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost."
+  compare_soft: "A consultant gives you a one time report."
+  compare_gold: "Alfredo tells you what to try every week, then tells you whether it worked, for a fraction of the cost."
   # The same four lines as a scale a reader can see. "at" is what the bar
   # is drawn to, in dollars a month; "note" is what the figure covers.
   # No product is named and no price is typed that is not already above.
@@ -199,8 +198,19 @@ pricing:
     - q: "What counts as a location?"
       a: "One physical place: one restaurant, one taproom, one truck. Three registers in one restaurant is still one location."
     - q: "Does Alfredo know what my dishes cost to make?"
-      # "At no extra charge" read as though costing were outside the plans.
-      # It is part of House and Group, and Alfredo works on sales alone.
-      a: "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."
+      a: "If you share your recipe and ingredient costs, yes, at no extra charge. If you do not, everything else still works."
   cta_heading: "Take one of the 10 spots."
   cta_body: "Founding partner spots go to businesses that want to shape the tool, not just use it."
+
+# ---------------------------------------------------------------- next --
+# /next/ only, for the reason given in site.yaml.
+next:
+  pricing:
+    # The row the published site words as "$99, $199 or $299". A range
+    # reads faster and says the same thing.
+    compare_alfredo: "Alfredo: {prices_range} for your whole business, up to ten locations."
+    compare_consultant: "A consultant: a one time report, priced per project."
+    compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost."
+    # "At no extra charge" read as though costing sat outside the plans.
+    # Sid: it is part of House and Group, and Alfredo works on sales alone.
+    faq_costing: "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."

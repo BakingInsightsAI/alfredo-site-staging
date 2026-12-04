@@ -817,8 +817,12 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 .ar.is-ex .tryl { grid-template-rows: 1fr; }
 .tryin { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tryin p { flex: 1 1 220px; padding: 9px 12px; border-radius: 10px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); font-size: calc(var(--t-small) / var(--k, 1)); }
-.fb { font-weight: 600; font-size: calc(var(--t-small) / var(--k, 1)); border-radius: 999px; padding: 9px 14px; min-height: 40px; display: inline-flex; align-items: center; background: var(--gold); color: #22120a; }
-.fb.q { background: rgba(255,255,255,.1); color: var(--stage-ink); border: 1px solid rgba(255,255,255,.22); }
+/* These are a drawing of what the product offers, not controls: there
+   is nothing behind them to press. Drawn as pill buttons they invited a
+   click that could never happen, so they are labels now: a tag shape,
+   no raised fill, no button height. */
+.fb { font-weight: 600; font-size: calc(var(--t-small) / var(--k, 1)); border-radius: 8px; padding: 5px 10px; display: inline-flex; align-items: center; background: rgba(249,196,125,.16); color: var(--gold); border: 1px solid rgba(249,196,125,.34); }
+.fb.q { background: transparent; color: var(--stage-mute); border: 1px solid rgba(255,255,255,.18); }
 .cur.is-click { animation: curClick var(--t-panel) var(--ease-in-out); }
 @keyframes curClick { 50% { scale: .8; } }
 .cur {
@@ -901,10 +905,11 @@ html[data-theme="light"] .scene { background: none; }
   box-shadow: inset 0 1px 0 var(--glass-top), var(--glass-shadow);
   transition: border-color var(--t-panel) var(--ease-in-out), box-shadow var(--t-panel) var(--ease-in-out), filter var(--t-panel) var(--ease-in-out);
 }
-.node b { display: block; font-size: var(--t-small); }
+.node b { display: block; font-size: var(--t-body); font-weight: 600; }
 .node small { display: block; font-size: var(--t-small); color: var(--mute); margin-top: 1px; }
 .node.on { border-color: rgba(244,163,64,.75); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 30px rgba(244,163,64,.18); }
-.bw.is-act .node:not(.on) { filter: brightness(.55); }
+.bw.is-act .node:not(.on) { filter: brightness(.82); }
+.bw.is-act .node:not(.on) small { color: var(--mute); }
 html[data-theme="light"] .node.on { border-color: var(--rasp); box-shadow: 0 0 0 1px var(--rasp), 0 14px 34px rgba(216,67,106,.18); }
 html[data-theme="light"] .bw.is-act .node:not(.on) { filter: none; opacity: .5; }
 .brain {
@@ -923,6 +928,7 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
 .ring { position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(244,163,64,.27); animation: ringOut 3s ease-out infinite; }
 @keyframes ringOut { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.18); opacity: 0; } }
 .out {
+  position: relative;
   display: block; width: 100%; text-align: left; border-radius: 16px; padding: 13px 16px;
   background: var(--glass-fill); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-edge);
@@ -951,7 +957,14 @@ html[data-theme="light"] .kind.keep { color: #8a4c12; border-color: rgba(138,76,
 .out .do { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
 .out .do > span { overflow: hidden; display: block; font-size: var(--t-small); }
 .out .do > span i { display: block; margin-top: 8px; font-style: normal; padding: 8px 11px; border-radius: 9px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); }
-.out.on { border-color: var(--amber); }
+.out.on { border-color: var(--amber); border-width: 2px; }
+.out { border-width: 1px; }
+.out.on::after {
+  content: "Selected"; position: absolute; top: 10px; right: 12px;
+  font: 600 var(--t-label)/1 Inter, system-ui, sans-serif; color: var(--accent-ink);
+}
+.node.on { border-width: 2px; }
+.node { border-width: 1px; }
 .out.is-picked .do { grid-template-rows: 1fr; }
 .bw.is-act .out:not(.on) { filter: brightness(.6); }
 html[data-theme="light"] .out.on { border-color: var(--rasp); box-shadow: 0 0 0 1px var(--rasp), 0 14px 34px rgba(216,67,106,.18); }
@@ -1305,6 +1318,10 @@ html[data-theme="light"] .bar-track i { background: rgba(20,17,23,.22); }
 .plan-flag:empty { visibility: hidden; }
 .plan-flag[aria-hidden="true"] { visibility: hidden; }
 .plan-lead { font-size: var(--t-small); color: var(--mute); margin-top: 4px; }
+.lede-setup { color: var(--mute); }
+.hero .lede strong { font-weight: 500; color: var(--ink-strong); }
+.close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }
+html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
 /* Equal heights, and the buttons on one baseline across the three. */
 .plan { height: 100%; }
 .plan ul { flex: 1 1 auto; }

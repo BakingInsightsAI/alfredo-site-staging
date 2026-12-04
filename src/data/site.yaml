@@ -47,11 +47,7 @@ founding:
   label: "Founding offer."
   body: "The first 10 businesses get every feature, with no limits, free for six months."
   audience: "Restaurants, bars, breweries, cafes, bakeries and food trucks."
-  support: "However many locations you run. After that you pay the price for your size, month to month."
-  # Sid's answer: the year starts when the free months end and the
-  # business agrees to continue. Said on Pricing, where the lock is
-  # mentioned, and nowhere else. Nothing here about payment details.
-  lock: "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change."
+  support: "However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year."
   spots_tail: "spots open"
 
 footer_line: "\u00a9 2026 Alfredo, a BakingInsights AI product. Patent pending. We do not inflate numbers."
@@ -77,11 +73,8 @@ nav:
   - { label: "Pricing",      href: "pricing.html" }
 
 cta:
-  # Nothing on the form reserves a time, so it does not say booked.
-  label: "Request a 30 minute call"
+  label: "Request a demo"
   href: "pilot.html#pilot"
-  # Shown under every button that opens the form.
-  reply: "We reply within one business day."
 
 # Every page but the last hands the reader on to the next one. Pricing has
 # no next: its last element is the demo call to action.
@@ -162,5 +155,22 @@ nav_v15:
   - label: FAQ
     href: faq.html
 nav_cta:
-  label: Request a call
+  label: Book a call
   href: pilot.html#pilot
+
+# ---------------------------------------------------------------- next --
+# The preview under /next/ only. The published site at the root is frozen
+# byte for byte and both builds read this one file, so copy that has moved
+# on in the rebuild is written here instead of over what the live site
+# still says. build.py never reads this block. When /next/ becomes the
+# site, these values move up into the keys above and this block goes.
+next:
+  # Nothing on the form reserves a time, so the button no longer says
+  # the reader has booked one.
+  cta_label: "Request a 30 minute call"
+  nav_cta_label: "Request a call"
+  cta_reply: "We reply within one business day."
+  # The lock, split out of support so the page can say when the year
+  # starts. Pricing only, and nothing about payment details.
+  founding_support: "However many locations you run. After that you pay the price for your size, month to month."
+  founding_lock: "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change."

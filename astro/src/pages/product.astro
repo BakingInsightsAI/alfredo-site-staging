@@ -13,7 +13,7 @@
    one real figure, the 57 ingredient cost errors, sits outside every
    illustrative frame, in the words column, marked as real. */
 import V15 from '../layouts/V15.astro';
-import { site, product, pages, record, home } from '../lib/data.js';
+import { site, product, pages, record, home, nx } from '../lib/data.js';
 import Logo from '../components/Logo.astro';
 
 const p = product;
@@ -39,8 +39,12 @@ const verdicts = pages.honesty.verdicts;
    Here it goes second, straight after This week. */
 const around = p.around;
 const chapterStrip = p.chapters.map((c) => ({ id: c.id, name: c.name }));
+/* This week, Around you, Track record, then the rest: the order the
+   parts are written in below. */
+const rest = chapterStrip.filter((c) => c.id !== 'weekly-list' && c.id !== 'track-record');
 const strip = [chapterStrip[0], { id: around.id, name: around.name },
-               ...chapterStrip.slice(1), { id: 'ask', name: 'Ask' }];
+               chapterStrip.find((c) => c.id === 'track-record'),
+               ...rest, { id: 'ask', name: 'Ask' }];
 /* The three questions the Ask part offers. The first is the one in the
    YAML; the other two are the questions the weekly list already answers,
    asked in the owner's words, so no new claim is made. */
@@ -58,7 +62,7 @@ const asks = [
         <span class="eyebrow"><i></i>{p.intro.eyebrow}</span>
         <h1 style="margin-top:12px">{p.intro.heading}</h1>
         <p class="lede">{p.intro.lede}</p>
-        <p class="note" style="margin-top:14px">{p.demo_note}</p>
+        <p class="note" style="margin-top:14px">{nx.product.demo_note ?? p.demo_note}</p>
       </div>
       {/* The 57 card used to sit here. It is the Costs part's own result
           and it is on this page twice over; in the hero it also pushed
@@ -133,6 +137,9 @@ const asks = [
           ))}
           <span class="gapnote" style="left:4%">{around.gap_note}</span>
         </div>
+        {/* What the chart is drawn from, so it does not read as the
+            sales of the places nearby, which it is not. */}
+        <p class="note" style="margin-top:10px">{nx.product.chart_note}</p>
         <div class="hrs" aria-hidden="true">{around.hours.map((h) => <span>{h}</span>)}</div>
         <p class="legend2">
           <span><i style="background:rgba(249,196,125,.35)"></i>{around.area_label}</span>
@@ -145,6 +152,36 @@ const asks = [
           ))}
         </div>
         <div class="tip" style="margin:16px 0 0"><small>{around.try_label}</small>{around.try}</div>
+      </div>
+    </section>
+
+    {/* Track record is third, after This week and Around you. The
+        honest follow up is the thing a reader is most entitled to
+        doubt, so it comes early rather than at the end. */}
+    {/* -------------------------------------------------- track record --- */}
+    <section class="ch flip" id="track-record">
+      <div class="txt">
+        <span class="eyebrow"><i></i>{rec.name}</span>
+        <h2>{rec.heading}</h2>
+        <p>{rec.body}</p>
+      </div>
+      <div class="stage">
+        <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span>{record.label}</span></div>
+        <div class="ans4" id="a4">
+          {verdicts.map((v, i) => {
+            /* The four answers are written with a full stop in pages.yaml and the
+               record's rows are not, so they are matched on the words. */
+            const row = record.rows.find((r) => r.answer === v.word.replace(/\.$/, ''));
+            return (
+              <button class="a4" type="button" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
+                      data-example={row ? `${row.action}. ${row.answer}: ${row.note}` : v.meaning}>
+                <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
+                <span>{v.meaning}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p class="a4ex" id="a4ex">{`${record.rows[0].action}. ${record.rows[0].answer}: ${record.rows[0].note}`}</p>
       </div>
     </section>
 
@@ -201,7 +238,7 @@ const asks = [
           <button class="sb" type="button" data-cost="dismiss">{costs.dismiss}</button>
         </div>
         <p class="stage-foot" id="costMsg" data-flagged={`${costs.confirmed}. It will be on the Monday list.`}
-           data-dismissed={`${costs.dismissed}. Alfredo will not raise it again unless costs move.`}>{costs.body}</p>
+           data-dismissed={`${costs.dismissed}. Alfredo will not raise it again unless costs move.`}>{nx.product.costs_foot_idle ?? costs.body}</p>
       </div>
     </section>
 
@@ -249,8 +286,12 @@ const asks = [
         <div class="chipset" data-chips="near" hidden>
           {reviews.pairs.flatMap((pr) => pr.themes_near).slice(0, 5).map((t) => <span class="chip r">{t}</span>)}
         </div>
-        <p class="vs" data-says="you">{`${reviews.themes_label}, ${reviews.you_label.toLowerCase()}: ${reviews.pairs[0].you} out of 5 on ${reviews.pairs[0].name.toLowerCase()}.`}</p>
-        <p class="vs" data-says="near" hidden>{`${reviews.themes_label}, ${reviews.near_label.toLowerCase()}: ${reviews.pairs[0].near} out of 5 on ${reviews.pairs[0].name.toLowerCase()}.`}</p>
+        {/* The ratings read "4.8 out of 5" with no window on them, so a
+            reader could not tell whether that was this month or ever.
+            product.yaml defines none and this site does not invent one,
+            so the themes carry the part. */}
+        <p class="vs" data-says="you">{`${reviews.themes_label}, ${reviews.you_label.toLowerCase()}.`}</p>
+        <p class="vs" data-says="near" hidden>{`${reviews.themes_label}, ${reviews.near_label.toLowerCase()}.`}</p>
         <p class="tip" style="margin:18px 0 0"><small>{home.app.try}</small>{home.app.cards[2].do}</p>
         <p class="stage-foot">{p.label}</p>
       </div>
@@ -271,7 +312,7 @@ const asks = [
           <span class="pill">{pairs.rows[0].pair.split(' and ')[1]}</span>
         </div>
         <div class="dots" aria-hidden="true"><i></i><i></i><i class="o"></i></div>
-        <p style="text-align:center;color:var(--stage-mute)">{`${pairs.rows[0].rate} of them, and ${pairs.rows[0].missed} where the second one is never offered.`}</p>
+        <p class="t-strong" style="text-align:center">{nx.product.pairings_together}</p>
         <p class="tip" style="margin:18px 0 0"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
       </div>
     </section>
@@ -284,11 +325,11 @@ const asks = [
         <p>{menu.body}</p>
       </div>
       <div class="stage">
-        <div class="sh"><span>{menu.score_name}</span><span>{p.label}</span></div>
-        <div class="kp">
-          <div><small>{menu.score_name}</small><b>{menu.score}</b></div>
-          <div><small>{menu.score_note}</small><b>{menu.bundle_together}</b></div>
-        </div>
+        <div class="sh"><span>{menu.name}</span><span>{p.label}</span></div>
+        {/* "Menu score 68" and "$17.50 together" were two figures with
+            nothing in product.yaml saying what they measure or cover.
+            A number a reader cannot interpret is not information. */}
+        <p class="t-strong">{menu.score_note}</p>
         <div id="mn">
           {menu.rows.map((r, i) => (
             <button class="mi" type="button" aria-pressed={i < 2 ? 'true' : 'false'}>
@@ -305,32 +346,6 @@ const asks = [
       </div>
     </section>
 
-    {/* -------------------------------------------------- track record --- */}
-    <section class="ch flip" id="track-record">
-      <div class="txt">
-        <span class="eyebrow"><i></i>{rec.name}</span>
-        <h2>{rec.heading}</h2>
-        <p>{rec.body}</p>
-      </div>
-      <div class="stage">
-        <div class="sh"><span>{pages.honesty.verdicts_eyebrow}</span><span>{record.label}</span></div>
-        <div class="ans4" id="a4">
-          {verdicts.map((v, i) => {
-            /* The four answers are written with a full stop in pages.yaml and the
-               record's rows are not, so they are matched on the words. */
-            const row = record.rows.find((r) => r.answer === v.word.replace(/\.$/, ''));
-            return (
-              <button class="a4" type="button" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`} aria-pressed={i === 0 ? 'true' : 'false'}
-                      data-example={row ? `${row.action}. ${row.answer}: ${row.note}` : v.meaning}>
-                <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
-                <span>{v.meaning}</span>
-              </button>
-            );
-          })}
-        </div>
-        <p class="a4ex" id="a4ex">{`${record.rows[0].action}. ${record.rows[0].answer}: ${record.rows[0].note}`}</p>
-      </div>
-    </section>
 
     {/* ----------------------------------------------------------- ask --- */}
     <section class="ch" id="ask">

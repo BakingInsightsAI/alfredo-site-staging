@@ -8,7 +8,7 @@
    request that reaches us differently is a request we answer
    differently. */
 import V15 from '../layouts/V15.astro';
-import { site, pilot, pages } from '../lib/data.js';
+import { site, pilot, pages, nx } from '../lib/data.js';
 import { asset as A } from '../lib/shared.js';
 
 const spots = site.founding_spots_open;
@@ -141,7 +141,7 @@ const spots = site.founding_spots_open;
         </p>
 
         <p class="field-note">{`${pilot.form_reassure_lead} ${pages.pricing.tiers[0].price} ${pages.pricing.price_unit}. ${pages.pricing.tiers[0].per_day}.`}</p>
-        <button type="submit" class="btn pri">{site.cta.label}</button>
+        <button type="submit" class="btn pri">{nx.cta}</button>
       </form>
       </div>
       <aside class="aside5 form-aside" style="margin-top:var(--gap-content)">
@@ -195,7 +195,7 @@ const spots = site.founding_spots_open;
       <h2>{site.founding.label}</h2>
       <p>{site.founding.body}</p>
       <div class="cta">
-        <a class="btn pri" href="#pilot">{site.cta.label}</a>
+        <a class="btn pri" href="#pilot">{nx.cta}</a>
         <a class="btn" href="pricing.html">{pages.pricing.eyebrow}</a>
       </div>
     </div>

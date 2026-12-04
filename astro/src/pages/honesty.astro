@@ -3,7 +3,7 @@
    the four promises as glass cards, the pairing story, and the shared
    track record from record.yaml. */
 import V15 from '../layouts/V15.astro';
-import { site, pages, record, home } from '../lib/data.js';
+import { site, pages, record, home, nx } from '../lib/data.js';
 
 const h = pages.honesty;
 /* The answer as a light, and the same answer as ink. On a bone ground
@@ -88,7 +88,8 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
         <span class="eyebrow"><i></i>{h.real.label}</span>
         <p class="figure" style="margin-top:10px">{h.real.heading}</p>
         <p class="lede" style="margin-top:14px">{h.real.body}</p>
-        <div class="grid2" style="margin-top:20px">
+        {/* Three cards in a two column grid left a hole. Three columns. */}
+        <div class="grid3" style="margin-top:20px">
           {h.real.flags.map((f) => (
             <div class="glass glass-solid" style="padding:16px 18px;border-radius:14px">
               <b>{f.name}</b>
@@ -154,7 +155,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       <h2>{h.cta_heading}</h2>
       <p>{h.cta_body}</p>
       <div class="cta">
-        <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+        <a class="btn pri" href={site.nav_cta.href}>{nx.navCta}</a>
         <a class="btn" href="product.html">{home.app.more}</a>
       </div>
     </div>

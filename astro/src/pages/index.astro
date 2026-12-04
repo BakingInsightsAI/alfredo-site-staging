@@ -11,7 +11,7 @@
    page. Nothing was deleted from the YAML. */
 import V15 from '../layouts/V15.astro';
 import Clip from '../components/Clip.jsx';
-import { site, home } from '../lib/data.js';
+import { site, home, nx } from '../lib/data.js';
 import Logo from '../components/Logo.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
@@ -56,7 +56,8 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
       <div>
         <p class="intro-word">{v.intro_word}</p>
         <h1 class="word"><span class="sr-only">alfredo</span><Logo /></h1>
-        <p class="lede">{v.lede}</p>
+        {/* The setup is muted, the pitch carries the ink. */}
+        <p class="lede"><span class="lede-setup">{v.lede_setup}</span> <strong>{v.lede}</strong></p>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
           <a class="btn" href="#scene">{v.cta_think}</a>
@@ -122,15 +123,18 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
     <div class="wrap">
       <h2 class="back">{backHead}<i>{backTail}</i></h2>
       <p class="lead">{v.close_lead}</p>
+      {/* The promise the whole site rests on, said once, here. */}
+      <p class="t-lead close-checkback">{v.close_checkback}</p>
 
       <div class="offer" id="foundingOffer">
         <div>
           <h3>{site.founding.body}</h3>
-          <p>{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience} ${site.founding.support}`}</p>
+          <p>{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience} ${nx.foundingSupport}`}</p>
           <div class="spots" aria-hidden="true">
             {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
           </div>
-          <p class="note" style="margin-top:12px">{v.price_line}</p>
+          {/* The price is a term of the offer, not a footnote under it. */}
+          <p class="t-strong" style="margin-top:14px">{v.price_line}</p>
         </div>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>

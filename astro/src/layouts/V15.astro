@@ -11,7 +11,7 @@
    floating pill snaps flush to the top edge on scroll. 'chapters' is
    the product page, where the header scrolls away and the chapter strip
    pins instead. Never both, which is what checks/pin.js holds. */
-import { site, perPage } from '../lib/data.js';
+import { site, perPage, nx } from '../lib/data.js';
 import { SHARED } from '../lib/shared.js';
 import LogoSymbol from '../components/LogoSymbol.astro';
 import Logo from '../components/Logo.astro';
@@ -82,7 +82,7 @@ const nav = site.nav_v15;
         <span class="sr-only">Menu</span>
         <b aria-hidden="true"></b><b aria-hidden="true"></b><b aria-hidden="true"></b>
       </button>
-      <a class="btn btn-small pri nav-cta" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+      <a class="btn btn-small pri nav-cta" href={site.nav_cta.href}>{nx.navCta}</a>
     </div>
   </nav>
 </header>
@@ -91,7 +91,7 @@ const nav = site.nav_v15;
   <div class="sheet-card glass glass-solid">
     {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     <a href={site.app_url}>Log in</a>
-    <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
+    <a class="btn pri" href={site.nav_cta.href}>{nx.navCta}</a>
   </div>
 </div>
 

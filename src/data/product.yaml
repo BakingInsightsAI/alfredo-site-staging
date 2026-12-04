@@ -21,7 +21,7 @@ intro:
   nav_label: "Chapters"
 
 label: "Illustrative example"
-demo_note: "Interactive preview with illustrative numbers. Nothing is saved."
+demo_note: "Nothing here is saved. This is a drawing of the product."
 
 # ---------------------------------------------------------------- overview
 # Everything in one place, above the chapter viewer, so a reader sees the
@@ -91,6 +91,7 @@ around:
   area_label: "Your area"
   you_label: "You"
   gap_note: "Busy around you, quiet inside"
+  chart_note: "When your area is busy, from public data about places nearby. Illustrative example."
   hours: ["11", "12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
   area: [40, 92, 88, 50, 30, 34, 52, 70, 86, 80, 60, 40]
   you: [30, 34, 32, 26, 18, 22, 48, 70, 90, 84, 58, 36]
@@ -171,6 +172,8 @@ chapters:
     confirm: "Confirm"
     dismiss: "Dismiss"
     confirmed: "Confirmed"
+    # What the stage footer says before anything is clicked.
+    foot_idle: "Confirm it to put it on the Monday list, or dismiss it."
     dismissed: "Dismissed"
     count_label: "Costs to confirm"
     flags:
@@ -252,6 +255,9 @@ chapters:
     body: "Pairs your guests already choose, and how often the second item never gets offered."
     art: "pairings"
     rate_label: "Ordered together"
+    # Said as a sentence, with what is being counted. "Two in three of
+    # them" left the reader to work out what "them" was.
+    together_line: "Two in three orders with the cheese plate also include the sourdough board, and about 60 a week go out without it."
     missed_label: "Not offered"
     suggest: "Suggest it"
     made_label: "The suggestion this would make"
@@ -322,5 +328,29 @@ ask:
 close:
   heading: "See what Alfredo finds in your numbers."
   body: "A short conversation about what Alfredo could help you try."
-  cta: "Request a 30 minute call"
+  cta: "Request a demo"
   cta_href: "pilot.html#pilot"
+
+# ---------------------------------------------------------------- next --
+# The preview under /next/ only. The published site at the root is frozen
+# byte for byte, and both are built from this one file, so copy that has
+# moved on in the rebuild is written here rather than over the top of what
+# the live site still says. build.py never reads this block.
+next:
+  # "Stop" told the owner the answer before Alfredo had measured it.
+  weekly_card_title_from: "Stop prices being changed by hand"
+  weekly_card_title_to: "Review prices changed by hand"
+  demo_note: "Interactive preview with illustrative numbers. Nothing is saved."
+  # The three discount rows came to $3,550 against a $4,300 headline. The
+  # rest was real and unlisted, so it is listed.
+  discounts_other:
+    name: "Other items"
+    figure: "$750"
+    note: "Spread across the rest of the menu, in ones and twos."
+  # A rate with no denominator is not a number a reader can use.
+  pairings_together: "Two in three orders with the cheese plate also include the sourdough board, and about 60 a week go out without it."
+  # What the Around you chart is drawn from, so it does not read as the
+  # sales of the places nearby, which it is not and could not be.
+  chart_note: "When your area is busy, from public data about places nearby. Illustrative example."
+  # The stage footer says what the buttons will do, before they are used.
+  costs_foot_idle: "Confirm it to put it on the Monday list, or dismiss it."
