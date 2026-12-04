@@ -24,7 +24,7 @@ intro:
   heading_glow: "your reports miss."
   tap: "Here is a week of what it found."
   wide: "Your sales, costs, guests, reviews and the places nearby, in one place. A few changes worth trying each week, and an honest answer on each one."
-  cta: "Request a demo"
+  cta: "Request a 30 minute call"
   cta_href: "pilot.html#pilot"
   pill_href: "pricing.html#foundingOffer"
 
@@ -275,7 +275,7 @@ price:
 # --------------------------------------------------------- 05 the close
 close:
   heading: "See what Alfredo finds in your numbers."
-  cta: "Request a demo"
+  cta: "Request a 30 minute call"
   cta_href: "pilot.html#pilot"
 
 # ---------------------------------------------------------------- v15 ----
@@ -292,7 +292,7 @@ v15:
     Alfredo looks across your business and everything around it, and
     hands you the few changes worth making this week: to bring more
     people in, and to keep more of what you make.
-  cta_call: Book a 30 minute call
+  cta_call: Request a 30 minute call
   cta_think: See how it thinks
   proof_tail: Patent pending.
   clip_label: A short illustrative clip, from a late night report to Monday morning

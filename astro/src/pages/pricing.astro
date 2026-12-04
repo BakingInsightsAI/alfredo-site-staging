@@ -18,20 +18,25 @@ const spots = site.founding_spots_open;
         <h1 style="margin-top:12px">{pr.heading}</h1>
         <p class="lede">{pr.lede}</p>
       </div>
-      {/* The three prices, from the same tiers the cards below are
-          built from, so the hero answers the question the page is for
-          before anybody scrolls. */}
-      <div class="hero-vis" aria-hidden="true">
-        <div class="vis-plans">
-          {pr.tiers.map((t) => (
-            <div class={`vis-plan glass glass-solid${t.cta_style === 'primary' ? ' is-best' : ''}`}>
-              <b>{t.name}</b>
-              <span class="vis-price">{t.price}<small>{t.price_note}</small></span>
-            </div>
-          ))}
+      {/* The hero used to repeat the three plan cards that sit directly
+          below it, which told the reader nothing twice. The founding
+          offer is the one thing on this page with a deadline on it, and
+          it used to be buried between the cards and the comparison. */}
+      <aside class="hero-vis band-offer" id="foundingOffer">
+        <span class="eyebrow"><i></i>{site.founding.label}</span>
+        <h2 class="t-h3" style="margin-top:10px">{site.founding.body}</h2>
+        <p class="note" style="margin-top:10px">{`${spots} of 10 ${site.founding.spots_tail}. ${pr.founding_who}`}</p>
+        <div class="spots" aria-hidden="true">
+          {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
         </div>
-        <p class="vis-label">{pr.heading_note}</p>
-      </div>
+        <p class="note" style="margin-top:14px">{site.founding.support}</p>
+        {/* Sid's answer on when the year starts. Pricing only. */}
+        <p class="note" style="margin-top:8px">{site.founding.lock}</p>
+        <div class="cta" style="margin-top:18px">
+          <a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a>
+        </div>
+        <p class="note" style="margin-top:10px">{site.cta.reply}</p>
+      </aside>
     </div>
   </section>
 
@@ -40,13 +45,19 @@ const spots = site.founding_spots_open;
       <div class="grid3">
         {pr.tiers.map((t) => (
           <div class={t.cta_style === 'primary' ? 'plan glass glass-solid is-best' : 'plan glass glass-solid'}>
-            {t.cta_style === 'primary' && <span class="plan-flag">The full picture</span>}
-            <h2>{t.name}</h2>
+            {/* The badge's space is held on all three cards, so the
+                names, prices, lists and buttons line up across them
+                instead of the middle card sitting a badge lower. */}
+            <span class="plan-flag" aria-hidden={t.cta_style === 'primary' ? undefined : 'true'}>
+              {t.cta_style === 'primary' ? 'The full picture' : ''}
+            </span>
+            <h3>{t.name}</h3>
             <p class="who">{t.who}</p>
             <p class="price tabular">{t.price}<small>{pr.price_unit}</small></p>
             <p class="note">{`${t.per_day}. ${t.per_day_note}`}</p>
+            {t.features_lead && <p class="plan-lead">{t.features_lead}</p>}
             <ul>{t.features.map((f) => <li><span>{f}</span></li>)}</ul>
-            <a class={t.cta_style === 'primary' ? 'btn pri' : 'btn'} href={site.nav_cta.href}>{site.nav_cta.label}</a>
+            <a class={t.cta_style === 'primary' ? 'btn pri' : 'btn'} href={site.cta.href}>{site.cta.label}</a>
           </div>
         ))}
       </div>
@@ -57,36 +68,30 @@ const spots = site.founding_spots_open;
     </div>
   </section>
 
-  {/* ------------------------------------------------- the founding band -- */}
-  <section class="sec band" style="padding-top:0">
-    <div class="wrap">
-      <div class="band-offer" id="foundingOffer">
-        <span class="eyebrow"><i></i>{site.founding.label}</span>
-        <h2 class="t-h2" style="margin-top:12px">{site.founding.body}</h2>
-        <p class="lede" style="margin-top:12px">{`${spots} of 10 ${site.founding.spots_tail}. ${pr.founding_who}`}</p>
-        <div class="spots" aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
-        </div>
-        {/* The price lock line. It belongs here and is on no other page. */}
-        <p class="lede" style="margin-top:16px">{site.founding.support}</p>
-        <div class="cta" style="margin-top:20px"><a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a></div>
-      </div>
-    </div>
-  </section>
+  {/* The founding offer is in the hero, once. */}
 
-  {/* --------------------------------------------------- the comparison --- */}
   <section class="sec band">
     <div class="wrap">
       <span class="eyebrow"><i></i>{pr.compare_eyebrow}</span>
       <h2 style="margin-top:12px">{pr.compare_heading}</h2>
-      <ul class="compare">
-        {pr.compare_rows.map((r) => <li class="glass glass-solid">{r}</li>)}
-        <li class="glass glass-solid compare-gold"><b>{pr.compare_gold}</b></li>
-      </ul>
+      {/* Five identical rows asked the reader to do the arithmetic. The
+          same figures drawn to scale say it at a glance, and Alfredo's
+          bar is the one in amber. */}
+      <div class="bars" role="list">
+        {pr.compare_bars.map((b) => (
+          <div class={b.ours ? 'bar is-ours' : 'bar'} role="listitem">
+            <span class="bar-name">{b.name}</span>
+            <span class="bar-track"><i style={`width:${Math.round((b.at / 800) * 100)}%`}></i></span>
+            <span class="bar-fig"><b>{b.shown}</b><small>{b.note}</small></span>
+          </div>
+        ))}
+      </div>
+      <p class="t-h3 compare-gold" style="margin-top:var(--gap-content)">{pr.compare_gold}</p>
+      <p class="note" style="margin-top:14px">{pr.compare_rows[3]}</p>
       <p class="note" style="margin-top:14px">{pr.compare_note}</p>
       {/* home.price.note said "Published prices, checked November 2026.",
           which compare_note above already says in full. One note, not two. */}
-      <p class="note" style="margin-top:6px">{pr.compare_soft}</p>
+
     </div>
   </section>
 

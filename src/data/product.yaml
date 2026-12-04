@@ -322,5 +322,5 @@ ask:
 close:
   heading: "See what Alfredo finds in your numbers."
   body: "A short conversation about what Alfredo could help you try."
-  cta: "Request a demo"
+  cta: "Request a 30 minute call"
   cta_href: "pilot.html#pilot"

@@ -47,7 +47,11 @@ founding:
   label: "Founding offer."
   body: "The first 10 businesses get every feature, with no limits, free for six months."
   audience: "Restaurants, bars, breweries, cafes, bakeries and food trucks."
-  support: "However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year."
+  support: "However many locations you run. After that you pay the price for your size, month to month."
+  # Sid's answer: the year starts when the free months end and the
+  # business agrees to continue. Said on Pricing, where the lock is
+  # mentioned, and nowhere else. Nothing here about payment details.
+  lock: "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change."
   spots_tail: "spots open"
 
 footer_line: "\u00a9 2026 Alfredo, a BakingInsights AI product. Patent pending. We do not inflate numbers."
@@ -73,8 +77,11 @@ nav:
   - { label: "Pricing",      href: "pricing.html" }
 
 cta:
-  label: "Request a demo"
+  # Nothing on the form reserves a time, so it does not say booked.
+  label: "Request a 30 minute call"
   href: "pilot.html#pilot"
+  # Shown under every button that opens the form.
+  reply: "We reply within one business day."
 
 # Every page but the last hands the reader on to the next one. Pricing has
 # no next: its last element is the demo call to action.
@@ -155,5 +162,5 @@ nav_v15:
   - label: FAQ
     href: faq.html
 nav_cta:
-  label: Book a call
+  label: Request a call
   href: pilot.html#pilot
