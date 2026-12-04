@@ -68,28 +68,15 @@ export default function Clip({ v15, cards, label, logoViewBox }) {
     const cs = getComputedStyle(pos);
     return [parseFloat(cs.getPropertyValue('--dw')) || W, parseFloat(cs.getPropertyValue('--dh')) || H];
   };
-  const fit = useCallback(() => {
-    const sc = screenRef.current, pos = posRef.current;
-    if (!sc || !pos) return;
-    const [w, h] = size();
-    /* On the screen, not on the report. Alfredo's list is the report's
-       sibling, not its child, and it has to scale by exactly the same
-       amount: it was laid out at one fixed size whatever the screen's
-       height turned out to be, so on a narrow laptop the third finding
-       fell off the bottom and was cut off. Setting the scale on their
-       shared parent means both read the same number. */
-    const k = sc.clientWidth / w;
-    sc.style.setProperty('--k', String(k));
-    /* And size the screen to what is in it. The screen used to be a
-       fixed 16/10 box: on a wide laptop its lower half was empty, and
-       on a narrow one the last finding fell off the bottom. Neither is
-       a product. The height now follows the taller of the two things
-       drawn inside, so the findings fill the screen at every width and
-       nothing is cut off. */
-    const alf = sc.querySelector('.alf');
-    const need = Math.max(pos.scrollHeight, alf ? alf.scrollHeight : 0, h);
-    sc.style.height = `${Math.round(need * k)}px`;
-  }, []);
+  /* Nothing to fit any more. The screen used to be laid out at a fixed
+     900 by 580 and scaled to its frame, which meant its type had to be
+     written as the token divided by that scale to reach the reader at
+     the token's size. The scale is set by this script after the page
+     has painted, so every label in the screen resized the moment it
+     ran: a layout shift, and the speed gate allows none. The screen is
+     laid out at the size it is shown now, and its type is simply the
+     page's. */
+  const fit = useCallback(() => {}, []);
 
   useEffect(() => {
     fit();

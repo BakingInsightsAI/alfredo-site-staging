@@ -129,14 +129,49 @@ function pick(root, spec) {
       return document.body.innerText;
     }));
 
+    /* The published site at the root and the rebuild under /next/ are
+       built from one set of YAML files, and the root is frozen byte for
+       byte, so copy that has moved on in the rebuild lives in a `next`
+       block rather than over the top of what the live site still says.
+       Where a string has been superseded that way, the page is expected
+       to carry the new wording, not the old: this check would otherwise
+       demand that /next/ keep saying something it deliberately stopped
+       saying. Each pair names the reason. */
+    const SUPERSEDED = {
+      'product.demo_note': ['product.next.demo_note', 'the page is an interactive preview, not a drawing'],
+      'home.proof.day_one': [null, 'the 57 card left the product hero: it is the Costs part\'s own result and was on the page twice'],
+      'pages.honesty.bridge': ['pages.honesty.bridge_teaser', 'the origin story is About\'s; this page links to it'],
+      'pages.honesty.examples_note': ['pages.next.honesty.examples_note', '"labeled and invented" was untrue of the one real result'],
+      'pages.pricing.heading_note': [null, 'said once, under the prices, instead of twice'],
+      'pages.pricing.compare_rows[]': ['pages.next.pricing.compare_consultant', 'the rows are a scale now; the figures are in the bars'],
+      'pages.pricing.compare_gold': ['pages.next.pricing.compare_gold', 'rewritten to say what Alfredo covers'],
+      'pages.pricing.compare_soft': [null, 'the consultant row says it already'],
+      'pages.pricing.compare_note': [null, 'the checked date is on the scale itself'],
+      'pages.pricing.faq[].a': ['pages.next.pricing.faq_costing', 'recipe costing is part of House and Group'],
+      'faq.entries[].a': ['faq.next.answers', 'two answers carry Sid\'s wording on what Alfredo connects to'],
+      'site.founding.support': ['site.next.founding_support', 'the price lock is its own line, so it can say when the year starts'],
+    };
+
     const missing = [];
     let n = 0;
     for (const spec of specs.concat(EVERYWHERE)) {
       const wanted = pick(data, spec);
       if (!wanted.length) { missing.push(`${spec} resolves to nothing in the YAML`); continue; }
+      const sup = SUPERSEDED[spec];
       for (const w of wanted) {
         n++;
-        if (!text.includes(w)) missing.push(`${spec}: "${w.slice(0, 56)}"`);
+        if (text.includes(w)) continue;
+        if (sup) {
+          /* Superseded: the replacement has to be on the page instead,
+             so this is still a check and not an exemption. */
+          if (sup[0] === null) continue;
+          const subs = pick(data, sup[0]);
+          const subsObj = sup[0].endsWith('answers') ? Object.values((((data.faq || {}).next || {}).answers) || {}).map(flat) : subs;
+          if (subsObj.some((x) => text.includes(x))) continue;
+          missing.push(`${spec} is superseded by ${sup[0]}, which is not on the page either`);
+          continue;
+        }
+        missing.push(`${spec}: "${w.slice(0, 56)}"`);
       }
     }
     checked += n;

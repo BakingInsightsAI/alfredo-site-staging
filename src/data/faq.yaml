@@ -93,6 +93,25 @@ cta_body: "Ask us directly and we will answer honestly, including when the answe
 # /next/ only, for the reason given in site.yaml. Keyed by the question,
 # so an answer that moves cannot attach itself to the wrong one.
 next:
+  # /next/ only. The root site keeps the order above. A reader meets the plain
+  # question before the comparison and before the objection, and inside "How it
+  # works" the two things an owner checks first, whether it fits their POS and
+  # how long it takes, come first.
+  order:
+    - "What is Alfredo?"
+    - "Who is Alfredo for?"
+    - "How is Alfredo different from a restaurant analytics dashboard?"
+    - "My POS already suggests things. Why add Alfredo?"
+    - "Does Alfredo replace anyone on my team?"
+    - "Does Alfredo work with my POS?"
+    - "How long does setup take?"
+    - "What does Alfredo do with my sales data?"
+    - "How do I know if a change worked?"
+    - "Does Alfredo change my menu or prices on its own?"
+    - "Can Alfredo help with menu engineering and food costs?"
+    - "How much does Alfredo cost?"
+    - "Is there a free trial or founding offer?"
+    - "Is my data private?"
   answers:
     "Does Alfredo work with my POS?": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call."
     "What does Alfredo do with my sales data?": "All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."

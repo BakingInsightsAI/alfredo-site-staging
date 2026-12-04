@@ -75,3 +75,12 @@ places:
   # the repository and we do not invent one, so that tile carries its
   # name and nothing else rather than borrowing somebody else's room.
   trucks: "Food trucks"
+
+# /next/ only. The root keeps the keys above, because pilot.yaml feeds both
+# sites.
+next:
+  # The page's H1 was the brand line, which ran to four lines of 64px display
+  # while every other page's H1 is two. An H1 names its page; the brand line is
+  # still here, one step down, where it reads as the promise it is.
+  eyebrow: "About us"
+  h1: "Why Alfredo exists."

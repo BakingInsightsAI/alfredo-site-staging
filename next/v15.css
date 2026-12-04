@@ -43,6 +43,22 @@
    mockups set display text in italic, this sets it upright and lets
    colour carry the emphasis, rather than ask the browser to slant a
    serif it was not drawn to slant. */
+/* Metric matched fallbacks. The fonts are self hosted and swap in when
+   they arrive; on a slow connection that is seconds after the text has
+   been drawn in whatever the system had. If the stand in sits on
+   different metrics the text re lays out when the real font lands,
+   which the speed gate counts as layout shift and allows none of.
+   These give the stand in the real font's proportions, so the swap
+   changes the letterforms and not the layout.
+ */
+@font-face {
+  font-family: 'Newsreader fallback'; src: local('Georgia'), local('Times New Roman');
+  size-adjust: 103%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter fallback'; src: local('Arial'), local('Helvetica');
+  size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%;
+}
 @font-face {
   font-family: 'Newsreader'; font-style: normal; font-weight: 500;
   font-display: swap; src: url('../fonts/newsreader-latin.woff2') format('woff2');
@@ -107,6 +123,7 @@
      bottom, so the distance between any two is the token itself.
      checks/rhythm.js measures it. */
   --gap-sec: 104px;
+  --clip-reserve: 686px;
   --gap-card: 16px;
   --pad-card: 28px;
   --gap-lead: 16px;    /* heading to its lead */
@@ -182,6 +199,7 @@
 /* The phone half of the scale. One breakpoint, so at any width every
    token resolves to one set or the other and nothing lands between. */
 @media (max-width: 640px) {
+  :root { --clip-reserve: 0px; }
   :root {
     --t-display: 56px;
     --t-h1: 40px;
@@ -227,7 +245,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: var(--t-body)/var(--lh-body) Inter, system-ui, sans-serif;
+  font: var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -290,13 +308,13 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
 
 /* Type classes, so no template ever writes a size inline again. Every
    inline font declaration on this site has been replaced by one of these. */
-.t-h2     { font: 500 var(--t-h2)/var(--lh-head) Newsreader, Georgia, serif; letter-spacing: -.03em; }
-.t-h3     { font: 500 var(--t-h3)/1.25 Newsreader, Georgia, serif; }
-.t-lead   { font: 400 var(--t-lead)/1.45 Inter, system-ui, sans-serif; }
-.t-body   { font: 400 var(--t-body)/var(--lh-body) Inter, system-ui, sans-serif; }
-.t-strong { font: 600 var(--t-body)/1.45 Inter, system-ui, sans-serif; color: var(--ink); }
-.t-small  { font: 400 var(--t-small)/1.5 Inter, system-ui, sans-serif; }
-.t-label  { font: 600 var(--t-label)/1 Inter, system-ui, sans-serif; }
+.t-h2     { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+.t-h3     { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.t-lead   { font: 400 var(--t-lead)/1.45 Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-body   { font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-strong { font: 600 var(--t-body)/1.45 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
+.t-small  { font: 400 var(--t-small)/1.5 Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-label  { font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; }
 
 /* <small> has a browser default of 0.833em, which is how 12.5px and
    11.7px text survived a stylesheet that names no size under 13px.
@@ -305,12 +323,12 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
    are the two places a browser default can walk back into a stylesheet
    that names no size outside the scale: .plan h2 became .plan h3 and the
    card's name instantly rendered at the browser's 1.17em. */
-h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, Georgia, serif; letter-spacing: -.04em; }
-h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, Georgia, serif; letter-spacing: -.03em; }
-h3 { font: 500 var(--t-h3)/1.25 Newsreader, Georgia, serif; }
-h4 { font: 600 var(--t-body)/1.4 Inter, system-ui, sans-serif; }
+h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
+h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+h3 { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
+h4 { font: 600 var(--t-body)/1.4 Inter, 'Inter fallback', system-ui, sans-serif; }
 small { font-size: var(--t-small); }
-.tip small { font: 600 var(--t-label)/1 Inter, system-ui, sans-serif; }
+.tip small { font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
@@ -344,7 +362,7 @@ html[data-theme="light"] .chnav a:focus-visible, html[data-theme="light"] .qa su
 .tabular { font-variant-numeric: tabular-nums; }
 
 .display {
-  font: 500 var(--t-h2)/var(--lh-head) Newsreader, Georgia, serif;
+  font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif;
   letter-spacing: -.035em;
 }
 /* The wordmark headline: white to gold in the dark, solid ink in light. */
@@ -635,7 +653,7 @@ html[data-theme="light"] .hero { background: none; }
 html[data-theme="light"] .hero::before { display: none; }
 
 .hero-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 56px; align-items: center; }
-.intro-word { font: 500 var(--t-h3)/1.15 Newsreader, Georgia, serif; color: var(--gold); }
+.intro-word { font: 500 var(--t-h3)/1.15 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--gold); }
 html[data-theme="light"] .intro-word { color: var(--plum); }
 /* The name here is the real logo, not the word set in a serif. The
    heading carries the name as visually hidden text so it is still read
@@ -651,6 +669,13 @@ html[data-theme="light"] .intro-word { color: var(--plum); }
    A laptop on a desk, a phone on a phone. The report is cold grey and
    blue; Alfredo's list is warm. Everything inside the screen is drawn at
    a fixed size and scaled, so one set of numbers works at every width. */
+/* The document streams. On a slow connection the hero text lays out before the
+   clip's markup has arrived, so the grid row is only as tall as the text; when
+   the clip lands the row grows and the centred text drops 84.5px. Reserving the
+   clip's height on #app, which is in the page itself and not in the island,
+   means the row is its final height from the first layout.
+   572 screen + 22 lid padding + 44 caption + 44 gap. */
+.hero-grid > #app { min-height: var(--clip-reserve, 0px); }
 .dev { position: relative; }
 .dev::before {
   content: ""; position: absolute; inset: 10% 6% -8%;
@@ -692,29 +717,44 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
    It lives on the screen, not on the report, because the report and
    Alfredo's list are siblings inside it and both have to be laid out at
    this size and scaled by the same --k. */
-.screen { --dw: 900; --dh: 562; }
+.screen { --dw: 900; --dh: 580; --sh: 572px; }
 .screen {
-  /* No fixed aspect: Clip.jsx sets the height from the content, so the
-     screen is the size of what it shows. */
+  /* A real height, not a proportion. The type inside is written as the
+     token divided by the scale, so it reaches the reader at the token
+     size whatever the frame's width: the content's height in real
+     pixels barely moves between a narrow laptop and a wide one, even
+     though its height in the design box's own units doubles. So the
+     box is given that real height in the stylesheet and nothing writes
+     to it after the page has painted. checks/clipfit.js holds the
+     content inside it at every width; the speed gate holds the shift
+     at zero. */
+  height: var(--sh);
   position: relative; border-radius: 8px; overflow: hidden;
   background: #eef0f3;
   transition: background var(--t-panel) var(--ease-in-out);
 }
 .screen.is-dark { background: #120c14; }
 .pos {
-  position: absolute; left: 0; top: 0; width: calc(var(--dw) * 1px); height: calc(var(--dh) * 1px);
-  transform-origin: 0 0; transform: scale(var(--k, 1));
+  position: absolute; inset: 0;
   display: grid; grid-template-columns: 168px 1fr;
-  font: calc(var(--t-label) / var(--k, 1))/1.35 Inter, system-ui, sans-serif; color: #1f2430;
+  font: var(--t-label)/1.35 Inter, 'Inter fallback', system-ui, sans-serif; color: #1f2430;
 }
 .side { background: #262b36; color: #c9ced8; padding: 14px 10px; transition: background var(--t-panel) var(--ease-in-out); }
 .is-dark .side { background: transparent; }
-.loc { color: #fff; font-weight: 600; padding: 4px 8px 12px; border-bottom: 1px solid #ffffff1a; margin-bottom: 8px; }
-.si { padding: 7px 8px; border-radius: 6px; font-size: calc(var(--t-small) / var(--k, 1)); }
+.loc { color: #fff; font-weight: 600; padding: 4px 8px 12px; border-bottom: 1px solid #ffffff1a; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* One line, always. These sit in a narrow sidebar inside the product
+   screen, and when the web font arrived on a slow connection a label
+   that had fitted on one line in the stand in font wrapped onto two,
+   which moved everything below it. The speed gate allows no shift, and
+   a label that cannot rewrap cannot cause one. */
+.si {
+  padding: 7px 8px; border-radius: 6px; font-size: var(--t-small);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .si.on { background: #ffffff1f; color: #fff; }
 .pmain { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
-.ptop b { font-size: calc(var(--t-body) / var(--k, 1)); }
-.ptop span { font-size: calc(var(--t-label) / var(--k, 1)); color: #6b7280; }
+.ptop b { font-size: var(--t-body); }
+.ptop span { font-size: var(--t-label); color: #6b7280; }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .kpi {
   background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px;
@@ -723,11 +763,11 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
      under it every time the clip changes screen. */
   height: 58px; overflow: hidden;
 }
-.kpi small { display: block; color: #6b7280; font-size: calc(var(--t-label) / var(--k, 1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kpi b { display: block; font-size: calc(var(--t-lead) / var(--k, 1)); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi small { display: block; color: #6b7280; font-size: var(--t-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi b { display: block; font-size: var(--t-lead); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row2 { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 10px; min-height: 0; }
 .cardx { background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; overflow: hidden; }
-.cardx .cardx-h { margin: 0 0 8px; font-size: calc(var(--t-small) / var(--k, 1)); font-weight: 600; }
+.cardx .cardx-h { margin: 0 0 8px; font-size: var(--t-small); font-weight: 600; }
 .pbars { flex: 1; display: flex; align-items: flex-end; gap: 5px; }
 .pbars i {
   flex: 1; height: 100%; background: #4f6bed; border-radius: 3px 3px 0 0;
@@ -738,8 +778,15 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
   transform-origin: bottom; transform: scaleY(var(--h, 0));
   transition: transform var(--t-panel) var(--ease-arrive);
 }
-.tr { display: grid; grid-template-columns: 1fr 54px 74px; gap: 6px; padding: 5px 2px; border-bottom: 1px solid #f1f2f5; font-size: calc(var(--t-label) / var(--k, 1)); font-variant-numeric: tabular-nums; }
+/* A fixed row height. These rows sit inside the product screen and
+   the clip animates them away; anything that changed their height mid
+   flight moved the rows below, which the speed gate counts. */
+.tr { display: grid; grid-template-columns: 1fr 54px 74px; gap: 6px; padding: 5px 2px; border-bottom: 1px solid #f1f2f5; font-size: var(--t-label); font-variant-numeric: tabular-nums; height: 30px; box-sizing: border-box; align-items: center; }
 .tr span:not(:first-child) { text-align: right; }
+/* The reason column is one line. When it wrapped, the row grew past its 30px and
+   align-items: center moved the two number columns down by 8.05px: a real layout
+   shift mid animation (0.0003 on the homepage at 1440). */
+.tr span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tr.h { color: #6b7280; }
 
 /* the dissolve: every piece of the report is pulled into one point */
@@ -767,7 +814,7 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
      then the clip is what opens it. Nothing a reader needs is built by
      JavaScript. */
   transition: clip-path .8s cubic-bezier(.7, 0, .3, 1);
-  font: calc(var(--t-small) / var(--k, 1))/1.4 Inter, system-ui, sans-serif;
+  font: var(--t-small)/1.4 Inter, 'Inter fallback', system-ui, sans-serif;
   display: flex; flex-direction: column;
 }
 /* visibility as well as the clip. A sweep that measures contrast off
@@ -790,7 +837,6 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 .js .alf {
   inset: auto; left: 0; top: 0;
   width: calc(var(--dw) * 1px); height: calc(var(--dh) * 1px);
-  transform-origin: 0 0; transform: scale(var(--k, 1));
 }
 .js .alf { clip-path: circle(0 at 50% 50%); visibility: hidden; }
 .js .is-open .alf { visibility: visible; }
@@ -801,27 +847,27 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 .js .is-open .pos { visibility: hidden; }
 .js .is-open .alf { clip-path: circle(140% at 50% 50%); }
 .ah { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #ffffff1a; }
-.ah b { font: 500 calc(var(--t-h3) / var(--k, 1))/1 Newsreader, Georgia, serif; letter-spacing: -.04em; }
+.ah b { font: 500 var(--t-h3)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
 .ah b i { color: var(--amber); font-style: normal; }
-.ah span { font-size: calc(var(--t-label) / var(--k, 1)); color: var(--stage-mute); }
+.ah span { font-size: var(--t-label); color: var(--stage-mute); }
 .ah em { font-style: normal; color: var(--gold); }
-.afoot { margin-top: auto; display: flex; justify-content: space-between; font-size: calc(var(--t-small) / var(--k, 1)); color: var(--stage-mute); padding-top: 8px; }
+.afoot { margin-top: auto; display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--stage-mute); padding-top: 8px; }
 .ar { padding: 13px 4px; border-bottom: 1px solid #ffffff14; }
 .js .ar { transform: translateY(14px); opacity: 0; transition: transform var(--t-panel) var(--ease-arrive), opacity var(--t-expand) linear; }
 .js .ar.is-in { transform: none; opacity: 1; }
-.ar strong { display: block; font: 500 calc(var(--t-h3) / var(--k, 1))/1.22 Newsreader, Georgia, serif; letter-spacing: -.01em; }
+.ar strong { display: block; font: 500 var(--t-h3)/1.22 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.01em; }
 .ar-chips { display: flex; gap: 6px; margin-top: 5px; }
-.ar-chips em { font-style: normal; font-size: calc(var(--t-label) / var(--k, 1)); color: var(--stage-mute); border: 1px solid #ffffff26; border-radius: 20px; padding: 2px 9px; }
+.ar-chips em { font-style: normal; font-size: var(--t-label); color: var(--stage-mute); border: 1px solid #ffffff26; border-radius: 20px; padding: 2px 9px; }
 .tryl { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
 .tryl > div { overflow: hidden; }
 .ar.is-ex .tryl { grid-template-rows: 1fr; }
 .tryin { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tryin p { flex: 1 1 220px; padding: 9px 12px; border-radius: 10px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); font-size: calc(var(--t-small) / var(--k, 1)); }
+.tryin p { flex: 1 1 220px; padding: 9px 12px; border-radius: 10px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); font-size: var(--t-small); }
 /* These are a drawing of what the product offers, not controls: there
    is nothing behind them to press. Drawn as pill buttons they invited a
    click that could never happen, so they are labels now: a tag shape,
    no raised fill, no button height. */
-.fb { font-weight: 600; font-size: calc(var(--t-small) / var(--k, 1)); border-radius: 8px; padding: 5px 10px; display: inline-flex; align-items: center; background: rgba(249,196,125,.16); color: var(--gold); border: 1px solid rgba(249,196,125,.34); }
+.fb { font-weight: 600; font-size: var(--t-small); border-radius: 8px; padding: 5px 10px; display: inline-flex; align-items: center; background: rgba(249,196,125,.16); color: var(--gold); border: 1px solid rgba(249,196,125,.34); }
 .fb.q { background: transparent; color: var(--stage-mute); border: 1px solid rgba(255,255,255,.18); }
 .cur.is-click { animation: curClick var(--t-panel) var(--ease-in-out); }
 @keyframes curClick { 50% { scale: .8; } }
@@ -840,11 +886,14 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
      grid the columns are fixed shares and the text changes inside its
      own box. */
   display: grid; grid-template-columns: 1fr auto auto; align-items: center;
-  gap: 8px 12px; margin-top: 30px; font-size: var(--t-label); color: var(--mute);
+  gap: 8px 12px; margin-top: 30px; font-size: var(--t-small); color: var(--mute);
 }
 .cap .prog { grid-column: 1 / -1; order: 3; }
 @media (min-width: 720px) {
-  .cap { grid-template-columns: minmax(0, 18em) 1fr auto auto; }
+  /* The progress bar has a minimum of its own, so its column needs the same
+     floor: in a plain 1fr it was laid out 40px narrower than the bar and the
+     bar ran across the word Skip. The caption is what yields. */
+  .cap { grid-template-columns: minmax(0, 18em) minmax(80px, 1fr) auto auto; }
   .cap .prog { grid-column: auto; order: 0; }
 }
 /* At laptop widths the caption gets a column wide enough for the
@@ -857,7 +906,7 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
    first place. Below this it may wrap, and the reserved height keeps
    that from moving anything. */
 @media (min-width: 1024px) {
-  .cap { grid-template-columns: 300px minmax(40px, 1fr) auto auto; }
+  .cap { grid-template-columns: minmax(0, 300px) minmax(80px, 1fr) auto auto; }
 }
 /* Room for the longest caption, reserved. The three captions are
    different lengths and the last one wraps where the first does not, so
@@ -869,16 +918,21 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 @media (min-width: 1024px) { .cap-text { min-height: 1.6em; } }
 .prog { flex: 1; min-width: 80px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--plum), var(--rasp), var(--amber)); }
-.clipbtn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-label); font-weight: 600; color: var(--mute); padding: 10px 8px; min-height: 44px; border-radius: 999px; }
+.clipbtn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); font-weight: 600; color: var(--mute); padding: 10px 8px; min-height: 44px; border-radius: 999px; }
 @media (hover: hover) { .clipbtn:hover { color: var(--ink); } }
 
 /* phone: a width, not a class the script adds after the fact */
 @media (max-width: 639px) {
-  .screen { --dw: 360; --dh: 660; }
+  .screen { --dw: 360; --dh: 660; --sh: 652px; }
   .ah .lg { height: 22px; }
   .dev .lid { border-radius: 40px; padding: 10px; max-width: 360px; margin: 0 auto; }
   .dev .base { display: none; }
-  .dev .screen { aspect-ratio: 9/16.5; border-radius: 30px; }
+  /* The frame is as wide as the page gives it. aspect-ratio with a fixed
+     height turned 652px into a fixed 356px of width whatever the page was,
+     so below about 392px the screen hung over the edge and the cards inside
+     it reached the gutter and then ran past it. The height is the same at
+     every width, which is what keeps the whole list in view down there. */
+  .dev .screen { aspect-ratio: auto; width: 100%; height: var(--sh); border-radius: 30px; }
   .dev .pos { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .dev .side { display: flex; gap: 6px; padding: 40px 10px 10px; overflow: hidden; }
   .dev .loc { display: none; }
@@ -888,7 +942,7 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
   .dev .row2 { grid-template-columns: 1fr; grid-template-rows: 120px 1fr; }
   .dev .alf { padding: 44px 18px 18px; }
   .dev .ah { flex-wrap: wrap; gap: 6px; }
-  .dev .ar strong { font-size: calc(var(--t-lead) / var(--k, 1)); }
+  .dev .ar strong { font-size: var(--t-lead); }
 }
 
 /* ------------------------------------------ 10. the whole business scene -- */
@@ -922,7 +976,7 @@ html[data-theme="light"] .bw.is-act .node:not(.on) { filter: none; opacity: .5; 
   color: var(--stage-ink);
 }
 html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #120c14 72%); border-color: rgba(123,42,107,.5); }
-.brain b { font: 500 var(--t-h3)/1 Newsreader, Georgia, serif; letter-spacing: -.04em; }
+.brain b { font: 500 var(--t-h3)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
 .brain b i { color: var(--amber); font-style: normal; }
 .brain span { font-size: var(--t-label); color: var(--stage-mute); margin-top: 8px; padding: 0 18px; }
 .ring { position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(244,163,64,.27); animation: ringOut 3s ease-out infinite; }
@@ -944,7 +998,7 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
    colour rather than a word anyone can read. */
 .kind {
   display: inline-block; margin-bottom: 6px;
-  font: 600 var(--t-label)/1 Inter, system-ui, sans-serif; letter-spacing: .01em;
+  font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; letter-spacing: .01em;
   padding: 4px 9px; border-radius: 20px;
   border: 1px solid rgba(131,225,182,.45); color: var(--worked);
 }
@@ -952,19 +1006,21 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
 html[data-theme="light"] .kind { color: var(--worked-ink); border-color: rgba(16,103,74,.4); }
 html[data-theme="light"] .kind.keep { color: #8a4c12; border-color: rgba(138,76,18,.4); }
 
-.out strong { display: block; font: 500 var(--t-h3)/1.25 Newsreader, Georgia, serif; }
+.out strong { display: block; font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
 .out small { display: block; margin-top: 5px; font-size: var(--t-small); color: var(--mute); }
 .out .do { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
 .out .do > span { overflow: hidden; display: block; font-size: var(--t-small); }
 .out .do > span i { display: block; margin-top: 8px; font-style: normal; padding: 8px 11px; border-radius: 9px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); }
-.out.on { border-color: var(--amber); border-width: 2px; }
-.out { border-width: 1px; }
+/* Heavier, without changing the box. Growing the border from 1px to
+   2px moved every finding beside it, which the speed gate counts as a
+   layout shift and allows none of. An inset shadow draws the same
+   extra weight and takes no space. */
+.out.on { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber), inset 0 1px 0 var(--glass-top), var(--glass-shadow); }
 .out.on::after {
   content: "Selected"; position: absolute; top: 10px; right: 12px;
-  font: 600 var(--t-label)/1 Inter, system-ui, sans-serif; color: var(--accent-ink);
+  font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--accent-ink);
 }
-.node.on { border-width: 2px; }
-.node { border-width: 1px; }
+.node.on { box-shadow: inset 0 0 0 1px rgba(244,163,64,.75), inset 0 1px 0 var(--glass-top), 0 0 30px rgba(244,163,64,.18); }
 .out.is-picked .do { grid-template-rows: 1fr; }
 .bw.is-act .out:not(.on) { filter: brightness(.6); }
 html[data-theme="light"] .out.on { border-color: var(--rasp); box-shadow: 0 0 0 1px var(--rasp), 0 14px 34px rgba(216,67,106,.18); }
@@ -979,10 +1035,16 @@ html[data-theme="light"] .bw.is-act .out:not(.on) { filter: none; opacity: .5; }
   padding-block: calc(var(--gap-sec) / 2);
   background: radial-gradient(50% 70% at 50% 0, rgba(249,196,125,.14), transparent 70%);
 }
-html[data-theme="light"] .close { background: var(--ink); color: #f5f1ec; margin-top: 40px; border-radius: 40px 40px 0 0; }
-.close .back { font: 500 var(--t-display)/.95 Newsreader, Georgia, serif; letter-spacing: -.05em; }
+/* In light the close is an ink slab with a rounded top, and it used to float
+   40px below the section above it. That 40px sat on top of the section gap
+   token, so the one place on the site where light and dark had different
+   rhythm was the last thing a reader sees: 144px against 104px at 1440, and
+   104px against 64px on a phone. The rounded corners are what mark the slab;
+   they do not need the margin to do it. */
+html[data-theme="light"] .close { background: var(--ink); color: #f5f1ec; border-radius: 40px 40px 0 0; }
+.close .back { font: 500 var(--t-display)/.95 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.05em; }
 .close .back i { font-style: normal; color: var(--gold); }
-.close .lead { margin-top: 26px; font: 500 var(--t-h3)/1.3 Newsreader, Georgia, serif; max-width: 30ch; }
+.close .lead { margin-top: 26px; font: 500 var(--t-h3)/1.3 Newsreader, 'Newsreader fallback', Georgia, serif; max-width: 30ch; }
 html[data-theme="light"] .close .lead { color: #f5f1ec; }
 .offer {
   margin-top: 48px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
@@ -995,7 +1057,7 @@ html[data-theme="light"] .offer {
   background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
   border: 1px solid rgba(255,255,255,.16); color: #f5f1ec;
 }
-.offer h3 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, Georgia, serif; }
+.offer h3 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; }
 .offer p { margin-top: 10px; color: var(--mute); }
 html[data-theme="light"] .offer p { color: #c3bac0; }
 html[data-theme="light"] .offer .btn { color: var(--ink); }
@@ -1023,7 +1085,7 @@ body:has(.phero > .wrap:not(.phero-grid)) .phero { padding-bottom: 28px; }
    thing between them and it has its own padding. */
 .chwrap + .ch { padding-top: 20px; }
 html[data-theme="light"] .phero { background: none; }
-.phero h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, Georgia, serif; letter-spacing: -.04em; max-width: 16ch; }
+.phero h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; max-width: 16ch; }
 .phero .lede { margin-top: 20px; }
 .phero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 56px; align-items: center; }
 @media (max-width: 980px) { .phero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
@@ -1041,9 +1103,9 @@ html[data-theme="light"] .phero { background: none; }
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   padding: 14px 18px; border-radius: 16px;
 }
-.vis-plan b { font: 500 var(--t-h3)/1.2 Newsreader, Georgia, serif; }
-.vis-plan .vis-price { font: 500 var(--t-h2)/1 Newsreader, Georgia, serif; font-variant-numeric: tabular-nums; }
-.vis-plan .vis-price small { font: 400 var(--t-small)/1 Inter, system-ui, sans-serif; color: var(--mute); margin-left: 6px; }
+.vis-plan b { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; }
+.vis-plan .vis-price { font: 500 var(--t-h2)/1 Newsreader, 'Newsreader fallback', Georgia, serif; font-variant-numeric: tabular-nums; }
+.vis-plan .vis-price small { font: 400 var(--t-small)/1 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--mute); margin-left: 6px; }
 .vis-plan.is-best { border-color: rgba(244,163,64,.45); }
 .vis-plan.is-best .vis-price { color: var(--accent-ink); }
 
@@ -1077,7 +1139,7 @@ html[data-theme="light"] .phero { background: none; }
 
 /* the one real number on the product page */
 .vis-real { padding: 22px 24px; border-radius: 18px; }
-.vis-real .figure { font: 500 var(--t-h2)/1 Newsreader, Georgia, serif; color: var(--worked); }
+.vis-real .figure { font: 500 var(--t-h2)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--worked); }
 html[data-theme="light"] .vis-real .figure { color: var(--worked-ink); }
 .vis-real p { margin-top: 10px; font-size: var(--t-small); }
 
@@ -1112,7 +1174,7 @@ html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
 
 .ch { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 56px; align-items: center; padding-block: calc(var(--gap-sec) / 2); scroll-margin-top: 84px; }
 .ch.flip .txt { order: 2; }
-.ch h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
+.ch h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
 .ch .txt p { margin-top: 16px; font-size: var(--t-lead); color: var(--mute); max-width: 42ch; }
 .proof { margin-top: 20px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(131,225,182,.35); background: rgba(131,225,182,.08); font-size: var(--t-small); max-width: 46ch; color: var(--ink); }
 .proof b { color: var(--worked); font-weight: 600; }
@@ -1131,7 +1193,7 @@ html[data-theme="light"] .proof b { color: #156a49; }
 }
 html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
 .sh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: var(--t-label); color: var(--stage-mute); }
-.sh b { font: 500 var(--t-h3)/1 Newsreader, Georgia, serif; color: var(--stage-ink); letter-spacing: -.04em; }
+.sh b { font: 500 var(--t-h3)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--stage-ink); letter-spacing: -.04em; }
 .sh b i { font-style: normal; color: var(--amber); }
 .row {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -1179,7 +1241,7 @@ html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
 .chip.r { border-color: rgba(255,171,150,.5); color: var(--backfired); }
 .vs { margin-top: 18px; font-size: var(--t-small); color: var(--stage-mute); }
 .pair { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 28px 0 18px; flex-wrap: wrap; }
-.pill { padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font: 500 var(--t-h3) Newsreader, Georgia, serif; }
+.pill { padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font: 500 var(--t-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
 .plus { font-size: var(--t-h3); color: var(--amber); }
 .dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
 .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--amber); }
@@ -1187,7 +1249,7 @@ html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
 .kp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 10px; }
 .kp div { border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 12px 14px; background: rgba(255,255,255,.05); }
 .kp small { display: block; font-size: var(--t-small); color: var(--stage-mute); }
-.kp b { font: 500 var(--t-h3)/1.1 Newsreader, Georgia, serif; }
+.kp b { font: 500 var(--t-h3)/1.1 Newsreader, 'Newsreader fallback', Georgia, serif; }
 .mi { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 6px; min-height: 48px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: var(--t-small); color: var(--stage-ink); }
 .mi .tag { font-size: var(--t-label); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,.2); color: var(--stage-mute); white-space: nowrap; }
 .mi .tag.f { border-color: var(--amber); color: var(--gold); }
@@ -1216,14 +1278,14 @@ html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
 
 .endcta { padding-block: calc(var(--gap-sec) / 2); text-align: center; background: radial-gradient(45% 70% at 50% 100%, rgba(216,67,106,.16), transparent 70%); }
 html[data-theme="light"] .endcta { background: none; }
-.endcta h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, Georgia, serif; letter-spacing: -.035em; }
+.endcta h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.035em; }
 .endcta p { margin: 16px auto 0; color: var(--mute); font-size: var(--t-lead); max-width: 48ch; }
 .endcta .cta { justify-content: center; margin-top: 26px; }
 
 /* ----------------------- 13. pricing, why trust it, about, questions ----- */
 .sec { padding-block: calc(var(--gap-sec) / 2); }
 .sec > .wrap > .lede, .sec .sec-lede { margin-top: var(--gap-lead); max-width: var(--measure); }
-.sec h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, Georgia, serif; letter-spacing: -.03em; }
+.sec h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
 .sec > .wrap > .lede, .sec .sec-lede { margin-top: 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; align-items: stretch; }
 /* The margin above clears a heading. A grid that is the first
@@ -1239,10 +1301,10 @@ html[data-theme="light"] .endcta { background: none; }
    for capitals, and sentence case does not want it. */
 .plan-flag { display: inline-flex; align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-size: var(--t-label); font-weight: 600; color: var(--gold); border: 1px solid rgba(244,163,64,.45); }
 html[data-theme="light"] .plan-flag { color: #8a4c12; border-color: rgba(138,76,18,.4); }
-.plan h3 { font: 500 var(--t-h3)/1.2 Newsreader, Georgia, serif; }
+.plan h3 { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; }
 .plan .who { color: var(--mute); font-size: var(--t-small); }
-.plan .price { font: 500 var(--t-h1)/1 Newsreader, Georgia, serif; letter-spacing: -.03em; }
-.plan .price small { font: 400 var(--t-small)/1 Inter, sans-serif; color: var(--mute); margin-left: 8px; }
+.plan .price { font: 500 var(--t-h1)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+.plan .price small { font: 400 var(--t-small)/1 Inter, 'Inter fallback', sans-serif; color: var(--mute); margin-left: 8px; }
 .plan ul { display: grid; gap: 12px; align-content: start; margin-top: 4px; }
 .plan li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: var(--t-body); line-height: 1.45; color: var(--ink); }
 .plan li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--amber); }
@@ -1274,12 +1336,12 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 .qa[open] summary b { transform: rotate(45deg); }
 .qa .ans { padding: 0 18px 18px; color: var(--mute); font-size: var(--t-body); }
 .qa-group + .qa-group { margin-top: 36px; }
-.qa-group h3 { font: 500 var(--t-h3)/1.2 Newsreader, Georgia, serif; margin-bottom: 14px; }
+.qa-group h3 { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; margin-bottom: 14px; }
 
 /* The index of the groups, beside the list rather than above it, so the
    four columns the questions do not use carry something a reader wants. */
 .qa-index { position: sticky; top: 96px; display: grid; gap: 10px; align-content: start; }
-.qa-index a { font-size: var(--t-small); color: var(--mute); padding: 6px 0 6px 12px; border-left: 2px solid var(--line); }
+.qa-index a { font-size: var(--t-small); color: var(--mute); padding: 12px 0 12px 12px; min-height: 44px; display: flex; align-items: center; border-left: 2px solid var(--line); }
 .qa-index a:hover { color: var(--ink); border-left-color: var(--amber); }
 
 /* The five columns beside the form. */
@@ -1336,6 +1398,8 @@ html[data-theme="light"] .place-drawn .place-art { color: var(--accent-ink); bac
 .vis-wrow { padding: 16px 18px; border-radius: 14px; display: grid; gap: 4px; }
 .vis-wrow b { font-size: var(--t-body); font-weight: 600; }
 .vis-wrow small { color: var(--mute); }
+/* The header button sits in a fixed row: it keeps to one line. */
+.nav-cta { white-space: nowrap; }
 
 /* The price is a term of the offer, so it is not set in the colour the
    page uses for what a reader may skip. */
@@ -1354,11 +1418,11 @@ html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
 @media (max-width: 900px) { .form-aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
 @media (max-width: 900px) {
   .qa-index { position: static; grid-auto-flow: column; justify-content: start; gap: 14px; margin-bottom: 8px; overflow-x: auto; }
-  .qa-index a { border-left: 0; padding: 0 0 6px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  .qa-index a { border-left: 0; padding: 10px 0; min-height: 44px; border-bottom: 2px solid var(--line); white-space: nowrap; }
 }
 
 .promise { border-radius: 18px; padding: var(--pad-card); }
-.promise h3 { font: 500 var(--t-h3)/1.25 Newsreader, Georgia, serif; }
+.promise h3 { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
 .promise p { margin-top: 8px; color: var(--mute); font-size: var(--t-small); }
 .verdicts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 28px; }
 .verdict { border-radius: 16px; padding: var(--pad-card); border-top: 3px solid var(--c); }
@@ -1367,21 +1431,24 @@ html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
 .verdict b i.h { background: transparent; border: 2px solid var(--c); }
 .verdict p { margin-top: 8px; font-size: var(--t-small); color: var(--mute); }
 .real { border-radius: 20px; padding: 24px; border-color: rgba(131,225,182,.4); }
-.real .figure { font: 500 var(--t-h1)/1 Newsreader, Georgia, serif; color: var(--worked); letter-spacing: -.03em; }
+.real .figure { font: 500 var(--t-h1)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--worked); letter-spacing: -.03em; }
 html[data-theme="light"] .real .figure { color: #156a49; }
 .ledger { display: grid; gap: 2px; margin-top: 18px; }
-.lrow { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: 16px; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: var(--t-small); align-items: baseline; }
-.lrow .date { color: var(--mute); font-variant-numeric: tabular-nums; }
+/* The change is the row's content, so it is set at body. The date beside it is
+   metadata and stays at small. Every row is the same height. */
+.lrow { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: 16px; padding: 16px 4px 8px; border-bottom: 0; font-size: var(--t-body); line-height: var(--lh-body); align-items: baseline; }
+.lrow .date { color: var(--mute); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
 .lrow .verdict-word { font-weight: 600; color: var(--c-ink, var(--c)); white-space: nowrap; }
 /* A shade lighter than the muted token. At 14px over glass the token
    measures 4.30 and 4.43 against a floor of 4.5, which is the kind of
    miss that only a sweep of the rendered pixels finds. */
-.lnote { grid-column: 2 / -1; color: #b3aeb7; font-size: var(--t-small); margin-top: -8px; padding-bottom: 12px; }
-html[data-theme="light"] .lnote { color: var(--mute); }
+/* The note belongs to the row above it, so the pair is the unit that carries the
+   rule between entries, not the row on its own. */
+.lnote { grid-column: 2 / -1; color: var(--mute); font-size: var(--t-small); line-height: var(--lh-body); margin: 0 0 0 112px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 
 .steps-list { display: grid; gap: 14px; margin-top: 24px; counter-reset: s; }
 .step { border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
-.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,163,64,.45); color: var(--gold); font: 500 var(--t-body)/1 Newsreader, Georgia, serif; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,163,64,.45); color: var(--gold); font: 500 var(--t-body)/1 Newsreader, 'Newsreader fallback', Georgia, serif; }
 html[data-theme="light"] .step::before { color: #8a4c12; border-color: rgba(138,76,18,.35); }
 .step b { font-size: var(--t-body); }
 .step p { margin-top: 4px; color: var(--mute); font-size: var(--t-small); }
@@ -1575,7 +1642,7 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .grid2 { grid-template-columns: minmax(0, 1fr); }
   .kp { grid-template-columns: 1fr 1fr; }
   .lrow { grid-template-columns: 1fr; gap: 4px; }
-  .lnote { grid-column: 1 / -1; margin-top: 0; }
+  .lnote { grid-column: 1 / -1; margin: 0; }
   .pill { font-size: var(--t-body); padding: 13px 15px; }
   .row { flex-direction: column; align-items: flex-start; gap: 4px; }
   .row > span:last-child { white-space: normal; }

@@ -134,6 +134,24 @@ def resolve_faq(data):
     for key in list(data):
         data[key] = pour(data[key], key)
 
+    # faq.next.order names every question by its own words, so that the
+    # preview can read them in a different order from the published site
+    # without either copy of the text moving. Words drift. If a question is
+    # reworded and the list is not, the preview would quietly drop it to the
+    # end of its group, and nothing on the page would look wrong. So the two
+    # have to agree here, where it is loud, rather than in the browser.
+    order = ((data.get("faq") or {}).get("next") or {}).get("order")
+    if order:
+        asked = [e["q"] for e in data["faq"]["entries"]]
+        unknown = [q for q in order if q not in asked]
+        unlisted = [q for q in asked if q not in order]
+        if unknown or unlisted:
+            raise SystemExit(
+                "build.py: faq.next.order and faq.entries disagree."
+                + (f"\n  in the order, not a question: {unknown}" if unknown else "")
+                + (f"\n  a question, not in the order: {unlisted}" if unlisted else "")
+            )
+
 
 def amount(price):
     """'$99' as the number schema.org wants: 99."""

@@ -114,6 +114,23 @@ const READ = ([allowed, floor]) => {
          `${p.padEnd(13)} nothing draws under ${FLOOR}px` + (r.tooSmall.length ? `: ${r.tooSmall.join('; ')}` : ''));
       ok(r.mutedMeaning.length === 0,
          `${p.padEnd(13)} nothing that carries meaning is muted` + (r.mutedMeaning.length ? `: ${r.mutedMeaning.join('; ')}` : ''));
+      /* An h1 is set in display type, so every line of it costs the reader
+         64px of height before the page has said anything. Four lines of it,
+         which is what About's h1 ran to while every other page's ran to two,
+         is a wall. Three is the ceiling at either width. */
+      const h1 = await pg.evaluate(() => {
+        const h = document.querySelector('h1');
+        if (!h) return null;
+        const cs = getComputedStyle(h);
+        const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.1;
+        const box = h.getBoundingClientRect();
+        /* The home page's h1 is the logo with a visually hidden word, so it
+           has no line box to count. */
+        if (!box.height || !lh || parseFloat(cs.fontSize) < 2) return { lines: 1, text: 'logo' };
+        return { lines: Math.round(box.height / lh), text: (h.textContent || '').trim().slice(0, 48) };
+      });
+      ok(h1 && h1.lines <= 3,
+         `${p.padEnd(13)} the h1 is ${h1 ? h1.lines : '?'} line(s)` + (h1 && h1.lines > 3 ? `, over 3: "${h1.text}"` : ''));
     }
     await ctx.close();
   }

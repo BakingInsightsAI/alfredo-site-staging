@@ -47,7 +47,7 @@ import { site, faq, nx } from '../lib/data.js';
       {faq.sections.map((s) => (
         <div class="qa-group" id={`g-${s.key}`}>
           <h3>{s.heading}</h3>
-          {faq.entries.filter((e) => e.section === s.key).map((e) => (
+          {nx.faqOrder(faq.entries.filter((e) => e.section === s.key)).map((e) => (
             <details class="qa glass glass-solid">
               <summary>{e.q}<b aria-hidden="true">+</b></summary>
               <div class="ans">{nx.faqAnswer(e.q, e.a)}</div>

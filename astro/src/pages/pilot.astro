@@ -23,10 +23,14 @@ const spots = site.founding_spots_open;
   <section class="phero band">
     <div class="wrap phero-grid">
       <div>
-        <span class="eyebrow"><i></i>{pilot.heading}</span>
-        <h1 style="margin-top:12px">{pilot.subhead}</h1>
-        <p class="lede">{pilot.hero_line}</p>
-        <p class="lede t-h3" style="margin-top:14px;color:var(--ink)">{pilot.brand_line}</p>
+        <span class="eyebrow"><i></i>{nx.pilot.eyebrow ?? pilot.heading}</span>
+        {/* The H1 names the page. The line that used to be the H1 is the lead
+            under it: it is a promise, not a title, and as a title it ran to
+            four lines of display type where every other page's runs to two. */}
+        <h1 style="margin-top:12px">{nx.pilot.h1 ?? pilot.subhead}</h1>
+        {nx.pilot.h1 ? <p class="lede" style="margin-top:var(--gap-lead)">{pilot.subhead}</p> : null}
+        <p class="t-body measure" style="margin-top:var(--gap-lead)">{pilot.hero_line}</p>
+        <p class="lede t-h3" style="margin-top:18px;color:var(--ink)">{pilot.brand_line}</p>
       </div>
       {/* The steps are here and nowhere else on the page: they used to
           be in the hero and again in full below. */}

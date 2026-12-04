@@ -126,10 +126,14 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       <div class="grid2" style="margin-top:24px">
         {h.quotes.map((q) => (
           <blockquote class="glass glass-solid" style="padding:22px;border-radius:18px;margin:0">
-            <p class="note">{q.intro}</p>
+            {/* The type descends: the context is a label, the line itself is the
+                heading, and what it means and what came of it are body. It read
+                small, large, small, large before, which put the two halves of
+                the explanation at different weights for no reason. */}
+            <p class="t-label">{q.intro}</p>
             <p class="t-h3" style="margin-top:10px">{q.quote}</p>
-            <p class="note" style="margin-top:10px">{q.gloss}</p>
-            <p style="margin-top:10px">{q.close}</p>
+            <p class="t-body" style="margin-top:12px">{q.gloss}</p>
+            <p class="t-body" style="margin-top:10px">{q.close}</p>
             {/* Labelled per card. One blanket "Illustrative examples"
                 under both put the one real result on this site under a
                 label saying it was invented. */}

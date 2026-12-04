@@ -51,7 +51,20 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       const foot = alf.querySelector('.afoot');
       if (foot) { const x = foot.getBoundingClientRect(); rows.push({ t: 'the footer line', top: x.top, bottom: x.bottom }); }
       const a = alf.getBoundingClientRect();
-      return { screen: { top: s.top, bottom: s.bottom, h: s.height },
+      /* The page reserves the clip's height on #app, because the clip is in
+         an island and #app is not: the markup inside it arrives after the
+         hero text has already been laid out, and without the reservation the
+         row grows when it lands and drops the hero. A reserve is only worth
+         having if it is the right number, and it is written in the
+         stylesheet by hand, so it drifts the moment anything in the frame
+         changes size. Raising the caption from label to small drifted it by
+         14px and put 0.0028 of layout shift back on the homepage. */
+      const app = document.querySelector('#app');
+      const dev = document.querySelector('.dev');
+      const reserve = app ? parseFloat(getComputedStyle(app).minHeight) || 0 : 0;
+      const devH = dev ? dev.getBoundingClientRect().height : 0;
+      return { reserve, devH,
+               screen: { top: s.top, bottom: s.bottom, h: s.height },
                alf: { top: a.top, bottom: a.bottom, h: a.height },
                /* Which frame the stylesheet chose, read from the stage
                   size it set rather than guessed from the width. */
@@ -62,6 +75,15 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
                        .map((x) => `"${x.t}" ends ${Math.round(x.bottom - r.screen.bottom)}px past the screen`);
     ok(over.length === 0,
        `${String(w).padStart(4)}px  ${r.frame} frame, screen ${Math.round(r.screen.h)}px tall, ${r.rows.length} thing(s) in the list, all inside${over.length ? ', BUT ' + over.slice(0, 3).join(' | ') : ''}`);
+    /* Zero means this width stacks the hero and reserves nothing, which is
+       right: on the phone the clip is under the text and has nothing above
+       it to push. */
+    if (r.reserve > 0) {
+      const off = Math.abs(r.reserve - r.devH);
+      ok(off <= 2,
+         `${String(w).padStart(4)}px  the height reserved for the clip is the height it takes` +
+         (off > 2 ? `, BUT it reserves ${Math.round(r.reserve)}px for something ${Math.round(r.devH)}px tall, ${Math.round(off)}px out` : ` (${Math.round(r.devH)}px)`));
+    }
     await ctx.close();
   }
   await b.close();

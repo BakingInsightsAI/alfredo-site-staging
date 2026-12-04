@@ -24,7 +24,13 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/nex
    it, and the four buttons in the product page's Track record part. */
 const PLACES = [
   ['honesty.html', '.verdict', 'b i', 'b'],
-  ['honesty.html', '.vis-answer', 'i', 'span'],
+  /* The four answers used to be drawn in the Why trust it hero as well
+     as in full directly below it, which was the same thing said twice,
+     and the hero now carries one real row from the record instead. The
+     surface is gone, not weakened: the four answers are still checked
+     on this page through .verdict above, and on the product page
+     through .a4 below. Were the hero to show them again, this line
+     comes back. */
   ['product.html', '.a4', 'b i', 'b'],
 ];
 const CLEAR = /rgba\(0, 0, 0, 0\)|transparent/;

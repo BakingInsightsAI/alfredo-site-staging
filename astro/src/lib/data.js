@@ -25,8 +25,18 @@ export const nx = {
   reply: take(site.next, 'cta_reply') ?? '',
   foundingSupport: take(site.next, 'founding_support') ?? site.founding.support,
   foundingLock: take(site.next, 'founding_lock') ?? '',
+  pilot: pilot.next || {},
   pricing: (pages.next && pages.next.pricing) || {},
   honesty: (pages.next && pages.next.honesty) || {},
   product: product.next || {},
   faqAnswer: (q, a) => ((faq.next && faq.next.answers && faq.next.answers[q]) ?? a),
+  /* The order the questions read in on /next/. The root keeps faq.yaml's own
+     order, because faq.yaml feeds both sites. A question missing from the list
+     keeps its place at the end rather than disappearing. */
+  faqOrder: (entries) => {
+    const want = (faq.next && faq.next.order) || null;
+    if (!want) return entries;
+    const at = (q) => { const i = want.indexOf(q); return i === -1 ? want.length : i; };
+    return entries.slice().sort((a, b) => at(a.q) - at(b.q));
+  },
 };

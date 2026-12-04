@@ -4,6 +4,9 @@
    battery; the other four are still on the previous design and are checked
    for the things that are site wide. */
 const { chromium } = require('playwright');
+const CONTENT = require('path').join(__dirname, '..', 'astro', 'src', 'lib', 'content.json');
+const DATA = JSON.parse(require('fs').readFileSync(CONTENT, 'utf8')).data;
+const NAV_CTA = (DATA.site.next && DATA.site.next.nav_cta_label) || DATA.site.nav_cta.label;
 // the same opt in switch the repo checks use, defined once
 const { stubBeacon } = require('./stub-beacon.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
@@ -189,7 +192,12 @@ const CONTRAST = `window.__sweep = function () {
     const closed = await read();
     ok(before.expanded === 'false' && before.shown === 'none', 'closed to start, aria-expanded false');
     ok(open.expanded === 'true' && open.shown !== 'none', 'opens on press, aria-expanded true');
-    ok(open.links.join(', ') === 'Product, Pricing, Why trust it, About, FAQ, Log in, Book a call',
+    /* The order is the thing being checked, not the wording of the
+       button: the label is the site's own and it changed when the form
+       stopped claiming to book a time. Read it from the data, so this
+       holds the sheet's composition without freezing a word that the
+       YAML is entitled to change. */
+    ok(open.links.join(', ') === `Product, Pricing, Why trust it, About, FAQ, Log in, ${NAV_CTA}`,
       'the story order, with Log in and the call: ' + open.links.join(', '));
     ok(open.tall >= 44, 'every item is at least 44px tall (' + open.tall + 'px)');
     ok(closed.expanded === 'false' && closed.focused === 'menuT', 'Escape closes it and gives the focus back');
