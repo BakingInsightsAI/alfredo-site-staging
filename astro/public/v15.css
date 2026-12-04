@@ -602,7 +602,7 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
    One spotlight cone and one warm floor glow, over a black stage. */
 .hero {
   position: relative; overflow: hidden;
-  padding-block: 130px 56px;
+  padding-block: 130px calc(var(--gap-sec) / 2);
   background:
     radial-gradient(42% 60% at 70% 0%, rgba(249,196,125,.2), transparent 70%),
     radial-gradient(36% 24% at 70% 86%, rgba(216,67,106,.16), transparent 70%);
@@ -994,6 +994,13 @@ html[data-theme="light"] .offer .btn.pri { background: var(--amber); border-colo
    sits under the lede. The bottom padding is ordinary section spacing
    now rather than the larger gap it had. */
 .phero { position: relative; padding-block: 150px calc(var(--gap-sec) / 2); background: radial-gradient(40% 70% at 80% 0%, rgba(249,196,125,.16), transparent 70%); }
+/* The product hero is one column and the chapter strip follows it
+   immediately, so the strip is on the first screen of a phone. */
+.phero + .band .chwrap { margin-top: 0; }
+body:has(.phero > .wrap:not(.phero-grid)) .phero { padding-bottom: 28px; }
+/* The first part follows the strip, not a section gap: the strip is the
+   thing between them and it has its own padding. */
+.chwrap + .ch { padding-top: 20px; }
 html[data-theme="light"] .phero { background: none; }
 .phero h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, Georgia, serif; letter-spacing: -.04em; max-width: 16ch; }
 .phero .lede { margin-top: 20px; }
@@ -1071,7 +1078,7 @@ html[data-theme="light"] .chwrap { background: rgba(243, 239, 233, .9); }
   .chwrap { background: #08070a; }
   html[data-theme="light"] .chwrap { background: #f3efe9; }
 }
-.chnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 1280px; margin: 0 auto; }
+.chnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 1240px; margin: 0 auto; }
 .chnav::-webkit-scrollbar { display: none; }
 .chnav a {
   flex: none; padding: 10px 15px; min-height: 44px; display: inline-flex; align-items: center;
@@ -1246,7 +1253,25 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 .qa[open] summary b { transform: rotate(45deg); }
 .qa .ans { padding: 0 18px 18px; color: var(--mute); font-size: var(--t-body); }
 .qa-group + .qa-group { margin-top: 36px; }
-.qa-group h2 { font: 500 var(--t-h3)/1.2 Newsreader, Georgia, serif; margin-bottom: 14px; }
+.qa-group h3 { font: 500 var(--t-h3)/1.2 Newsreader, Georgia, serif; margin-bottom: 14px; }
+
+/* The index of the groups, beside the list rather than above it, so the
+   four columns the questions do not use carry something a reader wants. */
+.qa-index { position: sticky; top: 96px; display: grid; gap: 10px; align-content: start; }
+.qa-index a { font-size: var(--t-small); color: var(--mute); padding: 6px 0 6px 12px; border-left: 2px solid var(--line); }
+.qa-index a:hover { color: var(--ink); border-left-color: var(--amber); }
+
+/* The five columns beside the form. */
+.form-aside { border-left: 1px solid var(--line); padding-left: 20px; }
+.form-aside ul { display: grid; gap: 10px; margin-top: 14px; }
+.form-aside li { font-size: var(--t-body); color: var(--ink); padding-left: 18px; position: relative; }
+.form-aside li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.form-aside .note { margin-top: 18px; }
+@media (max-width: 900px) { .form-aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
+@media (max-width: 900px) {
+  .qa-index { position: static; grid-auto-flow: column; justify-content: start; gap: 14px; margin-bottom: 8px; overflow-x: auto; }
+  .qa-index a { border-left: 0; padding: 0 0 6px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+}
 
 .promise { border-radius: 18px; padding: var(--pad-card); }
 .promise h3 { font: 500 var(--t-h3)/1.25 Newsreader, Georgia, serif; }

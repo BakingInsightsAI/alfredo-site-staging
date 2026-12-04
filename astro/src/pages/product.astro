@@ -53,24 +53,17 @@ const asks = [
 <V15 output="product.html" pins="chapters">
 
   <section class="phero band">
-    <div class="wrap phero-grid">
-      <div>
+    <div class="wrap">
+      <div class="measure">
         <span class="eyebrow"><i></i>{p.intro.eyebrow}</span>
         <h1 style="margin-top:12px">{p.intro.heading}</h1>
         <p class="lede">{p.intro.lede}</p>
         <p class="note" style="margin-top:14px">{p.demo_note}</p>
       </div>
-      {/* The one real number on a page of illustrative examples. It used
-          to sit inside the Costs part, next to a drawing of a chart,
-          which is the one place a real result should not be. Up here it
-          is plainly the page's own proof and nothing around it is
-          pretending to be data. */}
-      <div class="hero-vis">
-        <div class="vis-real glass glass-solid">
-          <span class="eyebrow"><i></i>{home.proof.real_label}</span>
-          <p class="figure" style="margin-top:10px">{home.proof.day_one}</p>
-        </div>
-      </div>
+      {/* The 57 card used to sit here. It is the Costs part's own result
+          and it is on this page twice over; in the hero it also pushed
+          the chapter strip off the first screen on a phone. One column,
+          and the strip is the next thing a reader meets. */}
     </div>
   </section>
 

@@ -136,10 +136,16 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   </section>
 
   {/* ---------------------------------------------------- why we built --- */}
+  {/* The origin story is About's, word for word. Told here as well it
+      was the same block of text on two pages, which is what dup.js
+      looks for. This points at it instead. */}
   <section class="sec band" style="padding-top:0">
-    <div class="wrap" style="max-width:860px">
-      <h2 class="t-h2">{h.bridge_heading}</h2>
-      <p class="lede" style="margin-top:12px">{h.bridge}</p>
+    <div class="wrap g12">
+      <div class="c8">
+        <h2 class="t-h2">{h.bridge_heading}</h2>
+        <p class="lede measure" style="margin-top:var(--gap-lead)">{h.bridge_teaser}</p>
+        <p style="margin-top:18px"><a class="btn" href="pilot.html">{h.bridge_link}</a></p>
+      </div>
     </div>
   </section>
 

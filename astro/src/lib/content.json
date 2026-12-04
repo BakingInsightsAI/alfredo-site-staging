@@ -866,7 +866,9 @@
         ],
         "examples_note": "Every example on this website is labeled and invented. The numbers inside Alfredo are your own, and follow the four promises above.",
         "bridge_heading": "Why we built it",
+        "bridge_link": "Read why we built it",
         "bridge": "There are tools that report, tools that do your books, and tools that forecast. We wanted one that suggests what to try, and then tells you plainly how it went.",
+        "bridge_teaser": "There are tools that report, tools that do your books, and tools that forecast.",
         "verdicts_eyebrow": "The four answers",
         "verdicts_heading": "A good idea is useful. ",
         "verdicts_heading_em": "An honest answer is better.",
@@ -1062,6 +1064,14 @@
       "form_lede": "Tell us a little about your place.",
       "form_pos_note": "Choose your system. We will confirm your setup on the demo call.",
       "form_reassure_lead": "Plans from",
+      "form_aside_heading": "What happens next",
+      "form_aside": [
+        "We reply within one business day.",
+        "A 30 minute call, at a time that suits you.",
+        "About two weeks to set up, start to finish.",
+        "Plans from $99 a month for your whole business."
+      ],
+      "form_data_note": "All Alfredo needs to start is your POS. Costs and inventory are optional.",
       "form_locations": {
         "legend": "Locations",
         "choices": [
@@ -1107,7 +1117,7 @@
         "nav_label": "Chapters"
       },
       "label": "Illustrative example",
-      "demo_note": "Nothing here is saved. This is a drawing of the product.",
+      "demo_note": "Interactive preview with illustrative numbers. Nothing is saved.",
       "overview": {
         "eyebrow": "Everything in one place",
         "heading": "What Alfredo looks at.",

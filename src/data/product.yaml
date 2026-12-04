@@ -21,7 +21,7 @@ intro:
   nav_label: "Chapters"
 
 label: "Illustrative example"
-demo_note: "Nothing here is saved. This is a drawing of the product."
+demo_note: "Interactive preview with illustrative numbers. Nothing is saved."
 
 # ---------------------------------------------------------------- overview
 # Everything in one place, above the chapter viewer, so a reader sees the

@@ -92,10 +92,13 @@ const spots = site.founding_spots_open;
 
   {/* ---------------------------------------------------- the questions --- */}
   <section class="sec band">
-    <div class="wrap">
-      <span class="eyebrow"><i></i>{pr.faq_eyebrow}</span>
-      <h2 style="margin-top:12px">{pr.faq_heading}</h2>
-      <div style="margin-top:24px;max-width:860px">
+    <div class="wrap g12">
+      <div class="c12"><span class="eyebrow"><i></i>{pr.faq_eyebrow}</span>
+      <h2 style="margin-top:12px">{pr.faq_heading}</h2></div>
+      {/* On the grid, from the container's left edge. This was a
+          centred 860px column, so the questions started further in
+          than every other section on the page. */}
+      <div class="c8" style="margin-top:24px">
         {pr.faq.map((q) => (
           <details class="qa glass glass-solid">
             <summary>{q.q}<b aria-hidden="true">+</b></summary>

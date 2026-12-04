@@ -16,7 +16,11 @@ honesty:
       body: "Results stay hidden until a test is finished, so nobody calls it early, not even us."
   examples_note: "Every example on this website is labeled and invented. The numbers inside Alfredo are your own, and follow the four promises above."
   bridge_heading: "Why we built it"
+  # The story itself lives on About. This page points at it rather than
+  # telling it twice, which is what checks/dup.js is for.
+  bridge_link: "Read why we built it"
   bridge: "There are tools that report, tools that do your books, and tools that forecast. We wanted one that suggests what to try, and then tells you plainly how it went."
+  bridge_teaser: "There are tools that report, tools that do your books, and tools that forecast."
   # ------------------------------------------------------------- v8 ---
   # The four answers, set large. The one line under each says what the
   # word means, so the page never has to explain it twice. Pending is not

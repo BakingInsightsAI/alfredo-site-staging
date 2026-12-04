@@ -59,9 +59,10 @@ const spots = site.founding_spots_open;
 
   {/* -------------------------------------------------- the three steps --- */}
   <section class="sec band">
-    <div class="wrap" style="max-width:860px">
-      <h2>{site.getting_started.heading}</h2>
-      <div class="steps-list">
+    {/* On the container's left edge, not a centred 860px column. */}
+    <div class="wrap g12">
+      <h2 class="c12">{site.getting_started.heading}</h2>
+      <div class="steps-list c8" style="margin-top:var(--gap-content)">
         {site.getting_started.steps.map((s) => (
           <div class="step glass glass-solid">
             <div><b>{s.name}</b><p>{s.body}</p></div>
@@ -73,9 +74,15 @@ const spots = site.founding_spots_open;
 
   {/* ------------------------------------------------------ the form ----- */}
   <section class="sec band" id="pilot" style="padding-top:0">
-    <div class="wrap" style="max-width:760px">
-      <h2>{pilot.form_heading}</h2>
-      <p class="lede" style="margin-top:12px">{pilot.form_lede}</p>
+    {/* The form takes 7 of 12 from the left edge; the 5 beside it carry
+        what an owner wants to know before they fill it in, which used to
+        be nowhere on the page. */}
+    <div class="wrap g12">
+      <div class="c12">
+        <h2>{pilot.form_heading}</h2>
+        <p class="lede measure" style="margin-top:12px">{pilot.form_lede}</p>
+      </div>
+      <div class="c7" style="margin-top:var(--gap-content)">
 
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       <form class="form glass glass-solid" action="https://api.web3forms.com/submit" method="POST" id="demoForm" novalidate>
@@ -136,12 +143,19 @@ const spots = site.founding_spots_open;
         <p class="field-note">{`${pilot.form_reassure_lead} ${pages.pricing.tiers[0].price} ${pages.pricing.price_unit}. ${pages.pricing.tiers[0].per_day}.`}</p>
         <button type="submit" class="btn pri">{site.cta.label}</button>
       </form>
+      </div>
+      <aside class="aside5 form-aside" style="margin-top:var(--gap-content)">
+        <h3 class="t-h3">{pilot.form_aside_heading}</h3>
+        <ul>{pilot.form_aside.map((l) => <li>{l}</li>)}</ul>
+        <p class="note">{pilot.form_data_note}</p>
+      </aside>
     </div>
   </section>
 
   {/* ------------------------------------------- built with the people ---- */}
   <section class="sec band">
-    <div class="wrap" style="max-width:860px">
+    <div class="wrap g12">
+      <div class="c8">
       <h2>{pilot.built_heading}</h2>
       <p class="lede" style="margin-top:12px">{pilot.built_body}</p>
       <h3 class="t-h3" style="margin-top:32px">{pilot.how_heading}</h3>
@@ -151,6 +165,7 @@ const spots = site.founding_spots_open;
       <ul class="compare" style="margin-top:14px">
         {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
       </ul>
+      </div>
     </div>
   </section>
 

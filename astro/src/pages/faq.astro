@@ -29,10 +29,18 @@ import { site, faq } from '../lib/data.js';
   </section>
 
   <section class="sec band">
-    <div class="wrap" style="max-width:880px">
+    {/* The questions start on the container's left edge and take 8 of
+        12 columns; the index of the groups holds the other 4 and sticks
+        while the reader scrolls. This was a centred 880px column, so
+        the list sat further in than every other section on the site. */}
+    <div class="wrap g12">
+      <nav class="qa-index aside4" aria-label="Question groups">
+        {faq.sections.map((s) => <a href={`#g-${s.key}`}>{s.heading}</a>)}
+      </nav>
+      <div class="c8">
       {faq.sections.map((s) => (
-        <div class="qa-group">
-          <h2>{s.heading}</h2>
+        <div class="qa-group" id={`g-${s.key}`}>
+          <h3>{s.heading}</h3>
           {faq.entries.filter((e) => e.section === s.key).map((e) => (
             <details class="qa glass glass-solid">
               <summary>{e.q}<b aria-hidden="true">+</b></summary>
@@ -41,6 +49,7 @@ import { site, faq } from '../lib/data.js';
           ))}
         </div>
       ))}
+      </div>
     </div>
   </section>
 

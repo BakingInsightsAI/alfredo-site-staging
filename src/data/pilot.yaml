@@ -32,6 +32,16 @@ form_lede: "Tell us a little about your place."
 # the price in this line is read from the pricing data
 form_pos_note: "Choose your system. We will confirm your setup on the demo call."
 form_reassure_lead: "Plans from"
+# What an owner wants to know before they fill the form in. It sits
+# beside the form in the five columns the form does not use.
+form_aside_heading: "What happens next"
+form_aside:
+  - "We reply within one business day."
+  - "A 30 minute call, at a time that suits you."
+  - "About two weeks to set up, start to finish."
+  - "Plans from $99 a month for your whole business."
+# Sid's answer on data: the POS is all Alfredo needs to begin.
+form_data_note: "All Alfredo needs to start is your POS. Costs and inventory are optional."
 # The location choices match the plans, so the answer Sid reads in the
 # email is the band the business falls into. The submitted value is the
 # label itself: one string, so the two cannot drift.
