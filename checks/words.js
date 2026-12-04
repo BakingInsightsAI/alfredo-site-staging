@@ -63,10 +63,18 @@ const BANNED_PHRASES = [
       const r = await pg.evaluate(() => {
         const alt = [...document.querySelectorAll('img[alt], [aria-label]')]
           .map(e => e.getAttribute('alt') || e.getAttribute('aria-label')).filter(Boolean).join(' . ');
-        /* The v5 brief specifies an uppercase tracked eyebrow label, so a
-           small label set in caps by the stylesheet is now the house style
-           rather than a fault. Everything else is still caught: anything
-           typed in caps, and anything set in caps at reading size. */
+        /* No capitals, anywhere, by either route: typed into the
+           copy, or made by the stylesheet.
+
+           This used to let through anything small and tracked, on the
+           grounds that the brief asked for an uppercase eyebrow label.
+           Nothing on the site is built that way any more, and the one
+           thing that was, the pricing badge, was 12px with .08em of
+           tracking: exactly the shape of the exemption, so THE FULL
+           PICTURE sat on the pricing page and this check called it
+           house style. The exemption is gone. If a capitalised label is
+           ever wanted again it goes in the YAML as capitals, where the
+           reader of the YAML can see it. */
         const caps = [];
         document.querySelectorAll('body *').forEach(e => {
           /* Script and style source is not copy. Every other text check
@@ -82,18 +90,10 @@ const BANNED_PHRASES = [
           if (!t) return;
           const cs = getComputedStyle(e);
           if (cs.textTransform === 'uppercase') {
-            const px = parseFloat(cs.fontSize);
-            const track = parseFloat(cs.letterSpacing) / px;
-            // two shapes of capitals are deliberate here. A small tracked
-            // eyebrow, as the brief specifies. And a display stamp: a word
-            // or two set very large, which is a typographic choice and not
-            // running text. Anything else set in caps is a fault.
-            const isEyebrow = px <= 13.5 && track >= 0.08;
-            const isStamp = px >= 32 && t.trim().split(/\s+/).length <= 3;
-            if (!isEyebrow && !isStamp) caps.push('[css ' + px + 'px] ' + t.slice(0, 40));
+            caps.push('[set in caps by the stylesheet, ' + parseFloat(cs.fontSize) + 'px] "' + t.slice(0, 40) + '"');
           }
           const words = t.match(/\b[A-Z]{3,}\b/g) || [];
-          words.filter(w => !['POS', 'FAQ', 'USPTO', 'IPA'].includes(w)).forEach(w => caps.push(w));
+          words.filter(w => !['POS', 'FAQ', 'USPTO', 'IPA'].includes(w)).forEach(w => caps.push('typed: ' + w));
         });
         /* innerText is what is laid out, so script and style never
            reach it; the walk above needed telling. */
@@ -123,7 +123,7 @@ const BANNED_PHRASES = [
     ok(!found.contraction.length, 'no contractions' + (found.contraction.length ? ': ' + found.contraction.join(', ') : ''));
     ok(!found.dash.length, 'no em or en dashes' + (found.dash.length ? ': ' + [...new Set(found.dash)].join(', ') : ''));
     ok(!found.arrow.length, 'no arrows' + (found.arrow.length ? ': ' + found.arrow.join(', ') : ''));
-    ok(!found.caps.length, 'no all caps except the tracked eyebrow label the brief specifies' + (found.caps.length ? ': ' + [...new Set(found.caps)].slice(0,5).join(' | ') : ''));
+    ok(!found.caps.length, 'nothing is set in capitals, by the copy or by the stylesheet' + (found.caps.length ? ': ' + [...new Set(found.caps)].slice(0,5).join(' | ') : ''));
     await ctx.close();
   }
   await b.close();

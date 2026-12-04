@@ -24,10 +24,23 @@ const menu = byId.menu, rec = byId['track-record'];
 /* The answer as a light, and the same answer as ink. On a bone ground
    the light colours are unreadable as letters, so a row carries both
    and the stylesheet takes whichever it needs. */
-const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', backfired: 'var(--backfired)', unclear: 'var(--unclear)' };
-const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', backfired: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
+/* The keys are the kinds record.yaml and pages.yaml use, which for the
+   third one is "back" and not "backfired". It was spelled the long way
+   here, so that lookup came back undefined, --c was never set, and the
+   Backfired answer was the one card on the page with no coloured dot
+   and no colour on its word. checks/answers.js holds every verdict to
+   having both. */
+const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', back: 'var(--backfired)', unclear: 'var(--unclear)' };
+const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
 const verdicts = pages.honesty.verdicts;
-const strip = [...p.chapters.map((c) => ({ id: c.id, name: c.name })), { id: 'ask', name: 'Ask' }];
+/* Around you is a part of this preview and not of the page at the root,
+   so it is beside `chapters` in the YAML rather than in it: putting it
+   in that list would rewrite the product page the root site builds.
+   Here it goes second, straight after This week. */
+const around = p.around;
+const chapterStrip = p.chapters.map((c) => ({ id: c.id, name: c.name }));
+const strip = [chapterStrip[0], { id: around.id, name: around.name },
+               ...chapterStrip.slice(1), { id: 'ask', name: 'Ask' }];
 /* The three questions the Ask part offers. The first is the one in the
    YAML; the other two are the questions the weekly list already answers,
    asked in the owner's words, so no new claim is made. */
@@ -40,11 +53,24 @@ const asks = [
 <V15 output="product.html" pins="chapters">
 
   <section class="phero band">
-    <div class="wrap">
-      <span class="eyebrow"><i></i>{p.intro.eyebrow}</span>
-      <h1 style="margin-top:12px">{p.intro.heading}</h1>
-      <p class="lede">{p.intro.lede}</p>
-      <p class="note" style="margin-top:14px">{p.demo_note}</p>
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{p.intro.eyebrow}</span>
+        <h1 style="margin-top:12px">{p.intro.heading}</h1>
+        <p class="lede">{p.intro.lede}</p>
+        <p class="note" style="margin-top:14px">{p.demo_note}</p>
+      </div>
+      {/* The one real number on a page of illustrative examples. It used
+          to sit inside the Costs part, next to a drawing of a chart,
+          which is the one place a real result should not be. Up here it
+          is plainly the page's own proof and nothing around it is
+          pretending to be data. */}
+      <div class="hero-vis">
+        <div class="vis-real glass glass-solid">
+          <span class="eyebrow"><i></i>{home.proof.real_label}</span>
+          <p class="figure" style="margin-top:10px">{home.proof.day_one}</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -92,7 +118,44 @@ const asks = [
       </div>
     </section>
 
-    {/* ----------------------------------------------------- discounts --- */}
+        {/* ----------------------------------------------------- around you --
+        #intel used to land on the capabilities overview, which is not on
+        this page any more. It belongs here: the part about what is
+        happening outside your four walls. */}
+    <section class="ch flip" id="around">
+      <span id="intel" class="sr-only" aria-hidden="true"></span>
+      <div class="txt">
+        <span class="eyebrow"><i></i>{around.eyebrow}</span>
+        <h2>{around.heading}</h2>
+        <p>{around.body}</p>
+      </div>
+      <div class="stage" id="areaStage">
+        <div class="sh"><span>{around.stage_label}</span><span>{p.label}</span></div>
+        <div class="area">
+          {around.hours.map((h, i) => (
+            <div class={`col${around.gap.includes(i) ? ' gap' : ''}`}>
+              <div class="a" style={`height:${around.area[i]}%`}></div>
+              <div class="y" style={`height:${around.you[i]}%`}></div>
+            </div>
+          ))}
+          <span class="gapnote" style="left:4%">{around.gap_note}</span>
+        </div>
+        <div class="hrs" aria-hidden="true">{around.hours.map((h) => <span>{h}</span>)}</div>
+        <p class="legend2">
+          <span><i style="background:rgba(249,196,125,.35)"></i>{around.area_label}</span>
+          <span><i style="background:var(--rasp)"></i>{around.you_label}</span>
+        </p>
+        <p class="sr-only">{`${around.area_label} against ${around.you_label}, hour by hour. ${around.gap_note}.`}</p>
+        <div class="near">
+          {around.nearby.map((n) => (
+            <div class="np"><span>{n.name}</span><span>{n.says}</span></div>
+          ))}
+        </div>
+        <div class="tip" style="margin:16px 0 0"><small>{around.try_label}</small>{around.try}</div>
+      </div>
+    </section>
+
+{/* ----------------------------------------------------- discounts --- */}
     <section class="ch flip" id="discounts">
       <div class="txt">
         <span class="eyebrow"><i></i>{disc.name}</span>
@@ -128,7 +191,6 @@ const asks = [
         <h2>{costs.heading}</h2>
         <p>{costs.body}</p>
         {/* Real, and outside every illustrative frame on this page. */}
-        <p class="proof"><b>{home.proof.real_label}.</b> {home.proof.day_one}</p>
       </div>
       <div class="stage" data-fill>
         <div class="sh"><span>{costs.count_label}</span><span>{p.label}</span></div>
@@ -173,11 +235,13 @@ const asks = [
       </div>
     </section>
 
-    {/* --------------------------------- reviews and places nearby ------- */}
+    {/* ---------------------------------------------------------- reviews --
+        #intel used to land here, back when this part was Reviews and
+        places nearby. What is happening outside the four walls is its
+        own part now, so the alias went with it. */}
     <section class="ch" id="reviews">
-      <span id="intel" class="sr-only" aria-hidden="true"></span>
       <div class="txt">
-        <span class="eyebrow"><i></i>{`${reviews.name} and places nearby`}</span>
+        <span class="eyebrow"><i></i>{reviews.name}</span>
         <h2>{reviews.heading}</h2>
         <p>{reviews.body}</p>
       </div>

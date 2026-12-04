@@ -119,13 +119,40 @@ const LOOK = () => {
             document.documentElement.style.scrollBehavior = 'auto';
             scrollTo(0, d);
           }, y);
-          await pg.waitForFunction(() => {
-            const n = Math.round(scrollY);
-            if (window.__lastY === n) return true;
-            window.__lastY = n; return false;
-          }, null, { timeout: 5000 }).catch(() => {});
-          await pg.waitForTimeout(420);
-          const bars = await pg.evaluate(LOOK);
+          /* And make sure it went. A scroll that does not take leaves
+             the page at the top with its header floating by design,
+             and measuring that reports a floating pinned bar which is
+             really a bar that was never asked to pin. It happened on
+             one page per run in WebKit, a different page each time.
+             So: ask, check where we landed, ask again if we are not
+             there, and only then measure. */
+          let landed = 0;
+          for (let tries = 0; tries < 5; tries++) {
+            await pg.waitForTimeout(120);
+            landed = await pg.evaluate(() => Math.round(scrollY));
+            if (Math.abs(landed - y) <= 2) break;
+            await pg.evaluate((d) => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, d); }, y);
+          }
+          const reach = await pg.evaluate(() => Math.round(document.body.scrollHeight - innerHeight));
+          if (Math.abs(landed - y) > 2 && landed < reach - 2) {
+            ok(false, `${p.padEnd(13)} would not scroll to ${y}px (stopped at ${landed}, the page allows ${reach})`);
+            continue;
+          }
+          /* Wait for the bar to stop moving rather than for a fixed
+             number of milliseconds. The header crossfades its glass
+             over 250ms when it pins, and a flat 420ms sleep was enough
+             on an idle machine and not enough with six browsers
+             running: the check read the floating pill mid change and
+             called a header that was about to be flush a header that
+             was not. Two readings that agree is the thing it is
+             actually waiting for. */
+          let bars = await pg.evaluate(LOOK);
+          for (let n = 0; n < 20; n++) {
+            await pg.waitForTimeout(120);
+            const again = await pg.evaluate(LOOK);
+            if (JSON.stringify(again) === JSON.stringify(bars)) break;
+            bars = again;
+          }
           if (bars.length > 1) two.push(`${y}px: ` + bars.map((x) => `.${x.name}`).join(' and '));
           bars.filter((x) => x.paintedTop > inset + 1)
               .forEach((x) => floating.push(`${y}px: .${x.name} painted ${x.paintedTop}px down (box says ${x.boxTop})`));

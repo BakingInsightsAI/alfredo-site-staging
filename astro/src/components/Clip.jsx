@@ -238,9 +238,9 @@ export default function Clip({ v15, cards, label, logoViewBox }) {
             </div>
             <div>
               {findings.map((c, i) => (
-                <div className={'ar' + (i < shown ? ' is-in' : '') + (i === 0 && first ? ' is-ex' : '')} key={c.anchor}>
+                <div className={'ar' + (i < shown ? ' is-in' : '') + (i === 0 && first ? ' is-ex' : '')} key={c.what}>
                   <strong>{c.what}</strong>
-                  <div className="ar-chips">{c.tags.map((t) => <em key={t}>{t}</em>)}</div>
+                  <div className="ar-chips">{c.chips.map((t) => <em key={t}>{t}</em>)}</div>
                   <div className="tryl"><div>
                     <div className="tryin">
                       <p>{`Try this: ${c.do}`}</p>

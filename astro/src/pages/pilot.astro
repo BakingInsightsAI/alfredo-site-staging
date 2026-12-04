@@ -21,11 +21,25 @@ const spots = site.founding_spots_open;
   </Fragment>
 
   <section class="phero band">
-    <div class="wrap">
-      <span class="eyebrow"><i></i>{pilot.heading}</span>
-      <h1 style="margin-top:12px">{pilot.subhead}</h1>
-      <p class="lede">{pilot.hero_line}</p>
-      <p class="lede" style="margin-top:14px;font:500 21px/1.35 Newsreader,Georgia,serif;color:var(--ink)">{pilot.brand_line}</p>
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{pilot.heading}</span>
+        <h1 style="margin-top:12px">{pilot.subhead}</h1>
+        <p class="lede">{pilot.hero_line}</p>
+        <p class="lede" style="margin-top:14px;font:500 21px/1.35 Newsreader,Georgia,serif;color:var(--ink)">{pilot.brand_line}</p>
+      </div>
+      {/* The three steps, which are further down this page as well.
+          Here they say how little there is to it. */}
+      <div class="hero-vis" aria-hidden="true">
+        <div class="vis-steps">
+          {site.getting_started.steps.map((st) => (
+            <div class="vis-step glass glass-solid">
+              <div><b>{st.name}</b><small>{st.body}</small></div>
+            </div>
+          ))}
+        </div>
+        <p class="vis-label">{site.getting_started.heading}</p>
+      </div>
     </div>
   </section>
 

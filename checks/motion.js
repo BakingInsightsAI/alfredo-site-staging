@@ -38,6 +38,11 @@ const CSS = process.env.CSS_URL || 'v15.css';
    were already approved. Everything else has to come in under 320ms.
    Each is a [selector, property, ms, why] and each is printed. */
 const ALLOWED = [
+  /* The two bars an hour in the Around you chart, which fill once when
+     the part is first scrolled to, exactly as the other bars on this
+     page do. A named arrival, not an interaction. */
+  ['.area .a',  'transform',  800, 'Around you: the area bars filling, once, when the part is reached'],
+  ['.area .y',  'transform',  800, 'Around you: your own bars filling, once, beside them'],
   /* v15, the clip. It is a film that runs once: four seconds from a
      late night report to Monday morning. Each beat is named. */
   ['.px',       'transform',  800, 'the clip: every piece of the report is pulled into one point'],

@@ -69,6 +69,42 @@ overview:
       line: "What sells and what earns"
       art: "rank"
 
+# ---------------------------------------------------------- around you
+# A part of the preview at /next/ and not of the page at the root, so it
+# lives beside `chapters` rather than in it: adding it to that list would
+# rewrite the product page the root site builds, which is supposed to
+# stay exactly as it is. The preview's chapter strip puts this second,
+# straight after This week.
+#
+# Every figure here is illustrative, like every other example on the
+# site, and the frame says so.
+around:
+  id: "around"
+  name: "Around you"
+  eyebrow: "Around you"
+  heading: "Find the guests you are not getting yet."
+  body: >-
+    The places around you, what their guests say, and when your area is
+    busiest. Alfredo shows where people are already out and looking, and
+    you are not the one they find.
+  stage_label: "Thursday, 11 am to 10 pm"
+  area_label: "Your area"
+  you_label: "You"
+  gap_note: "Busy around you, quiet inside"
+  hours: ["11", "12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+  area: [40, 92, 88, 50, 30, 34, 52, 70, 86, 80, 60, 40]
+  you: [30, 34, 32, 26, 18, 22, 48, 70, 90, 84, 58, 36]
+  # which hours are the gap the chart points at
+  gap: [1, 2]
+  nearby_heading: "What their guests mention"
+  nearby:
+    - name: "Across the street"
+      says: "Guests mention slow lunches"
+    - name: "Corner cafe"
+      says: "Guests mention long waits at noon"
+  try_label: "Try this"
+  try: "Put your speed on the lunch menu."
+
 chapters:
   # ------------------------------------------------------ 01 this week
   - key: "week"

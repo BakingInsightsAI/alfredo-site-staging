@@ -12,11 +12,27 @@ const spots = site.founding_spots_open;
 <V15 output="pricing.html">
 
   <section class="phero band">
-    <div class="wrap">
-      <span class="eyebrow"><i></i>{pr.eyebrow}</span>
-      <h1 style="margin-top:12px">{pr.heading}</h1>
-      <p class="lede">{pr.lede}</p>
-      <p class="note" style="margin-top:14px">{pr.heading_note}</p>
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{pr.eyebrow}</span>
+        <h1 style="margin-top:12px">{pr.heading}</h1>
+        <p class="lede">{pr.lede}</p>
+        <p class="note" style="margin-top:14px">{pr.heading_note}</p>
+      </div>
+      {/* The three prices, from the same tiers the cards below are
+          built from, so the hero answers the question the page is for
+          before anybody scrolls. */}
+      <div class="hero-vis" aria-hidden="true">
+        <div class="vis-plans">
+          {pr.tiers.map((t) => (
+            <div class={`vis-plan glass glass-solid${t.cta_style === 'primary' ? ' is-best' : ''}`}>
+              <b>{t.name}</b>
+              <span class="vis-price">{t.price}<small>{t.price_note}</small></span>
+            </div>
+          ))}
+        </div>
+        <p class="vis-label">{pr.heading_note}</p>
+      </div>
     </div>
   </section>
 

@@ -8,10 +8,23 @@ import { site, faq } from '../lib/data.js';
 <V15 output="faq.html">
 
   <section class="phero band">
-    <div class="wrap">
-      <span class="eyebrow"><i></i>{faq.eyebrow}</span>
-      <h1 style="margin-top:12px">{faq.heading}</h1>
-      <p class="lede">{faq.lede}</p>
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{faq.eyebrow}</span>
+        <h1 style="margin-top:12px">{faq.heading}</h1>
+        <p class="lede">{faq.lede}</p>
+      </div>
+      {/* Two of the questions, already open. They are on the page below
+          as disclosures; up here they show what kind of answer this
+          page gives. */}
+      <div class="hero-vis" aria-hidden="true">
+        <div class="vis-qs">
+          {faq.entries.slice(0, 2).map((e) => (
+            <div class="vis-q glass glass-solid"><b>{e.q}</b><p>{e.a}</p></div>
+          ))}
+        </div>
+        <p class="vis-label">{faq.sections[0].heading}</p>
+      </div>
     </div>
   </section>
 

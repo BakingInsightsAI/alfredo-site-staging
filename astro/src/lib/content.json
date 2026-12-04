@@ -183,7 +183,7 @@
             "title": "Stop prices being changed by hand",
             "what": "$4,300 came off list prices this month without a recorded discount, on top of $1,900 in recorded discounts.",
             "why": "Most of it comes from prices changed by hand at the register.",
-            "do": "Lock menu prices at the register, and look at hand changes once a week.",
+            "do": "Agree with your team on when a price can be changed by hand.",
             "tags": [
               "Sales",
               "Menu prices",
@@ -451,8 +451,8 @@
       },
       "v15": {
         "intro_word": "Introducing",
-        "lede": "The last table left an hour ago, and you are still in the reports. Alfredo looks across all of it and hands you the few changes worth making this week.",
-        "lede_strong": "Alfredo looks across all of it and hands you the few changes worth making this week.",
+        "lede": "The last table left an hour ago, and you are still in the reports. Alfredo looks across your business and everything around it, and hands you the few changes worth making this week: to bring more people in, and to keep more of what you make.",
+        "lede_strong": "Alfredo looks across your business and everything around it, and hands you the few changes worth making this week: to bring more people in, and to keep more of what you make.",
         "cta_call": "Book a 30 minute call",
         "cta_think": "See how it thinks",
         "proof_tail": "Patent pending.",
@@ -465,7 +465,7 @@
         "clip_skip": "Skip",
         "clip_replay": "Replay",
         "scene_heading": "One place that sees the whole business.",
-        "scene_say": "Each finding comes from more than one place. Tap one to see where it came from.",
+        "scene_say": "Inside your business and all around it. Each finding comes from more than one place. Tap one to see where it came from.",
         "brain_line": "Looks across all of it, every week",
         "close_back": "Back to your guests.",
         "close_lead": "Your team stays with guests. Alfredo keeps track of the business decisions.",
@@ -493,10 +493,95 @@
           },
           {
             "key": "nearby",
-            "name": "Places nearby",
-            "line": "What their guests say"
+            "name": "Around you",
+            "line": "Places nearby, their reviews, and when your area is busy"
           }
         ],
+        "kind_in": "More people through the door",
+        "kind_keep": "Keep more of what you make",
+        "clip_findings": [
+          {
+            "what": "Thursday lunch is busy around you and quiet inside. Guests nearby mention slow lunches.",
+            "chips": [
+              "Around you",
+              "Reviews",
+              "Sales"
+            ],
+            "do": "Put your speed on the lunch menu."
+          },
+          {
+            "what": "The mushroom tart sells for less than it costs to make.",
+            "chips": [
+              "Invoices",
+              "Menu"
+            ],
+            "do": "Look again at the recipe and the portion."
+          },
+          {
+            "what": "$4,300 came off list prices this month without a recorded discount.",
+            "chips": [
+              "Sales",
+              "Discounts"
+            ],
+            "do": "Agree with your team on when a price can be changed by hand."
+          }
+        ],
+        "scene_findings": [
+          {
+            "what": "Thursday lunch is busy around you and quiet inside. Guests nearby mention slow lunches.",
+            "from": [
+              "Around you",
+              "Reviews",
+              "Sales"
+            ],
+            "lights": [
+              "nearby",
+              "reviews",
+              "sales"
+            ],
+            "do": "Put your speed on the lunch menu.",
+            "kind": "in"
+          },
+          {
+            "what": "More than half of happy hour guests stay for dinner, and spend nearly twice as much.",
+            "from": [
+              "Sales",
+              "Guests"
+            ],
+            "lights": [
+              "sales",
+              "guests"
+            ],
+            "do": "Point happy hour guests toward dinner.",
+            "kind": "in"
+          },
+          {
+            "what": "The mushroom tart sells for less than it costs to make.",
+            "from": [
+              "Costs",
+              "Sales"
+            ],
+            "lights": [
+              "costs",
+              "sales"
+            ],
+            "do": "Look again at the recipe and the portion.",
+            "kind": "keep"
+          },
+          {
+            "what": "$4,300 came off list prices this month without a recorded discount.",
+            "from": [
+              "Sales",
+              "Discounts"
+            ],
+            "lights": [
+              "sales"
+            ],
+            "do": "Agree with your team on when a price can be changed by hand.",
+            "kind": "keep"
+          }
+        ],
+        "scene_label": "Illustrative example",
         "clip_title": "Demo Taproom and Kitchen",
         "clip_stamp": "Thursday, updated 11:42 pm",
         "clip_when": "Monday, 8:00 am",
@@ -1078,6 +1163,76 @@
             "art": "rank"
           }
         ]
+      },
+      "around": {
+        "id": "around",
+        "name": "Around you",
+        "eyebrow": "Around you",
+        "heading": "Find the guests you are not getting yet.",
+        "body": "The places around you, what their guests say, and when your area is busiest. Alfredo shows where people are already out and looking, and you are not the one they find.",
+        "stage_label": "Thursday, 11 am to 10 pm",
+        "area_label": "Your area",
+        "you_label": "You",
+        "gap_note": "Busy around you, quiet inside",
+        "hours": [
+          "11",
+          "12",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "area": [
+          40,
+          92,
+          88,
+          50,
+          30,
+          34,
+          52,
+          70,
+          86,
+          80,
+          60,
+          40
+        ],
+        "you": [
+          30,
+          34,
+          32,
+          26,
+          18,
+          22,
+          48,
+          70,
+          90,
+          84,
+          58,
+          36
+        ],
+        "gap": [
+          1,
+          2
+        ],
+        "nearby_heading": "What their guests mention",
+        "nearby": [
+          {
+            "name": "Across the street",
+            "says": "Guests mention slow lunches"
+          },
+          {
+            "name": "Corner cafe",
+            "says": "Guests mention long waits at noon"
+          }
+        ],
+        "try_label": "Try this",
+        "try": "Put your speed on the lunch menu."
       },
       "chapters": [
         {

@@ -17,38 +17,22 @@ import { LOGO_VIEWBOX } from '../lib/logo.js';
 
 const v = home.v15;
 const spots = site.founding_spots_open;
-/* The findings are the cards' own "what" lines, which is the observation
-   rather than the action. One of them opens with "It", because on the
-   card it sits under a title that says what "it" is. Here there is no
-   title above it, so a line that starts with a pronoun has nothing to
-   point at: those are skipped rather than reworded. */
-const standsAlone = (c) => !/^(It|They|Those|These) /.test(c.what);
-const findings = home.app.cards.filter(standsAlone).slice(0, 4);
+/* The clip's three findings and the diagram's four are written out in
+   home.yaml now rather than derived from the Action Center's cards.
+   They were the cards' own "what" lines, filtered to drop any that open
+   with a pronoun, which worked only as long as the two lists wanted to
+   say the same thing. They do not: the clip shows three and the diagram
+   shows four, in a different order, and each one carries which of the
+   two reasons to make a change it belongs to. */
+const findings = v.scene_findings;
 /* Only what the clip reads. Astro serialises an island's props into the
-   page so it can hydrate, so handing it the whole card list would put a
-   second copy of the cards, art rows and all, into the HTML of every
-   visit. */
-const clipCards = home.app.cards.filter(standsAlone).slice(0, 3).map((c) => ({ what: c.what, do: c.do, tags: c.tags, anchor: c.anchor }));
+   page so it can hydrate, so handing it more than it draws would put a
+   second copy into the HTML of every visit. */
+const clipCards = v.clip_findings.map((f) => ({ what: f.what, do: f.do, chips: f.chips }));
 const clipData = {
   clip_title: v.clip_title, clip_stamp: v.clip_stamp, clip_when: v.clip_when,
   clip_count: v.clip_count, clip_nav: v.clip_nav, clip_screens: v.clip_screens,
   clip_captions: v.clip_captions, clip_skip: v.clip_skip, clip_replay: v.clip_replay,
-};
-const nameOf = Object.fromEntries(v.sources.map((s) => [s.key, s.name]));
-/* Which sources each finding draws on. The cards carry their own tags;
-   these are the five the scene draws, in the cards' own order. */
-const FROM = {
-  /* Discounts, not costs. This finding is about money coming off list
-     prices at the register, which has nothing to do with what an
-     ingredient costs, and the card's own tags in home.yaml say Sales,
-     Menu prices and Discounts. The five sources the scene draws are
-     the five in home.yaml and Discounts is not one of them, so the
-     honest label here is the one source it really reads. */
-  '#discounts': ['sales'],
-  '#guests': ['sales', 'guests'],
-  '#reviews': ['sales', 'reviews', 'nearby'],
-  '#costs': ['costs', 'sales'],
-  '#pairings': ['sales', 'guests'],
 };
 /* The close headline is one line in the YAML. The last word is set in
    gold, so it is split here rather than written twice in the markup. */
@@ -56,10 +40,14 @@ const back = v.close_back.trim();
 const cut = back.lastIndexOf(' ');
 const backHead = back.slice(0, cut + 1);
 const backTail = back.slice(cut + 1);
-const fromList = (a) => {
-  const names = (FROM[a] || ['sales']).map((k) => nameOf[k]);
-  return names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
-};
+/* "Sales, Reviews and Around you". The list is the finding's own, from
+   the YAML, because what a finding draws on and which of the five
+   sources light up behind it are not always the same list: the hand
+   price changes read Sales and the discounts inside it, and Discounts
+   is part of a source rather than one of the five. */
+const fromList = (names) =>
+  names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+const kindLabel = { in: v.kind_in, keep: v.kind_keep };
 ---
 <V15 output="index.html">
 
@@ -110,11 +98,12 @@ const fromList = (a) => {
         </div>
 
         <div class="outs">
-          {findings.map((c, i) => (
-            <button class="out" type="button" data-from={(FROM[c.anchor] || ['sales']).join(' ')}
+          {findings.map((c) => (
+            <button class="out" type="button" data-from={c.lights.join(' ')}
                     aria-expanded="false">
+              <span class={`kind ${c.kind}`}>{kindLabel[c.kind]}</span>
               <strong>{c.what}</strong>
-              <small>{`From ${fromList(c.anchor)}`}</small>
+              <small>{`From ${fromList(c.from)}`}</small>
               <span class="do"><span><i>{`Try this: ${c.do}`}</i></span></span>
             </button>
           ))}

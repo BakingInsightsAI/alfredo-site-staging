@@ -9,16 +9,36 @@ const h = pages.honesty;
 /* The answer as a light, and the same answer as ink. On a bone ground
    the light colours are unreadable as letters, so a row carries both
    and the stylesheet takes whichever it needs. */
-const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', backfired: 'var(--backfired)', unclear: 'var(--unclear)' };
-const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', backfired: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
+/* The keys are the kinds record.yaml and pages.yaml use, which for the
+   third one is "back" and not "backfired". It was spelled the long way
+   here, so that lookup came back undefined, --c was never set, and the
+   Backfired answer was the one card on the page with no coloured dot
+   and no colour on its word. checks/answers.js holds every verdict to
+   having both. */
+const COLOUR = { worked: 'var(--worked)', none: 'var(--noeffect)', back: 'var(--backfired)', unclear: 'var(--unclear)' };
+const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'var(--backfired-ink)', unclear: 'var(--unclear-ink)' };
 ---
 <V15 output="honesty.html">
 
   <section class="phero band">
-    <div class="wrap">
-      <span class="eyebrow"><i></i>{h.eyebrow}</span>
-      <h1 style="margin-top:12px">{h.heading}</h1>
-      <p class="lede">{h.subline}</p>
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow"><i></i>{h.eyebrow}</span>
+        <h1 style="margin-top:12px">{h.heading}</h1>
+        <p class="lede">{h.subline}</p>
+      </div>
+      {/* The four answers, which are the whole argument of this page,
+          in the colours they carry everywhere else. */}
+      <div class="hero-vis" aria-hidden="true">
+        <div class="vis-answers">
+          {h.verdicts.map((v) => (
+            <div class={`vis-answer glass glass-solid`} style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`}>
+              <i class={v.kind === 'unclear' ? 'h' : undefined}></i><span>{v.word}</span>
+            </div>
+          ))}
+        </div>
+        <p class="vis-label">{h.verdicts_eyebrow}</p>
+      </div>
     </div>
   </section>
 

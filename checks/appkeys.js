@@ -49,7 +49,10 @@ const here = (pg) => pg.evaluate(() => {
     return { n: links.length, hrefs: links.map(a => a.getAttribute('href')),
              focusable: links.every(a => a.tabIndex >= 0) };
   });
-  ok(strip.n === 9, `nine parts in the strip (${strip.n})`);
+  /* Ten since Around you was added second. The count is written out
+     rather than read off the page, because a strip that lost a part
+     would otherwise agree with itself. */
+  ok(strip.n === 10, `ten parts in the strip (${strip.n})`);
   ok(strip.focusable, 'every one of them is in the tab order');
   await pg.evaluate(() => document.querySelector('#chnav a[href="#costs"]').focus());
   await pg.keyboard.press('Enter');

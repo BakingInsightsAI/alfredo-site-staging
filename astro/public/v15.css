@@ -833,6 +833,22 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
   transition: border-color var(--t-panel) var(--ease-in-out), filter var(--t-panel) var(--ease-in-out), transform var(--t-press) var(--ease-in-out);
 }
 .out:active { transform: scale(.98); }
+/* ------------------------------------------- the two growth labels ---
+   Every finding in the diagram says which of the two reasons it is
+   there for: more people through the door, or more of what they already
+   spend staying with you. Green for the first, gold for the second, and
+   in light mode both go darker, because a pale green on bone is a
+   colour rather than a word anyone can read. */
+.kind {
+  display: inline-block; margin-bottom: 6px;
+  font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .01em;
+  padding: 4px 9px; border-radius: 20px;
+  border: 1px solid rgba(131,225,182,.45); color: var(--worked);
+}
+.kind.keep { border-color: rgba(249,196,125,.45); color: var(--gold); }
+html[data-theme="light"] .kind { color: var(--worked-ink); border-color: rgba(16,103,74,.4); }
+html[data-theme="light"] .kind.keep { color: #8a4c12; border-color: rgba(138,76,18,.4); }
+
 .out strong { display: block; font: 500 19px/1.25 Newsreader, Georgia, serif; }
 .out small { display: block; margin-top: 5px; font-size: 12.5px; color: var(--mute); }
 .out .do { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
@@ -880,10 +896,73 @@ html[data-theme="light"] .offer .btn.pri { background: var(--amber); border-colo
 .offer .cta { margin-top: 0; justify-content: flex-end; }
 
 /* ------------------------------------------------ 12. the product page ---- */
-.phero { position: relative; padding-block: 150px 48px; background: radial-gradient(40% 70% at 80% 0%, rgba(249,196,125,.16), transparent 70%); }
+/* The page hero. It used to be a headline in the left half and nothing
+   at all in the right, followed by a gap: at 1440 that left about half
+   the width empty on four pages, which checks/heroes.js now refuses.
+   Each one carries something on the right built from what is already
+   further down that page, so the hero says what the page is about
+   rather than only naming it. On a phone the two stack and the visual
+   sits under the lede. The bottom padding is ordinary section spacing
+   now rather than the larger gap it had. */
+.phero { position: relative; padding-block: 150px 0; background: radial-gradient(40% 70% at 80% 0%, rgba(249,196,125,.16), transparent 70%); }
 html[data-theme="light"] .phero { background: none; }
 .phero h1 { font: 500 clamp(40px, 6vw, 84px)/1.02 Newsreader, Georgia, serif; letter-spacing: -.04em; max-width: 16ch; }
 .phero .lede { margin-top: 20px; }
+.phero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 56px; align-items: center; }
+@media (max-width: 980px) { .phero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* ------------------------------------------- what sits in a hero ---
+   Four shapes, each made of the page's own content: the plan prices,
+   the four answers, the three steps, and a couple of questions. They
+   share the glass and the ember of everything else. */
+.hero-vis { display: grid; gap: 10px; }
+.hero-vis .vis-label { font-size: 13px; color: var(--mute); }
+
+/* the plan prices */
+.vis-plans { display: grid; gap: 8px; }
+.vis-plan {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-radius: 16px;
+}
+.vis-plan b { font: 500 17px/1.2 Newsreader, Georgia, serif; }
+.vis-plan .vis-price { font: 500 26px/1 Newsreader, Georgia, serif; font-variant-numeric: tabular-nums; }
+.vis-plan .vis-price small { font: 400 13px/1 Inter, system-ui, sans-serif; color: var(--mute); margin-left: 6px; }
+.vis-plan.is-best { border-color: rgba(244,163,64,.45); }
+.vis-plan.is-best .vis-price { color: var(--accent-ink); }
+
+/* the four answers */
+.vis-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vis-answer {
+  display: flex; align-items: center; gap: 9px; padding: 13px 15px; border-radius: 14px;
+  font-size: 14.5px; border-color: color-mix(in srgb, var(--c) 40%, transparent);
+}
+.vis-answer i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.vis-answer i.h { background: transparent; border: 2px solid var(--c); }
+.vis-answer span { color: var(--c-ink); font-weight: 500; }
+
+/* the three steps */
+.vis-steps { display: grid; gap: 8px; counter-reset: vs; }
+.vis-step { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; }
+.vis-step::before {
+  counter-increment: vs; content: counter(vs);
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px; font-weight: 600;
+  background: rgba(244,163,64,.16); color: var(--accent-ink);
+}
+.vis-step b { display: block; font-size: 15px; }
+.vis-step small { display: block; margin-top: 2px; font-size: 13px; color: var(--mute); }
+
+/* a question or two, already open */
+.vis-qs { display: grid; gap: 8px; }
+.vis-q { padding: 15px 17px; border-radius: 16px; }
+.vis-q b { display: block; font-size: 15px; }
+.vis-q p { margin-top: 6px; font-size: 13.5px; color: var(--mute); }
+
+/* the one real number on the product page */
+.vis-real { padding: 22px 24px; border-radius: 18px; }
+.vis-real .figure { font: 500 clamp(34px, 4vw, 52px)/1 Newsreader, Georgia, serif; color: var(--worked); }
+html[data-theme="light"] .vis-real .figure { color: var(--worked-ink); }
+.vis-real p { margin-top: 10px; font-size: 15px; }
 
 /* The chapter strip is the only thing that pins on this page, and it
    pins flush to the top edge. The header above it scrolls away: two
@@ -1032,7 +1111,11 @@ html[data-theme="light"] .endcta { background: none; }
 
 .plan { border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .plan.is-best { border-color: rgba(244,163,64,.45); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 50px rgba(244,163,64,.14), var(--glass-shadow); }
-.plan-flag { display: inline-flex; align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(244,163,64,.45); }
+/* No text-transform. The YAML says "The full picture" and the page used
+   to shout it back as THE FULL PICTURE, which was the one thing on the
+   site set in capitals. The tracking goes with it: letter spacing is
+   for capitals, and sentence case does not want it. */
+.plan-flag { display: inline-flex; align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--gold); border: 1px solid rgba(244,163,64,.45); }
 html[data-theme="light"] .plan-flag { color: #8a4c12; border-color: rgba(138,76,18,.4); }
 .plan h2 { font: 500 24px/1.2 Newsreader, Georgia, serif; }
 .plan .who { color: var(--mute); font-size: 15px; }
@@ -1140,6 +1223,50 @@ html[data-theme="light"] .pills label { background: rgba(255,255,255,.72); }
 .place img { display: block; width: 100%; height: 170px; object-fit: cover; }
 .place span { display: block; padding: 12px 14px; font-size: 15px; }
 
+/* --------------------------------------------- the area, by the hour --
+   Two bars an hour: what the area around you is doing, and what you
+   are. The hours where the area is busy and you are not are lit, since
+   that gap is the whole point of the part. */
+.area {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
+  align-items: end; height: 170px; margin-top: 14px; position: relative;
+}
+.area .col { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.area .a {
+  position: absolute; bottom: 0; left: 0; right: 0; border-radius: 6px 6px 0 0;
+  background: rgba(249,196,125,.22);
+  transform-origin: bottom; transform: scaleY(0);
+  transition: transform .8s var(--ease-arrive);
+}
+.area .y {
+  position: relative; width: 46%; border-radius: 4px 4px 0 0; background: var(--rasp);
+  transform-origin: bottom; transform: scaleY(0);
+  transition: transform .8s var(--ease-arrive) .15s;
+}
+.is-seen .area .a, .is-seen .area .y { transform: scaleY(1); }
+.area .gap .a { background: rgba(249,196,125,.45); box-shadow: 0 0 18px rgba(244,163,64,.35); }
+.gapnote { position: absolute; top: 0; font-size: 12.5px; color: var(--gold); white-space: nowrap; }
+.hrs {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
+  font-size: 12px; color: var(--stage-mute); text-align: center; margin-top: 6px;
+}
+.legend2 { display: flex; gap: 16px; font-size: 13px; color: var(--stage-mute); margin-top: 12px; }
+.legend2 span { display: inline-flex; align-items: center; gap: 6px; }
+.legend2 i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.near { display: grid; gap: 8px; margin-top: 16px; }
+.np {
+  display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.04); font-size: 14px;
+}
+.np span:last-child { color: var(--backfired); text-align: right; }
+@media (max-width: 520px) {
+  .hrs span:nth-child(even) { visibility: hidden; }
+  .np { flex-direction: column; gap: 2px; }
+  .np span:last-child { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .area .a, .area .y { transition: none; } }
+
 /* -------------------------------------------------------- 14. the footer - */
 .foot { padding-block: 40px 28px; border-top: 1px solid var(--line); margin-top: 0; }
 html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198; border-top-color: rgba(255,255,255,.08); }
@@ -1207,9 +1334,17 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
    fills seven hundred pixels with words alone asks the reader to take
    it on trust. Thirty pixels, taken from the padding and the gaps. */
 @media (max-width: 640px) {
-  .hero { padding-top: 92px; }
-  .hero-grid { gap: 28px; }
-  .proofline { margin-top: 14px; }
+  /* The lede grew: it says what the two reasons to change anything are,
+     which takes four lines on a phone where it used to take three. The
+     laptop has to stay on the first screen all the same, which is what
+     checks/fold.js holds, so the air around it comes in and the lede
+     sets a size smaller. */
+  .hero { padding-top: 76px; }
+  .hero-grid { gap: 20px; }
+  .hero .lede { margin-top: 18px; font-size: 17px; }
+  .hero .cta { margin-top: 20px; }
+  .proofline { margin-top: 10px; }
+  .intro-word { font-size: 21px; }
 }
 @media (max-width: 620px) {
   .grid2 { grid-template-columns: minmax(0, 1fr); }
