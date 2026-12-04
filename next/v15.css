@@ -1318,6 +1318,31 @@ html[data-theme="light"] .bar-track i { background: rgba(20,17,23,.22); }
 .plan-flag:empty { visibility: hidden; }
 .plan-flag[aria-hidden="true"] { visibility: hidden; }
 .plan-lead { font-size: var(--t-small); color: var(--mute); margin-top: 4px; }
+/* The food truck card: the same frame as the photographed ones, with a
+   drawing where their photograph is. */
+.place-drawn .place-art {
+  aspect-ratio: 3 / 2; display: grid; place-items: center; color: var(--amber);
+  background: radial-gradient(70% 70% at 50% 40%, rgba(244,163,64,.16), transparent 70%);
+}
+.place-drawn .place-art svg { width: 62%; height: auto; }
+html[data-theme="light"] .place-drawn .place-art { color: var(--accent-ink); background: radial-gradient(70% 70% at 50% 40%, rgba(244,163,64,.2), transparent 70%); }
+/* The hero cards that replaced heroes repeating the section below. */
+.vis-record, .vis-ask { padding: var(--pad-card); border-radius: 18px; }
+.vis-record-date { color: var(--mute); }
+.vis-record-answer { color: var(--c-ink, var(--ink)); }
+.vis-ask .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+/* The weekly list in miniature, in the product hero. */
+.vis-week { display: grid; gap: var(--gap-card); }
+.vis-wrow { padding: 16px 18px; border-radius: 14px; display: grid; gap: 4px; }
+.vis-wrow b { font-size: var(--t-body); font-weight: 600; }
+.vis-wrow small { color: var(--mute); }
+
+/* The price is a term of the offer, so it is not set in the colour the
+   page uses for what a reader may skip. */
+.offer .t-strong, .close .t-strong { color: var(--ink-strong); }
+html[data-theme="light"] .close .t-strong { color: #ffffff; }
+.card-label { margin-top: 14px; color: var(--mute); }
+.card-label:first-letter { text-transform: none; }
 .lede-setup { color: var(--mute); }
 .hero .lede strong { font-weight: 500; color: var(--ink-strong); }
 .close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }
@@ -1462,9 +1487,12 @@ html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198
 .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; }
 @media (hover: hover) { .foot a:hover { color: var(--ink); } }
 @media (hover: hover) { html[data-theme="light"] .close + .foot a:hover { color: #fff; } }
-.foot h3 { font-size: var(--t-small); font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.foot h3 { font-size: var(--t-label); font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
-.foot ul { display: grid; gap: 2px; font-size: var(--t-small); }
+/* Links at body with 10px between them. They were small type with the
+   gap of a list of notes, which made the footer read as fine print
+   rather than as the way out of the page. */
+.foot ul { display: grid; gap: 10px; font-size: var(--t-body); }
 .foot .social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .foot .social svg { width: 18px; height: 18px; fill: currentColor; }
 .foot-foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--t-label); color: var(--mute); display: grid; gap: 6px; }

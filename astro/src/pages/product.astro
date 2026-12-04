@@ -57,17 +57,27 @@ const asks = [
 <V15 output="product.html" pins="chapters">
 
   <section class="phero band">
-    <div class="wrap">
-      <div class="measure">
+    <div class="wrap phero-grid">
+      <div>
         <span class="eyebrow"><i></i>{p.intro.eyebrow}</span>
         <h1 style="margin-top:12px">{p.intro.heading}</h1>
         <p class="lede">{p.intro.lede}</p>
         <p class="note" style="margin-top:14px">{nx.product.demo_note ?? p.demo_note}</p>
       </div>
-      {/* The 57 card used to sit here. It is the Costs part's own result
-          and it is on this page twice over; in the hero it also pushed
-          the chapter strip off the first screen on a phone. One column,
-          and the strip is the next thing a reader meets. */}
+      {/* The 57 card used to sit here: the Costs part's own result, on
+          this page twice over. This is the weekly list in miniature,
+          which is what the page is about. */}
+      <aside class="hero-vis" aria-hidden="true">
+        <div class="vis-week">
+          {home.app.cards.slice(0, 3).map((c) => (
+            <div class="vis-wrow glass glass-solid">
+              <b>{c.title}</b>
+              <small>{c.what}</small>
+            </div>
+          ))}
+        </div>
+        <p class="vis-label">{home.app.heading ?? p.label}</p>
+      </aside>
     </div>
   </section>
 

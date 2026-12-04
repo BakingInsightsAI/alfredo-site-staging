@@ -29,16 +29,17 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       </div>
       {/* The four answers, which are the whole argument of this page,
           in the colours they carry everywhere else. */}
-      <div class="hero-vis" aria-hidden="true">
-        <div class="vis-answers">
-          {h.verdicts.map((v) => (
-            <div class={`vis-answer glass glass-solid`} style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`}>
-              <i class={v.kind === 'unclear' ? 'h' : undefined}></i><span>{v.word}</span>
-            </div>
-          ))}
+      {/* The four answers used to be here, and again in full directly
+          below. One real row from the record says the same thing and
+          says it with evidence: a date, a change, and the answer. */}
+      <aside class="hero-vis">
+        <div class="vis-record glass glass-solid">
+          <span class="eyebrow"><i></i>{record.label_short ?? record.label}</span>
+          <p class="t-small vis-record-date" style="margin-top:12px">{record.rows[0].date}</p>
+          <p class="t-h3" style="margin-top:4px">{record.rows[0].action}</p>
+          <p class="t-strong vis-record-answer" style={`--c-ink:${INK[record.rows[0].phase]};margin-top:12px`}>{record.rows[0].answer}</p>
         </div>
-        <p class="vis-label">{h.verdicts_eyebrow}</p>
-      </div>
+      </aside>
     </div>
   </section>
 
@@ -114,7 +115,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
           </div>
         ))}
       </div>
-      <p class="note" style="margin-top:18px">{h.examples_note}</p>
+      <p class="note" style="margin-top:18px">{nx.honesty?.examples_note ?? h.examples_note}</p>
     </div>
   </section>
 
@@ -129,10 +130,13 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
             <p class="t-h3" style="margin-top:10px">{q.quote}</p>
             <p class="note" style="margin-top:10px">{q.gloss}</p>
             <p style="margin-top:10px">{q.close}</p>
+            {/* Labelled per card. One blanket "Illustrative examples"
+                under both put the one real result on this site under a
+                label saying it was invented. */}
+            <p class="t-label card-label">{q.real ? nx.honesty?.label_real : nx.honesty?.label_illustrative}</p>
           </blockquote>
         ))}
       </div>
-      <p class="note" style="margin-top:14px">{h.examples_label}</p>
     </div>
   </section>
 

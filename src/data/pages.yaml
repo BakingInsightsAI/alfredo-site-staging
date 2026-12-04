@@ -77,7 +77,9 @@ honesty:
       quote: ""
       gloss: ""
       close: "An assistant that admits when an idea is weak is one you can believe when it says an idea is strong."
-    - intro: "On day one with a real client, Alfredo found 57 ingredient cost errors. Instead of quietly fixing them, it flagged each one:"
+    # The one real result on this site. Labelled as such on its own card.
+    - real: true
+      intro: "On day one with a real client, Alfredo found 57 ingredient cost errors. Instead of quietly fixing them, it flagged each one:"
       quote: "Confirm or dismiss."
       gloss: ""
       close: "Numbers that get quietly changed are numbers you cannot trust."
@@ -205,6 +207,13 @@ pricing:
 # ---------------------------------------------------------------- next --
 # /next/ only, for the reason given in site.yaml.
 next:
+  honesty:
+    # "Labeled and invented" was flatly untrue of the one real result on
+    # the page, which is the 57, and which this page exists to stand
+    # behind. Each card is labelled for what it is instead.
+    examples_note: "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own."
+    label_real: "Real client result"
+    label_illustrative: "Illustrative example"
   pricing:
     # The row the published site words as "$99, $199 or $299". A range
     # reads faster and says the same thing.

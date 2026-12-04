@@ -26,6 +26,7 @@ export const nx = {
   foundingSupport: take(site.next, 'founding_support') ?? site.founding.support,
   foundingLock: take(site.next, 'founding_lock') ?? '',
   pricing: (pages.next && pages.next.pricing) || {},
+  honesty: (pages.next && pages.next.honesty) || {},
   product: product.next || {},
   faqAnswer: (q, a) => ((faq.next && faq.next.answers && faq.next.answers[q]) ?? a),
 };

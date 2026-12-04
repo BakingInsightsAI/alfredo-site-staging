@@ -28,9 +28,9 @@ const spots = site.founding_spots_open;
         <p class="lede">{pilot.hero_line}</p>
         <p class="lede t-h3" style="margin-top:14px;color:var(--ink)">{pilot.brand_line}</p>
       </div>
-      {/* The three steps, which are further down this page as well.
-          Here they say how little there is to it. */}
-      <div class="hero-vis" aria-hidden="true">
+      {/* The steps are here and nowhere else on the page: they used to
+          be in the hero and again in full below. */}
+      <aside class="hero-vis">
         <div class="vis-steps">
           {site.getting_started.steps.map((st) => (
             <div class="vis-step glass glass-solid">
@@ -39,7 +39,7 @@ const spots = site.founding_spots_open;
           ))}
         </div>
         <p class="vis-label">{site.getting_started.heading}</p>
-      </div>
+      </aside>
     </div>
   </section>
 
@@ -57,20 +57,7 @@ const spots = site.founding_spots_open;
     </div>
   </section>
 
-  {/* -------------------------------------------------- the three steps --- */}
-  <section class="sec band">
-    {/* On the container's left edge, not a centred 860px column. */}
-    <div class="wrap g12">
-      <h2 class="c12">{site.getting_started.heading}</h2>
-      <div class="steps-list c8" style="margin-top:var(--gap-content)">
-        {site.getting_started.steps.map((s) => (
-          <div class="step glass glass-solid">
-            <div><b>{s.name}</b><p>{s.body}</p></div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  {/* Getting started is in the hero, once. */}
 
   {/* ------------------------------------------------------ the form ----- */}
   <section class="sec band" id="pilot" style="padding-top:0">
@@ -142,6 +129,8 @@ const spots = site.founding_spots_open;
 
         <p class="field-note">{`${pilot.form_reassure_lead} ${pages.pricing.tiers[0].price} ${pages.pricing.price_unit}. ${pages.pricing.tiers[0].per_day}.`}</p>
         <button type="submit" class="btn pri">{nx.cta}</button>
+        {/* What happens after they press it. */}
+        <p class="note" style="margin-top:10px">{nx.reply}</p>
       </form>
       </div>
       <aside class="aside5 form-aside" style="margin-top:var(--gap-content)">
@@ -185,8 +174,24 @@ const spots = site.founding_spots_open;
             <figcaption><span>{c.label}</span></figcaption>
           </figure>
         ))}
+        {/* Food trucks had one muted line under four photographed cards,
+            which read as an afterthought. There is no truck photograph
+            in assets/, so this is a card in the same frame with a
+            drawing in the site's own amber instead of a photograph. */}
+        <figure class="place place-drawn glass glass-solid" style="margin:0">
+          <div class="place-art" aria-hidden="true">
+            <svg viewBox="0 0 160 110" role="img" focusable="false">
+              <rect x="14" y="40" width="84" height="38" rx="7" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M98 52h22l18 18v8H98z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M24 52h54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M10 34h94" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="44" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="118" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+            </svg>
+          </div>
+          <figcaption><span>{pilot.places.trucks}</span></figcaption>
+        </figure>
       </div>
-      <p class="note" style="margin-top:14px">{pilot.places.trucks}</p>
     </div>
   </section>
 

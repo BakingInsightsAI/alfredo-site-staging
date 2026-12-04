@@ -942,6 +942,7 @@
             "close": "An assistant that admits when an idea is weak is one you can believe when it says an idea is strong."
           },
           {
+            "real": true,
             "intro": "On day one with a real client, Alfredo found 57 ingredient cost errors. Instead of quietly fixing them, it flagged each one:",
             "quote": "Confirm or dismiss.",
             "gloss": "",
@@ -1074,6 +1075,11 @@
         "cta_body": "Founding partner spots go to businesses that want to shape the tool, not just use it."
       },
       "next": {
+        "honesty": {
+          "examples_note": "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own.",
+          "label_real": "Real client result",
+          "label_illustrative": "Illustrative example"
+        },
         "pricing": {
           "compare_alfredo": "Alfredo: $99 to $299 a month for your whole business, up to ten locations.",
           "compare_consultant": "A consultant: a one time report, priced per project.",
