@@ -18,6 +18,39 @@ const { ENGINE, launch } = require('./engine.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const VP = { width: 390, height: 844 };
 
+/* The Reviews toggle has to change the SET OF CHIP LABELS, not merely some
+   text on the page. It used to show the same eight chips for You and for
+   Nearby and change one word in the line under them, so any check that only
+   asked whether something on the page had changed passed on a toggle that
+   told the reader nothing. */
+const reviewChips = async (pg) => pg.evaluate(() => {
+  const vis = (e) => { for (let n = e; n && n !== document.body; n = n.parentElement) {
+    const cs = getComputedStyle(n);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return false; } return true; };
+  return [...document.querySelectorAll('[data-chips]')].filter(vis)
+    .flatMap((g) => [...g.querySelectorAll('.chip')].map((c) => c.textContent.trim())).sort();
+});
+const reviewToggle = async (pg, ok, where) => {
+  const near = await pg.$('[data-side="near"]');
+  if (!near) return;
+  await pg.evaluate(() => document.querySelector('#reviews').scrollIntoView({ block: 'center' }));
+  /* Start from You. This check runs after every control on the page has been
+     pressed once, which leaves Nearby already chosen, and pressing the option
+     that is already chosen changes nothing: the check reported both sides
+     showing the nearby chips and called the toggle broken when it was not. */
+  const you0 = await pg.$('[data-side="you"]');
+  if (you0) { await you0.click(); await pg.waitForTimeout(450); }
+  const before = await reviewChips(pg);
+  await near.click();
+  await pg.waitForTimeout(450);
+  const after = await reviewChips(pg);
+  ok(before.length > 0 && after.length > 0 && before.join('|') !== after.join('|'),
+     `${where} pressing Nearby changes the set of chips` +
+     (before.join('|') === after.join('|') ? `, BUT both sides show: ${before.join(', ')}` : ` (${before.join(', ')} to ${after.join(', ')})`));
+  const you = await pg.$('[data-side="you"]');
+  if (you) { await you.click(); await pg.waitForTimeout(450); }
+};
+
 let fails = 0;
 const ok = (c, m) => { console.log('    ' + (c ? 'pass  ' : 'FAIL  ') + m); if (!c) fails++; };
 
@@ -141,6 +174,7 @@ const widest = () => document.documentElement.scrollWidth;
     ok(dead.length === 0, 'every control changes something when pressed' + (dead.length ? ': DEAD ' + dead.join(', ') : ''));
     ok(offs.length === 0, 'no control makes the page scroll sideways' + (offs.length ? ': ' + offs.join(', ') : ''));
 
+    await reviewToggle(pg, ok, '390px ');
     /* The named ones, by what they are supposed to say afterwards. */
     const say = await pg.evaluate(() => {
       const t = (id) => { const e = document.getElementById(id); return e ? (e.textContent || '').trim() : null; };

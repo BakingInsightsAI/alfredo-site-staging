@@ -863,6 +863,250 @@
             ]
           }
         ]
+      },
+      "next": {
+        "v21": {
+          "v15": {
+            "clip_findings": [
+              {
+                "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
+                "chips": [
+                  "Around you",
+                  "Sales"
+                ],
+                "do": "Start a Tuesday trivia night."
+              },
+              {
+                "what": "Your burger and a pint go out together on 4 in 10 checks.",
+                "chips": [
+                  "Sales",
+                  "Menu"
+                ],
+                "do": "Put a burger and pint deal on the weekday lunch menu."
+              },
+              {
+                "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
+                "chips": [
+                  "Sales",
+                  "Costs"
+                ],
+                "do": "Move them to the top of the menu."
+              }
+            ],
+            "scene_findings": [
+              {
+                "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
+                "from": [
+                  "Around you",
+                  "Sales"
+                ],
+                "lights": [
+                  "nearby",
+                  "sales"
+                ],
+                "do": "Start a Tuesday trivia night.",
+                "kind": "in"
+              },
+              {
+                "what": "More than half of happy hour guests stay for dinner, and spend nearly twice as much.",
+                "from": [
+                  "Sales",
+                  "Guests"
+                ],
+                "lights": [
+                  "sales",
+                  "guests"
+                ],
+                "do": "Have servers mention the dinner specials before happy hour ends.",
+                "kind": "in"
+              },
+              {
+                "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
+                "from": [
+                  "Sales",
+                  "Costs"
+                ],
+                "lights": [
+                  "sales",
+                  "costs"
+                ],
+                "do": "Move them to the top of the menu.",
+                "kind": "keep"
+              },
+              {
+                "what": "Avocado costs went up 40 percent this month, and it is in seven dishes.",
+                "from": [
+                  "Costs",
+                  "Sales"
+                ],
+                "lights": [
+                  "costs",
+                  "sales"
+                ],
+                "do": "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more.",
+                "kind": "keep"
+              }
+            ]
+          },
+          "app": {
+            "cards": [
+              {
+                "kind": "Pairings",
+                "title": "Put a burger and pint deal on the lunch menu",
+                "what": "Your burger and a pint go out together on 4 in 10 checks.",
+                "why": "They are already ordered together more than any other pair on the menu.",
+                "do": "Put a burger and pint deal on the weekday lunch menu.",
+                "tags": [
+                  "Sales",
+                  "Menu",
+                  "Pairings"
+                ],
+                "anchor": "#pairings",
+                "answer": "Worked",
+                "phase": "worked",
+                "result": "Weekday lunch checks with both on them rose.",
+                "art": "ratio",
+                "art_rows": [
+                  {
+                    "name": "Together",
+                    "figure": "4 in 10",
+                    "width": 40,
+                    "kind": "known"
+                  },
+                  {
+                    "name": "Apart",
+                    "figure": "6 in 10",
+                    "width": 60,
+                    "kind": "gap"
+                  }
+                ]
+              },
+              {
+                "kind": "Menu",
+                "title": "Move the fish tacos to the top of the menu",
+                "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
+                "why": "The dishes at the top of a menu are the ones guests read first.",
+                "do": "Move them to the top of the menu.",
+                "tags": [
+                  "Sales",
+                  "Menu",
+                  "Costs"
+                ],
+                "anchor": "#menu",
+                "answer": "Worked",
+                "phase": "worked",
+                "result": "Fish taco orders rose after the move.",
+                "art": "thennow",
+                "art_rows": [
+                  {
+                    "name": "Where they sit now",
+                    "figure": "Bottom",
+                    "width": 30,
+                    "kind": "known"
+                  },
+                  {
+                    "name": "Where they would sit",
+                    "figure": "Top",
+                    "width": 100,
+                    "kind": "gap"
+                  }
+                ]
+              },
+              {
+                "kind": "Guests",
+                "title": "Bring back the regulars who stopped coming",
+                "what": "14 regulars have not been back in six weeks.",
+                "why": "They came in most weeks before that, and nothing on the record says why they stopped.",
+                "do": "Send them a note with a reason to come back.",
+                "tags": [
+                  "Guests",
+                  "Sales"
+                ],
+                "anchor": "#guests",
+                "answer": "Not enough information",
+                "phase": "unclear",
+                "result": "Too few have been back yet to say either way.",
+                "art": "split",
+                "art_rows": [
+                  {
+                    "name": "Still coming",
+                    "figure": "116",
+                    "width": 100,
+                    "kind": "known"
+                  },
+                  {
+                    "name": "Gone quiet",
+                    "figure": "14",
+                    "width": 12,
+                    "kind": "gap"
+                  }
+                ]
+              },
+              {
+                "kind": "Discounts",
+                "title": "Move the Monday discount to Tuesday",
+                "what": "Your Monday discount brings in no more guests than Mondays had before it.",
+                "why": "Tuesday is your quietest night, and it has no offer on it.",
+                "do": "Move the discount to Tuesday, your quietest night.",
+                "tags": [
+                  "Sales",
+                  "Discounts",
+                  "Time of day"
+                ],
+                "anchor": "#discounts",
+                "answer": "No effect",
+                "phase": "none",
+                "result": "Tuesday guest numbers did not move either.",
+                "art": "bars",
+                "art_rows": [
+                  {
+                    "name": "Mondays before the discount",
+                    "figure": "92 guests",
+                    "width": 92,
+                    "kind": "known"
+                  },
+                  {
+                    "name": "Mondays with it",
+                    "figure": "94 guests",
+                    "width": 94,
+                    "kind": "gap"
+                  }
+                ]
+              },
+              {
+                "kind": "Reviews",
+                "title": "Put your speed on the lunch menu",
+                "what": "Guests nearby mention slow lunches. Your reviews praise your speed.",
+                "why": "It is the thing their guests complain about and yours do not.",
+                "do": "Put your speed on the lunch menu and your listing.",
+                "tags": [
+                  "Reviews",
+                  "Around you",
+                  "Menu"
+                ],
+                "anchor": "#reviews",
+                "answer": "Not enough information",
+                "phase": "unclear",
+                "result": "Not enough lunches since the change to say.",
+                "art": "split",
+                "art_rows": [
+                  {
+                    "name": "Your reviews on speed",
+                    "figure": "Praised",
+                    "width": 100,
+                    "kind": "known"
+                  },
+                  {
+                    "name": "Theirs",
+                    "figure": "Complained about",
+                    "width": 44,
+                    "kind": "gap"
+                  }
+                ]
+              }
+            ]
+          }
+        }
       }
     },
     "pages": {
@@ -1593,6 +1837,128 @@
         "cta_href": "pilot.html#pilot"
       },
       "next": {
+        "v21": {
+          "around": {
+            "gap_note": "Busy around you, quiet at lunch",
+            "finding": "A new lunch spot opened two blocks away, and your weekday lunch sales are down since.",
+            "nearby": [
+              {
+                "name": "Two blocks away",
+                "says": "A new lunch spot, open since last month"
+              },
+              {
+                "name": "Across the street",
+                "says": "Guests mention slow lunches"
+              }
+            ],
+            "try": "Run a weekday lunch special for the next month."
+          },
+          "chapters_by_id": {
+            "discounts": {
+              "second_label": "Also this week",
+              "second": "Your Monday discount brings in no more guests than Mondays had before it.",
+              "second_try": "Move the discount to Tuesday, your quietest night."
+            },
+            "costs": {
+              "flags": [
+                {
+                  "name": "Avocado",
+                  "was": "$1.95 each",
+                  "now": "$2.73 each",
+                  "note": "Up 40 percent this month, and it is in seven dishes."
+                },
+                {
+                  "name": "Mushrooms",
+                  "was": "$4.10 a pound",
+                  "now": "$6.85 a pound",
+                  "note": "Two rises since the dishes that use them were priced."
+                },
+                {
+                  "name": "Butter",
+                  "was": "$3.20 a pound",
+                  "now": "$4.75 a pound",
+                  "note": "The almond croissant now earns less than the plain one."
+                },
+                {
+                  "name": "Olive oil",
+                  "was": "$28.00 a tin",
+                  "now": "$41.50 a tin",
+                  "note": "Six dishes use it. None of their prices have been looked at since."
+                }
+              ],
+              "lead_try": "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more."
+            },
+            "guests": {
+              "quiet_figure": "14",
+              "quiet_note": "Regulars who have not been back in six weeks. Worth a note with a reason to come back.",
+              "second_label": "Also this week",
+              "second": "More than half of happy hour guests stay for dinner, and spend nearly twice as much.",
+              "second_try": "Have servers mention the dinner specials before happy hour ends."
+            },
+            "reviews": {
+              "themes_you": [
+                "Fast at lunch",
+                "Generous plates",
+                "Great patio",
+                "Friendly team"
+              ],
+              "themes_near": [
+                "Slow at lunch",
+                "Hard to book",
+                "Small portions",
+                "Pricey"
+              ],
+              "says_you": "What your guests keep mentioning.",
+              "says_near": "What guests at places nearby keep mentioning.",
+              "try_label": "Try this",
+              "try": "Make a patio photo the first thing on your listing.",
+              "finding": "Guests keep praising your patio in reviews, but your listing never shows it."
+            },
+            "pairings": {
+              "together_line": "Your burger and a pint go out together on 4 in 10 checks, and about 70 a week go out without the pair.",
+              "rows": [
+                {
+                  "pair": "Burger and a pint",
+                  "rate": "4 in 10",
+                  "missed": "about 70 a week",
+                  "made": "Offer the pint with the burger at weekday lunch."
+                },
+                {
+                  "pair": "Cheese plate and sourdough board",
+                  "rate": "2 in 3",
+                  "missed": "about 60 a week",
+                  "made": "Offer the sourdough board with every cheese plate."
+                },
+                {
+                  "pair": "Large latte and pastry",
+                  "rate": "1 in 3",
+                  "missed": "about 90 a week",
+                  "made": "Offer a pastry with every large latte after two."
+                }
+              ]
+            },
+            "menu": {
+              "rows": [
+                {
+                  "name": "Fish tacos",
+                  "price": "$17.00",
+                  "state": "Popular"
+                },
+                {
+                  "name": "Short rib ragu",
+                  "price": "$24.00",
+                  "state": "Popular"
+                },
+                {
+                  "name": "Roast chicken",
+                  "price": "$21.00",
+                  "state": "Steady"
+                }
+              ],
+              "try": "Move the fish tacos to the top of the menu."
+            }
+          }
+        },
         "hero_sources_label": "What Alfredo reads, every week",
         "weekly_card_title_from": "Stop prices being changed by hand",
         "weekly_card_title_to": "Review prices changed by hand",

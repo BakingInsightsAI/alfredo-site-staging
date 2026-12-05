@@ -177,6 +177,8 @@
 
   /* motion, the v13 tokens, unchanged */
   --t-press: 100ms;
+  /* The Reviews toggle crossfades one set of chips into the other. */
+  --t-fade: 150ms;
   --t-hover: 150ms;
   --t-expand: 200ms;
   --t-panel: 250ms;
@@ -1262,6 +1264,24 @@ html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
 .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); margin: 6px 0 16px; }
 .seg button { padding: 10px 15px; min-height: 44px; border-radius: 999px; font-size: var(--t-small); font-weight: 600; color: var(--stage-mute); transition: background var(--t-hover) var(--ease-in-out), color var(--t-hover) var(--ease-in-out); }
 .seg button[aria-pressed="true"] { background: rgba(255,255,255,.16); color: #fff; }
+/* Both sets of chips live in the same grid cell, so the row is as tall as
+   the taller of the two and pressing the toggle moves nothing below it. The
+   set that is off is at visibility: hidden once it has faded, which takes it
+   out of the page for a reader, for a screen reader and for every check that
+   walks the document, rather than leaving words sitting at opacity 0. */
+.chipstack, .saystack { display: grid; }
+.chipstack > .chipset, .saystack > .vs { grid-area: 1 / 1; }
+.chipset, .vs {
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--t-fade) linear, visibility 0s linear var(--t-fade);
+}
+.chipset.is-on, .vs.is-on {
+  opacity: 1; visibility: visible;
+  transition: opacity var(--t-fade) linear, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chipset, .vs, .chipset.is-on, .vs.is-on { transition: none; }
+}
 .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 9px 13px; border-radius: 999px; font-size: var(--t-small); border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
 .chip.g { border-color: rgba(131,225,182,.5); color: var(--worked); }

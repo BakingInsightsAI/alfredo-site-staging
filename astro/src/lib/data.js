@@ -10,7 +10,45 @@
      h  = pages.honesty  pl = pilot.places  f  = faq            */
 import content from './content.json';
 
-export const { site, home, product, pages, pilot, record, faq } = content.data;
+/* v21 replaced every illustrative finding on the site. There are a lot of
+   them and they are nested, so rather than wiring each one at the place it is
+   read, the new values are written under `next.v21` at the SAME SHAPE as the
+   data they replace and merged here. The root build never looks at `next`, so
+   the published site stays frozen while this one moves.
+
+   A list replaces its old list whole rather than merging item by item, because
+   a partially merged list of findings would read as half of one set and half
+   of another. Chapters are the exception: they are a list the pages look up by
+   id, so they are overridden by id and not by position, which means a chapter
+   added or reordered later cannot silently rewrite its neighbour.
+
+   When /next/ becomes the site these values move up into their own keys and
+   this goes with them. */
+const merge = (base, over) => {
+  if (over === undefined) return base;
+  if (over === null || Array.isArray(over) || typeof over !== 'object') return over;
+  const out = Object.assign({}, base);
+  for (const k of Object.keys(over)) out[k] = merge(base ? base[k] : undefined, over[k]);
+  return out;
+};
+const v21 = (o) => {
+  const over = o && o.next && o.next.v21;
+  if (!over) return o;
+  const out = merge(o, over);
+  if (over.chapters_by_id && Array.isArray(o.chapters)) {
+    out.chapters = o.chapters.map((c) => merge(c, over.chapters_by_id[c.id]));
+    delete out.chapters_by_id;
+  }
+  return out;
+};
+const raw = content.data;
+export const site = v21(raw.site);
+export const home = v21(raw.home);
+export const product = v21(raw.product);
+export const pages = v21(raw.pages);
+export const pilot = v21(raw.pilot);
+export const record = v21(raw.record);
+export const faq = v21(raw.faq);
 export const perPage = content.pages;
 
 /* Copy that differs between the published site at the root and this

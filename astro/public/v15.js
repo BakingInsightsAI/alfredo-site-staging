@@ -327,8 +327,21 @@
       if (!b) return;
       var side = b.dataset.side;
       all('[data-side]', seg).forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.side === side)); });
-      all('[data-chips]').forEach(function (g) { g.hidden = g.dataset.chips !== side; });
-      all('[data-says]').forEach(function (p) { p.hidden = p.dataset.says !== side; });
+      /* A class, not the hidden attribute: hidden cannot be transitioned, and
+         the two sets crossfade. The stylesheet takes the set that is off to
+         visibility: hidden when the fade ends, so it is gone rather than
+         merely transparent, and aria-hidden keeps it out of the accessible
+         tree in the meantime. */
+      all('[data-chips]').forEach(function (g) {
+        var on = g.dataset.chips === side;
+        g.classList.toggle('is-on', on);
+        if (on) { g.removeAttribute('aria-hidden'); } else { g.setAttribute('aria-hidden', 'true'); }
+      });
+      all('[data-says]').forEach(function (p) {
+        var on = p.dataset.says === side;
+        p.classList.toggle('is-on', on);
+        if (on) { p.removeAttribute('aria-hidden'); } else { p.setAttribute('aria-hidden', 'true'); }
+      });
     });
   }
 

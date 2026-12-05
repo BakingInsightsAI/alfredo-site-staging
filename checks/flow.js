@@ -20,6 +20,20 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/nex
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
 
+/* The Reviews toggle has to change the SET OF CHIP LABELS, not merely some
+   text on the page. It used to show the same eight chips for You and for
+   Nearby and change one word in the line under them, so any check that only
+   asked whether something had changed passed on a toggle that told the
+   reader nothing. */
+const reviewChips = async (pg) => pg.evaluate(() => {
+  const vis = (e) => { for (let n = e; n && n !== document.body; n = n.parentElement) {
+    const cs = getComputedStyle(n);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return false; } return true; };
+  return [...document.querySelectorAll('[data-chips]')].filter(vis)
+    .flatMap((g) => [...g.querySelectorAll('.chip')].map((c) => c.textContent.trim())).sort();
+});
+
+
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox', '--headless=new'] });
 
@@ -66,6 +80,18 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       /* ------------------------------------------ the product page --- */
       await pg.goto(BASE + 'product.html', { waitUntil: 'networkidle' });
       await pg.waitForTimeout(500);
+
+      await pg.evaluate(() => document.querySelector('#reviews').scrollIntoView({ block: 'center' }));
+      await pg.waitForTimeout(250);
+      const chipsYou = await reviewChips(pg);
+      await tap('[data-side="near"]');
+      await pg.waitForTimeout(450);
+      const chipsNear = await reviewChips(pg);
+      ok(chipsYou.length > 0 && chipsNear.length > 0 && chipsYou.join('|') !== chipsNear.join('|'),
+         'pressing Nearby changes the set of chips' +
+         (chipsYou.join('|') === chipsNear.join('|') ? `, BUT both sides show: ${chipsYou.join(', ')}` : ` (${chipsYou.join(', ')} to ${chipsNear.join(', ')})`));
+      await tap('[data-side="you"]');
+      await pg.waitForTimeout(450);
 
       await tap('#weekly-list .row >> nth=1');
       const opened = await pg.evaluate(() =>
