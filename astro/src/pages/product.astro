@@ -17,6 +17,9 @@ import { site, product, pages, record, home, nx } from '../lib/data.js';
 import Logo from '../components/Logo.astro';
 
 const p = product;
+/* The five things Alfredo reads, which the home page's scene also names.
+   One list, in home.yaml, read by both pages. */
+const v = home.v15;
 const byId = Object.fromEntries(p.chapters.map((c) => [c.id, c]));
 const week = byId['weekly-list'], disc = byId.discounts, costs = byId.costs;
 const guests = byId.guests, reviews = byId.reviews, pairs = byId.pairings;
@@ -64,19 +67,25 @@ const asks = [
         <p class="lede">{p.intro.lede}</p>
         <p class="note" style="margin-top:14px">{nx.product.demo_note ?? p.demo_note}</p>
       </div>
-      {/* The 57 card used to sit here: the Costs part's own result, on
-          this page twice over. This is the weekly list in miniature,
-          which is what the page is about. */}
-      <aside class="hero-vis" aria-hidden="true">
-        <div class="vis-week">
-          {home.app.cards.slice(0, 3).map((c) => (
-            <div class="vis-wrow glass glass-solid">
-              <b>{c.title}</b>
-              <small>{c.what}</small>
-            </div>
+      {/* The 57 card used to sit here first, which was the Costs part's own
+          result on this page twice over. Then it was the weekly list in
+          miniature, which was the three cards of the This week part directly
+          below it, word for word: the same fault with different words.
+          What the hero shows now is on no other part of this page: the five
+          things Alfredo reads, which is where every part below starts. */}
+      {/* Not aria-hidden any more: the old block here was decoration that
+          repeated the page, and this one is the only place the five sources
+          are named on it. */}
+      <aside class="hero-vis">
+        <ul class="vis-srcs">
+          {v.sources.map((s) => (
+            <li class="vis-src glass glass-solid">
+              <b class="t-strong">{s.name}</b>
+              <small class="t-small">{s.line}</small>
+            </li>
           ))}
-        </div>
-        <p class="vis-label">{home.app.heading ?? p.label}</p>
+        </ul>
+        <p class="vis-label">{nx.product.hero_sources_label ?? v.scene_heading}</p>
       </aside>
     </div>
   </section>
@@ -104,7 +113,7 @@ const asks = [
           {home.app.cards.slice(0, 3).map((c, i) => (
             <>
               <button class="row" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
-                <span class="t-strong">{c.title}</span>
+                <span class="t-strong">{nx.cardTitle(c.title)}</span>
                 <span>{c.tags.join(', ')}</span>
               </button>
               <div class={i === 0 ? 'det open' : 'det'}>

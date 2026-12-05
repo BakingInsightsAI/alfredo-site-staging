@@ -150,6 +150,9 @@ function pick(root, spec) {
       'pages.pricing.faq[].a': ['pages.next.pricing.faq_costing', 'recipe costing is part of House and Group'],
       'faq.entries[].a': ['faq.next.answers', 'two answers carry Sid\'s wording on what Alfredo connects to'],
       'site.founding.support': ['site.next.founding_support', 'the price lock is its own line, so it can say when the year starts'],
+      'pages.pricing.cta_body': ['pages.next.pricing.cta_body', 'the close says what a founding spot is and what a partner is asked for'],
+      'record.intro': ['record.next.intro', 'the lead opened by repeating the heading word for word'],
+      'home.app.cards[].title': ['product.next.weekly_card_title_to', 'the first card tells the owner to stop something they may have reason to do; it asks them to review it instead'],
     };
 
     const missing = [];

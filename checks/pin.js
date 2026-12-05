@@ -98,6 +98,26 @@ const LOOK = () => {
       for (const p of PAGES) {
         await pg.goto(BASE + p, { waitUntil: 'networkidle' });
         await pg.waitForTimeout(350);
+        /* The chapter strip says which part the reader is in. At the top of
+           the page that is the first part, and it was saying Ask, which is
+           the last one: the observer's first batch arrives before the page
+           has its heights, every part reports as intersecting at once, and
+           whichever entry came last won. A reader landing on the page was
+           told they were at the end of it. */
+        const strip = await pg.evaluate(() => {
+          const nav = document.getElementById('chnav');
+          if (!nav) return null;
+          const first = document.querySelector('.ch');
+          const live = nav.querySelector('a[aria-current="true"]');
+          return { want: first ? '#' + first.id : null,
+                   got: live ? live.getAttribute('href') : '(nothing)',
+                   name: live ? live.textContent.trim() : '(nothing)' };
+        });
+        if (strip && strip.want) {
+          ok(strip.got === strip.want,
+             `${p.padEnd(13)} ${w}px ${theme.padEnd(5)} the strip points at the first part at the top of the page` +
+             (strip.got === strip.want ? ` (${strip.name})` : `, BUT it points at ${strip.name}`));
+        }
         const inset = await pg.evaluate(() => {
           const d = document.createElement('div');
           d.style.cssText = 'position:fixed;top:env(safe-area-inset-top,0px)';

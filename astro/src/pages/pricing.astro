@@ -117,7 +117,7 @@ const spots = site.founding_spots_open;
   <section class="endcta band" id="close">
     <div class="wrap">
       <h2>{pr.cta_heading}</h2>
-      <p>{pr.cta_body}</p>
+      <p>{nx.pricing.cta_body ?? pr.cta_body}</p>
       <div class="cta">
         <a class="btn pri" href={site.nav_cta.href}>{nx.navCta}</a>
         <a class="btn" href="product.html">{site.pages.find((x) => x.output === 'index.html').next.label}</a>

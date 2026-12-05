@@ -338,6 +338,8 @@ close:
 # the live site still says. build.py never reads this block.
 next:
   # "Stop" told the owner the answer before Alfredo had measured it.
+  # The label under the five sources in the hero. /next/ only.
+  hero_sources_label: "What Alfredo reads, every week"
   weekly_card_title_from: "Stop prices being changed by hand"
   weekly_card_title_to: "Review prices changed by hand"
   demo_note: "Interactive preview with illustrative numbers. Nothing is saved."

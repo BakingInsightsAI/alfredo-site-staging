@@ -51,6 +51,44 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       const foot = alf.querySelector('.afoot');
       if (foot) { const x = foot.getBoundingClientRect(); rows.push({ t: 'the footer line', top: x.top, bottom: x.bottom }); }
       const a = alf.getBoundingClientRect();
+      /* The bottom edge is not the only one a box can be cut off on. The
+         list used to be laid out at the report's design size, 900px wide,
+         inside a screen 489px wide at 1024, so the findings ran up to 385px
+         past the RIGHT edge and the Try this button was cut in half, while
+         every bottom edge was still inside and this check still passed.
+         So: every text box the reader can see inside the screen, measured on
+         all four sides, not the findings on one.
+         Only what the reader can see. Mid clip the report's rows are
+         translated to the pull point, which puts some of them above the top
+         of the screen, and the stylesheet hides the whole report while the
+         list is open. Hidden things cannot be cut off. */
+      const seen = (e) => {
+        for (let n = e; n && n !== document.body; n = n.parentElement) {
+          const cs = getComputedStyle(n);
+          if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return false;
+        }
+        return true;
+      };
+      const sides = [];
+      let lowest = s.top;
+      for (const e of screen.querySelectorAll('*')) {
+        const t = (e.textContent || '').trim();
+        if (!t || e.children.length) continue;          /* leaves only: the boxes that hold words */
+        const x = e.getBoundingClientRect();
+        if (!x.width || !x.height || !seen(e)) continue;
+        lowest = Math.max(lowest, x.bottom);
+        const out = [];
+        if (x.right > s.right + 1) out.push(`${Math.round(x.right - s.right)}px past the right`);
+        if (x.left < s.left - 1) out.push(`${Math.round(s.left - x.left)}px past the left`);
+        if (x.bottom > s.bottom + 1) out.push(`${Math.round(x.bottom - s.bottom)}px past the bottom`);
+        if (x.top < s.top - 1) out.push(`${Math.round(s.top - x.top)}px past the top`);
+        if (out.length) sides.push(`"${t.slice(0, 24)}" ${out.join(' and ')}`);
+      }
+      /* The clip's last screen is the hero's picture of the product. Half a
+         screen of empty glass under the words reads as something that failed
+         to load. The footer line is pinned to the bottom edge, so what is
+         left under the lowest words is the list's own padding. */
+      const emptyBelow = Math.round(s.bottom - lowest);
       /* The page reserves the clip's height on #app, because the clip is in
          an island and #app is not: the markup inside it arrives after the
          hero text has already been laid out, and without the reservation the
@@ -63,7 +101,7 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
       const dev = document.querySelector('.dev');
       const reserve = app ? parseFloat(getComputedStyle(app).minHeight) || 0 : 0;
       const devH = dev ? dev.getBoundingClientRect().height : 0;
-      return { reserve, devH,
+      return { reserve, devH, sides, emptyBelow, boxes: screen.querySelectorAll('*').length,
                screen: { top: s.top, bottom: s.bottom, h: s.height },
                alf: { top: a.top, bottom: a.bottom, h: a.height },
                /* Which frame the stylesheet chose, read from the stage
@@ -75,6 +113,16 @@ const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass'
                        .map((x) => `"${x.t}" ends ${Math.round(x.bottom - r.screen.bottom)}px past the screen`);
     ok(over.length === 0,
        `${String(w).padStart(4)}px  ${r.frame} frame, screen ${Math.round(r.screen.h)}px tall, ${r.rows.length} thing(s) in the list, all inside${over.length ? ', BUT ' + over.slice(0, 3).join(' | ') : ''}`);
+    ok(r.sides.length === 0,
+       `${String(w).padStart(4)}px  every box of words on the screen is inside it on all four sides` +
+       (r.sides.length ? `, BUT ${r.sides.length} are not: ${r.sides.slice(0, 3).join(' | ')}` : ''));
+    /* A quarter of the screen is the line. The list filled it to within its
+       own padding at every width once it stopped being laid out for a box
+       twice the screen's size. */
+    const roomFor = Math.round(r.screen.h / 4);
+    ok(r.emptyBelow <= roomFor,
+       `${String(w).padStart(4)}px  the list fills the screen, ${r.emptyBelow}px of its own padding under the lowest words` +
+       (r.emptyBelow > roomFor ? `, OVER the ${roomFor}px allowed` : ''));
     /* Zero means this width stacks the hero and reserves nothing, which is
        right: on the phone the clip is under the text and has nothing above
        it to push. */

@@ -113,5 +113,6 @@ next:
     - "Is there a free trial or founding offer?"
     - "Is my data private?"
   answers:
+    "Is there a free trial or founding offer?": "The first 10 businesses get every feature, with no limits, free for six months, and {spots} of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year. We only ask for payment details if you choose to continue after the six months. If you stop, nothing is charged."
     "Does Alfredo work with my POS?": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call."
     "What does Alfredo do with my sales data?": "All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."

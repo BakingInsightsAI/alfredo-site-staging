@@ -26,6 +26,17 @@ export const nx = {
   foundingSupport: take(site.next, 'founding_support') ?? site.founding.support,
   foundingLock: take(site.next, 'founding_lock') ?? '',
   pilot: pilot.next || {},
+  record: record.next || {},
+  /* One card title reads as an instruction to stop something the owner may
+     have good reason to do. Renamed for /next/ only, because home.yaml feeds
+     the published site too, and renamed HERE rather than at each of the three
+     places the card is drawn, which is how the first attempt at this left the
+     old words on the home page. */
+  cardTitle: (t) => {
+    const from = (product.next || {}).weekly_card_title_from;
+    const to = (product.next || {}).weekly_card_title_to;
+    return (from && to && t === from) ? to : t;
+  },
   pricing: (pages.next && pages.next.pricing) || {},
   honesty: (pages.next && pages.next.honesty) || {},
   product: product.next || {},

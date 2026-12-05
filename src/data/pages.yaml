@@ -222,4 +222,7 @@ next:
     compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost."
     # "At no extra charge" read as though costing sat outside the plans.
     # Sid: it is part of House and Group, and Alfredo works on sales alone.
+    # The close said who the spots go to. It says what they are and what a
+    # partner is asked for instead.
+    cta_body: "Ten founding spots, every feature, free for six months. Tell us what works and what does not, and help shape what we build next."
     faq_costing: "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."

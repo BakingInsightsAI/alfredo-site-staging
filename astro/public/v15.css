@@ -298,9 +298,18 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
 .c8  { grid-column: 1 / span 8; }
 .c12 { grid-column: 1 / -1; }
 .aside5 { grid-column: 8 / span 5; }
+/* Row 1, said out loud. An aside has a definite column but no row, and grid
+   places such items with a cursor that only ever moves forward: the aside is
+   put in column 9, the cursor lands on column 9, and the content beside it,
+   which starts at column 1, is behind the cursor and goes to the NEXT row.
+   So the FAQ's index sat alone on one row with the questions underneath it,
+   216px below the hero, although both had the columns they were meant to
+   have. Giving the aside a definite row takes it out of that pass entirely
+   and the content is free to take row 1. */
+.aside4, .aside5 { grid-row: 1; }
 .aside4 { grid-column: 9 / span 4; }
 @media (max-width: 900px) {
-  .g12 > * { grid-column: 1 / -1; }
+  .g12 > * { grid-column: 1 / -1; grid-row: auto; }
   .g12 { row-gap: var(--gap-content); }
 }
 /* A reading column never runs wider than the measure, whatever holds it. */
@@ -717,6 +726,13 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
    It lives on the screen, not on the report, because the report and
    Alfredo's list are siblings inside it and both have to be laid out at
    this size and scaled by the same --k. */
+/* The screen is its own container. How much room the list has is set by the
+   frame, not by the window: at 1440 the screen is 677px wide, at 1280 it is
+   625px, and at 1024 it is 489px, because the hero is still two columns at
+   1024 while at 768 it has stacked and the clip has the full width back. So
+   the step down in type is keyed to the screen and not to a viewport
+   breakpoint, which would get 1024 and 768 the wrong way round. */
+.screen { container-type: inline-size; }
 .screen { --dw: 900; --dh: 580; --sh: 572px; }
 .screen {
   /* A real height, not a proportion. The type inside is written as the
@@ -809,6 +825,11 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
   position: absolute; inset: 0;
   background: radial-gradient(70% 60% at 30% 0, #7b2a6b55, transparent 70%), var(--stage-bg);
   color: var(--stage-ink); padding: 20px 26px;
+  /* A column, so the footer line sits on the bottom edge of the screen
+     rather than directly under the last finding. The list is the same
+     height whatever the frame; the screen is not, and at 768 that left
+     161px of dead glass under the words. */
+  display: flex; flex-direction: column;
   /* No script, no clip: the list is simply there and readable. The
      stylesheet only hides it once the document says it is scripted, and
      then the clip is what opens it. Nothing a reader needs is built by
@@ -822,22 +843,20 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
    away, so it reads the ground twice and calls a ratio of 1.14 a
    failure. visibility is the one way of hiding that every tool
    understands, and it comes back the moment the clip opens. */
-/* Once the page is scripted, the list becomes a stage of exactly the
-   same size as the report beside it and is scaled by the same --k. It
-   used to be laid out at real pixel size inside a box whose height runs
-   from about 300px on a narrow laptop to 600px on a phone, with the
-   type fixed: the third finding fell off the bottom and the screen,
-   which hides its overflow, cut it off at every width. Scaled, it fits
-   by construction wherever it is drawn, and checks/clipfit.js measures
-   that it does.
+/* Alfredo's list fills the screen, scripted or not.
 
-   Only when scripted. With no script the list is a plain block filling
-   the screen, which is what makes it readable in the server HTML
-   before anything runs. */
-.js .alf {
-  inset: auto; left: 0; top: 0;
-  width: calc(var(--dw) * 1px); height: calc(var(--dh) * 1px);
-}
+   It used to be laid out at the report's design size, 900 by 580, and
+   scaled to the frame by --k along with everything else inside the
+   screen. The scale is gone: it made every label on the screen reach the
+   reader smaller than the type scale said, and it set --k after paint,
+   which moved the page. What was left behind was the design size without
+   the scale, so the list was laid out for a 900px box inside a screen
+   677px wide at 1440 and 489px at 1024, and the findings ran up to 385px
+   past the right edge with the Try this button cut in half.
+
+   inset: 0, like the report beside it. The list is as wide as the screen
+   and its text wraps inside it. checks/clipfit.js holds every text box
+   inside the screen on all four sides, at every width, in both engines. */
 .js .alf { clip-path: circle(0 at 50% 50%); visibility: hidden; }
 .js .is-open .alf { visibility: visible; }
 /* Once the list is open the report has been pulled into the point and
@@ -858,6 +877,14 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 .ar strong { display: block; font: 500 var(--t-h3)/1.22 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.01em; }
 .ar-chips { display: flex; gap: 6px; margin-top: 5px; }
 .ar-chips em { font-style: normal; font-size: var(--t-label); color: var(--stage-mute); border: 1px solid #ffffff26; border-radius: 20px; padding: 2px 9px; }
+/* A narrow frame gets one step less type, so the three findings and the open
+   one's Try this block still fit between the top of the list and the footer
+   line. At 489px wide they ran 78px past the bottom of the screen. */
+@container (max-width: 560px) {
+  .ar { padding: 10px 4px; }
+  .ar strong { font-size: var(--t-lead); line-height: 1.25; }
+  .ar-chips { margin-top: 4px; }
+}
 .tryl { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
 .tryl > div { overflow: hidden; }
 .ar.is-ex .tryl { grid-template-rows: 1fr; }
@@ -1394,6 +1421,15 @@ html[data-theme="light"] .place-drawn .place-art { color: var(--accent-ink); bac
 .vis-record-answer { color: var(--c-ink, var(--ink)); }
 .vis-ask .cta { display: flex; gap: 10px; flex-wrap: wrap; }
 /* The weekly list in miniature, in the product hero. */
+/* The five sources, in the product hero. Five rows of one line each, so the
+   column reads as a list of inputs rather than as three findings, which is
+   what the This week part below it is. */
+.vis-srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vis-src { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: baseline;
+           padding: 12px 16px; border-radius: 12px; }
+.vis-src small { color: var(--mute); }
+@media (max-width: 640px) { .vis-src { grid-template-columns: 1fr; gap: 2px; } }
+
 .vis-week { display: grid; gap: var(--gap-card); }
 .vis-wrow { padding: 16px 18px; border-radius: 14px; display: grid; gap: 4px; }
 .vis-wrow b { font-size: var(--t-body); font-weight: 600; }

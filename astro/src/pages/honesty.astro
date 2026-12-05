@@ -65,7 +65,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   <section class="sec band" style="padding-top:0">
     <div class="wrap">
       <h2 class="t-h2">{record.heading}</h2>
-      <p class="lede" style="margin-top:12px">{record.intro}</p>
+      <p class="lede" style="margin-top:12px">{nx.record.intro ?? record.intro}</p>
       <div class="ledger glass glass-solid" style="margin-top:22px;padding:8px 18px;border-radius:18px">
         {[...record.rows, record.extra].map((r) => (
           <>
