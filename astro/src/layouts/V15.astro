@@ -141,9 +141,15 @@ const nav = site.nav_v15;
 </footer>
 
 <script is:inline src="v15.js" defer></script>
+{/* Written out whole rather than as an attribute expression. Astro escapes
+    the quotes inside an attribute value, which gives a tag that decodes to
+    the same JSON and works, but is not the snippet Cloudflare documents and
+    is not what checks/aicheck.py holds this tag to. It renders only when
+    staging is false, so it is the production build that was wrong and no
+    staging page changes. The token is a hex string from site.yaml, so there
+    is nothing in it to escape. */}
 {site.analytics_token && !site.staging && (
-  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={`{"token": "${site.analytics_token}"}`}></script>
+  <Fragment set:html={`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.analytics_token}"}'></script>`} />
 )}
 </body>
 </html>
