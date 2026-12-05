@@ -24,18 +24,20 @@ function yamlLoader() {
 export default defineConfig({
   site: 'https://bakinginsightsai.github.io',
 
-  /* The preview lives beside the current site, not over it. The root stays
-     exactly as it is until the swap is approved. */
-  /* Where the preview is served from. The production shaped copy is
-     served from a different folder, and an island whose script URL
-     points outside its own tree does not hydrate: it quietly 404s and
-     the page then measures like a page with no JavaScript on it. */
-  base: process.env.ASTRO_BASE || '/alfredo-site-staging/next',
+  /* This IS the site now. Pages serves the staging repository from
+     /alfredo-site-staging/ and production from the domain root, so the base
+     is given at build time and defaults to staging. An island whose script
+     URL points outside its own tree does not hydrate: it quietly 404s and
+     the page then measures like a page with no JavaScript on it, which is
+     why this is a real setting rather than a guess. */
+  base: process.env.ASTRO_BASE || '/alfredo-site-staging',
 
-  /* Written straight into the repository root as /next, which is what
-     GitHub Pages serves: this repository's Pages site is the main branch
-     with the built files committed. */
-  outDir: '../next',
+  /* A directory this build OWNS, never the repository root.
+     Astro empties outDir before it writes, so pointing it at the root does
+     exactly what it says: it deleted the working tree, source, checks, git
+     directory and all. The built files are copied up to the root by
+     checks/rootbuild.sh, which names the files it copies. */
+  outDir: './dist',
 
   build: {
     /* "file" keeps the URL shape the site already has: product.html, not

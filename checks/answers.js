@@ -17,9 +17,9 @@
    counts, as long as it has a border to be a ring with.
 
        node checks/answers.js
-       ENGINE=webkit BASE=.../next/ node checks/answers.js             */
+       ENGINE=webkit BASE=.../ node checks/answers.js             */
 const { ENGINE, launch } = require('./engine.js');
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 /* Where the four are drawn: the cards and the hero chips on Why trust
    it, and the four buttons in the product page's Track record part. */
 const PLACES = [

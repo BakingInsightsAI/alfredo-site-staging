@@ -407,14 +407,11 @@ def render_all(data):
     )
     site = data["site"]
     rendered = {}
-    for page in site["pages"]:
-        template = env.get_template(page["template"])
-        rendered[page["output"]] = template.render(
-            page=page,
-            canonical=page_url(site, page),
-            jsonld=blocks_for(page["key"], data, page),
-            **data,
-        )
+    # The pages are Astro's now; this writes what Astro does not. The machine
+    # files come from the same YAML the pages do, so they cannot drift from
+    # them. The jinja templates stay because the per page structured data is
+    # still built through blocks_for, and tools/export.py hands that to the
+    # Astro build.
     rendered["robots.txt"] = robots_txt(site)
     rendered["sitemap.xml"] = sitemap_xml(site)
     rendered["llms.txt"] = llms_txt(data)

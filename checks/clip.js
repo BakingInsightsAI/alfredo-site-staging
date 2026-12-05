@@ -12,10 +12,10 @@
    4. Reduced motion goes straight to the list and never animates.
 
        node checks/clip.js
-       BASE=.../next/ node checks/clip.js                              */
+       BASE=.../ node checks/clip.js                              */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };

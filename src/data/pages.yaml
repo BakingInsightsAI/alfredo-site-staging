@@ -14,7 +14,11 @@ honesty:
       body: "When it backfires, Alfredo says so, and the row stays on the record."
     - name: "No peeking"
       body: "Results stay hidden until a test is finished, so nobody calls it early, not even us."
-  examples_note: "Every example on this website is labeled and invented. The numbers inside Alfredo are your own, and follow the four promises above."
+  # Every illustrative thing on the site carries a label, and the one real
+  # result carries its own. "Labelled and invented" was untrue of that one.
+  examples_note: "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own."
+  label_real: "Real client result"
+  label_illustrative: "Illustrative example"
   bridge_heading: "Why we built it"
   # The story itself lives on About. This page points at it rather than
   # telling it twice, which is what checks/dup.js is for.
@@ -172,7 +176,10 @@ pricing:
     - "A consultant: a one-off report, priced per project."
   compare_note: "Separate tools for food costing, guest insights and review monitoring, at published prices, per location. Checked November 2026."
   compare_soft: "A consultant gives you a one time report."
-  compare_gold: "Alfredo tells you what to try every week, then tells you whether it worked, for a fraction of the cost."
+  # The comparison is drawn as a scale. These three lines are what it says.
+  compare_alfredo: "Alfredo: {prices_range} for your whole business, up to ten locations."
+  compare_consultant: "A consultant: a one time report, priced per project."
+  compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost."
   # The same four lines as a scale a reader can see. "at" is what the bar
   # is drawn to, in dollars a month; "note" is what the figure covers.
   # No product is named and no price is typed that is not already above.
@@ -200,29 +207,6 @@ pricing:
     - q: "What counts as a location?"
       a: "One physical place: one restaurant, one taproom, one truck. Three registers in one restaurant is still one location."
     - q: "Does Alfredo know what my dishes cost to make?"
-      a: "If you share your recipe and ingredient costs, yes, at no extra charge. If you do not, everything else still works."
+      a: "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."
   cta_heading: "Take one of the 10 spots."
-  cta_body: "Founding partner spots go to businesses that want to shape the tool, not just use it."
-
-# ---------------------------------------------------------------- next --
-# /next/ only, for the reason given in site.yaml.
-next:
-  honesty:
-    # "Labeled and invented" was flatly untrue of the one real result on
-    # the page, which is the 57, and which this page exists to stand
-    # behind. Each card is labelled for what it is instead.
-    examples_note: "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own."
-    label_real: "Real client result"
-    label_illustrative: "Illustrative example"
-  pricing:
-    # The row the published site words as "$99, $199 or $299". A range
-    # reads faster and says the same thing.
-    compare_alfredo: "Alfredo: {prices_range} for your whole business, up to ten locations."
-    compare_consultant: "A consultant: a one time report, priced per project."
-    compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost."
-    # "At no extra charge" read as though costing sat outside the plans.
-    # Sid: it is part of House and Group, and Alfredo works on sales alone.
-    # The close said who the spots go to. It says what they are and what a
-    # partner is asked for instead.
-    cta_body: "Ten founding spots, every feature, free for six months. Tell us what works and what does not, and help shape what we build next."
-    faq_costing: "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."
+  cta_body: "Ten founding spots, every feature, free for six months. Tell us what works and what does not, and help shape what we build next."

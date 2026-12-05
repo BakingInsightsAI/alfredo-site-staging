@@ -33,7 +33,7 @@ mkdir -p "$W/out"
 : "${NOSHIFT_BASE:=http://127.0.0.1:8817/alfredo-prod/}"
 : "${AI_TREE:=$W/pagesroot/alfredo-site-staging}"
 : "${AI_MACHINE_FILES:=}"        # unset means: the same tree as the pages
-: "${CSS_URL:=ember.css}"        # relative to the page motion.js is on
+: "${CSS_URL:=v15.css}"          # relative to the page motion.js is on
 : "${SITE_LABEL:=alfredo-site-staging}"
 
 # The v14 checks. parity, external and console read any build; flow needs

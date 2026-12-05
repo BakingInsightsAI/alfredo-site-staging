@@ -32,11 +32,11 @@
    frames of slack, because "instant" still has to be painted.
 
        node checks/timings.js
-       BASE=http://127.0.0.1:8806/alfredo-site-staging/next/ node checks/timings.js
+       BASE=http://127.0.0.1:8806/alfredo-site-staging/ node checks/timings.js
 */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const CEILING = 320;
 const INSTANT = 34;          // two frames at 60Hz
 /* One frame of slack against the ceiling, and only against the ceiling.

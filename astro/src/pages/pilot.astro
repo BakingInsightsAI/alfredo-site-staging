@@ -8,7 +8,7 @@
    request that reaches us differently is a request we answer
    differently. */
 import V15 from '../layouts/V15.astro';
-import { site, pilot, pages, nx } from '../lib/data.js';
+import { site, pilot, pages } from '../lib/data.js';
 import { asset as A } from '../lib/shared.js';
 
 const spots = site.founding_spots_open;
@@ -23,12 +23,12 @@ const spots = site.founding_spots_open;
   <section class="phero band">
     <div class="wrap phero-grid">
       <div>
-        <span class="eyebrow"><i></i>{nx.pilot.eyebrow ?? pilot.heading}</span>
+        <span class="eyebrow"><i></i>{pilot.heading}</span>
         {/* The H1 names the page. The line that used to be the H1 is the lead
             under it: it is a promise, not a title, and as a title it ran to
             four lines of display type where every other page's runs to two. */}
-        <h1 style="margin-top:12px">{nx.pilot.h1 ?? pilot.subhead}</h1>
-        {nx.pilot.h1 ? <p class="lede" style="margin-top:var(--gap-lead)">{pilot.subhead}</p> : null}
+        <h1 style="margin-top:12px">{pilot.h1}</h1>
+        <p class="lede" style="margin-top:var(--gap-lead)">{pilot.subhead}</p>
         <p class="t-body measure" style="margin-top:var(--gap-lead)">{pilot.hero_line}</p>
         <p class="lede t-h3" style="margin-top:18px;color:var(--ink)">{pilot.brand_line}</p>
       </div>
@@ -132,9 +132,9 @@ const spots = site.founding_spots_open;
         </p>
 
         <p class="field-note">{`${pilot.form_reassure_lead} ${pages.pricing.tiers[0].price} ${pages.pricing.price_unit}. ${pages.pricing.tiers[0].per_day}.`}</p>
-        <button type="submit" class="btn pri">{nx.cta}</button>
+        <button type="submit" class="btn pri">{site.cta.label}</button>
         {/* What happens after they press it. */}
-        <p class="note" style="margin-top:10px">{nx.reply}</p>
+        <p class="note" style="margin-top:10px">{site.cta_reply}</p>
       </form>
       </div>
       <aside class="aside5 form-aside" style="margin-top:var(--gap-content)">
@@ -203,9 +203,9 @@ const spots = site.founding_spots_open;
     <div class="wrap">
       {/* The offer itself is made once, in the hero. This asks. */}
       <h2>{pilot.close_heading ?? site.founding.label}</h2>
-      <p>{nx.foundingSupport}</p>
+      <p>{site.founding.support}</p>
       <div class="cta">
-        <a class="btn pri" href="#pilot">{nx.cta}</a>
+        <a class="btn pri" href="#pilot">{site.cta.label}</a>
         <a class="btn" href="pricing.html">{pages.pricing.eyebrow}</a>
       </div>
     </div>

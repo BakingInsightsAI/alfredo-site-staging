@@ -2,7 +2,11 @@
 
 # Why it exists is the page heading now. The menu label stays "About us":
 # that is what a reader looks for, and this is what they find.
-heading: "Why Alfredo exists"
+# The eyebrow over the page title.
+heading: About us
+# The h1. It names the page. subhead below was the h1 once and ran to
+# four lines of display type; it is the lead under it now.
+h1: Why Alfredo exists.
 # The section below the opening no longer repeats the page heading.
 built_heading: "Built with the people who run places like yours."
 # The brand line. It was the home page's headline once and then its
@@ -75,12 +79,3 @@ places:
   # the repository and we do not invent one, so that tile carries its
   # name and nothing else rather than borrowing somebody else's room.
   trucks: "Food trucks"
-
-# /next/ only. The root keeps the keys above, because pilot.yaml feeds both
-# sites.
-next:
-  # The page's H1 was the brand line, which ran to four lines of 64px display
-  # while every other page's H1 is two. An H1 names its page; the brand line is
-  # still here, one step down, where it reads as the promise it is.
-  eyebrow: "About us"
-  h1: "Why Alfredo exists."

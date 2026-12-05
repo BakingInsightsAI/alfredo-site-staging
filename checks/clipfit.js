@@ -18,9 +18,9 @@
    bottom edge inside the screen's box. Nothing may be cut off.
 
        node checks/clipfit.js
-       ENGINE=webkit BASE=.../next/ node checks/clipfit.js             */
+       ENGINE=webkit BASE=.../ node checks/clipfit.js             */
 const { ENGINE, launch } = require('./engine.js');
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const WIDTHS = (process.env.WIDTHS || '390,480,768,1024,1280,1440,1920').split(',').map(Number);
 
 let bad = 0;

@@ -17,10 +17,10 @@
    Contrast in both themes is checks/pixels.js's job, not this one.
 
        node checks/theme.js
-       BASE=.../next/ node checks/theme.js                             */
+       BASE=.../ node checks/theme.js                             */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
 /* Which tree this is. The light pass runs the whole suite against a copy
    of the build with data-theme already on the html element, so a page

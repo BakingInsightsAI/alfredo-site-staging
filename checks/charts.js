@@ -24,9 +24,9 @@
    console error, no missing file, just an empty box where a chart was.
 
        node checks/charts.js
-       ENGINE=webkit BASE=.../next/ node checks/charts.js              */
+       ENGINE=webkit BASE=.../ node checks/charts.js              */
 const { ENGINE, launch } = require('./engine.js');
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const WIDTHS = (process.env.WIDTHS || '390,1440').split(',').map(Number);
 const FLOOR = 20;
 

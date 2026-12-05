@@ -3,7 +3,7 @@
    the four promises as glass cards, the pairing story, and the shared
    track record from record.yaml. */
 import V15 from '../layouts/V15.astro';
-import { site, pages, record, home, nx } from '../lib/data.js';
+import { site, pages, record, home } from '../lib/data.js';
 
 const h = pages.honesty;
 /* The answer as a light, and the same answer as ink. On a bone ground
@@ -65,7 +65,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
   <section class="sec band" style="padding-top:0">
     <div class="wrap">
       <h2 class="t-h2">{record.heading}</h2>
-      <p class="lede" style="margin-top:12px">{nx.record.intro ?? record.intro}</p>
+      <p class="lede" style="margin-top:12px">{record.intro}</p>
       <div class="ledger glass glass-solid" style="margin-top:22px;padding:8px 18px;border-radius:18px">
         {[...record.rows, record.extra].map((r) => (
           <>
@@ -115,7 +115,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
           </div>
         ))}
       </div>
-      <p class="note" style="margin-top:18px">{nx.honesty?.examples_note ?? h.examples_note}</p>
+      <p class="note" style="margin-top:18px">{h.examples_note}</p>
     </div>
   </section>
 
@@ -137,7 +137,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
             {/* Labelled per card. One blanket "Illustrative examples"
                 under both put the one real result on this site under a
                 label saying it was invented. */}
-            <p class="t-label card-label">{q.real ? nx.honesty?.label_real : nx.honesty?.label_illustrative}</p>
+            <p class="t-label card-label">{q.real ? h.label_real : h.label_illustrative}</p>
           </blockquote>
         ))}
       </div>
@@ -163,7 +163,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       <h2>{h.cta_heading}</h2>
       <p>{h.cta_body}</p>
       <div class="cta">
-        <a class="btn pri" href={site.nav_cta.href}>{nx.navCta}</a>
+        <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
         <a class="btn" href="product.html">{home.app.more}</a>
       </div>
     </div>

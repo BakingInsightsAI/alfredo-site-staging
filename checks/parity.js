@@ -16,12 +16,12 @@
    list has to be there.
 
        node checks/parity.js
-       BASE=.../next/ node checks/parity.js                            */
+       BASE=.../ node checks/parity.js                            */
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const CONTENT = process.env.CONTENT ||
   path.join(__dirname, '..', 'astro', 'src', 'lib', 'content.json');
 
@@ -138,21 +138,20 @@ function pick(root, spec) {
        demand that /next/ keep saying something it deliberately stopped
        saying. Each pair names the reason. */
     const SUPERSEDED = {
-      'product.demo_note': ['product.next.demo_note', 'the page is an interactive preview, not a drawing'],
+      /* Every entry that pointed at a `next.*` path is gone. Those paths were
+         the override layer that let a preview say something newer than the
+         published site beside it; the preview is the site and the values are
+         folded back into the keys they overrode, so the YAML path IS what the
+         page says and there is nothing to redirect.
+         What is left is the other kind: a line still in the YAML that the
+         page deliberately stopped saying. null means exactly that, and each
+         one names why, so no line can quietly fall off a page unexplained. */
       'home.proof.day_one': [null, 'the 57 card left the product hero: it is the Costs part\'s own result and was on the page twice'],
       'pages.honesty.bridge': ['pages.honesty.bridge_teaser', 'the origin story is About\'s; this page links to it'],
-      'pages.honesty.examples_note': ['pages.next.honesty.examples_note', '"labeled and invented" was untrue of the one real result'],
       'pages.pricing.heading_note': [null, 'said once, under the prices, instead of twice'],
-      'pages.pricing.compare_rows[]': ['pages.next.pricing.compare_consultant', 'the rows are a scale now; the figures are in the bars'],
-      'pages.pricing.compare_gold': ['pages.next.pricing.compare_gold', 'rewritten to say what Alfredo covers'],
+      'pages.pricing.compare_rows[]': ['pages.pricing.compare_consultant', 'the rows are a scale now; the figures are in the bars'],
       'pages.pricing.compare_soft': [null, 'the consultant row says it already'],
       'pages.pricing.compare_note': [null, 'the checked date is on the scale itself'],
-      'pages.pricing.faq[].a': ['pages.next.pricing.faq_costing', 'recipe costing is part of House and Group'],
-      'faq.entries[].a': ['faq.next.answers', 'two answers carry Sid\'s wording on what Alfredo connects to'],
-      'site.founding.support': ['site.next.founding_support', 'the price lock is its own line, so it can say when the year starts'],
-      'pages.pricing.cta_body': ['pages.next.pricing.cta_body', 'the close says what a founding spot is and what a partner is asked for'],
-      'record.intro': ['record.next.intro', 'the lead opened by repeating the heading word for word'],
-      'home.app.cards[].title': ['product.next.weekly_card_title_to', 'the first card tells the owner to stop something they may have reason to do; it asks them to review it instead'],
     };
 
     const missing = [];
@@ -169,8 +168,7 @@ function pick(root, spec) {
              so this is still a check and not an exemption. */
           if (sup[0] === null) continue;
           const subs = pick(data, sup[0]);
-          const subsObj = sup[0].endsWith('answers') ? Object.values((((data.faq || {}).next || {}).answers) || {}).map(flat) : subs;
-          if (subsObj.some((x) => text.includes(x))) continue;
+          if (subs.some((x) => text.includes(x))) continue;
           missing.push(`${spec} is superseded by ${sup[0]}, which is not on the page either`);
           continue;
         }

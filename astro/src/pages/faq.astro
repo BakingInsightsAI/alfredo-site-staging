@@ -3,7 +3,7 @@
    and the answers are faq.yaml's own, with the braces already resolved
    by build.py's pipeline. */
 import V15 from '../layouts/V15.astro';
-import { site, faq, nx } from '../lib/data.js';
+import { site, faq } from '../lib/data.js';
 ---
 <V15 output="faq.html">
 
@@ -25,9 +25,9 @@ import { site, faq, nx } from '../lib/data.js';
           <h2 class="t-h3">{faq.cta_heading}</h2>
           <p class="note" style="margin-top:10px">{faq.cta_body}</p>
           <div class="cta" style="margin-top:16px">
-            <a class="btn pri" href={site.cta.href}>{nx.cta}</a>
+            <a class="btn pri" href={site.cta.href}>{site.cta.label}</a>
           </div>
-          <p class="note" style="margin-top:10px">{nx.reply}</p>
+          <p class="note" style="margin-top:10px">{site.cta_reply}</p>
           <p class="note" style="margin-top:6px"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
         </div>
       </aside>
@@ -47,10 +47,10 @@ import { site, faq, nx } from '../lib/data.js';
       {faq.sections.map((s) => (
         <div class="qa-group" id={`g-${s.key}`}>
           <h3>{s.heading}</h3>
-          {nx.faqOrder(faq.entries.filter((e) => e.section === s.key)).map((e) => (
+          {faq.entries.filter((e) => e.section === s.key).map((e) => (
             <details class="qa glass glass-solid">
               <summary>{e.q}<b aria-hidden="true">+</b></summary>
-              <div class="ans">{nx.faqAnswer(e.q, e.a)}</div>
+              <div class="ans">{e.a}</div>
             </details>
           ))}
         </div>

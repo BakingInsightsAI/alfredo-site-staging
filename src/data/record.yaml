@@ -15,7 +15,9 @@
 label: "Illustrative example"
 label_short: "Track record"
 heading: "Every suggestion ends in one of four answers"
-intro: "Every suggestion you try ends in one of four answers. The ones that did not work stay on the record too."
+# The heading already says every suggestion ends in one of four
+# answers. The lead used to open by saying it again.
+intro: The ones that did not work stay on the record too.
 
 rows:
   - date: "Nov 3"
@@ -47,11 +49,3 @@ extra:
   answer: "No effect"
   phase: "none"
   note: "Orders found their tables just as often as before."
-
-# /next/ only. The published site keeps the intro above, because record.yaml
-# feeds both.
-next:
-  # The heading already says it. The lead said it again in the same breath,
-  # which left the reader reading one sentence twice before reaching the one
-  # thing the lead adds.
-  intro: "The ones that did not work stay on the record too."

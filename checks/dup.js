@@ -13,9 +13,9 @@
    the two halves of a control that swaps its own label.
 
        node checks/dup.js
-       ENGINE=webkit BASE=.../next/ node checks/dup.js                */
+       ENGINE=webkit BASE=.../ node checks/dup.js                */
 const { ENGINE, launch } = require('./engine.js');
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pricing.html,pilot.html,faq.html').split(',');
 const LONGER_THAN = 40;
 /* Short enough to be a card title, long enough not to be a bare number or a

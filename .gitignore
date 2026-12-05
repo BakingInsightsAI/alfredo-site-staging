@@ -9,3 +9,4 @@ astro/.astro/
 # python leaves these behind when tools/export.py imports build.py
 __pycache__/
 *.pyc
+astro/dist/

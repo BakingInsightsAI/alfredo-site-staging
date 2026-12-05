@@ -11,7 +11,7 @@
    floating pill snaps flush to the top edge on scroll. 'chapters' is
    the product page, where the header scrolls away and the chapter strip
    pins instead. Never both, which is what checks/pin.js holds. */
-import { site, perPage, nx, faq } from '../lib/data.js';
+import { site, perPage } from '../lib/data.js';
 import { SHARED } from '../lib/shared.js';
 import LogoSymbol from '../components/LogoSymbol.astro';
 import Logo from '../components/Logo.astro';
@@ -19,41 +19,13 @@ import Logo from '../components/Logo.astro';
 const { output, pins = 'header' } = Astro.props;
 const page = site.pages.find((p) => p.output === output);
 const { canonical, jsonld: rawBlocks } = perPage[output];
-/* The structured data is built by build.py from the YAML, so it carries
-   the published site's wording. Where /next/ shows a different answer,
-   the structured data has to show the same one: an answer in the markup
-   that is not the answer on the page is exactly what checks/aicheck.py
-   exists to catch. */
-const faqOverrides = (faq.next && faq.next.answers) || {};
-/* The same goes for the order. The questions read in a different order on
-   /next/, and aicheck.py holds the structured data to being the page it is
-   on, question for question and in the page's own order. Reordering the
-   markup and leaving this alone would publish a FAQPage describing a page
-   nobody sees. The page groups the questions by section and then follows
-   faq.next.order inside each group, so this sorts by the same two keys. */
-const faqSeq = (faq.next && faq.next.order) || null;
-const sectionOf = {};
-faq.entries.forEach((e) => { sectionOf[e.q] = faq.sections.findIndex((s) => s.key === e.section); });
-const reorder = (s) => {
-  if (!faqSeq || !s.includes('"FAQPage"')) return s;
-  let o;
-  try { o = JSON.parse(s); } catch (err) { return s; }
-  if (!o || !Array.isArray(o.mainEntity)) return s;
-  const at = (q) => { const i = faqSeq.indexOf(q); return i === -1 ? faqSeq.length : i; };
-  o.mainEntity = o.mainEntity.slice().sort((a, b) =>
-    ((sectionOf[a.name] ?? 99) - (sectionOf[b.name] ?? 99)) || (at(a.name) - at(b.name)));
-  return JSON.stringify(o);
-};
-const blocks = rawBlocks.map((b) => {
-  let out = b;
-  for (const [q, a] of Object.entries(faqOverrides)) {
-    const i = out.indexOf(JSON.stringify(q));
-    if (i === -1) continue;
-    const orig = (faq.entries.find((e) => e.q === q) || {}).a;
-    if (orig) out = out.split(JSON.stringify(orig)).join(JSON.stringify(a));
-  }
-  return reorder(out);
-});
+/* The structured data is built by build.py from the same YAML these pages
+   read, so it carries the same words in the same order by construction.
+   It used to be rewritten here: while this site was a preview beside a
+   published one, the answers and the order of the questions differed between
+   them, and structured data describing a page nobody sees is exactly what
+   checks/aicheck.py exists to catch. One site, one source, nothing to patch. */
+const blocks = rawBlocks;
 const nav = site.nav_v15;
 ---
 <!DOCTYPE html>
@@ -117,7 +89,7 @@ const nav = site.nav_v15;
         <span class="sr-only">Menu</span>
         <b aria-hidden="true"></b><b aria-hidden="true"></b><b aria-hidden="true"></b>
       </button>
-      <a class="btn btn-small pri nav-cta" href={site.nav_cta.href}>{nx.navCta}</a>
+      <a class="btn btn-small pri nav-cta" href={site.nav_cta.href}>{site.nav_cta.label}</a>
     </div>
   </nav>
 </header>
@@ -126,7 +98,7 @@ const nav = site.nav_v15;
   <div class="sheet-card glass glass-solid">
     {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     <a href={site.app_url}>Log in</a>
-    <a class="btn pri" href={site.nav_cta.href}>{nx.navCta}</a>
+    <a class="btn pri" href={site.nav_cta.href}>{site.nav_cta.label}</a>
   </div>
 </div>
 

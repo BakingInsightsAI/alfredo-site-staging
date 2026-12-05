@@ -17,11 +17,11 @@
    the name is next to it as text.
 
        node checks/logo.js
-       ENGINE=webkit BASE=.../next/ node checks/logo.js                */
+       ENGINE=webkit BASE=.../ node checks/logo.js                */
 const fs = require('fs');
 const path = require('path');
 const { ENGINE, launch } = require('./engine.js');
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const ROOT = process.env.REPO_ROOT || path.join(__dirname, '..');
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pricing.html,pilot.html,faq.html').split(',');
 

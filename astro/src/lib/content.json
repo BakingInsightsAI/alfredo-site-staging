@@ -20,11 +20,6 @@
       ],
       "entries": [
         {
-          "q": "My POS already suggests things. Why add Alfredo?",
-          "section": "what",
-          "a": "Keep using it. Alfredo looks beyond the POS, at your costs, your guests, your reviews and the places nearby, and it connects to the POS system you already use. Then it follows up. You choose when to check back, and every suggestion ends with an honest answer: worked, no effect, backfired, or not enough information."
-        },
-        {
           "q": "What is Alfredo?",
           "section": "what",
           "a": "Alfredo is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went."
@@ -35,29 +30,34 @@
           "a": "Alfredo is for restaurants, bars, breweries, cafes, bakeries and food trucks that ring their sales through a POS. It is built for the owner or manager who makes the decisions, not for a team of analysts. It has been tested with a brewpub and is live across a 14 location restaurant chain."
         },
         {
-          "q": "Does Alfredo replace anyone on my team?",
-          "section": "what",
-          "a": "No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide."
-        },
-        {
           "q": "How is Alfredo different from a restaurant analytics dashboard?",
           "section": "what",
           "a": "A dashboard shows you what happened and leaves the next move to you. Alfredo suggests what to try, as one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early."
         },
         {
-          "q": "What does Alfredo do with my sales data?",
-          "section": "how",
-          "a": "Alfredo puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
+          "q": "My POS already suggests things. Why add Alfredo?",
+          "section": "what",
+          "a": "Keep using it. Alfredo looks beyond the POS, at your costs, your guests, your reviews and the places nearby, and it connects to the POS system you already use. Then it follows up. You choose when to check back, and every suggestion ends with an honest answer: worked, no effect, backfired, or not enough information."
+        },
+        {
+          "q": "Does Alfredo replace anyone on my team?",
+          "section": "what",
+          "a": "No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide."
         },
         {
           "q": "Does Alfredo work with my POS?",
           "section": "how",
-          "a": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. It can also bring in information from other tools you rely on, such as your recipe and ingredient costs. Tell us what you run, and we will confirm your setup on the demo call."
+          "a": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call."
         },
         {
-          "q": "Can Alfredo help with menu engineering and food costs?",
+          "q": "How long does setup take?",
           "section": "how",
-          "a": "Yes, once you share your recipes and ingredient costs. With those, Alfredo shows what each plate makes after the extras are counted, which items are selling below what they cost to make, and which ingredient is squeezing a plate. Without them, everything else still works."
+          "a": "About two weeks. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."
+        },
+        {
+          "q": "What does Alfredo do with my sales data?",
+          "section": "how",
+          "a": "All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
         },
         {
           "q": "How do I know if a change worked?",
@@ -70,9 +70,9 @@
           "a": "No. Alfredo recommends and you decide. Nothing on your menu moves until you say so."
         },
         {
-          "q": "How long does setup take?",
+          "q": "Can Alfredo help with menu engineering and food costs?",
           "section": "how",
-          "a": "About two weeks. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."
+          "a": "Yes, once you share your recipes and ingredient costs. With those, Alfredo shows what each plate makes after the extras are counted, which items are selling below what they cost to make, and which ingredient is squeezing a plate. Without them, everything else still works."
         },
         {
           "q": "How much does Alfredo cost?",
@@ -82,7 +82,7 @@
         {
           "q": "Is there a free trial or founding offer?",
           "section": "price",
-          "a": "The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year."
+          "a": "The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year. We only ask for payment details if you choose to continue after the six months. If you stop, nothing is charged."
         },
         {
           "q": "Is my data private?",
@@ -91,30 +91,7 @@
         }
       ],
       "cta_heading": "Still have a question?",
-      "cta_body": "Ask us directly and we will answer honestly, including when the answer is no. We reply within one business day, and a 30 minute call shows you Alfredo and what you would get from it.",
-      "next": {
-        "order": [
-          "What is Alfredo?",
-          "Who is Alfredo for?",
-          "How is Alfredo different from a restaurant analytics dashboard?",
-          "My POS already suggests things. Why add Alfredo?",
-          "Does Alfredo replace anyone on my team?",
-          "Does Alfredo work with my POS?",
-          "How long does setup take?",
-          "What does Alfredo do with my sales data?",
-          "How do I know if a change worked?",
-          "Does Alfredo change my menu or prices on its own?",
-          "Can Alfredo help with menu engineering and food costs?",
-          "How much does Alfredo cost?",
-          "Is there a free trial or founding offer?",
-          "Is my data private?"
-        ],
-        "answers": {
-          "Is there a free trial or founding offer?": "The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year. We only ask for payment details if you choose to continue after the six months. If you stop, nothing is charged.",
-          "Does Alfredo work with my POS?": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call.",
-          "What does Alfredo do with my sales data?": "All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
-        }
-      }
+      "cta_body": "Ask us directly and we will answer honestly, including when the answer is no. We reply within one business day, and a 30 minute call shows you Alfredo and what you would get from it."
     },
     "home": {
       "intro": {
@@ -202,145 +179,158 @@
         "new_tag": "New this week",
         "cards": [
           {
-            "kind": "Discounts",
-            "title": "Stop prices being changed by hand",
-            "what": "$4,300 came off list prices this month without a recorded discount, on top of $1,900 in recorded discounts.",
-            "why": "Most of it comes from prices changed by hand at the register.",
-            "do": "Agree with your team on when a price can be changed by hand.",
+            "kind": "Pairings",
+            "title": "Put a burger and pint deal on the lunch menu",
+            "what": "Your burger and a pint go out together on 4 in 10 checks.",
+            "why": "They are already ordered together more than any other pair on the menu.",
+            "do": "Put a burger and pint deal on the weekday lunch menu.",
             "tags": [
               "Sales",
-              "Menu prices",
-              "Discounts"
+              "Menu",
+              "Pairings"
             ],
-            "anchor": "#discounts",
+            "anchor": "#pairings",
             "answer": "Worked",
             "phase": "worked",
-            "result": "Hand changes fell, and most of the missing money came back.",
-            "art": "bars",
+            "result": "Weekday lunch checks with both on them rose.",
+            "art": "ratio",
             "art_rows": [
               {
-                "name": "Recorded",
-                "figure": "$1,900",
-                "width": 31,
+                "name": "Together",
+                "figure": "4 in 10",
+                "width": 40,
                 "kind": "known"
               },
               {
-                "name": "Not recorded",
-                "figure": "$4,300",
-                "width": 70,
+                "name": "Apart",
+                "figure": "6 in 10",
+                "width": 60,
+                "kind": "gap"
+              }
+            ]
+          },
+          {
+            "kind": "Menu",
+            "title": "Move the fish tacos to the top of the menu",
+            "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
+            "why": "The dishes at the top of a menu are the ones guests read first.",
+            "do": "Move them to the top of the menu.",
+            "tags": [
+              "Sales",
+              "Menu",
+              "Costs"
+            ],
+            "anchor": "#menu",
+            "answer": "Worked",
+            "phase": "worked",
+            "result": "Fish taco orders rose after the move.",
+            "art": "thennow",
+            "art_rows": [
+              {
+                "name": "Where they sit now",
+                "figure": "Bottom",
+                "width": 30,
+                "kind": "known"
+              },
+              {
+                "name": "Where they would sit",
+                "figure": "Top",
+                "width": 100,
                 "kind": "gap"
               }
             ]
           },
           {
             "kind": "Guests",
-            "title": "Point happy hour at dinner",
-            "what": "More than half of happy hour guests stay for dinner.",
-            "why": "They spend nearly twice as much as the guests who leave.",
-            "do": "Keep happy hour, and have servers mention the dinner specials before it ends.",
+            "title": "Bring back the regulars who stopped coming",
+            "what": "14 regulars have not been back in six weeks.",
+            "why": "They came in most weeks before that, and nothing on the record says why they stopped.",
+            "do": "Send them a note with a reason to come back.",
             "tags": [
-              "Sales",
-              "Time of day",
-              "Guests"
+              "Guests",
+              "Sales"
             ],
             "anchor": "#guests",
-            "answer": "Worked",
-            "phase": "worked",
-            "result": "More happy hour guests stayed for dinner than before.",
+            "answer": "Not enough information",
+            "phase": "unclear",
+            "result": "Too few have been back yet to say either way.",
             "art": "split",
             "art_rows": [
               {
-                "name": "Stayed for dinner",
-                "figure": "$64 a head",
+                "name": "Still coming",
+                "figure": "116",
                 "width": 100,
-                "kind": "gap"
+                "kind": "known"
               },
               {
-                "name": "Left after happy hour",
-                "figure": "$33 a head",
-                "width": 52,
+                "name": "Gone quiet",
+                "figure": "14",
+                "width": 12,
+                "kind": "gap"
+              }
+            ]
+          },
+          {
+            "kind": "Discounts",
+            "title": "Move the Monday discount to Tuesday",
+            "what": "Your Monday discount brings in no more guests than Mondays had before it.",
+            "why": "Tuesday is your quietest night, and it has no offer on it.",
+            "do": "Move the discount to Tuesday, your quietest night.",
+            "tags": [
+              "Sales",
+              "Discounts",
+              "Time of day"
+            ],
+            "anchor": "#discounts",
+            "answer": "No effect",
+            "phase": "none",
+            "result": "Tuesday guest numbers did not move either.",
+            "art": "bars",
+            "art_rows": [
+              {
+                "name": "Mondays before the discount",
+                "figure": "92 guests",
+                "width": 92,
                 "kind": "known"
+              },
+              {
+                "name": "Mondays with it",
+                "figure": "94 guests",
+                "width": 94,
+                "kind": "gap"
               }
             ]
           },
           {
             "kind": "Reviews",
             "title": "Put your speed on the lunch menu",
-            "what": "Guests at places nearby mention slow lunches. Your reviews praise your speed.",
-            "why": "Your own reviews keep praising how fast you are, and lunch is your quietest service.",
-            "do": "Add one line about speed to the lunch menu and your listing this week.",
+            "what": "Guests nearby mention slow lunches. Your reviews praise your speed.",
+            "why": "It is the thing their guests complain about and yours do not.",
+            "do": "Put your speed on the lunch menu and your listing.",
             "tags": [
-              "Your reviews",
-              "Places nearby",
-              "Sales"
+              "Reviews",
+              "Around you",
+              "Menu"
             ],
             "anchor": "#reviews",
             "answer": "Not enough information",
             "phase": "unclear",
-            "result": "Only two weeks of lunches so far. Alfredo says so rather than guess, and checks again.",
+            "result": "Not enough lunches since the change to say.",
             "art": "split",
             "art_rows": [
               {
-                "name": "You",
-                "figure": "4.8",
-                "width": 96,
-                "kind": "gap"
-              },
-              {
-                "name": "Nearby",
-                "figure": "4.3",
-                "width": 86,
-                "kind": "known"
-              }
-            ]
-          },
-          {
-            "kind": "Costs",
-            "title": "Look again at the mushroom tart",
-            "what": "It now sells for less than it costs to make.",
-            "why": "What you pay for mushrooms went up twice since the price was set.",
-            "do": "Confirm the new cost, then decide whether to change the recipe or the menu.",
-            "tags": [
-              "Recipe costs",
-              "Sales"
-            ],
-            "anchor": "#costs",
-            "answer": "Worked",
-            "phase": "worked",
-            "result": "The tart covers its cost again.",
-            "art": "thennow",
-            "art_rows": [
-              {
-                "name": "Mushrooms then",
-                "figure": "$4.10 a pound",
-                "width": 60,
-                "kind": "known"
-              },
-              {
-                "name": "Mushrooms now",
-                "figure": "$6.85 a pound",
+                "name": "Your reviews on speed",
+                "figure": "Praised",
                 "width": 100,
+                "kind": "known"
+              },
+              {
+                "name": "Theirs",
+                "figure": "Complained about",
+                "width": 44,
                 "kind": "gap"
               }
             ]
-          },
-          {
-            "kind": "Pairings",
-            "title": "Offer the sourdough board with the cheese plate",
-            "what": "Two in three cheese plates already leave the kitchen with bread beside them.",
-            "why": "Guests already choose the pair, but the menu never suggests it.",
-            "do": "Ask the team to offer the board with every cheese plate.",
-            "tags": [
-              "Orders",
-              "Menu items"
-            ],
-            "anchor": "#pairings",
-            "answer": "No effect",
-            "phase": "none",
-            "result": "The board sold about the same. Alfredo says so rather than dress it up.",
-            "art": "ratio",
-            "art_ratio": "2 in 3",
-            "art_caption": "Cheese plates that already go out with bread"
           }
         ],
         "previews": {
@@ -526,45 +516,42 @@
         "kind_keep": "Keep more of what you make",
         "clip_findings": [
           {
-            "what": "Thursday lunch is busy around you and quiet inside. Guests nearby mention slow lunches.",
+            "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
             "chips": [
               "Around you",
-              "Reviews",
               "Sales"
             ],
-            "do": "Put your speed on the lunch menu."
+            "do": "Start a Tuesday trivia night."
           },
           {
-            "what": "The mushroom tart sells for less than it costs to make.",
-            "chips": [
-              "Invoices",
-              "Menu"
-            ],
-            "do": "Look again at the recipe and the portion."
-          },
-          {
-            "what": "$4,300 came off list prices this month without a recorded discount.",
+            "what": "Your burger and a pint go out together on 4 in 10 checks.",
             "chips": [
               "Sales",
-              "Discounts"
+              "Menu"
             ],
-            "do": "Agree with your team on when a price can be changed by hand."
+            "do": "Put a burger and pint deal on the weekday lunch menu."
+          },
+          {
+            "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
+            "chips": [
+              "Sales",
+              "Costs"
+            ],
+            "do": "Move them to the top of the menu."
           }
         ],
         "scene_findings": [
           {
-            "what": "Thursday lunch is busy around you and quiet inside. Guests nearby mention slow lunches.",
+            "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
             "from": [
               "Around you",
-              "Reviews",
               "Sales"
             ],
             "lights": [
               "nearby",
-              "reviews",
               "sales"
             ],
-            "do": "Put your speed on the lunch menu.",
+            "do": "Start a Tuesday trivia night.",
             "kind": "in"
           },
           {
@@ -577,11 +564,24 @@
               "sales",
               "guests"
             ],
-            "do": "Point happy hour guests toward dinner.",
+            "do": "Have servers mention the dinner specials before happy hour ends.",
             "kind": "in"
           },
           {
-            "what": "The mushroom tart sells for less than it costs to make.",
+            "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
+            "from": [
+              "Sales",
+              "Costs"
+            ],
+            "lights": [
+              "sales",
+              "costs"
+            ],
+            "do": "Move them to the top of the menu.",
+            "kind": "keep"
+          },
+          {
+            "what": "Avocado costs went up 40 percent this month, and it is in seven dishes.",
             "from": [
               "Costs",
               "Sales"
@@ -590,19 +590,7 @@
               "costs",
               "sales"
             ],
-            "do": "Look again at the recipe and the portion.",
-            "kind": "keep"
-          },
-          {
-            "what": "$4,300 came off list prices this month without a recorded discount.",
-            "from": [
-              "Sales",
-              "Discounts"
-            ],
-            "lights": [
-              "sales"
-            ],
-            "do": "Agree with your team on when a price can be changed by hand.",
+            "do": "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more.",
             "kind": "keep"
           }
         ],
@@ -863,250 +851,6 @@
             ]
           }
         ]
-      },
-      "next": {
-        "v21": {
-          "v15": {
-            "clip_findings": [
-              {
-                "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
-                "chips": [
-                  "Around you",
-                  "Sales"
-                ],
-                "do": "Start a Tuesday trivia night."
-              },
-              {
-                "what": "Your burger and a pint go out together on 4 in 10 checks.",
-                "chips": [
-                  "Sales",
-                  "Menu"
-                ],
-                "do": "Put a burger and pint deal on the weekday lunch menu."
-              },
-              {
-                "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
-                "chips": [
-                  "Sales",
-                  "Costs"
-                ],
-                "do": "Move them to the top of the menu."
-              }
-            ],
-            "scene_findings": [
-              {
-                "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
-                "from": [
-                  "Around you",
-                  "Sales"
-                ],
-                "lights": [
-                  "nearby",
-                  "sales"
-                ],
-                "do": "Start a Tuesday trivia night.",
-                "kind": "in"
-              },
-              {
-                "what": "More than half of happy hour guests stay for dinner, and spend nearly twice as much.",
-                "from": [
-                  "Sales",
-                  "Guests"
-                ],
-                "lights": [
-                  "sales",
-                  "guests"
-                ],
-                "do": "Have servers mention the dinner specials before happy hour ends.",
-                "kind": "in"
-              },
-              {
-                "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
-                "from": [
-                  "Sales",
-                  "Costs"
-                ],
-                "lights": [
-                  "sales",
-                  "costs"
-                ],
-                "do": "Move them to the top of the menu.",
-                "kind": "keep"
-              },
-              {
-                "what": "Avocado costs went up 40 percent this month, and it is in seven dishes.",
-                "from": [
-                  "Costs",
-                  "Sales"
-                ],
-                "lights": [
-                  "costs",
-                  "sales"
-                ],
-                "do": "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more.",
-                "kind": "keep"
-              }
-            ]
-          },
-          "app": {
-            "cards": [
-              {
-                "kind": "Pairings",
-                "title": "Put a burger and pint deal on the lunch menu",
-                "what": "Your burger and a pint go out together on 4 in 10 checks.",
-                "why": "They are already ordered together more than any other pair on the menu.",
-                "do": "Put a burger and pint deal on the weekday lunch menu.",
-                "tags": [
-                  "Sales",
-                  "Menu",
-                  "Pairings"
-                ],
-                "anchor": "#pairings",
-                "answer": "Worked",
-                "phase": "worked",
-                "result": "Weekday lunch checks with both on them rose.",
-                "art": "ratio",
-                "art_rows": [
-                  {
-                    "name": "Together",
-                    "figure": "4 in 10",
-                    "width": 40,
-                    "kind": "known"
-                  },
-                  {
-                    "name": "Apart",
-                    "figure": "6 in 10",
-                    "width": 60,
-                    "kind": "gap"
-                  }
-                ]
-              },
-              {
-                "kind": "Menu",
-                "title": "Move the fish tacos to the top of the menu",
-                "what": "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.",
-                "why": "The dishes at the top of a menu are the ones guests read first.",
-                "do": "Move them to the top of the menu.",
-                "tags": [
-                  "Sales",
-                  "Menu",
-                  "Costs"
-                ],
-                "anchor": "#menu",
-                "answer": "Worked",
-                "phase": "worked",
-                "result": "Fish taco orders rose after the move.",
-                "art": "thennow",
-                "art_rows": [
-                  {
-                    "name": "Where they sit now",
-                    "figure": "Bottom",
-                    "width": 30,
-                    "kind": "known"
-                  },
-                  {
-                    "name": "Where they would sit",
-                    "figure": "Top",
-                    "width": 100,
-                    "kind": "gap"
-                  }
-                ]
-              },
-              {
-                "kind": "Guests",
-                "title": "Bring back the regulars who stopped coming",
-                "what": "14 regulars have not been back in six weeks.",
-                "why": "They came in most weeks before that, and nothing on the record says why they stopped.",
-                "do": "Send them a note with a reason to come back.",
-                "tags": [
-                  "Guests",
-                  "Sales"
-                ],
-                "anchor": "#guests",
-                "answer": "Not enough information",
-                "phase": "unclear",
-                "result": "Too few have been back yet to say either way.",
-                "art": "split",
-                "art_rows": [
-                  {
-                    "name": "Still coming",
-                    "figure": "116",
-                    "width": 100,
-                    "kind": "known"
-                  },
-                  {
-                    "name": "Gone quiet",
-                    "figure": "14",
-                    "width": 12,
-                    "kind": "gap"
-                  }
-                ]
-              },
-              {
-                "kind": "Discounts",
-                "title": "Move the Monday discount to Tuesday",
-                "what": "Your Monday discount brings in no more guests than Mondays had before it.",
-                "why": "Tuesday is your quietest night, and it has no offer on it.",
-                "do": "Move the discount to Tuesday, your quietest night.",
-                "tags": [
-                  "Sales",
-                  "Discounts",
-                  "Time of day"
-                ],
-                "anchor": "#discounts",
-                "answer": "No effect",
-                "phase": "none",
-                "result": "Tuesday guest numbers did not move either.",
-                "art": "bars",
-                "art_rows": [
-                  {
-                    "name": "Mondays before the discount",
-                    "figure": "92 guests",
-                    "width": 92,
-                    "kind": "known"
-                  },
-                  {
-                    "name": "Mondays with it",
-                    "figure": "94 guests",
-                    "width": 94,
-                    "kind": "gap"
-                  }
-                ]
-              },
-              {
-                "kind": "Reviews",
-                "title": "Put your speed on the lunch menu",
-                "what": "Guests nearby mention slow lunches. Your reviews praise your speed.",
-                "why": "It is the thing their guests complain about and yours do not.",
-                "do": "Put your speed on the lunch menu and your listing.",
-                "tags": [
-                  "Reviews",
-                  "Around you",
-                  "Menu"
-                ],
-                "anchor": "#reviews",
-                "answer": "Not enough information",
-                "phase": "unclear",
-                "result": "Not enough lunches since the change to say.",
-                "art": "split",
-                "art_rows": [
-                  {
-                    "name": "Your reviews on speed",
-                    "figure": "Praised",
-                    "width": 100,
-                    "kind": "known"
-                  },
-                  {
-                    "name": "Theirs",
-                    "figure": "Complained about",
-                    "width": 44,
-                    "kind": "gap"
-                  }
-                ]
-              }
-            ]
-          }
-        }
       }
     },
     "pages": {
@@ -1133,7 +877,9 @@
             "body": "Results stay hidden until a test is finished, so nobody calls it early, not even us."
           }
         ],
-        "examples_note": "Every example on this website is labeled and invented. The numbers inside Alfredo are your own, and follow the four promises above.",
+        "examples_note": "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own.",
+        "label_real": "Real client result",
+        "label_illustrative": "Illustrative example",
         "bridge_heading": "Why we built it",
         "bridge_link": "Read why we built it",
         "bridge": "There are tools that report, tools that do your books, and tools that forecast. We wanted one that suggests what to try, and then tells you plainly how it went.",
@@ -1290,7 +1036,9 @@
         ],
         "compare_note": "Separate tools for food costing, guest insights and review monitoring, at published prices, per location. Checked November 2026.",
         "compare_soft": "A consultant gives you a one time report.",
-        "compare_gold": "Alfredo tells you what to try every week, then tells you whether it worked, for a fraction of the cost.",
+        "compare_alfredo": "Alfredo: $99 to $299 a month for your whole business, up to ten locations.",
+        "compare_consultant": "A consultant: a one time report, priced per project.",
+        "compare_gold": "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost.",
         "compare_bars": [
           {
             "name": "Separate tools, bought one by one",
@@ -1329,29 +1077,16 @@
           },
           {
             "q": "Does Alfredo know what my dishes cost to make?",
-            "a": "If you share your recipe and ingredient costs, yes, at no extra charge. If you do not, everything else still works."
+            "a": "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."
           }
         ],
         "cta_heading": "Take one of the 10 spots.",
-        "cta_body": "Founding partner spots go to businesses that want to shape the tool, not just use it."
-      },
-      "next": {
-        "honesty": {
-          "examples_note": "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own.",
-          "label_real": "Real client result",
-          "label_illustrative": "Illustrative example"
-        },
-        "pricing": {
-          "compare_alfredo": "Alfredo: $99 to $299 a month for your whole business, up to ten locations.",
-          "compare_consultant": "A consultant: a one time report, priced per project.",
-          "compare_gold": "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost.",
-          "cta_body": "Ten founding spots, every feature, free for six months. Tell us what works and what does not, and help shape what we build next.",
-          "faq_costing": "Recipe costing is part of House and Group. Share your recipes and ingredient costs and Alfredo shows what each plate makes after the extras are counted. If you would rather not share them, Alfredo works on your sales alone and everything else still works."
-        }
+        "cta_body": "Ten founding spots, every feature, free for six months. Tell us what works and what does not, and help shape what we build next."
       }
     },
     "pilot": {
-      "heading": "Why Alfredo exists",
+      "heading": "About us",
+      "h1": "Why Alfredo exists.",
       "built_heading": "Built with the people who run places like yours.",
       "subhead": "Built for owners who would rather be with guests than in a spreadsheet.",
       "brand_line": "Every business has a story. Your numbers know what comes next.",
@@ -1415,10 +1150,6 @@
           }
         ],
         "trucks": "Food trucks"
-      },
-      "next": {
-        "eyebrow": "About us",
-        "h1": "Why Alfredo exists."
       }
     },
     "product": {
@@ -1429,7 +1160,8 @@
         "nav_label": "Chapters"
       },
       "label": "Illustrative example",
-      "demo_note": "Nothing here is saved. This is a drawing of the product.",
+      "hero_sources_label": "What Alfredo reads, every week",
+      "demo_note": "Interactive preview with illustrative numbers. Nothing is saved.",
       "overview": {
         "eyebrow": "Everything in one place",
         "heading": "What Alfredo looks at.",
@@ -1495,7 +1227,7 @@
         "stage_label": "Thursday, 11 am to 10 pm",
         "area_label": "Your area",
         "you_label": "You",
-        "gap_note": "Busy around you, quiet inside",
+        "gap_note": "Busy around you, quiet at lunch",
         "chart_note": "When your area is busy, from public data about places nearby. Illustrative example.",
         "hours": [
           "11",
@@ -1546,16 +1278,17 @@
         "nearby_heading": "What their guests mention",
         "nearby": [
           {
-            "name": "Across the street",
-            "says": "Guests mention slow lunches"
+            "name": "Two blocks away",
+            "says": "A new lunch spot, open since last month"
           },
           {
-            "name": "Corner cafe",
-            "says": "Guests mention long waits at noon"
+            "name": "Across the street",
+            "says": "Guests mention slow lunches"
           }
         ],
         "try_label": "Try this",
-        "try": "Put your speed on the lunch menu."
+        "try": "Run a weekday lunch special for the next month.",
+        "finding": "A new lunch spot opened two blocks away, and your weekday lunch sales are down since."
       },
       "chapters": [
         {
@@ -1623,7 +1356,10 @@
               "figure": "$920",
               "note": "Charged below menu price 104 times, in small amounts."
             }
-          ]
+          ],
+          "second_label": "Also this week",
+          "second": "Your Monday discount brings in no more guests than Mondays had before it.",
+          "second_try": "Move the discount to Tuesday, your quietest night."
         },
         {
           "key": "costs",
@@ -1641,10 +1377,16 @@
           "count_label": "Costs to confirm",
           "flags": [
             {
+              "name": "Avocado",
+              "was": "$1.95 each",
+              "now": "$2.73 each",
+              "note": "Up 40 percent this month, and it is in seven dishes."
+            },
+            {
               "name": "Mushrooms",
               "was": "$4.10 a pound",
               "now": "$6.85 a pound",
-              "note": "Two rises since the mushroom tart was priced. The tart now sells for less than it costs to make."
+              "note": "Two rises since the dishes that use them were priced."
             },
             {
               "name": "Butter",
@@ -1658,7 +1400,8 @@
               "now": "$41.50 a tin",
               "note": "Six dishes use it. None of their prices have been looked at since."
             }
-          ]
+          ],
+          "lead_try": "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more."
         },
         {
           "key": "guests",
@@ -1682,7 +1425,7 @@
           ],
           "quiet_name": "Gone quiet",
           "quiet_figure": "14",
-          "quiet_note": "In most weeks until September, and not back since. Worth a note and something to come back for.",
+          "quiet_note": "Regulars who have not been back in six weeks. Worth a note with a reason to come back.",
           "show": "Show who",
           "hide": "Hide",
           "who_note": "Names are never shown here.",
@@ -1690,7 +1433,10 @@
             "Guest 0412, last visit Sep 28",
             "Guest 0871, last visit Sep 21",
             "Guest 1130, last visit Sep 14"
-          ]
+          ],
+          "second_label": "Also this week",
+          "second": "More than half of happy hour guests stay for dinner, and spend nearly twice as much.",
+          "second_try": "Have servers mention the dinner specials before happy hour ends."
         },
         {
           "key": "reviews",
@@ -1737,7 +1483,24 @@
               ]
             }
           ],
-          "themes_label": "What keeps coming up"
+          "themes_label": "What keeps coming up",
+          "themes_you": [
+            "Fast at lunch",
+            "Generous plates",
+            "Great patio",
+            "Friendly team"
+          ],
+          "themes_near": [
+            "Slow at lunch",
+            "Hard to book",
+            "Small portions",
+            "Pricey"
+          ],
+          "says_you": "What your guests keep mentioning.",
+          "says_near": "What guests at places nearby keep mentioning.",
+          "try_label": "Try this",
+          "try": "Make a patio photo the first thing on your listing.",
+          "finding": "Guests keep praising your patio in reviews, but your listing never shows it."
         },
         {
           "key": "pairings",
@@ -1748,22 +1511,22 @@
           "body": "Pairs your guests already choose, and how often the second item never gets offered.",
           "art": "pairings",
           "rate_label": "Ordered together",
-          "together_line": "Two in three orders with the cheese plate also include the sourdough board, and about 60 a week go out without it.",
+          "together_line": "Your burger and a pint go out together on 4 in 10 checks, and about 70 a week go out without the pair.",
           "missed_label": "Not offered",
           "suggest": "Suggest it",
           "made_label": "The suggestion this would make",
           "rows": [
             {
+              "pair": "Burger and a pint",
+              "rate": "4 in 10",
+              "missed": "about 70 a week",
+              "made": "Offer the pint with the burger at weekday lunch."
+            },
+            {
               "pair": "Cheese plate and sourdough board",
               "rate": "2 in 3",
               "missed": "about 60 a week",
               "made": "Offer the sourdough board with every cheese plate."
-            },
-            {
-              "pair": "House IPA and carrot cake",
-              "rate": "1 in 4",
-              "missed": "about 25 a week",
-              "made": "Suggest the carrot cake with the house IPA after eight."
             },
             {
               "pair": "Large latte and pastry",
@@ -1790,6 +1553,11 @@
           "demoted_state": "Moved down",
           "rows": [
             {
+              "name": "Fish tacos",
+              "price": "$17.00",
+              "state": "Popular"
+            },
+            {
               "name": "Short rib ragu",
               "price": "$24.00",
               "state": "Popular"
@@ -1798,11 +1566,6 @@
               "name": "Roast chicken",
               "price": "$21.00",
               "state": "Steady"
-            },
-            {
-              "name": "Chicken caesar",
-              "price": "$16.00",
-              "state": "Slow"
             }
           ],
           "bundle_label": "Bundle guests would already choose",
@@ -1810,7 +1573,8 @@
           "bundle_apart": "$19.00 apart",
           "bundle_together": "$17.50 together",
           "approve": "Approve",
-          "approved": "Added to your menu draft"
+          "approved": "Added to your menu draft",
+          "try": "Move the fish tacos to the top of the menu."
         },
         {
           "key": "record",
@@ -1835,150 +1599,13 @@
         "body": "A short conversation about what Alfredo could help you try.",
         "cta": "Request a demo",
         "cta_href": "pilot.html#pilot"
-      },
-      "next": {
-        "v21": {
-          "around": {
-            "gap_note": "Busy around you, quiet at lunch",
-            "finding": "A new lunch spot opened two blocks away, and your weekday lunch sales are down since.",
-            "nearby": [
-              {
-                "name": "Two blocks away",
-                "says": "A new lunch spot, open since last month"
-              },
-              {
-                "name": "Across the street",
-                "says": "Guests mention slow lunches"
-              }
-            ],
-            "try": "Run a weekday lunch special for the next month."
-          },
-          "chapters_by_id": {
-            "discounts": {
-              "second_label": "Also this week",
-              "second": "Your Monday discount brings in no more guests than Mondays had before it.",
-              "second_try": "Move the discount to Tuesday, your quietest night."
-            },
-            "costs": {
-              "flags": [
-                {
-                  "name": "Avocado",
-                  "was": "$1.95 each",
-                  "now": "$2.73 each",
-                  "note": "Up 40 percent this month, and it is in seven dishes."
-                },
-                {
-                  "name": "Mushrooms",
-                  "was": "$4.10 a pound",
-                  "now": "$6.85 a pound",
-                  "note": "Two rises since the dishes that use them were priced."
-                },
-                {
-                  "name": "Butter",
-                  "was": "$3.20 a pound",
-                  "now": "$4.75 a pound",
-                  "note": "The almond croissant now earns less than the plain one."
-                },
-                {
-                  "name": "Olive oil",
-                  "was": "$28.00 a tin",
-                  "now": "$41.50 a tin",
-                  "note": "Six dishes use it. None of their prices have been looked at since."
-                }
-              ],
-              "lead_try": "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more."
-            },
-            "guests": {
-              "quiet_figure": "14",
-              "quiet_note": "Regulars who have not been back in six weeks. Worth a note with a reason to come back.",
-              "second_label": "Also this week",
-              "second": "More than half of happy hour guests stay for dinner, and spend nearly twice as much.",
-              "second_try": "Have servers mention the dinner specials before happy hour ends."
-            },
-            "reviews": {
-              "themes_you": [
-                "Fast at lunch",
-                "Generous plates",
-                "Great patio",
-                "Friendly team"
-              ],
-              "themes_near": [
-                "Slow at lunch",
-                "Hard to book",
-                "Small portions",
-                "Pricey"
-              ],
-              "says_you": "What your guests keep mentioning.",
-              "says_near": "What guests at places nearby keep mentioning.",
-              "try_label": "Try this",
-              "try": "Make a patio photo the first thing on your listing.",
-              "finding": "Guests keep praising your patio in reviews, but your listing never shows it."
-            },
-            "pairings": {
-              "together_line": "Your burger and a pint go out together on 4 in 10 checks, and about 70 a week go out without the pair.",
-              "rows": [
-                {
-                  "pair": "Burger and a pint",
-                  "rate": "4 in 10",
-                  "missed": "about 70 a week",
-                  "made": "Offer the pint with the burger at weekday lunch."
-                },
-                {
-                  "pair": "Cheese plate and sourdough board",
-                  "rate": "2 in 3",
-                  "missed": "about 60 a week",
-                  "made": "Offer the sourdough board with every cheese plate."
-                },
-                {
-                  "pair": "Large latte and pastry",
-                  "rate": "1 in 3",
-                  "missed": "about 90 a week",
-                  "made": "Offer a pastry with every large latte after two."
-                }
-              ]
-            },
-            "menu": {
-              "rows": [
-                {
-                  "name": "Fish tacos",
-                  "price": "$17.00",
-                  "state": "Popular"
-                },
-                {
-                  "name": "Short rib ragu",
-                  "price": "$24.00",
-                  "state": "Popular"
-                },
-                {
-                  "name": "Roast chicken",
-                  "price": "$21.00",
-                  "state": "Steady"
-                }
-              ],
-              "try": "Move the fish tacos to the top of the menu."
-            }
-          }
-        },
-        "hero_sources_label": "What Alfredo reads, every week",
-        "weekly_card_title_from": "Stop prices being changed by hand",
-        "weekly_card_title_to": "Review prices changed by hand",
-        "demo_note": "Interactive preview with illustrative numbers. Nothing is saved.",
-        "discounts_other": {
-          "name": "Other items",
-          "figure": "$750",
-          "note": "Spread across the rest of the menu, in ones and twos."
-        },
-        "pairings_together": "Two in three orders with the cheese plate also include the sourdough board, and about 60 a week go out without it.",
-        "chart_note": "When your area is busy, from public data about places nearby. Illustrative example.",
-        "costs_foot_idle": "Confirm it to put it on the Monday list, or dismiss it.",
-        "reviews_try": "Reply to the three slowest service reviews this week, and say what you changed."
       }
     },
     "record": {
       "label": "Illustrative example",
       "label_short": "Track record",
       "heading": "Every suggestion ends in one of four answers",
-      "intro": "Every suggestion you try ends in one of four answers. The ones that did not work stay on the record too.",
+      "intro": "The ones that did not work stay on the record too.",
       "rows": [
         {
           "date": "Nov 3",
@@ -2015,9 +1642,6 @@
         "answer": "No effect",
         "phase": "none",
         "note": "Orders found their tables just as often as before."
-      },
-      "next": {
-        "intro": "The ones that did not work stay on the record too."
       }
     },
     "site": {
@@ -2038,7 +1662,8 @@
         "label": "Founding offer.",
         "body": "The first 10 businesses get every feature, with no limits, free for six months.",
         "audience": "Restaurants, bars, breweries, cafes, bakeries and food trucks.",
-        "support": "However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year.",
+        "support": "However many locations you run. After that you pay the price for your size, month to month.",
+        "lock": "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change.",
         "spots_tail": "spots open"
       },
       "footer_line": "© 2026 Alfredo, a BakingInsights AI product. Patent pending. We do not inflate numbers.",
@@ -2069,7 +1694,7 @@
         }
       ],
       "cta": {
-        "label": "Request a demo",
+        "label": "Request a 30 minute call",
         "href": "pilot.html#pilot"
       },
       "pages": [
@@ -2178,16 +1803,10 @@
         }
       ],
       "nav_cta": {
-        "label": "Book a call",
+        "label": "Request a call",
         "href": "pilot.html#pilot"
       },
-      "next": {
-        "cta_label": "Request a 30 minute call",
-        "nav_cta_label": "Request a call",
-        "cta_reply": "We reply within one business day.",
-        "founding_support": "However many locations you run. After that you pay the price for your size, month to month.",
-        "founding_lock": "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change."
-      }
+      "cta_reply": "We reply within one business day."
     }
   },
   "pages": {
@@ -2222,7 +1841,7 @@
       "canonical": "https://bakinginsightsai.com/faq.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"My POS already suggests things. Why add Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Keep using it. Alfredo looks beyond the POS, at your costs, your guests, your reviews and the places nearby, and it connects to the POS system you already use. Then it follows up. You choose when to check back, and every suggestion ends with an honest answer: worked, no effect, backfired, or not enough information.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Who is Alfredo for?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is for restaurants, bars, breweries, cafes, bakeries and food trucks that ring their sales through a POS. It is built for the owner or manager who makes the decisions, not for a team of analysts. It has been tested with a brewpub and is live across a 14 location restaurant chain.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo replace anyone on my team?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How is Alfredo different from a restaurant analytics dashboard?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"A dashboard shows you what happened and leaves the next move to you. Alfredo suggests what to try, as one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What does Alfredo do with my sales data?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo work with my POS?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo connects to the POS system you already use, with no new hardware and no staff training. It can also bring in information from other tools you rely on, such as your recipe and ingredient costs. Tell us what you run, and we will confirm your setup on the demo call.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can Alfredo help with menu engineering and food costs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, once you share your recipes and ingredient costs. With those, Alfredo shows what each plate makes after the extras are counted, which items are selling below what they cost to make, and which ingredient is squeezing a plate. Without them, everything else still works.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I know if a change worked?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo change my menu or prices on its own?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No. Alfredo recommends and you decide. Nothing on your menu moves until you say so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How long does setup take?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"About two weeks. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much does Alfredo cost?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Counter is $99 a month for one location, House is $199 a month for one to three locations, and Group is $299 a month for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is there a free trial or founding offer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data private?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. Your data is private to your business. Only you and the Alfredo team can see it, and it is never used for any other customer or to train AI models.\"\n      }\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Who is Alfredo for?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is for restaurants, bars, breweries, cafes, bakeries and food trucks that ring their sales through a POS. It is built for the owner or manager who makes the decisions, not for a team of analysts. It has been tested with a brewpub and is live across a 14 location restaurant chain.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How is Alfredo different from a restaurant analytics dashboard?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"A dashboard shows you what happened and leaves the next move to you. Alfredo suggests what to try, as one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"My POS already suggests things. Why add Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Keep using it. Alfredo looks beyond the POS, at your costs, your guests, your reviews and the places nearby, and it connects to the POS system you already use. Then it follows up. You choose when to check back, and every suggestion ends with an honest answer: worked, no effect, backfired, or not enough information.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo replace anyone on my team?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo work with my POS?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo connects to the POS system you already use, with no new hardware and no staff training. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It works on POS data alone. Tell us what you run, and we will confirm your setup on the demo call.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How long does setup take?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"About two weeks. You request a demo and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What does Alfredo do with my sales data?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. It puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I know if a change worked?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo change my menu or prices on its own?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No. Alfredo recommends and you decide. Nothing on your menu moves until you say so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can Alfredo help with menu engineering and food costs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, once you share your recipes and ingredient costs. With those, Alfredo shows what each plate makes after the extras are counted, which items are selling below what they cost to make, and which ingredient is squeezing a plate. Without them, everything else still works.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much does Alfredo cost?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Counter is $99 a month for one location, House is $199 a month for one to three locations, and Group is $299 a month for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is there a free trial or founding offer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. However many locations you run. After that you pay the price for your size, month to month, and that price stays locked for a full year. We only ask for payment details if you choose to continue after the six months. If you stop, nothing is charged.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data private?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. Your data is private to your business. Only you and the Alfredo team can see it, and it is never used for any other customer or to train AI models.\"\n      }\n    }\n  ]\n}"
       ]
     },
     "pilot.html": {

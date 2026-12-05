@@ -4,10 +4,10 @@
 # without the preview banner. It is a copy: the repository is not
 # touched.
 #
-# The v14 preview is built here too, from the same flipped copy, so that
-# /next/ can be measured in the same shape as the root rather than with
-# its banner still on. node_modules is linked rather than copied: it is
-# 208 packages and none of them change.
+# The site is built here too, from the same flipped copy, so what the speed
+# gate measures is the site as it would ship rather than the development
+# build with a banner across the top. node_modules is linked rather than
+# copied: it is 210 packages and none of them change.
 set -e
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"
@@ -26,14 +26,12 @@ p.write_text(s.replace('staging: true', 'staging: false', 1))
 PY
 /usr/local/bin/python3.13 build.py >/dev/null
 
-# the preview, from the same flipped copy
+# the pages, from the same flipped copy, written to this copy's own root
 if [ -d "$REPO/astro/node_modules" ]; then
   ln -s "$REPO/astro/node_modules" "$W/prodshape/astro/node_modules"
-  ( cd "$W/prodshape/astro" \
-    && /usr/local/bin/python3.13 tools/export.py >/dev/null \
-    && ASTRO_BASE=/alfredo-prod/next npx --no-install astro build >/dev/null 2>&1 )
+  ( cd "$W/prodshape" && ASTRO_BASE=/alfredo-prod bash checks/rootbuild.sh >/dev/null 2>&1 )
 else
-  echo "  WARNING: astro/node_modules is missing, so /next/ was not built in the production shape"
+  echo "  WARNING: astro/node_modules is missing, so the pages were not built in the production shape"
 fi
 
 mkdir -p "$W/pagesroot/alfredo-prod"

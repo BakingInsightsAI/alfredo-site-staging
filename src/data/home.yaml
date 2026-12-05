@@ -93,100 +93,120 @@ app:
   # and CSS. `art` names the shape; the figures under it are what it
   # draws. Nothing here is a real account.
   cards:
-    - kind: "Discounts"
-      title: "Stop prices being changed by hand"
-      what: "$4,300 came off list prices this month without a recorded discount, on top of $1,900 in recorded discounts."
-      why: "Most of it comes from prices changed by hand at the register."
-      do: "Agree with your team on when a price can be changed by hand."
-      tags: ["Sales", "Menu prices", "Discounts"]
-      anchor: "#discounts"
-      answer: "Worked"
-      phase: "worked"
-      result: "Hand changes fell, and most of the missing money came back."
-      art: "bars"
-      art_rows:
-        - name: "Recorded"
-          figure: "$1,900"
-          width: 31
-          kind: "known"
-        - name: "Not recorded"
-          figure: "$4,300"
-          width: 70
-          kind: "gap"
-    - kind: "Guests"
-      title: "Point happy hour at dinner"
-      what: "More than half of happy hour guests stay for dinner."
-      why: "They spend nearly twice as much as the guests who leave."
-      do: "Keep happy hour, and have servers mention the dinner specials before it ends."
-      tags: ["Sales", "Time of day", "Guests"]
-      anchor: "#guests"
-      answer: "Worked"
-      phase: "worked"
-      result: "More happy hour guests stayed for dinner than before."
-      art: "split"
-      art_rows:
-        - name: "Stayed for dinner"
-          figure: "$64 a head"
-          width: 100
-          kind: "gap"
-        - name: "Left after happy hour"
-          figure: "$33 a head"
-          width: 52
-          kind: "known"
-    - kind: "Reviews"
-      title: "Put your speed on the lunch menu"
-      what: "Guests at places nearby mention slow lunches. Your reviews praise your speed."
-      why: "Your own reviews keep praising how fast you are, and lunch is your quietest service."
-      do: "Add one line about speed to the lunch menu and your listing this week."
-      tags: ["Your reviews", "Places nearby", "Sales"]
-      anchor: "#reviews"
-      answer: "Not enough information"
-      phase: "unclear"
-      result: "Only two weeks of lunches so far. Alfredo says so rather than guess, and checks again."
-      art: "split"
-      art_rows:
-        - name: "You"
-          figure: "4.8"
-          width: 96
-          kind: "gap"
-        - name: "Nearby"
-          figure: "4.3"
-          width: 86
-          kind: "known"
-    - kind: "Costs"
-      title: "Look again at the mushroom tart"
-      what: "It now sells for less than it costs to make."
-      why: "What you pay for mushrooms went up twice since the price was set."
-      do: "Confirm the new cost, then decide whether to change the recipe or the menu."
-      tags: ["Recipe costs", "Sales"]
-      anchor: "#costs"
-      answer: "Worked"
-      phase: "worked"
-      result: "The tart covers its cost again."
-      art: "thennow"
-      art_rows:
-        - name: "Mushrooms then"
-          figure: "$4.10 a pound"
-          width: 60
-          kind: "known"
-        - name: "Mushrooms now"
-          figure: "$6.85 a pound"
-          width: 100
-          kind: "gap"
-    - kind: "Pairings"
-      title: "Offer the sourdough board with the cheese plate"
-      what: "Two in three cheese plates already leave the kitchen with bread beside them."
-      why: "Guests already choose the pair, but the menu never suggests it."
-      do: "Ask the team to offer the board with every cheese plate."
-      tags: ["Orders", "Menu items"]
-      anchor: "#pairings"
-      answer: "No effect"
-      phase: "none"
-      result: "The board sold about the same. Alfredo says so rather than dress it up."
-      art: "ratio"
-      art_ratio: "2 in 3"
-      art_caption: "Cheese plates that already go out with bread"
-
+  - kind: Pairings
+    title: Put a burger and pint deal on the lunch menu
+    what: Your burger and a pint go out together on 4 in 10 checks.
+    why: They are already ordered together more than any other pair on the menu.
+    do: Put a burger and pint deal on the weekday lunch menu.
+    tags:
+    - Sales
+    - Menu
+    - Pairings
+    anchor: '#pairings'
+    answer: Worked
+    phase: worked
+    result: Weekday lunch checks with both on them rose.
+    art: ratio
+    art_rows:
+    - name: Together
+      figure: 4 in 10
+      width: 40
+      kind: known
+    - name: Apart
+      figure: 6 in 10
+      width: 60
+      kind: gap
+  - kind: Menu
+    title: Move the fish tacos to the top of the menu
+    what: Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.
+    why: The dishes at the top of a menu are the ones guests read first.
+    do: Move them to the top of the menu.
+    tags:
+    - Sales
+    - Menu
+    - Costs
+    anchor: '#menu'
+    answer: Worked
+    phase: worked
+    result: Fish taco orders rose after the move.
+    art: thennow
+    art_rows:
+    - name: Where they sit now
+      figure: Bottom
+      width: 30
+      kind: known
+    - name: Where they would sit
+      figure: Top
+      width: 100
+      kind: gap
+  - kind: Guests
+    title: Bring back the regulars who stopped coming
+    what: 14 regulars have not been back in six weeks.
+    why: They came in most weeks before that, and nothing on the record says why they stopped.
+    do: Send them a note with a reason to come back.
+    tags:
+    - Guests
+    - Sales
+    anchor: '#guests'
+    answer: Not enough information
+    phase: unclear
+    result: Too few have been back yet to say either way.
+    art: split
+    art_rows:
+    - name: Still coming
+      figure: '116'
+      width: 100
+      kind: known
+    - name: Gone quiet
+      figure: '14'
+      width: 12
+      kind: gap
+  - kind: Discounts
+    title: Move the Monday discount to Tuesday
+    what: Your Monday discount brings in no more guests than Mondays had before it.
+    why: Tuesday is your quietest night, and it has no offer on it.
+    do: Move the discount to Tuesday, your quietest night.
+    tags:
+    - Sales
+    - Discounts
+    - Time of day
+    anchor: '#discounts'
+    answer: No effect
+    phase: none
+    result: Tuesday guest numbers did not move either.
+    art: bars
+    art_rows:
+    - name: Mondays before the discount
+      figure: 92 guests
+      width: 92
+      kind: known
+    - name: Mondays with it
+      figure: 94 guests
+      width: 94
+      kind: gap
+  - kind: Reviews
+    title: Put your speed on the lunch menu
+    what: Guests nearby mention slow lunches. Your reviews praise your speed.
+    why: It is the thing their guests complain about and yours do not.
+    do: Put your speed on the lunch menu and your listing.
+    tags:
+    - Reviews
+    - Around you
+    - Menu
+    anchor: '#reviews'
+    answer: Not enough information
+    phase: unclear
+    result: Not enough lunches since the change to say.
+    art: split
+    art_rows:
+    - name: Your reviews on speed
+      figure: Praised
+      width: 100
+      kind: known
+    - name: Theirs
+      figure: Complained about
+      width: 44
+      kind: gap
   previews:
     discounts:
       label: "Discounts"
@@ -340,19 +360,21 @@ v15:
   # the reader meets them. Illustrative, like every example on the site,
   # and labelled as such inside the frame.
   clip_findings:
-    - what: >-
-        Thursday lunch is busy around you and quiet inside. Guests nearby
-        mention slow lunches.
-      chips: [Around you, Reviews, Sales]
-      do: Put your speed on the lunch menu.
-    - what: The mushroom tart sells for less than it costs to make.
-      chips: [Invoices, Menu]
-      do: Look again at the recipe and the portion.
-    - what: >-
-        $4,300 came off list prices this month without a recorded
-        discount.
-      chips: [Sales, Discounts]
-      do: Agree with your team on when a price can be changed by hand.
+  - what: Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.
+    chips:
+    - Around you
+    - Sales
+    do: Start a Tuesday trivia night.
+  - what: Your burger and a pint go out together on 4 in 10 checks.
+    chips:
+    - Sales
+    - Menu
+    do: Put a burger and pint deal on the weekday lunch menu.
+  - what: Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.
+    chips:
+    - Sales
+    - Costs
+    do: Move them to the top of the menu.
   # The four findings the diagram draws, in order. `from` is what the
   # line under each one reads; `lights` is which of the five sources
   # above light up behind it, which is a shorter list wherever a finding
@@ -360,32 +382,42 @@ v15:
   # own. `kind` is which of the two growth labels it carries.
   # Illustrative examples, every one.
   scene_findings:
-    - what: >-
-        Thursday lunch is busy around you and quiet inside. Guests nearby
-        mention slow lunches.
-      from: [Around you, Reviews, Sales]
-      lights: [nearby, reviews, sales]
-      do: Put your speed on the lunch menu.
-      kind: in
-    - what: >-
-        More than half of happy hour guests stay for dinner, and spend
-        nearly twice as much.
-      from: [Sales, Guests]
-      lights: [sales, guests]
-      do: Point happy hour guests toward dinner.
-      kind: in
-    - what: The mushroom tart sells for less than it costs to make.
-      from: [Costs, Sales]
-      lights: [costs, sales]
-      do: Look again at the recipe and the portion.
-      kind: keep
-    - what: >-
-        $4,300 came off list prices this month without a recorded
-        discount.
-      from: [Sales, Discounts]
-      lights: [sales]
-      do: Agree with your team on when a price can be changed by hand.
-      kind: keep
+  - what: Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.
+    from:
+    - Around you
+    - Sales
+    lights:
+    - nearby
+    - sales
+    do: Start a Tuesday trivia night.
+    kind: in
+  - what: More than half of happy hour guests stay for dinner, and spend nearly twice as much.
+    from:
+    - Sales
+    - Guests
+    lights:
+    - sales
+    - guests
+    do: Have servers mention the dinner specials before happy hour ends.
+    kind: in
+  - what: Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu.
+    from:
+    - Sales
+    - Costs
+    lights:
+    - sales
+    - costs
+    do: Move them to the top of the menu.
+    kind: keep
+  - what: Avocado costs went up 40 percent this month, and it is in seven dishes.
+    from:
+    - Costs
+    - Sales
+    lights:
+    - costs
+    - sales
+    do: Pair your avocado dishes with a side or a drink as a combo, so each order brings in more.
+    kind: keep
   scene_label: Illustrative example
   # The cold report the clip starts in. Illustrative, like every other
   # example on the site, and labeled as such inside the frame.
@@ -454,157 +486,3 @@ v15:
         - [Industry, '27', $210]
         - [Wrong item, '11', $140]
         - [Open price, '41', Not tracked]
-
-# ---------------------------------------------------------------- v21 ----
-# /next/ only. The published root keeps every value above, because this file
-# feeds both builds. Each key below sits at the same path as the one it
-# replaces and is merged in astro/src/lib/data.js.
-#
-# Every finding here is illustrative. The numbers are consistent across the
-# pages that show the same finding: the burger and pint go out together on
-# 4 in 10 checks on the home page, on the product page's weekly list and in
-# Pairings; avocado is up 40 percent and in seven dishes on the home page's
-# diagram and in Costs; 14 regulars have been away six weeks on the home
-# page's weekly list and in Guests.
-next:
-  v21:
-    v15:
-      # The clip. Three findings, each from a different pair of sources.
-      clip_findings:
-        - what: "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays."
-          chips: ["Around you", "Sales"]
-          do: "Start a Tuesday trivia night."
-        - what: "Your burger and a pint go out together on 4 in 10 checks."
-          chips: ["Sales", "Menu"]
-          do: "Put a burger and pint deal on the weekday lunch menu."
-        - what: "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu."
-          chips: ["Sales", "Costs"]
-          do: "Move them to the top of the menu."
-      # The diagram. Two findings that bring people in, two that keep more of
-      # what a place already makes.
-      scene_findings:
-        - what: "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays."
-          from: ["Around you", "Sales"]
-          lights: ["nearby", "sales"]
-          do: "Start a Tuesday trivia night."
-          kind: "in"
-        - what: "More than half of happy hour guests stay for dinner, and spend nearly twice as much."
-          from: ["Sales", "Guests"]
-          lights: ["sales", "guests"]
-          do: "Have servers mention the dinner specials before happy hour ends."
-          kind: "in"
-        - what: "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu."
-          from: ["Sales", "Costs"]
-          lights: ["sales", "costs"]
-          do: "Move them to the top of the menu."
-          kind: "keep"
-        - what: "Avocado costs went up 40 percent this month, and it is in seven dishes."
-          from: ["Costs", "Sales"]
-          lights: ["costs", "sales"]
-          do: "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more."
-          kind: "keep"
-    app:
-      # The weekly list. Five cards, and between them the three answers a
-      # suggestion can end in: two that worked, one that did not, two that
-      # have not said yet.
-      cards:
-        - kind: "Pairings"
-          title: "Put a burger and pint deal on the lunch menu"
-          what: "Your burger and a pint go out together on 4 in 10 checks."
-          why: "They are already ordered together more than any other pair on the menu."
-          do: "Put a burger and pint deal on the weekday lunch menu."
-          tags: ["Sales", "Menu", "Pairings"]
-          anchor: "#pairings"
-          answer: "Worked"
-          phase: "worked"
-          result: "Weekday lunch checks with both on them rose."
-          art: "ratio"
-          art_rows:
-            - name: "Together"
-              figure: "4 in 10"
-              width: 40
-              kind: "known"
-            - name: "Apart"
-              figure: "6 in 10"
-              width: 60
-              kind: "gap"
-        - kind: "Menu"
-          title: "Move the fish tacos to the top of the menu"
-          what: "Your fish tacos are one of your best sellers and earn more than most dishes, but they sit at the bottom of the menu."
-          why: "The dishes at the top of a menu are the ones guests read first."
-          do: "Move them to the top of the menu."
-          tags: ["Sales", "Menu", "Costs"]
-          anchor: "#menu"
-          answer: "Worked"
-          phase: "worked"
-          result: "Fish taco orders rose after the move."
-          art: "thennow"
-          art_rows:
-            - name: "Where they sit now"
-              figure: "Bottom"
-              width: 30
-              kind: "known"
-            - name: "Where they would sit"
-              figure: "Top"
-              width: 100
-              kind: "gap"
-        - kind: "Guests"
-          title: "Bring back the regulars who stopped coming"
-          what: "14 regulars have not been back in six weeks."
-          why: "They came in most weeks before that, and nothing on the record says why they stopped."
-          do: "Send them a note with a reason to come back."
-          tags: ["Guests", "Sales"]
-          anchor: "#guests"
-          answer: "Not enough information"
-          phase: "unclear"
-          result: "Too few have been back yet to say either way."
-          art: "split"
-          art_rows:
-            - name: "Still coming"
-              figure: "116"
-              width: 100
-              kind: "known"
-            - name: "Gone quiet"
-              figure: "14"
-              width: 12
-              kind: "gap"
-        - kind: "Discounts"
-          title: "Move the Monday discount to Tuesday"
-          what: "Your Monday discount brings in no more guests than Mondays had before it."
-          why: "Tuesday is your quietest night, and it has no offer on it."
-          do: "Move the discount to Tuesday, your quietest night."
-          tags: ["Sales", "Discounts", "Time of day"]
-          anchor: "#discounts"
-          answer: "No effect"
-          phase: "none"
-          result: "Tuesday guest numbers did not move either."
-          art: "bars"
-          art_rows:
-            - name: "Mondays before the discount"
-              figure: "92 guests"
-              width: 92
-              kind: "known"
-            - name: "Mondays with it"
-              figure: "94 guests"
-              width: 94
-              kind: "gap"
-        - kind: "Reviews"
-          title: "Put your speed on the lunch menu"
-          what: "Guests nearby mention slow lunches. Your reviews praise your speed."
-          why: "It is the thing their guests complain about and yours do not."
-          do: "Put your speed on the lunch menu and your listing."
-          tags: ["Reviews", "Around you", "Menu"]
-          anchor: "#reviews"
-          answer: "Not enough information"
-          phase: "unclear"
-          result: "Not enough lunches since the change to say."
-          art: "split"
-          art_rows:
-            - name: "Your reviews on speed"
-              figure: "Praised"
-              width: 100
-              kind: "known"
-            - name: "Theirs"
-              figure: "Complained about"
-              width: 44
-              kind: "gap"

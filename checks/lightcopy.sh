@@ -23,11 +23,16 @@ mk () {
   local src="$1" out="$2"
   [ -d "$src" ] || return 0
   rm -rf "$out"; mkdir -p "$out"
-  tar -cf - -C "$src" . | (cd "$out" && tar -xf -)
+  tar -cf - -C "$src" --exclude=./light --exclude=./src --exclude=./checks \
+      --exclude=./astro --exclude=./.git . | (cd "$out" && tar -xf -)
   copies="$copies $out"
 }
-mk "$W/pagesroot/alfredo-site-staging/next" "$W/pagesroot/alfredo-site-staging/next-light"
-mk "$W/pagesroot/alfredo-prod/next"         "$W/pagesroot/alfredo-prod/next-light"
+# The pages are at the root of each served tree now, not in a /next/ beside
+# it, so the light copy is a `light/` folder inside each. src and checks are
+# left out of it: they are not served and copying them doubles the tree for
+# nothing.
+mk "$W/pagesroot/alfredo-site-staging" "$W/pagesroot/alfredo-site-staging/light"
+mk "$W/pagesroot/alfredo-prod"         "$W/pagesroot/alfredo-prod/light"
 [ -n "$copies" ] || { echo "  no preview to copy. Run checks/sync.sh first."; exit 1; }
 
 n=0

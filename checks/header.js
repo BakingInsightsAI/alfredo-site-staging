@@ -24,10 +24,10 @@
    product page carries a different header state from the rest.
 
        node checks/header.js
-       BASE=.../next/ node checks/header.js                            */
+       BASE=.../ node checks/header.js                            */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = ['index.html', 'product.html', 'honesty.html', 'pricing.html', 'pilot.html', 'faq.html'];
 
 let bad = 0;

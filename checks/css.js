@@ -20,7 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ENGINE, launch } = require('./engine.js');
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const FILE = process.env.CSS_FILE || path.join(__dirname, '..', 'astro', 'public', 'v15.css');
 const CSS_URL = process.env.CSS_URL || 'v15.css';
 

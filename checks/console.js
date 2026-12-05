@@ -10,11 +10,11 @@
    hydration is a failure whichever level it came in at.
 
        node checks/console.js
-       BASE=http://127.0.0.1:8806/alfredo-site-staging/next/ node checks/console.js
+       BASE=http://127.0.0.1:8806/alfredo-site-staging/ node checks/console.js
 */
 const { chromium } = require('playwright');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
-const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/next/';
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pilot.html,pricing.html,faq.html').split(',');
 
 let bad = 0;

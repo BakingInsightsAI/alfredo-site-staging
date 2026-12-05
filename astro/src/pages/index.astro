@@ -11,7 +11,7 @@
    page. Nothing was deleted from the YAML. */
 import V15 from '../layouts/V15.astro';
 import Clip from '../components/Clip.jsx';
-import { site, home, nx } from '../lib/data.js';
+import { site, home } from '../lib/data.js';
 import Logo from '../components/Logo.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
@@ -129,7 +129,7 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
       <div class="offer" id="foundingOffer">
         <div>
           <h3>{site.founding.body}</h3>
-          <p>{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience} ${nx.foundingSupport}`}</p>
+          <p>{`${spots} of 10 ${site.founding.spots_tail}. ${site.founding.audience} ${site.founding.support}`}</p>
           <div class="spots" aria-hidden="true">
             {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}
           </div>
