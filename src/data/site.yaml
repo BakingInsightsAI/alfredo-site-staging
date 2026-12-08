@@ -89,7 +89,12 @@ pages:
     output: index.html
     legacy: false
     title: "Restaurant analytics | Alfredo by BakingInsightsAI"
-    description: "Alfredo puts your sales, costs, guests, reviews and the places nearby together and finds what is worth acting on, then says honestly how it went."
+    # v23. The old line said what Alfredo puts together. This one says
+    # what a reader gets and who it is for, which is what a search result
+    # has room to show, and it opens with the name. 149 characters, under
+    # the 160 a result will print. One string, read by the description,
+    # the og:description and the twitter:description alike.
+    description: "Alfredo reads your sales, costs, guests, reviews and nearby places, and tells you what to try each week. For independent restaurants, bars and cafes."
     next: { label: "What Alfredo does", href: "product.html" }
 
   - key: product

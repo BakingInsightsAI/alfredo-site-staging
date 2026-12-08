@@ -71,7 +71,7 @@ const WATCH = `
     await cdpFor(sharedPage).send('Network.enable');
     await cdpFor(sharedPage).send('Network.emulateNetworkConditions', SLOW_4G);
     await cdpFor(sharedPage).send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    for (const page of ['index.html', 'product.html']) {
+    for (const page of ['index.html', 'product.html', 'restaurants.html']) {
       /* One page, measured once. Returned rather than judged, because
          a run that records no largest contentful paint at all gets one
          more go before it counts as a failure.
@@ -120,10 +120,25 @@ const WATCH = `
           await pg.locator('.out').nth(1).click();
           await pg.waitForTimeout(700);
           await pg.locator('.out').nth(3).click();
-        } else {
+        } else if (page === 'product.html') {
           await pg.locator('#weekly-list .row').nth(1).click();
           await pg.waitForTimeout(700);
           await pg.locator('.chnav a').nth(3).click();
+        } else {
+          /* An industry page has nothing of its own to open: it is a
+             heading, a list, two cards and a call. So the interaction is
+             the theme toggle, pressed twice, which is the one control
+             the masthead carries at both the widths measured here: the
+             menu button is a phone control and is not there at 1440.
+             Twice, so the page is left in the theme it started in.
+
+             Driving a control that is not on the page would not measure
+             a slower response, it would wait thirty seconds and take the
+             whole suite down, which is what the first run of this did
+             when it reached for the product page's rows. */
+          await pg.locator('#themeT').click();
+          await pg.waitForTimeout(700);
+          await pg.locator('#themeT').click();
         }
         await pg.waitForTimeout(1200);
 

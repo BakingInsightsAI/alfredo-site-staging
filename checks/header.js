@@ -26,9 +26,10 @@
        node checks/header.js
        BASE=.../ node checks/header.js                            */
 const { chromium } = require('playwright');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = ['index.html', 'product.html', 'honesty.html', 'pricing.html', 'pilot.html', 'faq.html'];
+const PAGES = ALL_PAGES();
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };

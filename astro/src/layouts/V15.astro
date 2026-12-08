@@ -11,13 +11,19 @@
    floating pill snaps flush to the top edge on scroll. 'chapters' is
    the product page, where the header scrolls away and the chapter strip
    pins instead. Never both, which is what checks/pin.js holds. */
-import { site, perPage } from '../lib/data.js';
+import { site, perPage, industries } from '../lib/data.js';
 import { SHARED } from '../lib/shared.js';
 import LogoSymbol from '../components/LogoSymbol.astro';
 import Logo from '../components/Logo.astro';
 
 const { output, pins = 'header' } = Astro.props;
-const page = site.pages.find((p) => p.output === output);
+/* The story's pages and the six industry pages both have an address, a
+   title and a description, and both are served by this layout. The story
+   lives in site.yaml and the industry pages in industries.yaml, because
+   build.py fails the build if site.yaml's list and the chapter order ever
+   disagree, and a landing page is not a chapter. */
+const page = site.pages.find((p) => p.output === output)
+  || industries.pages.find((p) => p.output === output);
 const { canonical, jsonld: rawBlocks } = perPage[output];
 /* The structured data is built by build.py from the same YAML these pages
    read, so it carries the same words in the same order by construction.
@@ -27,6 +33,32 @@ const { canonical, jsonld: rawBlocks } = perPage[output];
    checks/aicheck.py exists to catch. One site, one source, nothing to patch. */
 const blocks = rawBlocks;
 const nav = site.nav_v15;
+
+/* The footer sentence, split once into the six industry words and the
+   text between them. Driven off industries.yaml rather than a list
+   written here, so a seventh page would link itself and a renamed one
+   could not leave a dead word behind. A word that is not in the sentence
+   is simply not linked: the split never invents text and never drops
+   any, which is what keeps the rendered sentence identical. */
+const footerParts = (() => {
+  const words = industries.pages.map((p) => ({
+    word: p.footer_word, href: p.output,
+  })).filter((w) => w.word);
+  const parts = [];
+  let rest = site.plain_sentence;
+  while (rest) {
+    let best = null;
+    for (const w of words) {
+      const at = rest.indexOf(w.word);
+      if (at >= 0 && (!best || at < best.at)) best = { at, ...w };
+    }
+    if (!best) { parts.push({ text: rest }); break; }
+    if (best.at > 0) parts.push({ text: rest.slice(0, best.at) });
+    parts.push({ text: best.word, href: best.href });
+    rest = rest.slice(best.at + best.word.length);
+  }
+  return parts;
+})();
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -44,6 +76,11 @@ const nav = site.nav_v15;
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={`${site.site_url}/${site.og_image}`}>
 <meta name="twitter:card" content="summary_large_image">
+{/* The card carried a title and an image but no description, so a link
+    shared on one site showed the page's own words and on another showed
+    nothing. Same string as the meta description and the og:description:
+    one sentence per page, written once in site.yaml. */}
+<meta name="twitter:description" content={page.description}>
 {site.google_site_verification && <meta name="google-site-verification" content={site.google_site_verification} />}
 {site.bing_site_verification && <meta name="msvalidate.01" content={site.bing_site_verification} />}
 <meta name="theme-color" content="#000000">
@@ -111,7 +148,19 @@ const nav = site.nav_v15;
     <div class="foot-top">
       <div>
         <a class="wordmark" href="index.html" aria-label="alfredo, home"><span class="sr-only">alfredo</span><Logo /></a>
-        <p class="note" style="margin-top:10px;max-width:34ch">{site.plain_sentence}</p>
+        {/* v23. The footer sentence already named the six kinds of
+            business this is for. Each of those words is now the link to
+            that kind of business's own page, which is the only place on
+            the site those six pages are linked from in the chrome: they
+            are landing pages, not chapters, and the nav is the chapters.
+
+            The sentence itself is untouched, word for word, so what a
+            reader reads and what parity.js holds every page to are the
+            same string they were. Only six nouns inside it became
+            anchors. */}
+        <p class="note" style="margin-top:10px;max-width:34ch">{footerParts.map((part) => (
+          part.href ? <a href={part.href}>{part.text}</a> : part.text
+        ))}</p>
       </div>
       <nav aria-label="Footer">
         <h3>Pages</h3>

@@ -287,3 +287,62 @@ zero width too.
 It exits non-zero when a chart is not drawn. To see it catch the original
 bug, take `data-fill` off `#areaStage` in astro/src/pages/product.astro,
 rebuild, and run it again.
+
+---
+
+## pages.js
+
+Not a check: the list of pages the checks sweep, in one place.
+
+Every check that reads "every page" used to carry its own copy of the six.
+The six industry pages were added in v23, and the first sweep after that
+printed "all 6 pages clean" while six pages went unread. A check that
+measures nothing reports a pass, and a hard coded list is how that happens
+without anybody noticing. One list, imported.
+
+`PAGES` in the environment still overrides it, for a one page run.
+
+## meta.js
+
+What a search result and an answer engine read, measured on the built
+pages: exactly one h1 per page and that h1 a sentence rather than the
+brand name, one description under 160 characters with the og and the
+twitter copies word for word the same, no banned word in any of them, an
+absolute canonical, every ld+json block parsing, and the prices inside the
+SoftwareApplication markup read back off the rendered pricing page rather
+than out of the data the markup was built from.
+
+It also counts the pages it read and fails if that is not the whole list,
+because every other assertion in it passes by doing nothing.
+
+    node checks/meta.js
+    BASE=.../ node checks/meta.js
+
+To see it catch something, change one page's twitter:description in the
+served copy and run it again: it names the page and says which of the
+three strings differs.
+
+## crawlers.js
+
+robots.txt, the machine files, and the links in them.
+
+Production names thirteen crawlers one by one, each allowed, with the
+Sitemap line kept. A bare `User-agent: *  Allow: /` already permits all of
+them, so this is not about access: several look for their own name and
+treat its absence as a reason to be careful. Staging is the opposite and
+the more important rule: two lines, everything disallowed, no sitemap
+named, and noindex on every page.
+
+Then every address in sitemap.xml and llms.txt, mapped onto the build
+being served and fetched from it, has to answer 200, and the six industry
+links have to be in the footer. Fetching the live site instead would say
+nothing about the build about to be pushed.
+
+    node checks/crawlers.js
+    PROD_ROOT=checks/.work/prodshape node checks/crawlers.js
+
+The production half needs `bash checks/prodshape.sh` to have run. Without
+it the check fails and says so rather than skipping quietly.
+
+To see it catch something, delete one `User-agent:` line from the
+production shaped robots.txt and run it again.

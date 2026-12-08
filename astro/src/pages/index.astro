@@ -55,12 +55,24 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
     <div class="wrap hero-grid">
       <div>
         <p class="intro-word">{v.intro_word}</p>
-        <h1 class="word"><span class="sr-only">alfredo</span><Logo /></h1>
+        {/* The wordmark is a drawing of the name, so it carries the name
+            as its own label and is no longer a heading. The heading is the
+            sentence below, which is what this page is actually about.
+
+            The brand prefix in front of that heading is visually hidden,
+            not shown. Shown, styled as the hero eyebrow asks, it adds a
+            line above the heading and moves everything under it: measured
+            at 320, 390, 768, 1024 and 1440, the call moved down by 25 to
+            63px and the top of the clip with it, which is a change to the
+            look of the page and, at 320, spends most of what is left of
+            the 700px first screen. Hidden, the page reads exactly as it
+            did and a machine still gets the brand in front of the claim. */}
+        <div class="word"><span class="sr-only">{v.logo_alt}</span><Logo /></div>
         {/* Two lines, two thoughts. What Alfredo is and what it costs,
             in ink at lead size; then what it does and who it is for,
             quieter and smaller. Two paragraphs rather than one sentence
             run on, because the second is not a continuation of the first. */}
-        <p class="lede"><strong>{v.lede_strong}</strong></p>
+        <h1 class="lede"><span class="sr-only">{v.h1_prefix} </span><strong>{v.lede_strong}</strong></h1>
         <p class="lede-sub">{v.lede}</p>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>

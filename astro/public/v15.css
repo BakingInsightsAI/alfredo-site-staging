@@ -684,6 +684,15 @@ html[data-theme="light"] .intro-word { color: var(--plum); }
    or below it. */
 .word { margin: 14px 0 0; font-size: 0; line-height: 0; }
 .hero .lede { margin-top: 26px; max-width: 36ch; }
+/* v23. The hero's first line is a heading now rather than a paragraph,
+   and it has to read exactly as the paragraph did. Margins are already
+   zeroed for every heading above, and .lede sets the size and the
+   leading, but the h1 rule also sets the serif display face, its weight
+   and its tracking, and those reach this line and change it: measured at
+   320, the same sentence set in Newsreader fits two lines where it used
+   to take three, so every line under it moved up by 28px. This takes
+   back the three the size and leading do not cover. */
+h1.lede { font-family: inherit; font-weight: 400; letter-spacing: normal; }
 .hero .cta { margin-top: 30px; }
 .proofline { margin-top: 20px; font-size: var(--t-small); color: var(--mute); max-width: 46ch; }
 
@@ -1390,6 +1399,20 @@ html[data-theme="light"] .endcta { background: none; }
    thing in its section has no heading to clear. */
 .sec > .wrap > .grid3:first-child { margin-top: 0; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+/* v23. What Alfredo looks at, on an industry page: three short lines,
+   set as the plan cards set theirs, with the same gap and the same marker
+   the rest of the site uses for a list of things you get. No new token
+   and no new size: body type on the existing rhythm. */
+/* The Try this block on an industry card is the product page's .tip, but
+   on the page's ground rather than inside the dark app screen, so its
+   label takes the page's muted ink instead of the stage's. */
+.ixcard .tip small { color: var(--mute); }
+.looks { display: grid; gap: 12px; margin-top: 20px; max-width: 46ch; }
+.looks li { position: relative; padding-left: 20px; font-size: var(--t-body); }
+.looks li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+}
 
 .plan { border-radius: 20px; padding: var(--pad-card); display: flex; flex-direction: column; gap: 12px; }
 .plan.is-best { border-color: rgba(244,163,64,.45); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 50px rgba(244,163,64,.14), var(--glass-shadow); }
@@ -1667,7 +1690,21 @@ html[data-theme="light"] .pills label { background: rgba(255,255,255,.72); }
 .foot { padding-block: 40px 28px; border-top: 1px solid var(--line); margin-top: 0; }
 html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198; border-top-color: rgba(255,255,255,.08); }
 .foot-top { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: start; }
-.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; }
+/* The footer's links are rows in a list, and a row is a tap target, so
+   each one is 44px tall. v23 put six links inside the footer's sentence,
+   and this rule turned each of those words into a 44px tall box in the
+   middle of a line: the sentence came apart, with the words on their own
+   baselines and the commas adrift. So the rule says which links it means.
+   The wordmark, the two lists and the social links are rows. */
+.foot .wordmark,
+.foot nav a,
+.foot ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; }
+.foot a { color: var(--mute); text-decoration: none; }
+/* A link inside running prose is a word, not a row. It reads as a link
+   because it is underlined and set in the page's own ink, not because it
+   is a box: a 44px box inside a sentence is not a bigger tap target, it
+   is a broken sentence. */
+.foot .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 @media (hover: hover) { .foot a:hover { color: var(--ink); } }
 @media (hover: hover) { html[data-theme="light"] .close + .foot a:hover { color: #fff; } }
 .foot h3 { font-size: var(--t-label); font-weight: 600; color: var(--ink); margin-bottom: 10px; }

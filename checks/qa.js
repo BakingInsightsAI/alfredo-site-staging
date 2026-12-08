@@ -9,10 +9,11 @@ const DATA = JSON.parse(require('fs').readFileSync(CONTENT, 'utf8')).data;
 const NAV_CTA = (DATA.site.next && DATA.site.next.nav_cta_label) || DATA.site.nav_cta.label;
 // the same opt in switch the repo checks use, defined once
 const { stubBeacon } = require('./stub-beacon.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const EXE = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
-const ALL = ['index.html', 'product.html', 'honesty.html', 'pricing.html', 'pilot.html', 'faq.html'];
+const ALL = ALL_PAGES();
 const WIDTHS = [360, 390, 768, 1024, 1440];
 let fails = 0;
 const ok = (c, m) => { console.log('    ' + (c ? 'pass  ' : 'FAIL  ') + m); if (!c) fails++; };

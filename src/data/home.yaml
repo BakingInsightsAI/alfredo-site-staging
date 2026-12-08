@@ -315,6 +315,22 @@ v15:
   # The price here is the one on the pricing page, in the same words:
   # pages.yaml carries "Less than $3.30 a day" against the $99 tier. One
   # figure, written once the same way, so the two pages cannot drift.
+  # v23. The page used to make the wordmark its heading, which told a
+  # search engine that this page is about the word "alfredo" and nothing
+  # else. The heading is the sentence that says what Alfredo is and what
+  # it costs, and the wordmark is what it always was, a drawing of the
+  # name, now carrying that name as its own label rather than borrowing
+  # the heading's.
+  #
+  # The brand belongs in front of the heading, and there are two ways to
+  # put it there. Which one is used is decided by measurement, not by
+  # preference: see the comment on the hero in index.astro.
+  logo_alt: "Alfredo by BakingInsightsAI"
+  h1_prefix: "Alfredo by BakingInsightsAI:"
+  # The heading after the prefix. Lower case because a colon does not
+  # start a new sentence, and written out rather than computed from
+  # lede_strong so that nothing has to lower case a letter at build time.
+  h1_tail: "your weekly business consultant, for less than $3.30 a day."
   lede_strong: "Your weekly business consultant, for less than $3.30 a day."
   lede: >-
     Alfredo reads your sales, costs, guests, reviews and the places

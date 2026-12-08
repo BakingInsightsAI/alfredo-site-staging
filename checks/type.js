@@ -36,8 +36,9 @@
        node checks/type.js
        ENGINE=webkit BASE=.../ node checks/type.js                */
 const { ENGINE, launch } = require('./engine.js');
+const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
-const PAGES = (process.env.PAGES || 'index.html,product.html,honesty.html,pricing.html,pilot.html,faq.html').split(',');
+const PAGES = ALL_PAGES();
 const SETS = { 1440: [96, 64, 44, 28, 21, 17, 15, 13], 390: [56, 40, 30, 22, 18, 16, 14, 13] };
 const FLOOR = 12;
 
@@ -124,8 +125,10 @@ const READ = ([allowed, floor]) => {
         const cs = getComputedStyle(h);
         const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.1;
         const box = h.getBoundingClientRect();
-        /* The home page's h1 is the logo with a visually hidden word, so it
-           has no line box to count. */
+        /* Kept for a heading drawn rather than set, which has no line box
+           to count. The home page used to be one: its h1 was the wordmark.
+           Since v23 the home page's h1 is the sentence under the wordmark,
+           so it counts like every other. */
         if (!box.height || !lh || parseFloat(cs.fontSize) < 2) return { lines: 1, text: 'logo' };
         return { lines: Math.round(box.height / lh), text: (h.textContent || '').trim().slice(0, 48) };
       });

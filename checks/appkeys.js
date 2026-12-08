@@ -24,6 +24,7 @@
        node checks/appkeys.js
        BASE=.../ node checks/appkeys.js                           */
 const { chromium } = require('playwright');
+const { pages: ALL_PAGES } = require('./pages.js');
 const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 
@@ -157,7 +158,7 @@ const here = (pg) => pg.evaluate(() => {
 
   /* ------------------------------------------- 6. no positive tabindex */
   console.log('\n  NOTHING JUMPS THE QUEUE');
-  for (const p of ['index.html', 'product.html', 'honesty.html', 'pilot.html', 'pricing.html', 'faq.html']) {
+  for (const p of ALL_PAGES()) {
     await pg.goto(BASE + p, { waitUntil: 'networkidle' });
     const positive = await pg.evaluate(() =>
       [...document.querySelectorAll('[tabindex]')].filter(e => +e.getAttribute('tabindex') > 0)

@@ -190,7 +190,7 @@ const widest = () => document.documentElement.scrollWidth;
   {
     const ctx = await b.newContext({ viewport: VP, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
     const pg = await ctx.newPage();
-    for (const page of ['index.html', 'product.html']) {
+    for (const page of ['index.html', 'product.html', 'restaurants.html']) {
       await pg.goto(BASE + page, { waitUntil: 'networkidle' });
       await pg.waitForTimeout(900);
       const r = await pg.evaluate(() => {
