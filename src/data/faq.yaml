@@ -27,7 +27,9 @@ sections:
   - key: "how"
     heading: "How it works with my business"
   - key: "price"
-    heading: "Price and privacy"
+    # v25: privacy moved to the top of the page, so this group is price.
+    # The key is unchanged, so #g-price and every link to it still work.
+    heading: "Price"
 
 entries:
   # In the order a reader meets them, group by group: the plain question
@@ -45,6 +47,15 @@ entries:
   - q: "Who is Alfredo for?"
     section: "what"
     a: "Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions."
+
+  # v25. Third, in the group a reader meets first, because what happens to
+  # a business's own numbers is not a question about price and it was
+  # being answered at the bottom of the page. The entries are rendered
+  # group by group and the structured data is built from this list in file
+  # order, so third here is third in both.
+  - q: "Is my data private and secure?"
+    section: "what"
+    a: "Yes, and we take it very seriously. Your data belongs to your business. No other customer can ever see it, and it is never sold, never shared, and never used to train AI models. Access is limited to your own team and the few people at Alfredo who need it to run and support your account."
 
   - q: "How is Alfredo different from a restaurant analytics dashboard?"
     section: "what"
@@ -99,9 +110,6 @@ entries:
     section: "price"
     a: "The first 10 businesses get every feature, with no limits, free for six months, and {spots} of 10 spots are still open. After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change. We only ask for payment details if you choose to continue. If you stop, nothing is charged."
 
-  - q: "Is my data private?"
-    section: "price"
-    a: "Yes, your data is private to your business. Only you and the Alfredo team can see it, and it is never used for any other customer or to train AI models."
 
 cta_heading: "Still have a question?"
 cta_body: "Ask us directly and we will answer honestly, including when the answer is no. We reply within one business day, and a 30 minute call shows you Alfredo and what you would get from it."

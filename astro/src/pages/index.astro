@@ -127,6 +127,28 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
         </div>
       </div>
 
+      {/* The line about what happens to all of this, under the drawing
+          rather than inside it.
+
+          It was under the five sources, in their own column, which is
+          where it belongs at 1440 and only there. Below the laptop the
+          drawing collapses to one column and the wires fan from the
+          source cards down to the middle: the amber curves were drawn
+          straight through the sentence, and the pixel sweep read the
+          brightest thing under the words as the ground and put the
+          contrast at 1.09 against a floor of 4.5. A line a reader has to
+          pick out of a drawing is not a line.
+
+          Here it is clear of the wire field at every width, and it reads
+          as a note on the whole of what Alfredo looks at, which is what
+          it is about.
+
+          No icon: a lock would be the site's first inline icon beside
+          running text, and the brief says the existing icon style or
+          none. There is no such style here, only the logo and the two
+          social marks in the footer. */}
+      <p class="srcs-note">{v.sources_privacy}</p>
+
       <p class="steps">
         {findings.map(() => <i aria-hidden="true"></i>)}
         <span>{home.app.label}</span>

@@ -346,3 +346,35 @@ it the check fails and says so rather than skipping quietly.
 
 To see it catch something, delete one `User-agent:` line from the
 production shaped robots.txt and run it again.
+
+## privacy.js
+
+What the site says about a customer's own numbers, and what it must never
+say.
+
+One promise, in three places: the questions page, the trust card on Why
+trust it, and the line under the five sources all have to say never sold,
+never shared, never used to train AI. Three pages saying three slightly
+different things about data is how a reader decides none of them is load
+bearing.
+
+The retired sentence, "Only you and the Alfredo team can see it", must not
+come back anywhere, in copy, in a machine file or in structured data.
+
+And nothing unconfirmed: encryption, SOC, GDPR, HIPAA, certified. Each is
+the kind of word that gets added to a privacy paragraph because it sounds
+like it belongs there. Adding one has to be a decision somebody makes on
+purpose, not a sentence that slips in.
+
+It also holds the new homepage line at 390, 768 and 1440 in both themes:
+drawn, inside the page, at or over the 14px floor, using at least 80 per
+cent of its own column, and no more than four lines. The last two are
+there because the line first shipped 52px wide and 291px tall at 390, one
+word a line, while every assertion about it being drawn and inside the
+page passed.
+
+    node checks/privacy.js
+    BASE=.../ node checks/privacy.js
+
+To see it catch something, take `.srcs-note { grid-column: 1 / -1; }` out
+of the served stylesheet and run it again.

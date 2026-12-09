@@ -337,6 +337,12 @@ v15:
     nearby, then tells you exactly what to try this week to bring more
     people in and make more from each visit. Built for independent
     restaurants, bars, breweries, cafes, bakeries and food trucks.
+  # v25. One line under the five sources, where a reader has just been
+  # told what Alfredo reads and is most likely to wonder what happens to
+  # it. Short because it sits beside the diagram: the whole promise is on
+  # the questions page and on Why trust it, and this is the part that
+  # answers the question the diagram raises.
+  sources_privacy: "Your data stays private to your business. Never shared, never sold, never used to train AI."
   cta_call: Request a 30 minute call
   cta_think: See how it thinks
   # Between the team line and the offer: the promise the rest of the

@@ -1048,6 +1048,10 @@ html[data-theme="light"] .scene { background: none; }
   box-shadow: inset 0 1px 0 var(--glass-top), var(--glass-shadow);
   transition: border-color var(--t-panel) var(--ease-in-out), box-shadow var(--t-panel) var(--ease-in-out), filter var(--t-panel) var(--ease-in-out);
 }
+/* v25. The line about what happens to the data, under the drawing. Small
+   text in the page's muted ink, on the section's own ground where nothing
+   is drawn over it. */
+.srcs-note { margin-top: 20px; max-width: 52ch; font-size: var(--t-small); color: var(--mute); }
 .node b { display: block; font-size: var(--t-body); font-weight: 600; }
 .node small { display: block; font-size: var(--t-small); color: var(--mute); margin-top: 1px; }
 .node.on { border-color: rgba(244,163,64,.75); box-shadow: inset 0 1px 0 var(--glass-top), 0 0 30px rgba(244,163,64,.18); }

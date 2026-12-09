@@ -443,6 +443,10 @@ def llms_txt(data):
         "Alfredo connects to the POS system you already use, with no new hardware and",
         "no staff training.",
         "",
+        "Customer data is private to each business. It is never sold, never shared, and",
+        "never used to train AI models. Access is limited to the customer's own team and",
+        "the Alfredo staff who run and support the account.",
+        "",
         "## Pages",
         "",
     ]
