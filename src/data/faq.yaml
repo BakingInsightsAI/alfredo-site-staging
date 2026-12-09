@@ -69,7 +69,7 @@ entries:
 
   - q: "Does Alfredo work with my POS?"
     section: "how"
-    a: "Alfredo connects to the POS you already use, with no new hardware and no staff training. We confirm your setup on the call."
+    a: "Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call."
 
   - q: "How long does setup take?"
     section: "how"

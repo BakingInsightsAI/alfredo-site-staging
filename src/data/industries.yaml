@@ -14,7 +14,10 @@
 #
 # The two examples on each page are invented, and each carries the
 # visible label the site gives every invented example.
-closing: "Alfredo works with the POS you already use. You approve every change, and each one ends with a verdict: Worked, No effect, Backfired, or Not enough information. The first 10 businesses get every feature, with no limits, free for six months."
+# "the POS system you already use", in full, everywhere. It is the one
+# phrase for the POS on this site, and checks/words.js fails on the
+# shorter form.
+closing: "Alfredo works with the POS system you already use. You approve every change, and each one ends with a verdict: Worked, No effect, Backfired, or Not enough information. The first 10 businesses get every feature, with no limits, free for six months."
 looks_at_heading: "What Alfredo looks at"
 try_label: "Try this:"
 label_illustrative: "Illustrative example"
