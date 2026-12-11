@@ -125,9 +125,13 @@ const WATCH = `
           await pg.waitForTimeout(700);
           await pg.locator('.out').nth(3).click();
         } else if (page === 'product.html') {
+          /* A row in This week, then a tab. The chapter strip this used
+             to press is not on the page since v26, and a locator for a
+             control that is not there waits thirty seconds and takes the
+             suite down rather than reporting a slow response. */
           await pg.locator('#weekly-list .row').nth(1).click();
           await pg.waitForTimeout(700);
-          await pg.locator('.chnav a').nth(3).click();
+          await pg.locator('.otab').nth(2).click();
         }
         /* Any other page has no interaction of its own: an industry page
            is a heading, a list, two cards and a call, and the only things

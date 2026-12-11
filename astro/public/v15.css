@@ -1267,6 +1267,74 @@ html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
 
 .ch { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 56px; align-items: center; padding-block: calc(var(--gap-sec) / 2); scroll-margin-top: 84px; }
 .ch.flip .txt { order: 2; }
+/* v26. A section on the product page that is one column rather than words
+   beside a frame: the tab set and the full list. Same vertical rhythm and
+   the same scroll margin as .ch, because they sit in the same stack and a
+   link landing on one should stop in the same place. */
+.ch-full { padding-block: calc(var(--gap-sec) / 2); scroll-margin-top: 84px; }
+/* The first part after the hero starts nearer to it. A .ch is two
+   columns centred against each other, so its words begin below its own
+   padding edge rather than at it, and with the chapter strip gone from
+   between the two there was 188px between the last line of the hero and
+   the first line under it, against the 172px one section's spacing
+   accounts for. checks/heroes.js calls the difference a hole, and it is
+   one. Only the first part, because everywhere else the two paddings
+   meeting is the page's rhythm and not a gap. */
+.band > .wrap > .ch:first-child,
+.band > .wrap > .ch-full:first-child { padding-top: 32px; }
+/* An id a link from somebody's inbox still asks for, kept alive at the
+   top of the section that answers it.
+
+   These were .sr-only spans, which is position: absolute and clipped to
+   one pixel. A browser given one of them scrolls that pixel to the top of
+   the viewport, and the pixel is wherever the absolute box happened to
+   land: measured at 1280, product.html#board put the top of This week
+   342px above the screen, so the reader arrived below its heading with no
+   idea what they were looking at. Nothing showed it, because an anchor
+   that lands in the wrong place looks exactly like one that works.
+
+   In flow, no height, and the same scroll margin the sections carry, so
+   the reader lands on the section's own top edge. */
+.anchor-alias { display: block; height: 0; scroll-margin-top: 84px; }
+.ch-full h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
+
+/* The four tabs. Pills in the site's own button style, so there is no new
+   control here: .btn carries the shape, the focus ring and the 44px, and
+   these add only which one is chosen.
+
+   A row that wraps, never one that scrolls sideways. A tab a reader has
+   to find by dragging is a tab they will not find. */
+.otabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.otab[aria-selected="true"] { border-color: var(--ring); color: var(--ink); background: var(--s-2, rgba(255,255,255,.07)); }
+html[data-theme="light"] .otab[aria-selected="true"] { background: rgba(20,17,23,.07); }
+.opane { margin-top: 26px; }
+.opane-lede { color: var(--mute); max-width: 56ch; }
+.opane > .stage { margin-top: 18px; }
+/* Clear of the frame above it. The stage casts a shadow on the page, and
+   measured off the rendered pixels the muted ink in that shadow came to
+   4.22 against a floor of 4.5: the ground under those words is not the
+   page's own ground. Full ink and clear of the shadow, because the line
+   says what else is in the job and is not something to skip. */
+.opane-also { margin-top: 20px; max-width: 64ch; color: var(--ink); }
+/* A pane that is off is out of the page, not merely invisible: hidden is
+   what the script toggles and what every check that walks the document
+   reads. Browsers drop display:none for [hidden] when any display is set
+   on the element, so this says it again. */
+.opane[hidden] { display: none; }
+/* With no scripting there is nothing to press, so all four jobs are
+   shown rather than one and three a reader cannot reach. The bootstrap
+   in the head puts `js` on the html element, so this is the real
+   question "did any script run", not a guess about the browser. */
+html:not(.js) .opane[hidden] { display: block; }
+html:not(.js) .otabs { display: none; }
+
+/* The full list. Eleven quiet cards, name then one line, in the glass the
+   rest of the site uses for a card. */
+.flist { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
+.flist li { padding: 16px 18px; border-radius: 16px; }
+.flist b { display: block; }
+.flist span { display: block; margin-top: 4px; color: var(--mute); }
+.flist-foot { margin-top: 18px; max-width: 56ch; }
 .ch h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
 .ch .txt p { margin-top: 16px; font-size: var(--t-lead); color: var(--mute); max-width: 42ch; }
 .proof { margin-top: 20px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(131,225,182,.35); background: rgba(131,225,182,.08); font-size: var(--t-small); max-width: 46ch; color: var(--ink); }
@@ -1761,6 +1829,13 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .srcs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
   .srcs .node { grid-column: span 2; }
   .srcs .node:nth-child(4), .srcs .node:nth-child(5) { grid-column: span 3; }
+  /* v26. Four tabs on a phone sit two and two. flex-wrap does that on its
+     own once each one is wide enough to need the room, and this makes sure
+     of it: two per row, never four squeezed or one row scrolling off the
+     right edge. */
+  .otabs { gap: 8px; }
+  .otab { flex: 1 1 calc(50% - 4px); }
+  .flist { grid-template-columns: minmax(0, 1fr); }
   .node { padding: 9px 12px; }
   .node small { display: none; }
   .brain { width: 150px; }

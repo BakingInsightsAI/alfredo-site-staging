@@ -378,3 +378,44 @@ page passed.
 
 To see it catch something, take `.srcs-note { grid-column: 1 / -1; }` out
 of the served stylesheet and run it again.
+
+## tabs.js
+
+The four jobs behind four tabs on the product page, at 1440, 768 and 390,
+in both themes and both engines.
+
+The whole set is in the markup before any script runs: four tabs, four
+panes, four stages, the first pane shown. So the first thing here is that
+the page is whole and correct with nothing pressed, and the rest is what
+pressing does. One pane at a time, by pointer and by arrow key, round the
+end and back. The row wraps rather than scrolling sideways, no two pills
+overlap, each clears 44px.
+
+Then each stage, opened from a pane that was hidden, which is the state
+the long page never had: a Discounts row opens, a Track record answer
+selects, the Menu Approve responds. The frames size themselves from their
+own box and a box that was display:none has none, so a stage measured
+only in the pane that opens by default can look fine and be broken in the
+three that do not.
+
+    node checks/tabs.js
+    ENGINE=webkit BASE=.../ node checks/tabs.js
+
+To see it catch something, take the `hidden` off one pane in the served
+product.html and run it again.
+
+## productcopy.js
+
+What the product page must and must not say after v26.
+
+"Request a demo", "fish tacos" and "Monday discount" have to be gone, read
+off the markup rather than the rendered text because a hidden pane is
+still part of the page and a retired example hiding in one is still on it.
+Then: one h1, every stage carrying its visible Illustrative label, and
+every id an old link may ask for still on the page, including the eleven
+that belonged to parts the tabs took over or that came off entirely.
+
+    node checks/productcopy.js
+
+To see it catch something, put "Request a demo" back in the served page,
+delete one `Illustrative example`, or remove the `intel` span.

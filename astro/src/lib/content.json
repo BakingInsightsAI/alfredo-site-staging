@@ -1320,13 +1320,13 @@
     "product": {
       "intro": {
         "eyebrow": "What it does",
-        "heading": "What Alfredo finds, one part at a time.",
+        "heading": "Everything Alfredo does, in one place.",
         "lede": "Every finding comes with what to do about it. You decide. Alfredo keeps the record.",
         "nav_label": "Chapters"
       },
       "label": "Illustrative example",
       "hero_sources_label": "What Alfredo reads, every week",
-      "demo_note": "Interactive preview with illustrative numbers. Nothing is saved.",
+      "demo_note": "Illustrative numbers. Nothing is saved.",
       "overview": {
         "eyebrow": "Everything in one place",
         "heading": "What Alfredo looks at.",
@@ -1762,8 +1762,95 @@
       "close": {
         "heading": "See what Alfredo finds in your numbers.",
         "body": "A short conversation about what Alfredo could help you try.",
-        "cta": "Request a demo",
+        "cta": "Request a 30 minute call",
         "cta_href": "pilot.html#pilot"
+      },
+      "week_intro": "You choose what to try and when to check back.",
+      "outcomes": {
+        "eyebrow": "What Alfredo looks after",
+        "heading": "Four jobs, one place.",
+        "nav_label": "What Alfredo looks after",
+        "tabs": [
+          {
+            "key": "guests-in",
+            "stage": "around",
+            "name": "Bring more guests in",
+            "lede": "The places around you, who has gone quiet, and what reviews say about you and the places nearby.",
+            "also": "Also in here: guests who stopped coming, your reviews next to nearby places, busy times around you."
+          },
+          {
+            "key": "sales",
+            "stage": "menu",
+            "name": "Grow sales",
+            "lede": "A menu built around what sells and what earns, and the pairs guests already order together.",
+            "also": "Also in here: pairings guests already choose, sales by item, hour and day."
+          },
+          {
+            "key": "margins",
+            "stage": "discounts",
+            "name": "Protect margins",
+            "lede": "The money that leaves without a discount, and the costs that quietly went up.",
+            "also": "Also in here: ingredient costs to confirm, what each dish really earns."
+          },
+          {
+            "key": "works",
+            "stage": "track-record",
+            "name": "Know what works",
+            "lede": "Every change you try ends in one of four answers, including the ones that did not work.",
+            "also": "Also in here: your record of every change, baselines from before the change, a check back date you choose."
+          }
+        ]
+      },
+      "full_list": {
+        "eyebrow": "Everything in Alfredo",
+        "heading": "The full list, in one look.",
+        "foot": "Request a call and we will walk through the ones that matter to your business.",
+        "items": [
+          {
+            "name": "This week",
+            "line": "A short list of changes worth trying"
+          },
+          {
+            "name": "Track record",
+            "line": "Every change ends in one of four answers"
+          },
+          {
+            "name": "Around you",
+            "line": "Places nearby and when your area is busy"
+          },
+          {
+            "name": "Guests",
+            "line": "Regulars, and who has gone quiet"
+          },
+          {
+            "name": "Reviews",
+            "line": "Yours, next to the places down the street"
+          },
+          {
+            "name": "Costs",
+            "line": "Ingredient prices that quietly went up"
+          },
+          {
+            "name": "Discounts",
+            "line": "Money off list prices, recorded or not"
+          },
+          {
+            "name": "Pairings",
+            "line": "What guests already order together"
+          },
+          {
+            "name": "Menu",
+            "line": "Feature what sells and earns"
+          },
+          {
+            "name": "Recipe costing",
+            "line": "What each dish really earns"
+          },
+          {
+            "name": "Ask it anything",
+            "line": "Ask in plain words, get a plain answer"
+          }
+        ]
       }
     },
     "record": {

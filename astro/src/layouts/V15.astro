@@ -61,7 +61,16 @@ const footerParts = (() => {
 })();
 ---
 <!DOCTYPE html>
-<html lang="en">
+{/* v26. Light is what a first time visitor gets, and it is set here, in
+    the markup, rather than by the script below.
+
+    Set by the script, a reader with scripting off would get the dark
+    ground the stylesheet falls back to, and the one checks/charts.js
+    runs with scripting off would have been measuring the other theme.
+    Set here, the page is already light when the first byte is painted,
+    there is nothing to flash, and the script's only job is the one it
+    should have: honouring a choice somebody made. */}
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -83,7 +92,10 @@ const footerParts = (() => {
 <meta name="twitter:description" content={page.description}>
 {site.google_site_verification && <meta name="google-site-verification" content={site.google_site_verification} />}
 {site.bing_site_verification && <meta name="msvalidate.01" content={site.bing_site_verification} />}
-<meta name="theme-color" content="#000000">
+{/* The colour a phone paints its own chrome with. It has to be the
+    ground the reader is actually looking at, so it starts as the light
+    one and the toggle changes it with the theme. */}
+<meta name="theme-color" content="#f3efe9">
 <link rel="icon" type="image/png" href={SHARED + 'favicon.png'}>
 {/* Fonts are fetched in CORS mode even from our own origin, so crossorigin
     is required or the preload is thrown away. */}
@@ -99,7 +111,16 @@ const footerParts = (() => {
   (function () {
     var h = document.documentElement;
     h.className += ' js';
-    try { var t = localStorage.getItem('alfredo-theme'); if (t === 'light' || t === 'dark') h.dataset.theme = t; } catch (e) {}
+    /* The page is already light, so a visitor who has never been here
+       needs nothing from this. A saved choice is applied whichever way
+       it went, rather than only the dark one: writing it out both ways
+       means the stored answer wins over whatever the markup says, and
+       the markup is not the only thing holding the theme up. */
+    var t = null;
+    try { t = localStorage.getItem('alfredo-theme'); } catch (e) {}
+    if (t === 'dark' || t === 'light') { h.dataset.theme = t; }
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', h.dataset.theme === 'dark' ? '#000000' : '#f3efe9'); }
   })();
 </script>
 {blocks.map((b) => <script type="application/ld+json" set:html={b} />)}

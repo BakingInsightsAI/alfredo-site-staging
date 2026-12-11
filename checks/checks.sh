@@ -78,7 +78,10 @@ bash "$HERE/prodshape.sh" >/dev/null   # the production shaped copy the last che
 # prodshape rebuilds that tree from scratch, which takes the light copy
 # of it with it. So the copy is made here, after, rather than by whoever
 # called this: the speed gate reads it two steps later.
-if [ "$THEME" = light ]; then bash "$HERE/lightcopy.sh" >/dev/null; fi
+# A pass that asks for a theme gets a copy of the tree with that theme
+# forced on. The first pass asks for none and reads the build as served,
+# which since v26 is light.
+if [ -n "$THEME" ]; then bash "$HERE/themecopy.sh" "$THEME" >/dev/null; fi
 bash "$HERE/serve.sh" >/dev/null
 step words    env BASE="$BASE" node "$HERE/words.js"        # every copy rule, on every page
 step visible  env BASE="$BASE" node "$HERE/visible.js" --shots   # nothing with text left at opacity 0
@@ -102,8 +105,12 @@ step ai       env AI_MACHINE_FILES="$AI_MACHINE_FILES" /usr/local/bin/python3.13
 step meta     env BASE="$BASE" node "$HERE/meta.js"        # one h1, one description under 160, the prices in the markup
 step crawlers env BASE="$BASE" node "$HERE/crawlers.js"    # robots, and every address in the machine files
 step privacy  env BASE="$BASE" node "$HERE/privacy.js"     # one promise about a business own numbers, and no claim nobody checked
+step tabs     env BASE="$BASE" node "$HERE/tabs.js"        # one pane at a time, and every stage inside one still works
+step tabs-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/tabs.js"
+step prodcopy env BASE="$BASE" node "$HERE/productcopy.js" # what the product page must and must not say
 step flow     env BASE="$BASE" node "$HERE/flow.js"         # the whole journey, both sizes, both motion settings
 step theme    env BASE="$BASE" node "$HERE/theme.js"        # the toggle works, is kept, survives no storage
+step theme-wk env ENGINE=webkit BASE="$BASE" node "$HERE/theme.js"   # and the same in the other engine
 step clip     env BASE="$BASE" node "$HERE/clip.js"         # plays once, skips, replays, list in the server HTML
 step pin      env BASE="$BASE" node "$HERE/pin.js"          # one pinned bar at a time, flush to the top edge
 step header   env BASE="$BASE" node "$HERE/header.js"       # the header is one clean row at 390 and 1440
