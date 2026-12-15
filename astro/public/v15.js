@@ -49,7 +49,11 @@
      nothing there and the chapter strip is the only pinned bar. */
   var hdr = $('hdr');
   if (hdr && !document.body.classList.contains('pins-chapters')) {
-    var snap = function () { hdr.classList.toggle('is-stuck', window.scrollY > 20); };
+    /* v31. One pixel, not twenty. The band has to be painted as soon as
+       the page has moved at all: at a threshold of 20 the first twenty
+       pixels of scroll ran with the pill still floating and the strip
+       not yet there. */
+    var snap = function () { hdr.classList.toggle('is-stuck', window.scrollY > 1); };
     addEventListener('scroll', snap, { passive: true });
     snap();
   }

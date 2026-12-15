@@ -39,7 +39,12 @@ const { ENGINE, launch } = require('./engine.js');
 const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = ALL_PAGES();
-const SETS = { 1440: [96, 64, 44, 28, 21, 17, 15, 13], 390: [56, 40, 30, 22, 18, 16, 14, 13] };
+/* v31. The scale, as rule 15 of CLAUDE.md now writes it: display,
+   page title, section title, card title, a finding's observation, the
+   footer group title, the home proposition, lead, body, button,
+   supporting detail, label. A price is the page title size. */
+const SETS = { 1440: [80, 64, 44, 28, 26, 22, 24, 21, 17, 16, 15, 13],
+               390:  [48, 40, 30, 22, 22, 20, 20, 18, 16, 16, 14, 13] };
 const FLOOR = 12;
 
 let bad = 0;
@@ -122,6 +127,77 @@ const READ = ([allowed, floor]) => {
          `${p.padEnd(13)} nothing draws under ${FLOOR}px` + (r.tooSmall.length ? `: ${r.tooSmall.join('; ')}` : ''));
       ok(r.mutedMeaning.length === 0,
          `${p.padEnd(13)} nothing that carries meaning is muted` + (r.mutedMeaning.length ? `: ${r.mutedMeaning.join('; ')}` : ''));
+
+      /* ------------------------------------------------------ v31 ---
+         Four things the scale is only a scale if they hold. */
+      const v31 = await pg.evaluate(() => {
+        const seen = (e) => {
+          const cs = getComputedStyle(e);
+          if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+          return e.getClientRects().length > 0;
+        };
+        /* One size per heading level. An element that should look
+           smaller changes tag, not size. */
+        const levels = {};
+        for (const tag of ['h1', 'h2', 'h3']) {
+          const sizes = [...document.querySelectorAll(tag)].filter(seen)
+            /* The display line is its own role in the scale, written
+               once on the site, and it is a heading because that is
+               what it is to a reader using headings to move. Its size
+               is a decision, not drift, so it is not counted here. The
+               rule this enforces is that nothing else on a page quietly
+               picks a second size for a level. */
+            .filter((e) => !e.closest('.back'))
+            .map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize)));
+          levels[tag] = [...new Set(sizes)];
+        }
+        /* The serif floor. The two footer group titles are the
+           smallest serif the site draws. */
+        const serif = [];
+        /* Inter at 700 belongs inside a product visual, where it is a
+           data figure, and nowhere else. */
+        const heavy = [];
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (!n.nodeValue.trim()) continue;
+          const e = n.parentElement;
+          if (!e || e.closest('.sr-only, .skip, script, style') || !seen(e)) continue;
+          const cs = getComputedStyle(e);
+          const px = parseFloat(cs.fontSize);
+          const text = n.nodeValue.trim().slice(0, 28);
+          if (/newsreader/i.test(cs.fontFamily) && px < 16) {
+            serif.push(`${e.className || e.tagName} "${text}" at ${px}px`);
+          }
+          if (/inter/i.test(cs.fontFamily) && parseFloat(cs.fontWeight) >= 700
+              && !e.closest('.pos, .alf, .vis-real, .trk, .area, .clip')) {
+            heavy.push(`${e.className || e.tagName} "${text}"`);
+          }
+        }
+        /* The lines the audit named: substantive sentences that were
+           set at 13px and are not classifications. */
+        const SUBSTANTIVE = [
+          'Request a call and we will walk through',
+          'of 10 spots open',
+          'More than ten locations',
+          'We reply within one business day',
+        ];
+        const small = [];
+        for (const want of SUBSTANTIVE) {
+          const el = [...document.querySelectorAll('p, li, span, b, div')].filter(seen)
+            .find((e) => e.textContent.includes(want) && e.children.length <= 3);
+          if (!el) continue;
+          const px = Math.round(parseFloat(getComputedStyle(el).fontSize));
+          if (px <= 13) small.push(`"${want}" at ${px}px`);
+        }
+        return { levels, serif: serif.slice(0, 4), heavy: heavy.slice(0, 4), small };
+      });
+      for (const tag of ['h1', 'h2', 'h3']) {
+        const got = v31.levels[tag];
+        ok(got.length <= 1, `${p.padEnd(13)} every ${tag} is one size${got.length > 1 ? `, BUT ${got.length}: ${got.join(', ')}px` : got.length ? ` (${got[0]}px)` : ' (none on this page)'}`);
+      }
+      ok(v31.serif.length === 0, `${p.padEnd(13)} no serif under 16px${v31.serif.length ? ': ' + v31.serif.join('; ') : ''}`);
+      ok(v31.heavy.length === 0, `${p.padEnd(13)} no Inter 700 outside a product visual${v31.heavy.length ? ': ' + v31.heavy.join('; ') : ''}`);
+      ok(v31.small.length === 0, `${p.padEnd(13)} no substantive line left at 13px${v31.small.length ? ': ' + v31.small.join('; ') : ''}`);
       /* An h1 is set in display type, so every line of it costs the reader
          64px of height before the page has said anything. Four lines of it,
          which is what About's h1 ran to while every other page's ran to two,

@@ -139,6 +139,98 @@ const READ = ([mostEmpty]) => {
       ok(r.holes.length === 0,
          `${p.padEnd(13)} and no hole over ${MOST_EMPTY}px` +
          (r.holes.length ? `: ${r.holes.slice(0, 3).join('; ')}` : ''));
+
+      /* ------------------------------------------------------ v31 ---
+         Two things about the top of the page. */
+      if (w === 390) {
+        /* The first words clear the header band. */
+        const first = await pg.evaluate(() => {
+          const root = document.querySelector('main') || document.body;
+          const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            if (!n.nodeValue.trim()) continue;
+            const e = n.parentElement;
+            if (!e || e.closest('.sr-only, .skip, .hdr, .staging-bar')) continue;
+            const cs = getComputedStyle(e);
+            if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+            const rg = document.createRange(); rg.selectNodeContents(n);
+            const bb = [...rg.getClientRects()].filter((x) => x.height > 2)[0];
+            if (!bb) continue;
+            return { top: Math.round(bb.top), text: n.nodeValue.trim().slice(0, 24) };
+          }
+          return null;
+        });
+        ok(first && first.top >= 96,
+           `${p.padEnd(13)} the first words start clear of the header (${first ? first.top + 'px, "' + first.text + '"' : 'no text found'})`);
+
+        /* And once the page has moved, the band is painted: the point
+           one pixel down the middle of the screen is the header, not
+           whatever is scrolling under it. The band used to fade in over
+           250ms, and for those 250ms this was the page. */
+        await pg.evaluate(() => window.scrollTo(0, 300));
+        await pg.waitForTimeout(60);
+        const at = await pg.evaluate(() => {
+          const e = document.elementFromPoint(195, 1);
+          if (!e) return { hit: 'nothing' };
+          return { inHeader: !!e.closest('.hdr'), hit: (e.className || e.tagName).toString().split(' ')[0] };
+        });
+        ok(at.inHeader, `${p.padEnd(13)} and 60ms after a 300px scroll the top of the screen is the band (${at.hit})`);
+
+        /* That one cannot fail for the fault it is aimed at: the fixed
+           wrapper is at the top of the screen whether or not the band
+           is painted, so elementFromPoint answers "hdr" either way. It
+           was written as asked and kept, and this is the one that
+           measures what a reader sees.
+
+           The top strip is captured the instant the page has moved and
+           again once everything has settled. If the band covers from
+           the first pixel the two are the same picture. If it fades in,
+           the first one is whatever was scrolling underneath. */
+        await pg.evaluate(() => window.scrollTo(0, 0));
+        await pg.waitForTimeout(250);
+        /* Scroll, then wait for the engine to have actually moved and
+           painted one frame, and shoot then. Shooting the instant after
+           scrollTo returns raced WebKit: sometimes the capture was the
+           unscrolled page, which read as the band missing and moved
+           from page to page between runs. One frame is around 16ms,
+           far inside the 250ms a fade would take, so what this is here
+           to catch is still caught. */
+        await pg.evaluate(() => new Promise((done) => {
+          window.scrollTo(0, 300);
+          requestAnimationFrame(() => requestAnimationFrame(() => done(window.scrollY)));
+        }));
+        const shotNow = (await pg.screenshot({ clip: { x: 0, y: 0, width: 390, height: 2 } })).toString('base64');
+        await pg.waitForTimeout(500);
+        const shotSettled = (await pg.screenshot({ clip: { x: 0, y: 0, width: 390, height: 2 } })).toString('base64');
+        const band = await pg.evaluate(async ([a, c]) => {
+          const read = async (b64) => {
+            const im = new Image();
+            await new Promise((r) => { im.onload = r; im.src = 'data:image/png;base64,' + b64; });
+            const cv = document.createElement('canvas');
+            cv.width = im.width; cv.height = im.height;
+            const g = cv.getContext('2d', { willReadFrequently: true });
+            g.drawImage(im, 0, 0);
+            return g.getImageData(0, 0, im.width, im.height).data;
+          };
+          const x = await read(a), y = await read(c);
+          let worst = 0, n = 0;
+          for (let i = 0; i < x.length; i += 4) {
+            const d = Math.max(Math.abs(x[i] - y[i]), Math.abs(x[i + 1] - y[i + 1]), Math.abs(x[i + 2] - y[i + 2]));
+            if (d > 6) n++;
+            if (d > worst) worst = d;
+          }
+          return { n, worst, total: x.length / 4 };
+        }, [shotNow, shotSettled]);
+        /* The brief lets the glass keep animating; what it does not let
+           through is the page showing. Those are different sizes of
+           difference: with the band arriving late the top strip was
+           155 channels away from its settled self, and with only the
+           blur still landing it is in the twenties. */
+        ok(band.worst <= 48,
+           `${p.padEnd(13)} and the band is painted from the first pixel of scroll (worst channel ${band.worst} against 48, ${band.n} of ${band.total} px moved)`);
+        await pg.evaluate(() => window.scrollTo(0, 0));
+        await pg.waitForTimeout(60);
+      }
     }
     await ctx.close();
   }

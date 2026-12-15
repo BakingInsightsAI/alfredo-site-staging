@@ -24,7 +24,9 @@ const spots = site.founding_spots_open;
           it used to be buried between the cards and the comparison. */}
       <aside class="hero-vis band-offer" id="foundingOffer">
         <span class="eyebrow"><i></i>{site.founding.label}</span>
-        <h2 class="t-h3" style="margin-top:10px">{site.founding.body}</h2>
+        {/* v31. An h3, because it is set at the card title size. An
+            element that should look smaller changes tag, not size. */}
+        <h3 style="margin-top:10px">{site.founding.body}</h3>
         <p class="note" style="margin-top:10px">{`${spots} of 10 ${site.founding.spots_tail}. ${pr.founding_who}`}</p>
         <div class="spots" aria-hidden="true">
           {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}

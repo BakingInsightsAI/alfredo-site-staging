@@ -103,17 +103,38 @@
      decision about what matters; thirty one sizes is no decision at all.
      Nothing goes below 13px. checks/type.js measures every text node on
      every page against this list and fails on anything else. */
-  --t-display: 96px;   /* the close only */
+  --t-display: 80px;   /* the close only, once on the site */
   --t-h1: 64px;
   --t-h2: 44px;
   --t-h3: 28px;
+  --t-foot: 22px;      /* the two footer group titles, the smallest serif */
+  --t-prop: 24px;      /* the home proposition, once on the site */
+  --t-find: 26px;      /* a finding's observation line, home and industry */
+  --t-price: 64px;     /* a plan's price, the page title size */
   --t-lead: 21px;      /* the paragraph under an h1 or h2 */
   --t-body: 17px;
-  --t-small: 15px;     /* supporting lines, chips, source labels, notes */
-  --t-label: 13px;     /* eyebrows, tags, table headers, nothing else */
-  --lh-tight: 1.02;
-  --lh-head: 1.05;
-  --lh-body: 1.6;
+  --t-btn: 16px;       /* buttons, one size at every width */
+  --t-small: 15px;     /* supporting lines, chips, source labels */
+  --t-label: 13px;     /* dates, Illustrative example, legal, nothing else */
+
+  /* v31. A leading per role rather than three shared ones. A heading
+     wants a different line gap at 80px than at 28px, and reading one
+     number off this list is how a rule stays a rule. */
+  --lh-tight: 1.02;    /* display */
+  --lh-h1: 1.08;
+  --lh-h2: 1.12;
+  --lh-h3: 1.22;
+  --lh-foot: 1.25;
+  --lh-prop: 1.35;
+  --lh-lead: 1.50;
+  --lh-body: 1.55;
+  --lh-func: 1.40;     /* a functional title: Inter 600 at body size */
+  --lh-small: 1.50;
+  --lh-label: 1.35;
+  --lh-btn: 1.30;
+  /* Kept: rules written before v31 still ask for it, and it is the
+     heading leading they meant. */
+  --lh-head: 1.12;
   --measure: 62ch;     /* body text never runs wider */
 
   /* ------------------------------------------------------ the rhythm --
@@ -214,12 +235,17 @@
 @media (max-width: 640px) {
   :root { --clip-reserve: 0px; }
   :root {
-    --t-display: 56px;
+    --t-display: 48px;
     --t-h1: 40px;
     --t-h2: 30px;
     --t-h3: 22px;
+    --t-foot: 20px;
+    --t-prop: 20px;
+    --t-find: 22px;
+    --t-price: 48px;
     --t-lead: 18px;
     --t-body: 16px;
+    --t-btn: 16px;
     --t-small: 14px;
     --t-label: 13px;
     --gap-sec: 64px;
@@ -330,13 +356,16 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
 
 /* Type classes, so no template ever writes a size inline again. Every
    inline font declaration on this site has been replaced by one of these. */
-.t-h2     { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
-.t-h3     { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
-.t-lead   { font: 400 var(--t-lead)/1.45 Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-h2     { font: 500 var(--t-h2)/var(--lh-h2) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+.t-h3     { font: 500 var(--t-h3)/var(--lh-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
+.t-prop   { font: 600 var(--t-prop)/var(--lh-prop) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
+.t-lead   { font: 400 var(--t-lead)/var(--lh-lead) Inter, 'Inter fallback', system-ui, sans-serif; }
 .t-body   { font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; }
-.t-strong { font: 600 var(--t-body)/1.45 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
-.t-small  { font: 400 var(--t-small)/1.5 Inter, 'Inter fallback', system-ui, sans-serif; }
-.t-label  { font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; }
+.t-strong { font: 600 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
+.t-small  { font: 400 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; }
+/* v31. 500, not 600. A label is a classification, and at 13px the
+   heavier weight was reading as emphasis rather than as a tag. */
+.t-label  { font: 500 var(--t-label)/var(--lh-label) Inter, 'Inter fallback', system-ui, sans-serif; }
 
 /* <small> has a browser default of 0.833em, which is how 12.5px and
    11.7px text survived a stylesheet that names no size under 13px.
@@ -345,16 +374,21 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
    are the two places a browser default can walk back into a stylesheet
    that names no size outside the scale: .plan h2 became .plan h3 and the
    card's name instantly rendered at the browser's 1.17em. */
-h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
-h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
-h3 { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
-h4 { font: 600 var(--t-body)/1.4 Inter, 'Inter fallback', system-ui, sans-serif; }
+h1 { font: 500 var(--t-h1)/var(--lh-h1) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
+h2 { font: 500 var(--t-h2)/var(--lh-h2) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+h3 { font: 500 var(--t-h3)/var(--lh-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
+h4 { font: 600 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; }
 small { font-size: var(--t-small); }
-.tip small { font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; }
+.tip small { font: 500 var(--t-label)/var(--lh-label) Inter, 'Inter fallback', system-ui, sans-serif; }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 img, svg { max-width: 100%; }
+/* v31. Emphasis in running copy is 600. The browser's own 700 for b and
+   strong was the heaviest weight on pages that have no data in them,
+   and it read as a second voice. The product visuals set their own
+   weight on the figures they draw, which is the one place 700 belongs. */
+b, strong { font-weight: 600; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; border: 0; background: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
 
@@ -446,7 +480,7 @@ a.ind-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; 
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 12px 22px;
   border-radius: 999px;
-  font-weight: 600; font-size: var(--t-small); text-decoration: none; color: var(--ink);
+  font-weight: 600; font-size: var(--t-btn); line-height: var(--lh-btn); text-decoration: none; color: var(--ink);
   border: 1px solid rgba(255, 255, 255, .2);
   background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
   backdrop-filter: blur(16px) saturate(160%);
@@ -568,6 +602,18 @@ html[data-theme="light"] .btn.pri {
 }
 .hdr.is-stuck::before { opacity: 0; }
 .hdr.is-stuck::after { opacity: 1; }
+/* v31. The cover is on the wrapper itself, not on the pseudo element
+   that fades. ::after carries the blur and the edge and takes 250ms to
+   arrive; for those 250ms the top of the screen, the safe area with it,
+   was showing whatever was scrolling underneath. The wrapper's own
+   background appears with the class and has no transition, so coverage
+   is immediate and only the glass animates. */
+.hdr.is-stuck { background: rgba(10, 9, 12, .78); }
+html[data-theme="light"] .hdr.is-stuck { background: rgba(255, 255, 255, .86); }
+@supports not (backdrop-filter: blur(1px)) {
+  .hdr.is-stuck { background: #0a090c; }
+  html[data-theme="light"] .hdr.is-stuck { background: #fbf9f6; }
+}
 html[data-theme="light"] .hdr::before {
   background: rgba(255, 255, 255, .62);
   border-color: rgba(255, 255, 255, .95);
@@ -804,7 +850,11 @@ html[data-theme="light"] .theme-opt[aria-pressed="true"] { background: rgba(20,1
    One spotlight cone and one warm floor glow, over a black stage. */
 .hero {
   position: relative; overflow: hidden;
-  padding-block: 130px calc(var(--gap-sec) / 2);
+  /* v31. One clearance for the top of every page: 104px and the safe
+     area, which is the header band plus the gap under it. It was 130
+     here and 150 on the internal pages, and neither number was the
+     header's. */
+  padding-block: calc(104px + env(safe-area-inset-top, 0px)) calc(var(--gap-sec) / 2);
   background:
     radial-gradient(42% 60% at 70% 0%, rgba(249,196,125,.2), transparent 70%),
     radial-gradient(36% 24% at 70% 86%, rgba(216,67,106,.16), transparent 70%);
@@ -828,7 +878,11 @@ html[data-theme="light"] .theme-opt[aria-pressed="true"] { background: rgba(20,1
 html[data-theme="light"] .hero { background: none; }
 html[data-theme="light"] .hero::before { display: none; }
 
-.hero-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 56px; align-items: center; }
+/* v31. Top aligned, like the internal pages. Centred, the column of
+   words was being pushed down the screen by however tall the clip
+   beside it happened to be, which put "Introducing" 230px down a
+   1363px wide window. */
+.hero-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 56px; align-items: start; }
 .intro-word { font: 500 var(--t-h3)/1.15 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--gold); }
 html[data-theme="light"] .intro-word { color: var(--plum); }
 /* The name here is the real logo, not the word set in a serif. The
@@ -836,8 +890,13 @@ html[data-theme="light"] .intro-word { color: var(--plum); }
    and still indexed; the drawing beside it is what is seen. The box is
    the drawing's own, so there is no line height to leave a gap above
    or below it. */
-.word { margin: 14px 0 0; font-size: 0; line-height: 0; }
-.hero .lede { margin-top: 26px; max-width: 36ch; }
+.word { margin: 11px 0 0; font-size: 0; line-height: 0; }
+/* v31. The proposition is the one line on the site in this role:
+   Inter at 24 and 20, 600, which is heavier and smaller than the lead
+   paragraph it used to share a class with. A proposition is a claim,
+   not an introduction. */
+.hero .lede { margin-top: 24px; max-width: 42ch; }
+h1.lede { font: 600 var(--t-prop)/var(--lh-prop) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
 /* v23. The hero's first line is a heading now rather than a paragraph,
    and it has to read exactly as the paragraph did. Margins are already
    zeroed for every heading above, and .lede sets the size and the
@@ -846,9 +905,9 @@ html[data-theme="light"] .intro-word { color: var(--plum); }
    320, the same sentence set in Newsreader fits two lines where it used
    to take three, so every line under it moved up by 28px. This takes
    back the three the size and leading do not cover. */
-h1.lede { font-family: inherit; font-weight: 400; letter-spacing: normal; }
-.hero .cta { margin-top: 30px; }
-.proofline { margin-top: 20px; font-size: var(--t-small); color: var(--mute); max-width: 46ch; }
+h1.lede { letter-spacing: normal; }
+.hero .cta { margin-top: 24px; }
+.proofline { margin-top: 16px; font-size: var(--t-small); line-height: var(--lh-small); color: var(--mute); max-width: 52ch; }
 
 /* v28. The il forno mark, inside a line of words on the home page and
    on its own above the first trust card on Why trust it.
@@ -1295,7 +1354,7 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
    colour rather than a word anyone can read. */
 .kind {
   display: inline-block; margin-bottom: 6px;
-  font: 600 var(--t-label)/1 Inter, 'Inter fallback', system-ui, sans-serif; letter-spacing: .01em;
+  font: 600 var(--t-label)/var(--lh-label) Inter, 'Inter fallback', system-ui, sans-serif; letter-spacing: .01em;
   padding: 4px 9px; border-radius: 20px;
   border: 1px solid rgba(131,225,182,.45); color: var(--worked);
 }
@@ -1303,11 +1362,14 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
 html[data-theme="light"] .kind { color: var(--worked-ink); border-color: rgba(16,103,74,.4); }
 html[data-theme="light"] .kind.keep { color: #8a4c12; border-color: rgba(138,76,18,.4); }
 
-.out strong { display: block; font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
-.out small { display: block; margin-top: 5px; font-size: var(--t-small); color: var(--mute); }
+/* v31. The observation is the card. 26 and 22, between the card title
+   and the section title, because this one line is what a reader is here
+   to read. */
+.out strong { display: block; font: 500 var(--t-find)/var(--lh-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
+.out small { display: block; margin-top: 8px; font-size: var(--t-small); line-height: var(--lh-small); color: var(--mute); }
 .out .do { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-expand) var(--ease-arrive); }
-.out .do > span { overflow: hidden; display: block; font-size: var(--t-small); }
-.out .do > span i { display: block; margin-top: 8px; font-style: normal; padding: 8px 11px; border-radius: 9px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); }
+.out .do > span { overflow: hidden; display: block; font: 500 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; }
+.out .do > span i { display: block; margin-top: 12px; font-style: normal; padding: 8px 11px; border-radius: 9px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); }
 /* Heavier, without changing the box. Growing the border from 1px to
    2px moved every finding beside it, which the speed gate counts as a
    layout shift and allows none of. An inset shadow draws the same
@@ -1339,9 +1401,11 @@ html[data-theme="light"] .bw.is-act .out:not(.on) { filter: none; opacity: .5; }
    104px against 64px on a phone. The rounded corners are what mark the slab;
    they do not need the margin to do it. */
 html[data-theme="light"] .close { background: var(--ink); color: #f5f1ec; border-radius: 40px 40px 0 0; }
-.close .back { font: 500 var(--t-display)/.95 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.05em; }
+.close .back { font: 500 var(--t-display)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; }
 .close .back i { font-style: normal; color: var(--gold); }
-.close .lead { margin-top: 26px; font: 500 var(--t-h3)/1.3 Newsreader, 'Newsreader fallback', Georgia, serif; max-width: 30ch; }
+/* v31. A lead paragraph, not a second heading. Two serif sizes in a
+   row read as two titles and the second one is an explanation. */
+.close .lead { margin-top: 20px; font: 400 var(--t-lead)/var(--lh-lead) Inter, 'Inter fallback', system-ui, sans-serif; max-width: 52ch; }
 html[data-theme="light"] .close .lead { color: #f5f1ec; }
 .offer {
   margin-top: 48px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
@@ -1373,7 +1437,7 @@ html[data-theme="light"] .offer .btn.pri { background: var(--amber); border-colo
    rather than only naming it. On a phone the two stack and the visual
    sits under the lede. The bottom padding is ordinary section spacing
    now rather than the larger gap it had. */
-.phero { position: relative; padding-block: 150px calc(var(--gap-sec) / 2); background: radial-gradient(40% 70% at 80% 0%, rgba(249,196,125,.16), transparent 70%); }
+.phero { position: relative; padding-block: calc(104px + env(safe-area-inset-top, 0px)) calc(var(--gap-sec) / 2); background: radial-gradient(40% 70% at 80% 0%, rgba(249,196,125,.16), transparent 70%); }
 /* The product hero is one column and the chapter strip follows it
    immediately, so the strip is on the first screen of a phone. */
 .phero + .band .chwrap { margin-top: 0; }
@@ -1383,8 +1447,16 @@ body:has(.phero > .wrap:not(.phero-grid)) .phero { padding-bottom: 28px; }
 .chwrap + .ch { padding-top: 20px; }
 html[data-theme="light"] .phero { background: none; }
 .phero h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; max-width: 16ch; }
-.phero .lede { margin-top: 20px; }
-.phero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 56px; align-items: center; }
+.phero .lede { margin-top: 16px; max-width: 52ch; }
+/* v31. Top aligned. Centred, a taller illustration in the right column
+   pushed the page title down the screen, so the title's position was
+   decided by whatever was drawn beside it. */
+.phero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 56px; align-items: start; }
+/* Every page's title starts at the same height. The six industry pages
+   open on the title itself where the others open on an eyebrow, so
+   without this their h1 sat 39px higher than every other page's and
+   below the floor the rhythm check holds. */
+.phero-grid > div > h1:first-child { margin-top: 39px; }
 @media (max-width: 980px) { .phero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
 /* ------------------------------------------- what sits in a hero ---
@@ -1392,7 +1464,7 @@ html[data-theme="light"] .phero { background: none; }
    the four answers, the three steps, and a couple of questions. They
    share the glass and the ember of everything else. */
 .hero-vis { display: grid; gap: 10px; }
-.hero-vis .vis-label { font-size: var(--t-label); color: var(--mute); }
+.hero-vis .vis-label { font: 500 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--mute); }
 
 /* the plan prices */
 .vis-plans { display: grid; gap: 8px; }
@@ -1509,14 +1581,16 @@ html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
    A row that wraps, never one that scrolls sideways. A tab a reader has
    to find by dragging is a tab they will not find. */
 .otabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.otab { font: 500 var(--t-btn)/var(--lh-btn) Inter, 'Inter fallback', system-ui, sans-serif; min-height: 48px; }
+.otab[aria-selected="true"] { font-weight: 600; }
 .otab[aria-selected="true"] { border-color: var(--ring); color: var(--ink); background: var(--s-2, rgba(255,255,255,.07)); }
 /* The border too, not only the ground. A tab is a .btn as well as an
    .otab, and the light theme's own .btn rule counts one more thing than
    ".otab[aria-selected=true]" does, so it was the button's edge that
    won and the chosen tab kept everything but its ring. */
 html[data-theme="light"] .otab[aria-selected="true"] { background: rgba(20,17,23,.07); border-color: var(--ring); }
-.opane { margin-top: 26px; }
-.opane-lede { color: var(--mute); max-width: 56ch; }
+.opane { margin-top: 20px; }
+.opane-lede { color: var(--mute); max-width: 68ch; font: 400 var(--t-lead)/var(--lh-lead) Inter, 'Inter fallback', system-ui, sans-serif; }
 .opane > .stage { margin-top: 18px; }
 /* Clear of the frame above it. The stage casts a shadow on the page, and
    measured off the rendered pixels the muted ink in that shadow came to
@@ -1540,9 +1614,11 @@ html:not(.js) .otabs { display: none; }
    rest of the site uses for a card. */
 .flist { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
 .flist li { padding: 16px 18px; border-radius: 16px; }
-.flist b { display: block; }
-.flist span { display: block; margin-top: 4px; color: var(--mute); }
-.flist-foot { margin-top: 18px; max-width: 56ch; }
+.flist b { display: block; font: 600 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; }
+.flist span { display: block; margin-top: 7px; color: var(--mute); font: 400 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; max-width: 60ch; }
+/* v31. Out of the 13px note style: this is an invitation to act, not a
+   footnote under the grid. */
+.flist-foot { margin-top: 24px; max-width: 60ch; font: 500 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
 .ch h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
 .ch .txt p { margin-top: 16px; font-size: var(--t-lead); color: var(--mute); max-width: 42ch; }
 .proof { margin-top: 20px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(131,225,182,.35); background: rgba(131,225,182,.08); font-size: var(--t-small); max-width: 46ch; color: var(--ink); }
@@ -1578,6 +1654,12 @@ html[data-theme="light"] .stage { box-shadow: 0 40px 100px rgba(60,30,50,.28); }
 .det > div { overflow: hidden; }
 .det.open { grid-template-rows: 1fr; }
 .tip { margin: 10px 6px 6px; padding: 12px 14px; border-radius: 12px; background: rgba(244,163,64,.12); border-left: 2px solid var(--amber); font-size: var(--t-small); }
+/* v31. The six industry cards read like the home page's findings: the
+   observation at the finding size, the label at supporting size and
+   600, and the action as a functional line rather than a note. */
+.ixcard .t-h3 { font: 500 var(--t-find)/var(--lh-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
+.ixcard .tip { margin: 16px 0 0; font: 500 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; }
+.ixcard .tip small { font: 600 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; margin-bottom: 6px; }
 .tip small { display: block; color: var(--stage-mute); margin-bottom: 4px; }
 .sb {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1702,32 +1784,35 @@ html[data-theme="light"] .endcta { background: none; }
    for capitals, and sentence case does not want it. */
 .plan-flag { display: inline-flex; align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-size: var(--t-label); font-weight: 600; color: var(--gold); border: 1px solid rgba(244,163,64,.45); }
 html[data-theme="light"] .plan-flag { color: #8a4c12; border-color: rgba(138,76,18,.4); }
-.plan h3 { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; }
-.plan .who { color: var(--mute); font-size: var(--t-small); }
-.plan .price { font: 500 var(--t-h1)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
-.plan .price small { font: 400 var(--t-small)/1 Inter, 'Inter fallback', sans-serif; color: var(--mute); margin-left: 8px; }
+.plan h3 { font: 500 var(--t-h3)/var(--lh-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
+.plan .who { color: var(--ink); font: 500 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; }
+.plan .price { font: 500 var(--t-price)/1 Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
+.plan .price small { font: 400 var(--t-btn)/1 Inter, 'Inter fallback', sans-serif; color: var(--mute); margin-left: 8px; }
 .plan ul { display: grid; gap: 12px; align-content: start; margin-top: 4px; }
-.plan li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: var(--t-body); line-height: 1.45; color: var(--ink); }
+.plan li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
 .plan li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--amber); }
 .plan .btn { margin-top: auto; }
 .band-offer {
-  margin-top: 36px; border-radius: 22px; padding: 26px;
+  /* v31. No extra margin of its own. With the grid top aligned this was
+     36px of hero that pushed the pricing title to 359px down the page,
+     the furthest of any page on the site. */
+  margin-top: 0; border-radius: 22px; padding: 26px;
   background: var(--glass-fill); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid rgba(244,163,64,.35);
   box-shadow: inset 0 1px 0 var(--glass-top), 0 0 60px rgba(244,163,64,.14), var(--glass-shadow);
 }
 .compare { display: grid; gap: 10px; margin-top: 24px; }
-.compare li { padding: 14px 16px; border-radius: 14px; font-size: var(--t-small); color: var(--ink); }
+.compare li { padding: 14px 16px; border-radius: 14px; font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
 .compare-gold { border-color: rgba(244,163,64,.4); }
 .compare-gold b { color: var(--gold); }
 html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 
 .qa { border-radius: 16px; overflow: hidden; }
-.qa + .qa { margin-top: 10px; }
+.qa + .qa { margin-top: 12px; }
 .qa summary {
   list-style: none; cursor: pointer; padding: 16px 18px; min-height: 48px;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
-  font-size: var(--t-body); font-weight: 500;
+  font: 600 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif;
   transition: background var(--t-hover) var(--ease-in-out);
 }
 .qa summary::-webkit-details-marker { display: none; }
@@ -1735,9 +1820,9 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 @media (hover: hover) { html[data-theme="light"] .qa summary:hover { background: rgba(20,17,23,.05); } }
 .qa summary b { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); font-weight: 400; transition: transform var(--t-expand) var(--ease-arrive); }
 .qa[open] summary b { transform: rotate(45deg); }
-.qa .ans { padding: 0 18px 18px; color: var(--mute); font-size: var(--t-body); }
-.qa-group + .qa-group { margin-top: 36px; }
-.qa-group h3 { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; margin-bottom: 14px; }
+.qa .ans { padding: 0 18px 18px; color: var(--mute); font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; }
+.qa-group + .qa-group { margin-top: 48px; }
+.qa-group h3 { font: 500 var(--t-h3)/var(--lh-h3) Newsreader, 'Newsreader fallback', Georgia, serif; margin-bottom: 16px; }
 
 /* The index of the groups, beside the list rather than above it, so the
    four columns the questions do not use carry something a reader wants. */
@@ -1748,7 +1833,7 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 /* The five columns beside the form. */
 .form-aside { border-left: 1px solid var(--line); padding-left: 20px; }
 .form-aside ul { display: grid; gap: 10px; margin-top: 14px; }
-.form-aside li { font-size: var(--t-body); color: var(--ink); padding-left: 18px; position: relative; }
+.form-aside li { font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); padding-left: 18px; position: relative; }
 .form-aside li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
 .form-aside .note { margin-top: 18px; }
 
@@ -1780,7 +1865,7 @@ html[data-theme="light"] .bar-track i { background: rgba(20,17,23,.22); }
 .plan-flag { box-sizing: border-box; height: 30px; align-items: center; }
 .plan-flag:empty { visibility: hidden; }
 .plan-flag[aria-hidden="true"] { visibility: hidden; }
-.plan-lead { font-size: var(--t-small); color: var(--mute); margin-top: 4px; }
+.plan-lead { font: 600 var(--t-btn)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); margin-top: 4px; margin-bottom: 8px; }
 /* The food truck card: the same frame as the photographed ones, with a
    drawing where their photograph is. */
 .place-drawn .place-art {
@@ -1824,8 +1909,8 @@ html[data-theme="light"] .close .t-strong { color: #ffffff; }
    The .lede-setup rule that used to live here went with the setup line
    it coloured; that sentence is the clip's first caption now. */
 .hero .lede-sub {
-  margin-top: 12px; max-width: 46ch;
-  font-size: var(--t-body); line-height: 1.5; color: var(--mute);
+  margin-top: 12px; max-width: 64ch;
+  font-size: var(--t-body); line-height: var(--lh-body); color: var(--mute);
 }
 .hero .lede strong { font-weight: 500; color: var(--ink-strong); }
 .close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }
@@ -1863,13 +1948,13 @@ html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
 
 .promise { border-radius: 18px; padding: var(--pad-card); }
 .promise h3 { font: 500 var(--t-h3)/1.25 Newsreader, 'Newsreader fallback', Georgia, serif; }
-.promise p { margin-top: 8px; color: var(--mute); font-size: var(--t-small); }
+.promise p { margin-top: 12px; color: var(--mute); font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; max-width: 68ch; }
 .verdicts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 28px; }
 .verdict { border-radius: 16px; padding: var(--pad-card); border-top: 3px solid var(--c); }
-.verdict b { display: flex; align-items: center; gap: 8px; font-size: var(--t-body); color: var(--c-ink, var(--ink)); }
+.verdict b { display: flex; align-items: center; gap: 8px; font: 600 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--c-ink, var(--ink)); }
 .verdict b i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .verdict b i.h { background: transparent; border: 2px solid var(--c); }
-.verdict p { margin-top: 8px; font-size: var(--t-small); color: var(--mute); }
+.verdict p { margin-top: 8px; font: 400 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--mute); }
 .real { border-radius: 20px; padding: 24px; border-color: rgba(131,225,182,.4); }
 .real .figure { font: 500 var(--t-h1)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--worked); letter-spacing: -.03em; }
 html[data-theme="light"] .real .figure { color: #156a49; }
@@ -1890,8 +1975,8 @@ html[data-theme="light"] .real .figure { color: #156a49; }
 .step { border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
 .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,163,64,.45); color: var(--gold); font: 500 var(--t-body)/1 Newsreader, 'Newsreader fallback', Georgia, serif; }
 html[data-theme="light"] .step::before { color: #8a4c12; border-color: rgba(138,76,18,.35); }
-.step b { font-size: var(--t-body); }
-.step p { margin-top: 4px; color: var(--mute); font-size: var(--t-small); }
+.step b { font: 600 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; }
+.step p { margin-top: 6px; color: var(--mute); font: 400 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; }
 
 .form { border-radius: 20px; padding: 24px; display: grid; gap: 16px; margin-top: 28px; }
 .field { display: grid; gap: 7px; }
@@ -2008,15 +2093,19 @@ html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198
 .foot .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 @media (hover: hover) { .foot a:hover { color: var(--ink); } }
 @media (hover: hover) { html[data-theme="light"] .close + .foot a:hover { color: #fff; } }
-.foot h3 { font-size: var(--t-label); font-weight: 600; color: var(--ink); margin-bottom: 10px; }
-html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
+/* v31. Newsreader at 22 and 20, which is the smallest serif anywhere on
+   the site and the floor the type check holds. They were 13px Inter,
+   the same size as the legal line under them, so the footer read as one
+   undifferentiated block. */
+.foot h4 { font: 500 var(--t-foot)/var(--lh-foot) Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--ink); margin-bottom: 12px; }
+html[data-theme="light"] .close + .foot h4 { color: #f5f1ec; }
 /* Links at body with 10px between them. They were small type with the
    gap of a list of notes, which made the footer read as fine print
    rather than as the way out of the page. */
-.foot ul { display: grid; gap: 10px; font-size: var(--t-body); }
+.foot ul { display: grid; gap: 4px; font-size: var(--t-btn); }
 .foot .social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .foot .social svg { width: 18px; height: 18px; fill: currentColor; }
-.foot-foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--t-label); color: var(--mute); display: grid; gap: 6px; }
+.foot-foot { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--t-label); color: var(--mute); display: grid; gap: 6px; }
 
 /* staging only */
 /* Staging only, and it is a bar at the very top of the document, so the
@@ -2048,7 +2137,7 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
 /* ------------------------------------------------------------- widths ---- */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .hero { padding-top: 104px; }
+  .hero { padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
   .bw { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   /* Three and two, said out loud rather than left to wrapping.
      Five chips of different widths wrapped four onto the first row and left
@@ -2073,9 +2162,12 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .offer .cta { justify-content: flex-start; }
   .ch { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .ch.flip .txt { order: 0; }
-  .phero { padding-top: 104px; }
+  .phero { padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
   .phero-grid { gap: 22px; }
-  .phero .lede { margin-top: 16px; font-size: var(--t-body); }
+  /* v31: the size override is gone. A page introduction is a lead
+     paragraph at every width; shrinking it on a phone was the one
+     place the scale was decided by the screen. */
+  .phero .lede { margin-top: 16px; }
   .phero .note { margin-top: 12px !important; }
   /* The figure card stays, smaller. It is the one real number on the
      page and it earns its place; it does not earn a third of a phone
@@ -2099,7 +2191,7 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
      laptop has to stay on the first screen all the same, which is what
      checks/fold.js holds, so the air around it comes in and the lede
      sets a size smaller. */
-  .hero { padding-top: 76px; }
+  .hero { padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
   .hero-grid { gap: 20px; }
   /* The hero lede keeps lead size on a phone now that it carries only the
      strong line: the quieter second line under it is body size, and if both

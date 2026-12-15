@@ -142,7 +142,7 @@ pages:
 getting_started:
   heading: "Getting started"
   steps:
-    - name: "Request a demo."
+    - name: "Request a call."
       body: "Tell us a little about your place. We reply within one business day."
     - name: "A 30 minute call."
       body: "We show you Alfredo and what you would get from it."
