@@ -13,6 +13,7 @@ import V15 from '../layouts/V15.astro';
 import Clip from '../components/Clip.jsx';
 import { site, home, pages } from '../lib/data.js';
 import Logo from '../components/Logo.astro';
+import IlForno from '../components/IlForno.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
 const v = home.v15;
@@ -78,7 +79,14 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
           <a class="btn" href="#scene">{v.cta_think}</a>
         </div>
-        <p class="proofline">{`${home.proof.claim} ${v.proof_tail}`}</p>
+        {/* v28. The partner's mark sits inside the sentence, between
+            "every" and "location", at a little over the line's own size
+            and standing on its baseline. The spaces around it are real
+            spaces in the markup, so the line breaks where a line of
+            words would break and the mark is only ever on a line of its
+            own if the wrap puts it there. */}
+        <p class="proofline">{home.proof.claim_before}{' '}<IlForno
+          />{' '}{`${home.proof.claim_after} ${v.proof_tail}`}</p>
       </div>
       {/* #app is where the Action Center used to be anchored. The
           Action Center is not on this page any more, but the anchor has

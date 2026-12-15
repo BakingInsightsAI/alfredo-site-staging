@@ -273,7 +273,11 @@ app:
 
 # --------------------------------------------------------- 03 the proof
 proof:
-  claim: "Tested with a brewpub and live across a 14 location restaurant chain."
+  # v28. The line is in two halves because the partner's logo sits inside
+  # it, between "every" and "location". The template puts the mark
+  # between them, so the words stay here and the markup stays there.
+  claim_before: "Live across every"
+  claim_after: "location since October 2026. Tested with a brewpub."
   real_label: "From a real client"
   day_one: "On day one, Alfredo found 57 ingredient cost errors."
 

@@ -3,6 +3,7 @@
    the four promises as glass cards, the pairing story, and the shared
    track record from record.yaml. */
 import V15 from '../layouts/V15.astro';
+import IlForno from '../components/IlForno.astro';
 import { site, pages, record, home } from '../lib/data.js';
 
 const h = pages.honesty;
@@ -108,6 +109,17 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
     <div class="wrap">
       <h2>{h.promises_heading}</h2>
       <div class="grid2" style="margin-top:28px">
+        {/* v28. First among them, because it is the only one of these
+            cards that is a fact about somebody else rather than a
+            promise about us. Their mark is the link to them, and it
+            carries the name for anyone who cannot see it. */}
+        <div class="promise glass glass-solid">
+          <a class="ilf-link" href={h.ilforno_href} target="_blank" rel="noopener">
+            <IlForno className="ilf-mark" />
+          </a>
+          <h3 style="margin-top:14px">{h.ilforno_heading}</h3>
+          <p>{h.ilforno_body}</p>
+        </div>
         {h.promises.map((p) => (
           <div class="promise glass glass-solid">
             <h3>{p.name}</h3>

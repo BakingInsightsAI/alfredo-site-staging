@@ -808,6 +808,30 @@ h1.lede { font-family: inherit; font-weight: 400; letter-spacing: normal; }
 .hero .cta { margin-top: 30px; }
 .proofline { margin-top: 20px; font-size: var(--t-small); color: var(--mute); max-width: 46ch; }
 
+/* v28. The il forno mark, inside a line of words on the home page and
+   on its own above the first trust card on Why trust it.
+
+   Only a height is ever set. The width comes from the file's own
+   proportions, which is what keeps a partner's mark the shape they drew
+   it, and the width and height attributes in the markup hold the space
+   before the file arrives so nothing on the page moves when it does.
+
+   The theme here is an attribute rather than a colour scheme, so a
+   picture element cannot pick the file: the stylesheet does. Light is
+   what a page carries unless it says otherwise, so the cream one is the
+   exception and is named by the attribute. */
+.ilf { display: inline-block; }
+.ilf img { display: none; height: 1.1em; width: auto; vertical-align: baseline; }
+.ilf .ilf-l { display: inline-block; }
+html[data-theme="dark"] .ilf .ilf-l { display: none; }
+html[data-theme="dark"] .ilf .ilf-d { display: inline-block; }
+/* On Why trust it it is a mark above a heading, at a size of its own
+   rather than the line's. */
+.ilf-mark img { height: 28px; }
+.ilf-mark { display: block; }
+a.ilf-link { display: inline-block; border-radius: 8px; }
+a.ilf-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
 /* ----------------------------------------------------------- 9. the clip --
    A laptop on a desk, a phone on a phone. The report is cold grey and
    blue; Alfredo's list is warm. Everything inside the screen is drawn at

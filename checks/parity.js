@@ -29,7 +29,10 @@ const CONTENT = process.env.CONTENT ||
 const MUST = {
   'index.html': [
     'home.v15.intro_word', 'home.v15.lede', 'home.v15.cta_call', 'home.v15.cta_think',
-    'home.proof.claim', 'home.v15.scene_heading', 'home.v15.scene_say',
+    /* v28: the proof line is in two halves now, with the partner's
+       mark between them, so both halves are asked for. */
+    'home.proof.claim_before', 'home.proof.claim_after',
+    'home.v15.scene_heading', 'home.v15.scene_say',
     'home.v15.brain_line', 'home.v15.close_lead', 'home.v15.price_line',
     'home.v15.sources[].name', 'home.v15.sources[].line',
     'site.founding.body', 'site.founding.audience',

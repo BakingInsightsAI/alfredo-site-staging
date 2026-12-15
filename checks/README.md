@@ -455,3 +455,30 @@ Then the row of four answers under the check back sentence, at 1440,
 768 and 390: four chips a reader can actually see, in order, under the
 sentence, each with its own colour and its own dot, no sideways scroll,
 inside the page, and at most one row at 1440 and 768 and two at 390.
+
+## partner.js
+
+The il forno mark, which is the first thing on this site that belongs to
+somebody else.
+
+At 1440 and 390, in both themes and in whichever engine it is told to
+use: the hero line carries the mark inside the sentence, in the file
+that matches the theme, really drawn, at the proportions of the file
+itself, about 1.1 times the line's own size, inside the line and the
+page, and not alone on a line unless the wrap puts it there. Then the
+block on Why trust it: first among the trust cards, with the heading and
+the body word for word, a link to ilfornotr.com carrying rel noopener,
+the right file at 28px, and the mark inside its card.
+
+Then every page is walked for any other placement, and each one has to
+say "il forno", show one file rather than both, be drawn, keep the
+file's shape, and carry width and height attributes at the file's real
+size so nothing moves when it lands.
+
+Last, the built files: the strings "14 location" and "No person or
+business shown is real" are gone from all of them, llms.txt carries the
+new image line, and the home page's structured data does not repeat the
+old claim.
+
+Takes ENGINE, THEME and AI_TREE. THEME tells it which file should be the
+one shown; AI_TREE is the tree of built files it reads for the last part.

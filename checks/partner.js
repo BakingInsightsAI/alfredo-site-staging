@@ -1,0 +1,219 @@
+/* The il forno mark, where it is and what it is.
+
+   A partner's logo is the first thing on this site that belongs to
+   somebody else, and the things that can go wrong with it are not the
+   things the rest of the suite looks for: the wrong file for the theme,
+   a mark squeezed out of its own proportions, a name a screen reader
+   never hears, or the page moving under the reader while the file
+   arrives.
+
+   So this asks, at 1440 and 390, in both themes and in whichever engine
+   it is told to use:
+
+   1. The hero line reads as one sentence with the mark inside it, the
+      file matching the theme, drawn and not clipped, on the baseline,
+      and sitting between "every" and "location" rather than on a line
+      of its own unless the wrap puts it there.
+   2. The block on Why trust it is the first of the trust cards, carries
+      the mark, the heading and the body, and its link goes to
+      ilfornotr.com with rel noopener.
+   3. Every placement says "il forno", and every one is drawn at the
+      proportions of the file itself.
+   4. The old claim and the old image line are gone from the built
+      pages, and the machine files do not carry the old wording either.
+
+       node checks/partner.js
+       ENGINE=webkit BASE=.../ node checks/partner.js                */
+const { ENGINE, launch } = require('./engine.js');
+const fs = require('fs');
+const path = require('path');
+const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
+const ROOT = process.env.AI_TREE || path.join(__dirname, '.work/pagesroot/alfredo-site-staging');
+/* Which theme the build under test is served in: the suite's dark pass
+   serves a copy with the attribute already on the markup. */
+const SERVED = process.env.THEME === 'dark' ? 'dark' : 'light';
+const RATIO = 1200 / 135;
+const FILE = { light: 'ilforno_logo.png', dark: 'ilforno_logo_cream.png' };
+
+let bad = 0;
+const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
+
+const readMark = () => ({
+  /* Everything about the mark that can be wrong, read from the page. */
+  marks: [...document.querySelectorAll('.ilf')].map((m) => {
+    const shown = [...m.querySelectorAll('img')].filter((i) => getComputedStyle(i).display !== 'none');
+    const i = shown[0];
+    const r = i ? i.getBoundingClientRect() : null;
+    return {
+      shown: shown.length,
+      src: i ? i.getAttribute('src') : null,
+      alt: i ? i.getAttribute('alt') : null,
+      w: r ? Math.round(r.width * 100) / 100 : 0,
+      h: r ? Math.round(r.height * 100) / 100 : 0,
+      natural: i ? `${i.naturalWidth}x${i.naturalHeight}` : null,
+      complete: i ? i.complete && i.naturalWidth > 0 : false,
+      inside: r ? (r.left >= -0.5 && r.right <= innerWidth + 0.5) : false,
+      /* The attributes that hold the space before the file lands. */
+      attrs: i ? `${i.getAttribute('width')}x${i.getAttribute('height')}` : null,
+    };
+  }),
+});
+
+(async () => {
+  const b = await launch();
+  console.log(`  engine: ${ENGINE}   served: ${SERVED}`);
+  const want = FILE[SERVED];
+
+  /* ------------------------------------------------ 1. the hero line */
+  console.log('\n  THE MARK IS INSIDE THE HERO LINE');
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
+    const pg = await ctx.newPage();
+    await pg.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+    await pg.waitForTimeout(300);
+    const r = await pg.evaluate(() => {
+      const line = document.querySelector('.proofline');
+      if (!line) return { none: true };
+      const m = line.querySelector('.ilf');
+      const shown = m ? [...m.querySelectorAll('img')].filter((i) => getComputedStyle(i).display !== 'none') : [];
+      const i = shown[0];
+      const lb = line.getBoundingClientRect();
+      const ib = i ? i.getBoundingClientRect() : null;
+      /* How many lines the paragraph takes, and which of them the mark
+         is on: a mark alone on a line of its own would be a line whose
+         only box is the mark's. */
+      const words = document.createRange();
+      words.selectNodeContents(line);
+      const rects = [...words.getClientRects()].filter((x) => x.height > 2);
+      const tops = [...new Set(rects.map((x) => Math.round(x.top)))];
+      let alone = false;
+      if (ib) {
+        const mine = rects.filter((x) => Math.abs(x.top - ib.top) < 6 || (x.top <= ib.top && x.bottom >= ib.bottom));
+        alone = mine.length <= 1;
+      }
+      return {
+        text: line.innerText.replace(/\s+/g, ' ').trim(),
+        src: i ? i.getAttribute('src') : null,
+        alt: i ? i.getAttribute('alt') : null,
+        shown: shown.length,
+        iw: ib ? Math.round(ib.width * 100) / 100 : 0,
+        ih: ib ? Math.round(ib.height * 100) / 100 : 0,
+        drawn: i ? i.complete && i.naturalWidth > 0 : false,
+        fits: ib ? (ib.left >= lb.left - 0.5 && ib.right <= lb.right + 0.5) : false,
+        onScreen: ib ? (ib.left >= -0.5 && ib.right <= innerWidth + 0.5) : false,
+        lines: tops.length,
+        alone,
+        fontPx: Math.round(parseFloat(getComputedStyle(line).fontSize) * 100) / 100,
+      };
+    });
+    const tag = `${String(w).padEnd(5)}`;
+    if (r.none) { ok(false, `${tag} there is no proof line`); await ctx.close(); continue; }
+    ok(r.shown === 1, `${tag} one file is shown, not both (${r.shown})`);
+    ok(!!r.src && r.src.endsWith(want), `${tag} and it is the ${SERVED} one (${r.src})`);
+    ok(r.alt === 'il forno', `${tag} and it says il forno (${JSON.stringify(r.alt)})`);
+    ok(r.drawn, `${tag} and the file is really drawn`);
+    ok(Math.abs(r.iw / r.ih - RATIO) < 0.05, `${tag} and at the file's own shape (${r.iw}x${r.ih}, ${(r.iw / r.ih).toFixed(2)} against ${RATIO.toFixed(2)})`);
+    ok(Math.abs(r.ih - r.fontPx * 1.1) < 1.2, `${tag} and about 1.1 times the line (${r.ih}px on ${r.fontPx}px)`);
+    ok(r.fits && r.onScreen, `${tag} and inside the line and the page`);
+    ok(!r.alone, `${tag} and not on a line of its own (the line takes ${r.lines})`);
+    ok(/^Live across every .*location since October 2026\. Tested with a brewpub\. Patent pending\.$/.test(r.text.replace(/\s+/g, ' ')),
+       `${tag} and the sentence reads right ("${r.text}")`);
+    await ctx.close();
+  }
+
+  /* ---------------------------------------------- 2. why trust it */
+  console.log('\n  THE BLOCK ON WHY TRUST IT');
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
+    const pg = await ctx.newPage();
+    await pg.goto(BASE + 'honesty.html', { waitUntil: 'networkidle' });
+    await pg.waitForTimeout(300);
+    const r = await pg.evaluate(() => {
+      const link = document.querySelector('a.ilf-link');
+      const card = link ? link.closest('.promise') : null;
+      const grid = card ? card.parentElement : null;
+      const m = card ? card.querySelector('.ilf') : null;
+      const shown = m ? [...m.querySelectorAll('img')].filter((i) => getComputedStyle(i).display !== 'none') : [];
+      const i = shown[0];
+      const ib = i ? i.getBoundingClientRect() : null;
+      const cb = card ? card.getBoundingClientRect() : null;
+      return {
+        there: !!card,
+        first: grid ? grid.firstElementChild === card : false,
+        href: link ? link.getAttribute('href') : null,
+        rel: link ? link.getAttribute('rel') : null,
+        src: i ? i.getAttribute('src') : null,
+        alt: i ? i.getAttribute('alt') : null,
+        shown: shown.length,
+        iw: ib ? Math.round(ib.width * 100) / 100 : 0,
+        ih: ib ? Math.round(ib.height * 100) / 100 : 0,
+        drawn: i ? i.complete && i.naturalWidth > 0 : false,
+        inside: ib && cb ? (ib.left >= cb.left - 0.5 && ib.right <= cb.right + 0.5) : false,
+        tap: link ? Math.round(link.getBoundingClientRect().height) : 0,
+        head: card ? (card.querySelector('h3') || {}).textContent : null,
+        body: card ? (card.querySelector('p') || {}).textContent : null,
+      };
+    });
+    const tag = `${String(w).padEnd(5)}`;
+    ok(r.there, `${tag} the block is on the page`);
+    if (!r.there) { await ctx.close(); continue; }
+    ok(r.first, `${tag} and it is the first of the trust cards`);
+    ok(r.head === 'Running live at il forno.', `${tag} and the heading reads right (${JSON.stringify(r.head)})`);
+    ok(r.body === "Every il forno location has run on Alfredo since October 2026. Their numbers stay theirs, and we never publish a client's results without their say so.",
+       `${tag} and so does the body`);
+    ok(r.href === 'https://www.ilfornotr.com', `${tag} and the link goes to ilfornotr.com (${r.href})`);
+    ok(!!r.rel && r.rel.includes('noopener'), `${tag} and carries rel noopener (${r.rel})`);
+    ok(r.shown === 1 && !!r.src && r.src.endsWith(want), `${tag} and the ${SERVED} file is the one shown (${r.src})`);
+    ok(r.alt === 'il forno', `${tag} and it says il forno (${JSON.stringify(r.alt)})`);
+    ok(r.drawn, `${tag} and the file is really drawn`);
+    ok(Math.abs(r.ih - 28) < 1, `${tag} and it is 28px tall (${r.ih}px)`);
+    ok(Math.abs(r.iw / r.ih - RATIO) < 0.05, `${tag} and at the file's own shape (${(r.iw / r.ih).toFixed(2)} against ${RATIO.toFixed(2)})`);
+    ok(r.inside, `${tag} and inside its card`);
+    await ctx.close();
+  }
+
+  /* ------------------------------- 3. every placement, on every page */
+  console.log('\n  EVERY PLACEMENT, ON EVERY PAGE');
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const pg = await ctx.newPage();
+    const { pages: ALL_PAGES } = require('./pages.js');
+    let seen = 0;
+    for (const p of ALL_PAGES()) {
+      await pg.goto(BASE + p, { waitUntil: 'networkidle' });
+      await pg.waitForTimeout(150);
+      const r = await pg.evaluate(readMark);
+      for (const m of r.marks) {
+        seen++;
+        ok(m.shown === 1 && m.alt === 'il forno' && m.complete && Math.abs(m.w / m.h - RATIO) < 0.05 && m.attrs === '1200x135',
+           `${p.padEnd(13)} a mark: one file, alt "${m.alt}", drawn ${m.complete}, ${m.w}x${m.h} (${(m.w / m.h).toFixed(2)}), attrs ${m.attrs}`);
+      }
+    }
+    ok(seen === 2, `two placements in all, and no more (${seen})`);
+    await ctx.close();
+  }
+
+  /* ------------------------------------- 4. what must not be there */
+  console.log('\n  THE OLD WORDING IS GONE');
+  {
+    const GONE = ['14 location', 'No person or business shown is real'];
+    const files = fs.readdirSync(ROOT).filter((f) => /\.(html|txt|xml)$/.test(f));
+    const hits = [];
+    for (const f of files) {
+      const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      for (const g of GONE) if (t.includes(g)) hits.push(`${f}: "${g}"`);
+    }
+    ok(hits.length === 0, `neither old string is in the ${files.length} built files${hits.length ? ': ' + hits.slice(0, 4).join(' | ') : ''}`);
+    const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+    ok(llms.includes('Example findings and numbers are illustrative and do not show a real business.'),
+       'and llms.txt carries the new image line');
+    const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const blocks = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    ok(blocks.length > 0, `the home page has structured data (${blocks.length} block(s))`);
+    ok(!blocks.some((x) => /14 location/.test(x)), 'and none of it repeats the old claim');
+  }
+
+  await b.close();
+  console.log(bad ? `\n  ${bad} THING(S) WRONG WITH THE PARTNER MARK` : '\n  the mark is in both places, in the right file, at its own shape');
+  process.exit(bad ? 1 : 0);
+})();

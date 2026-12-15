@@ -116,6 +116,7 @@ step pin      env BASE="$BASE" node "$HERE/pin.js"          # one pinned bar at 
 step header   env BASE="$BASE" node "$HERE/header.js"       # the header is one clean row at 320, 360, 390, 430 and 1440
 step menu     env BASE="$BASE" THEME="$THEME" node "$HERE/menu.js"   # the pill, the panel, the trap, and the theme row inside it
 step findings env BASE="$BASE" node "$HERE/findings.js"     # the diagram says what the clip does not, and the four answers are a row
+step partner  env BASE="$BASE" THEME="$THEME" AI_TREE="$AI_TREE" node "$HERE/partner.js"  # the il forno mark: right file, right shape, named, and the old wording gone
 # The banner is the thing that used to push the header down, so the bar
 # has to be measured both with it and without it. NOSHIFT_BASE is the
 # production shaped tree, which has no banner.
@@ -141,6 +142,7 @@ step pin-wk      env ENGINE=webkit BASE="$BASE" node "$HERE/pin.js"
 step header-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/header.js"
 step menu-wk     env ENGINE=webkit BASE="$BASE" THEME="$THEME" node "$HERE/menu.js"
 step findings-wk env ENGINE=webkit BASE="$BASE" node "$HERE/findings.js"
+step partner-wk  env ENGINE=webkit BASE="$BASE" THEME="$THEME" AI_TREE="$AI_TREE" node "$HERE/partner.js"
 step heroline-wk env ENGINE=webkit BASE="$BASE" node "$HERE/heroline.js"
 step clipfit-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/clipfit.js"
 step logo-wk     env ENGINE=webkit BASE="$BASE" node "$HERE/logo.js"
