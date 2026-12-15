@@ -851,8 +851,24 @@ h1.lede { font-family: inherit; font-weight: 400; letter-spacing: normal; }
    picture element cannot pick the file: the stylesheet does. Light is
    what a page carries unless it says otherwise, so the cream one is the
    exception and is named by the attribute. */
-.ilf { display: inline-block; }
-.ilf img { display: none; height: 1.1em; width: auto; vertical-align: baseline; }
+/* v29b. The mark is sized to the cap height of the words beside it,
+   not to their em box.
+
+   At 1.1em it stood 15.39px tall in a 14px line whose capitals are 11px
+   and whose lowercase is 8px: a wordmark that is all capitals, drawn
+   40 per cent taller than the capitals next to it, which is what reads
+   as too big. 0.92em is 12.88px, a hair over the cap height, which is
+   where a word set in capitals belongs.
+
+   Every value here is written out rather than left to default, because
+   the one thing worse than a size that is wrong is a size two engines
+   work out differently: the height in em, the width from the file's own
+   shape, the baseline shift, the box type, and a line-height on the
+   wrapper that cannot inherit something taller from the paragraph. The
+   width and height attributes stay on the img, which is what holds the
+   space before the file lands, and any of these rules outranks them. */
+.ilf { display: inline-block; line-height: normal; }
+.ilf img { display: none; height: 0.92em; width: auto; vertical-align: -0.08em; }
 .ilf .ilf-l { display: inline-block; }
 html[data-theme="dark"] .ilf .ilf-l { display: none; }
 html[data-theme="dark"] .ilf .ilf-d { display: inline-block; }

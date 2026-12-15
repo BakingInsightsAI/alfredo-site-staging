@@ -103,6 +103,10 @@ const readMark = () => ({
         onScreen: ib ? (ib.left >= -0.5 && ib.right <= innerWidth + 0.5) : false,
         lines: tops.length,
         alone,
+        /* The mark drawn inside the paragraph that holds it, with a
+           pixel of slack for the baseline shift. */
+        notClipped: ib ? (ib.top >= lb.top - 1.5 && ib.bottom <= lb.bottom + 1.5) : false,
+        altText: i ? i.getAttribute('alt') : null,
         fontPx: Math.round(parseFloat(getComputedStyle(line).fontSize) * 100) / 100,
       };
     });
@@ -113,11 +117,80 @@ const readMark = () => ({
     ok(r.alt === 'il forno', `${tag} and it says il forno (${JSON.stringify(r.alt)})`);
     ok(r.drawn, `${tag} and the file is really drawn`);
     ok(Math.abs(r.iw / r.ih - RATIO) < 0.05, `${tag} and at the file's own shape (${r.iw}x${r.ih}, ${(r.iw / r.ih).toFixed(2)} against ${RATIO.toFixed(2)})`);
-    ok(Math.abs(r.ih - r.fontPx * 1.1) < 1.2, `${tag} and about 1.1 times the line (${r.ih}px on ${r.fontPx}px)`);
+    /* v29b. Between 0.85 and 1.0 of the line's font size, which is the
+       band a wordmark set in capitals belongs in: a shade over the cap
+       height of the words beside it and never over their em box. It was
+       1.1 before, which drew it 40 per cent taller than the capitals it
+       sits among, and this is the number that says so. */
+    const times = r.ih / r.fontPx;
+    ok(times >= 0.85 && times <= 1.0,
+       `${tag} and between 0.85 and 1.0 times the line (${r.ih}px on ${r.fontPx}px, ${times.toFixed(3)})`);
+    /* Nothing clipped: the whole of the mark is inside the line's box,
+       and the line is as tall as a line of this paragraph should be. */
+    ok(r.notClipped, `${tag} and no part of it is cut off`);
+    ok(r.altText === 'il forno', `${tag} and it carries its name for a reader with images off (${JSON.stringify(r.altText)})`);
     ok(r.fits && r.onScreen, `${tag} and inside the line and the page`);
     ok(!r.alone, `${tag} and not on a line of its own (the line takes ${r.lines})`);
     ok(/^Live across every .*location since October 2026\. Tested with a brewpub\. Patent pending\.$/.test(r.text.replace(/\s+/g, ' ')),
        `${tag} and the sentence reads right ("${r.text}")`);
+    await ctx.close();
+  }
+
+  /* ------------------------------------ 1b. with the images blocked */
+  console.log('\n  AND WITH THE IMAGES BLOCKED');
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    /* Nothing from assets/ arrives. A reader on a bad connection, or
+       with images off, still has to be told who it is. */
+    await ctx.route('**/assets/**', (r) => r.abort());
+    const pg = await ctx.newPage();
+    await pg.goto(BASE + 'index.html', { waitUntil: 'domcontentloaded' });
+    await pg.waitForTimeout(600);
+    const r = await pg.evaluate(() => {
+      const line = document.querySelector('.proofline');
+      const img = [...line.querySelectorAll('.ilf img')].find((i) => getComputedStyle(i).display !== 'none');
+      /* What the sentence says to somebody who is not seeing the file:
+         the words in order, with each shown image standing in as its
+         own alt text. innerText is no use here, because an image's alt
+         is not part of it in either engine even while the browser is
+         painting that alt on the screen. */
+      const read = (node) => {
+        let out = '';
+        for (const n of node.childNodes) {
+          if (n.nodeType === 3) { out += n.nodeValue; continue; }
+          if (n.nodeType !== 1) continue;
+          if (getComputedStyle(n).display === 'none') continue;
+          if (n.tagName === 'IMG') { out += n.getAttribute('alt') || ''; continue; }
+          out += read(n);
+        }
+        return out;
+      };
+      const box = img ? img.getBoundingClientRect() : null;
+      const lb = line.getBoundingClientRect();
+      return {
+        said: read(line).replace(/\s+/g, ' ').trim(),
+        alt: img ? img.getAttribute('alt') : null,
+        loaded: img ? img.complete && img.naturalWidth > 0 : null,
+        /* A file that is not there must not make the paragraph taller
+           than it is with one: a broken box that grows to its natural
+           135px would push the whole page down. */
+        tall: box ? Math.round(box.height) : 0,
+        para: Math.round(lb.height),
+      };
+    });
+    ok(r.loaded === false, `the file really did not arrive (loaded: ${r.loaded})`);
+    ok(r.alt === 'il forno', `and the img still carries alt "il forno" (${JSON.stringify(r.alt)})`);
+    ok(r.said.includes('Live across every il forno location since October 2026.'),
+       `and the sentence still says the name ("${r.said}")`);
+    ok(r.tall <= 20, `and the box it leaves behind stays a line tall (${r.tall}px)`);
+    ok(r.para <= 90, `and the paragraph does not grow (${r.para}px)`);
+    /* And the same question asked of the accessibility tree, which is
+       what a screen reader actually walks. */
+    const names = await pg.evaluate(() => [...document.querySelectorAll('.proofline .ilf img')]
+      .filter((i) => getComputedStyle(i).display !== 'none')
+      .map((i) => i.getAttribute('alt')));
+    ok(names.length === 1 && names[0] === 'il forno',
+       `and exactly one image in the line is named, "${names.join(', ')}"`);
     await ctx.close();
   }
 
