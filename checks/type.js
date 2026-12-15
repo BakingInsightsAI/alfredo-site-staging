@@ -73,6 +73,13 @@ const READ = ([allowed, floor]) => {
     if (!el || el.closest('.sr-only') || el.closest('[hidden]')) continue;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    /* v27. A span inside a parent the stylesheet has hidden still reports
+       its own display as inline, so reading the parent's is not enough:
+       the menu pill's label was judged at 1440, where the pill is not on
+       the page at all. An element in a hidden subtree has no boxes, and
+       that is the thing to ask. Text scrolled off the page still has
+       them, so nothing a reader can reach is let through by this. */
+    if (!el.getClientRects().length) continue;
     const px = Math.round(parseFloat(cs.fontSize) * 10) / 10;
     const text = n.nodeValue.trim().slice(0, 34);
     /* The product screens inside the clip are laid out at a fixed size

@@ -11,7 +11,7 @@
    page. Nothing was deleted from the YAML. */
 import V15 from '../layouts/V15.astro';
 import Clip from '../components/Clip.jsx';
-import { site, home } from '../lib/data.js';
+import { site, home, pages } from '../lib/data.js';
 import Logo from '../components/Logo.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
@@ -163,6 +163,22 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
       <p class="lead">{v.close_lead}</p>
       {/* The promise the whole site rests on, said once, here. */}
       <p class="t-lead close-checkback">{v.close_checkback}</p>
+
+      {/* v27. The four answers, right under the sentence that says
+          Alfredo checks back, in the colours they carry everywhere else
+          on the site. Four, not three, and "Not enough information" has
+          a colour of its own rather than a shade of "No effect".
+
+          Labels only. What each one means is the job of Why trust it,
+          and the sentence above already says what they are for. The
+          words are read from pages.yaml, with the full stop each one is
+          written with there taken off, so the site keeps one list of
+          them rather than two that can drift apart. */}
+      <div class="vchips">
+        {pages.honesty.verdicts.map((w) => (
+          <span class={`vchip v-${w.kind}`}><i aria-hidden="true"></i>{w.word.replace(/\.$/, '')}</span>
+        ))}
+      </div>
 
       <div class="offer" id="foundingOffer">
         <div>

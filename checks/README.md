@@ -419,3 +419,39 @@ that belonged to parts the tabs took over or that came off entirely.
 
 To see it catch something, put "Request a demo" back in the served page,
 delete one `Illustrative example`, or remove the `intel` span.
+
+## menu.js
+
+The phone menu: the pill in the header, the panel it opens, and the
+theme choice that moved into it when the sun came off the header at
+those widths.
+
+At 320, 360, 390 and 430, on every page, it asks that the header is
+three things and that the sun is not one of them, that the pill is a
+44px target with the word Menu in it at 14px and two lines 16 by 1.6,
+and that it says what it controls. Then, at 390: a tap opens it and the
+word becomes Close, a second tap shuts it, Enter opens it, Tab stays
+inside the open panel both ways, Escape closes it and gives focus back
+to the pill, a tap on the ground outside closes it, and the Appearance
+row switches the theme, writes it down, moves its own mark, moves the
+phone chrome colour with it, and still holds after a reload.
+
+Takes ENGINE and THEME. THEME tells it which theme the build under test
+is served in, so it knows which of Light and Dark should already be
+marked and which one to press.
+
+## findings.js
+
+The home page's findings and the four answers under the close.
+
+The diagram used to draw the clip's trivia finding over again, so this
+asks that no finding in the diagram mentions it, that the clip still
+does, that the reviews finding is there with its source line and its
+Try this, that every one of the five sources now feeds at least one
+finding, and that tapping the new card lights Reviews and Around you
+and nothing else.
+
+Then the row of four answers under the check back sentence, at 1440,
+768 and 390: four chips a reader can actually see, in order, under the
+sentence, each with its own colour and its own dot, no sideways scroll,
+inside the page, and at most one row at 1440 and 768 and two at 390.

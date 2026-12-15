@@ -550,16 +550,16 @@
         ],
         "scene_findings": [
           {
-            "what": "Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.",
+            "what": "Guests at places nearby complain about slow lunches. Your reviews praise your speed.",
             "from": [
-              "Around you",
-              "Sales"
+              "Reviews",
+              "Around you"
             ],
             "lights": [
-              "nearby",
-              "sales"
+              "reviews",
+              "nearby"
             ],
-            "do": "Start a Tuesday trivia night.",
+            "do": "Lead your lunch menu and your listing with it.",
             "kind": "in"
           },
           {

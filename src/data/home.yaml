@@ -411,14 +411,18 @@ v15:
   # own. `kind` is which of the two growth labels it carries.
   # Illustrative examples, every one.
   scene_findings:
-  - what: Tuesday is your slowest night, and the bar down the street fills up with trivia on Wednesdays.
+  # v27. This was the clip's trivia finding over again. A reader who has
+  # just watched the clip meets the same sentence twice, and Reviews is
+  # the one source of the five that feeds nothing. Both are fixed by the
+  # same swap, and the card keeps its place and its label.
+  - what: Guests at places nearby complain about slow lunches. Your reviews praise your speed.
     from:
+    - Reviews
     - Around you
-    - Sales
     lights:
+    - reviews
     - nearby
-    - sales
-    do: Start a Tuesday trivia night.
+    do: Lead your lunch menu and your listing with it.
     kind: in
   - what: More than half of happy hour guests stay for dinner, and spend nearly twice as much.
     from:

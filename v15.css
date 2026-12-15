@@ -601,9 +601,37 @@ html[data-theme="light"] .themeT { background: rgba(255,255,255,.7); border-colo
 html[data-theme="light"] .themeT .sun { display: block; }
 html[data-theme="light"] .themeT .moon { display: none; }
 
-.menuT { display: none; width: 44px; height: 44px; border-radius: 50%; place-items: center; border: 1px solid var(--line-strong); background: rgba(255,255,255,.07); }
-.menuT b { display: block; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; margin: 2px 0; }
+/* v27. The menu button is a labelled pill, the same height and glass as
+   the other pills in the header, so the row reads as three things of one
+   kind: the logo, Menu, and Request a call.
+
+   The label is set at 14px outright rather than from --t-small. The pill
+   only shows at 900 and under, and --t-small is still 15px between 640
+   and 900, which would make the one word in the header a size nothing
+   else beside it is. */
+.menuT {
+  display: none; align-items: center; gap: 9px;
+  min-height: 44px; padding: 9px 14px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(255,255,255,.07);
+  color: var(--ink);
+  transition: background var(--t-hover) var(--ease-in-out), transform var(--t-press) var(--ease-in-out);
+}
+.menuT:active { transform: scale(.98); }
+.menuT-label { font-size: 14px; font-weight: 600; line-height: 1; }
+/* Two lines, not three: 16px wide, 1.6px thick, 5px apart. The box is
+   the height the two of them and the gap make, so they sit on the
+   middle of the pill without a third one to balance them. */
+.menuT-bars { position: relative; display: block; width: 16px; height: 8.2px; flex: none; }
+.menuT-bars b { position: absolute; left: 0; display: block; width: 16px; height: 1.6px; border-radius: 2px; background: currentColor; transition: transform var(--t-hover) var(--ease-in-out); }
+.menuT-bars b:first-child { top: 0; }
+.menuT-bars b:last-child { bottom: 0; }
+/* The X. Transform only, 150ms, and the reduced motion rule at the foot
+   of this file makes it instant along with everything else. */
+.menuT[aria-expanded="true"] .menuT-bars b:first-child { transform: translateY(3.3px) rotate(45deg); }
+.menuT[aria-expanded="true"] .menuT-bars b:last-child { transform: translateY(-3.3px) rotate(-45deg); }
 html[data-theme="light"] .menuT { background: rgba(255,255,255,.7); border-color: rgba(20,17,23,.14); }
+@media (hover: hover) { .menuT:hover { background: rgba(255,255,255,.16); } }
+@media (hover: hover) { html[data-theme="light"] .menuT:hover { background: rgba(255,255,255,.9); } }
 
 /* the phone sheet */
 .sheet {
@@ -613,6 +641,11 @@ html[data-theme="light"] .menuT { background: rgba(255,255,255,.7); border-color
   background: rgba(0, 0, 0, .5);
 }
 .sheet[open] { display: flex; }
+/* v27. While the panel is open the header sits above its ground, so the
+   pill a reader is looking at, now with the word Close on it, is a thing
+   they can press. It was under the scrim before, which did not matter
+   when the button was three lines and said nothing, and does now. */
+body.menu-open .hdr { z-index: 46; }
 html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
 .sheet-card { width: 100%; max-width: 520px; padding: 10px; border-radius: 22px; }
 .sheet-card a {
@@ -623,6 +656,36 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
 @media (hover: hover) { .sheet-card a:hover { background: rgba(255,255,255,.08); } }
 @media (hover: hover) { html[data-theme="light"] .sheet-card a:hover { background: rgba(20,17,23,.06); } }
 .sheet-card .btn { width: 100%; margin-top: 8px; }
+/* v27. The last row of the panel: the theme choice, as a row with a name
+   on it rather than a symbol in the header.
+
+   Not called .seg: that name is taken, by the Reviews stage's own
+   switch, which is a 4px pill holding two buttons. A button called .seg
+   here picked up that padding and came out as a 44px circle with the
+   word spilling out of it. The second time in this round that a class
+   named after what it is collided with one already in the file. */
+.sheet-appear { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px 16px 2px; border-top: 1px solid var(--line); }
+.sheet-appear-label { font-size: var(--t-body); color: var(--ink); }
+/* Neither the label nor the two choices shrink. The label is the longer
+   of the two, so without this the choices are squeezed to the width of
+   their own padding and the words inside them hang out: Light and Dark
+   came out as two circles with the letters spilling over the edge. */
+.sheet-appear-label { flex: 1 1 auto; min-width: 0; }
+.theme-picks { display: flex; gap: 8px; flex: none; }
+.theme-opt { flex: none; white-space: nowrap; }
+.theme-opt {
+  min-height: 44px; padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(255,255,255,.07);
+  /* Ink, not mute. Both of these are a word a reader has to read to
+     choose, and mute on the panel's glass measures 3.63 against a floor
+     of 4.5. Which one is in use is said by the ring and the fill. */
+  color: var(--ink); font-size: 14px; font-weight: 600;
+  transition: color var(--t-hover) var(--ease-in-out), border-color var(--t-hover) var(--ease-in-out), background var(--t-hover) var(--ease-in-out);
+}
+.theme-opt[aria-pressed="true"] { border-color: var(--ring); color: var(--ink); background: rgba(255,255,255,.14); }
+html[data-theme="light"] .theme-opt { background: rgba(255,255,255,.7); border-color: rgba(20,17,23,.14); }
+html[data-theme="light"] .theme-opt[aria-pressed="true"] { background: rgba(20,17,23,.07); border-color: var(--ring); }
+@media (hover: hover) { .theme-opt:hover { border-color: var(--ring); } }
 
 @media (max-width: 900px) {
   /* The real logo is wider than the word was when it was set in a
@@ -641,9 +704,58 @@ html[data-theme="light"] .sheet { background: rgba(20, 17, 23, .3); }
      with their words hanging out of them, over the wordmark, and Book a
      call wrapped onto three lines. checks/header.js measures that now. */
   .hdr .navr .nav-link { display: none; }
-  .menuT { display: grid; }
+  .menuT { display: inline-flex; }
+  /* v27. The sun comes off the header here. The choice is not gone: it
+     is the last row of the panel the Menu pill opens, with its name
+     written out. Three things in the row instead of four is what gives
+     the label beside the lines the room to exist. */
+  .hdr .navr .themeT { display: none; }
   .hdr nav.nav-inner { padding-left: 16px; padding-right: 6px; }
   .navr { gap: 8px; }
+}
+
+/* v27. The narrowest phones. Menu is a word now, not a circle, and a
+   word needs room: at 320 the three things in the row wanted 258px of
+   the 258px there are, and the label was squeezed to 69px of the 77px
+   it needs, which is the fault header.js reads as a label hanging out
+   of its box. The logo comes down two pixels and the three paddings
+   come in; nothing changes at 390 and over. */
+@media (max-width: 400px) {
+  .wordmark .lg { height: 18px; }
+  /* The space between the logo and the two controls is 16px everywhere
+     else. At 320 that gap is most of what the row is short by. */
+  .hdr nav.nav-inner { gap: 8px; }
+  /* Neither of the two controls shrinks. A flex item that is squeezed
+     wraps its words rather than reporting how much room it wanted, so a
+     row that is short by a few pixels looks like a row that fits until
+     somebody reads it. */
+  .hdr .navr .btn { padding-left: 10px; padding-right: 10px; flex: none; white-space: nowrap; }
+  /* The pill does not shrink. A word in a box two pixels narrower than
+     the word is the fault this is here to avoid, and of the three things
+     in the row it is the one whose size is its content. */
+  .menuT { padding-left: 11px; padding-right: 11px; gap: 7px; flex: none; }
+  .navr { gap: 4px; }
+}
+
+/* The smallest phone still sold. At 320 the row wants 261px of the 258px
+   there are, and the three pixels have to come from somewhere: the logo
+   is the one thing in the row whose size is a choice rather than a word
+   that has to fit. Two more pixels off it here, and nothing above 340
+   is touched. */
+@media (max-width: 340px) {
+  /* 320 is the one width where the row cannot be had for nothing. The
+     three things in it want 282px and there are 258px, and that was
+     true before the pill as well: the call button was quietly wrapping
+     onto two lines there, and no check saw it because header.js only
+     ever ran at 390 and 1440.
+
+     So the logo comes down to 14px and the call button takes the label
+     size, which is 13px and the floor for a label this site will draw.
+     Both are this width alone. */
+  .wordmark .lg { height: 14px; }
+  .hdr nav.nav-inner { gap: 6px; padding-right: 4px; }
+  .hdr .navr .btn { padding-left: 6px; padding-right: 6px; font-size: var(--t-label); }
+  .menuT { padding-left: 10px; padding-right: 10px; gap: 6px; }
 }
 
 /* --------------------------------------------------------- 8. the hero --
@@ -1621,6 +1733,27 @@ html[data-theme="light"] .close .t-strong { color: #ffffff; }
 }
 .hero .lede strong { font-weight: 500; color: var(--ink-strong); }
 .close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }
+/* v27. The four answers as one row of chips under that sentence.
+
+   The band is dark in both themes, so these take the light verdict
+   colours in both and need no light theme override: the -ink variants
+   are for a verdict sitting on the bone ground, which this is not.
+
+   The border is the colour at half strength, which is how .chip already
+   does it, so a row of four does not read as four boxes. The row wraps
+   on a phone rather than scrolling sideways. */
+.vchips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.vchip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--cb); color: var(--c); font-size: var(--t-small); line-height: 1.25; }
+.vchip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+/* Prefixed, because the kind words on their own are not free: .back is
+   already the close band's display serif, and a chip called .back came
+   out set in it, 410px wide and four times the size of the three beside
+   it. The pixel sweep would have read it as text on a dark ground and
+   passed it. */
+.vchip.v-worked { --c: var(--worked); --cb: rgba(131,225,182,.5); }
+.vchip.v-none { --c: var(--noeffect); --cb: rgba(217,223,233,.5); }
+.vchip.v-back { --c: var(--backfired); --cb: rgba(255,171,150,.5); }
+.vchip.v-unclear { --c: var(--unclear); --cb: rgba(201,182,240,.5); }
 html[data-theme="light"] .close .close-checkback { color: #f5f1ec; }
 /* Equal heights, and the buttons on one baseline across the three. */
 .plan { height: 100%; }

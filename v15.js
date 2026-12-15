@@ -23,18 +23,23 @@
      head. This only has to write it. Storage can throw in a private
      window, and a theme toggle that throws takes the rest of the page
      with it, so every touch of it is wrapped. */
+  /* v27. One function, because there are two ways to choose now: the
+     sun in the header on a laptop, and the Appearance row in the menu
+     panel on a phone, where the sun is no longer in the header. Both
+     write the same key, so a choice is a choice wherever it was made. */
+  var setTheme = function (next) {
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('alfredo-theme', next); } catch (e) {}
+    /* The phone paints its own chrome from this, so it moves with the
+       theme rather than staying on whichever one the page opened in. */
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', next === 'dark' ? '#000000' : '#f3efe9'); }
+    window.dispatchEvent(new Event('resize'));
+  };
   var themeT = $('themeT');
   if (themeT) {
     themeT.addEventListener('click', function () {
-      var h = document.documentElement;
-      var next = h.dataset.theme === 'light' ? 'dark' : 'light';
-      h.dataset.theme = next;
-      try { localStorage.setItem('alfredo-theme', next); } catch (e) {}
-      /* The phone paints its own chrome from this, so it moves with the
-         theme rather than staying on whichever one the page opened in. */
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) { m.setAttribute('content', next === 'dark' ? '#000000' : '#f3efe9'); }
-      window.dispatchEvent(new Event('resize'));
+      setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
     });
   }
 
@@ -53,14 +58,63 @@
      The same links as the header, in a glass sheet. */
   var menuT = $('menuT'), sheet = $('sheet');
   if (menuT && sheet) {
+    var FOCUSABLE = 'a[href], button:not([disabled])';
+    var label = menuT.querySelector('.menuT-label');
+    var segs = [].slice.call(sheet.querySelectorAll('[data-theme-set]'));
+    /* Which of Light and Dark is the one in use. Read from the document
+       rather than from storage, so a window that refuses storage still
+       shows the right one. */
+    var markTheme = function () {
+      var now = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      segs.forEach(function (sg) {
+        sg.setAttribute('aria-pressed', sg.getAttribute('data-theme-set') === now ? 'true' : 'false');
+      });
+    };
     var setSheet = function (open) {
       sheet.toggleAttribute('open', open);
+      document.body.classList.toggle('menu-open', open);
       menuT.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { var a = sheet.querySelector('a'); if (a) a.focus(); } else { menuT.focus(); }
+      /* The word says what pressing it will do next, which is the same
+         thing the two lines say by crossing. */
+      if (label) { label.textContent = open ? 'Close' : 'Menu'; }
+      if (open) {
+        /* Clear of the header, measured rather than guessed. The panel
+           used to open under it, which was fine while the header was
+           under the panel's own ground; now that the pill stays on top
+           so Close can be pressed, a fixed 84px top left the first row
+           of the panel sliding under it. The staging banner moves the
+           header down as well, so the number is different there. */
+        var bar = $('hdr');
+        if (bar) { sheet.style.paddingTop = Math.round(bar.getBoundingClientRect().bottom + 12) + 'px'; }
+        markTheme();
+        var a = sheet.querySelector(FOCUSABLE); if (a) a.focus();
+      } else {
+        menuT.focus();
+      }
     };
     menuT.addEventListener('click', function () { setSheet(!sheet.hasAttribute('open')); });
     sheet.addEventListener('click', function (e) { if (e.target === sheet) setSheet(false); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.hasAttribute('open')) setSheet(false); });
+    segs.forEach(function (sg) {
+      sg.addEventListener('click', function () {
+        setTheme(sg.getAttribute('data-theme-set'));
+        markTheme();
+      });
+    });
+    markTheme();
+    addEventListener('keydown', function (e) {
+      if (!sheet.hasAttribute('open')) return;
+      if (e.key === 'Escape') { setSheet(false); return; }
+      if (e.key !== 'Tab') return;
+      /* The panel says aria-modal, so tabbing has to behave as though it
+         is: everything behind it is still in the document, and without
+         this the next Tab from the last row lands on the page under the
+         sheet, where a reader cannot see what they are focused on. */
+      var items = [].slice.call(sheet.querySelectorAll(FOCUSABLE));
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1], now = document.activeElement;
+      if (e.shiftKey && (now === first || !sheet.contains(now))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (now === last || !sheet.contains(now))) { e.preventDefault(); first.focus(); }
+    });
   }
 
   /* ------------------------------------------ the whole business scene --
