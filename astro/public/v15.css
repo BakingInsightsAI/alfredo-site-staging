@@ -143,6 +143,17 @@
   --plum: #7B2A6B;
   --rasp: #D8436A;
   --amber: #F4A340;
+  /* v30. The focus ring colour, by the name rule 15 of CLAUDE.md gives
+     it. The rule says "the focus ring is 2px of --ring at a 2px
+     offset", and --ring was never defined: six declarations written
+     against it across v26 to v29 were invalid at computed value time
+     and did nothing at all, which is how a tab stop with no visible
+     ring and a selected tab with no border both got onto the site.
+     checks/focus.js found the first of those.
+
+     It follows --amber, so a theme that moves the amber moves the ring
+     with it. */
+  --ring: var(--amber);
   --gold: #F9C47D;
   /* The accent as INK. Amber is a light on a black ground and a smudge
      on a bone one: #F4A340 on #f3efe9 is 1.8 to 1, and the wordmark's
@@ -882,7 +893,11 @@ html[data-theme="dark"] .ilf .ilf-d { display: inline-block; }
    as well: a thing of the same kind, one card wide. */
 .ilf-strip { display: block; }
 .ilf-strip p { max-width: 66ch; }
-a.ilf-link { display: inline-block; border-radius: 8px; }
+/* v30. 44px to press. The mark inside it is 28px and stays 28px; the
+   box around it is what grows, because a link that is 31px tall is one
+   a thumb misses. checks/qa.js and checks/widths.js both read it at
+   249x31 at every width from 320 to 1440. */
+a.ilf-link { display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; }
 a.ilf-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* ----------------------------------------------------------- 9. the clip --
@@ -1495,7 +1510,11 @@ html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
    to find by dragging is a tab they will not find. */
 .otabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .otab[aria-selected="true"] { border-color: var(--ring); color: var(--ink); background: var(--s-2, rgba(255,255,255,.07)); }
-html[data-theme="light"] .otab[aria-selected="true"] { background: rgba(20,17,23,.07); }
+/* The border too, not only the ground. A tab is a .btn as well as an
+   .otab, and the light theme's own .btn rule counts one more thing than
+   ".otab[aria-selected=true]" does, so it was the button's edge that
+   won and the chosen tab kept everything but its ring. */
+html[data-theme="light"] .otab[aria-selected="true"] { background: rgba(20,17,23,.07); border-color: var(--ring); }
 .opane { margin-top: 26px; }
 .opane-lede { color: var(--mute); max-width: 56ch; }
 .opane > .stage { margin-top: 18px; }

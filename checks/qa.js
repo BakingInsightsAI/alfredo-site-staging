@@ -124,7 +124,11 @@ const CONTRAST = `window.__sweep = function () {
         for (let i = 1; i < hs.length; i++) if (hs[i] > hs[i-1] + 1) skips++;
         return { over: document.documentElement.scrollWidth - innerWidth, small,
           h1: document.querySelectorAll('h1').length, skips, skip: !!document.querySelector('.skip'),
-          disclosure: /Images are AI generated for illustration/.test(document.body.innerText) };
+          /* v30: the line was reworded in v28, when a real partner's
+             mark went on the site and "no business shown is real"
+             stopped being true. The old pattern matched nothing and
+             this failed on every page. */
+          disclosure: /Interface images are AI generated for illustration/.test(document.body.innerText) };
       });
       const line = String(W).padStart(4) + 'px ' + p.padEnd(13);
       ok(r.over <= 0, line + 'no horizontal overflow' + (r.over > 0 ? ' (' + r.over + 'px)' : ''));
