@@ -12,7 +12,7 @@
    the product page, where the header scrolls away and the chapter strip
    pins instead. Never both, which is what checks/pin.js holds. */
 import { site, perPage, industries } from '../lib/data.js';
-import { SHARED } from '../lib/shared.js';
+import { SHARED, industryParts } from '../lib/shared.js';
 import LogoSymbol from '../components/LogoSymbol.astro';
 import Logo from '../components/Logo.astro';
 
@@ -35,30 +35,10 @@ const blocks = rawBlocks;
 const nav = site.nav_v15;
 
 /* The footer sentence, split once into the six industry words and the
-   text between them. Driven off industries.yaml rather than a list
-   written here, so a seventh page would link itself and a renamed one
-   could not leave a dead word behind. A word that is not in the sentence
-   is simply not linked: the split never invents text and never drops
-   any, which is what keeps the rendered sentence identical. */
-const footerParts = (() => {
-  const words = industries.pages.map((p) => ({
-    word: p.footer_word, href: p.output,
-  })).filter((w) => w.word);
-  const parts = [];
-  let rest = site.plain_sentence;
-  while (rest) {
-    let best = null;
-    for (const w of words) {
-      const at = rest.indexOf(w.word);
-      if (at >= 0 && (!best || at < best.at)) best = { at, ...w };
-    }
-    if (!best) { parts.push({ text: rest }); break; }
-    if (best.at > 0) parts.push({ text: rest.slice(0, best.at) });
-    parts.push({ text: best.word, href: best.href });
-    rest = rest.slice(best.at + best.word.length);
-  }
-  return parts;
-})();
+   text between them. The split itself moved to lib/shared.js in v29,
+   when the hero and one answer on the questions page started doing the
+   same thing to their own sentences. */
+const footerParts = industryParts(site.plain_sentence, industries.pages);
 ---
 <!DOCTYPE html>
 {/* v26. Light is what a first time visitor gets, and it is set here, in

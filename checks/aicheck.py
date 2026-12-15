@@ -124,9 +124,29 @@ check(len(visible) == len(qs), f"the page shows {len(visible)} questions and the
 # two are compared. Decoding does not soften the check: it only puts the
 # two sides in the same alphabet, and a real difference in wording, a
 # word, a comma or a space still fails.
-same = all(unescape(v[0]) == q["name"] and unescape(v[1]) == q["acceptedAnswer"]["text"]
+# v29: one answer names the six kinds of business, and each of those
+# words is now the link to that kind's own page. The structured data has
+# to stay plain text, so the two sides are no longer the same string of
+# markup even though they are the same sentence. The tags come out of
+# the prose side before the comparison, and the comparison itself is
+# unchanged: still character for character, still on the whole answer,
+# so a word, a comma or a space out of place still fails. What it stops
+# noticing is the markup itself, which is the one difference that is
+# supposed to be there.
+TAG = re.compile(r"<[^>]+>")
+words = lambda t: unescape(TAG.sub("", t)).strip()
+same = all(words(v[0]) == q["name"] and words(v[1]) == q["acceptedAnswer"]["text"]
            for v, q in zip(visible, qs))
 check(same, "every visible question and answer is the one in the structured data, character for character")
+# The markup that was taken out above is only allowed to be a link. An
+# answer that grew a span, a strong or a line break would read
+# differently from the sentence a machine is given, and stripping tags
+# would have hidden exactly that.
+# Take the links out, and nothing that looks like a tag may be left.
+# Written the other way round first, comparing both sides with every
+# tag stripped, it compared a string with itself and could not fail.
+stray = [v[1] for v in visible if TAG.search(re.sub(r"</?a\b[^>]*>", "", v[1]))]
+check(not stray, f"the only markup inside an answer is a link ({len(stray)} with something else)")
 check(not any("{" in q["acceptedAnswer"]["text"] for q in qs), "no unfilled price or count token in any answer")
 
 print("\n  THE BEACON")

@@ -482,3 +482,31 @@ old claim.
 
 Takes ENGINE, THEME and AI_TREE. THEME tells it which file should be the
 one shown; AI_TREE is the tree of built files it reads for the last part.
+
+## industrylinks.js
+
+The six industry words, in the home page hero sentence and in the answer
+about who Alfredo is for.
+
+The six pages written for restaurants, bars, breweries, cafes, bakeries
+and food trucks were reachable from the footer, the sitemap and llms.txt
+and from nowhere else a reader looks. The words themselves lead there
+now, and the risk is not the link but the sentence: a split that drops a
+comma, doubles a word or links the wrong page.
+
+So at 1440 and 390 it reads each sentence back off the page and holds it
+to the string in the YAML, character for character, then asks of each of
+the twelve links that it carries the right page for its word, that it is
+the colour of the words around it, that it is underlined, that it is at
+least 44px to press, and that it is still a word inside a line rather
+than a block of its own. Then it asks the server for all six pages and
+wants a 200 and a heading from each.
+
+The word list and both sentences are read out of src/data, so a seventh
+page or a renamed one is this check's business without anybody having to
+come back and tell it.
+
+Note for aicheck.py: one of those sentences is an FAQ answer, whose
+structured data has to stay plain text. aicheck strips the markup before
+comparing the two, and separately refuses any markup inside an answer
+that is not a link.

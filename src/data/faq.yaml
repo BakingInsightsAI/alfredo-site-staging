@@ -46,6 +46,14 @@ entries:
 
   - q: "Who is Alfredo for?"
     section: "what"
+    # v29. The six kinds of business named in this answer are the six
+    # pages written for them, so each word is the link to its own page.
+    # A flag rather than the template matching on the question's words:
+    # the question can be reworded without quietly turning the links
+    # off. The answer's own text is untouched, and the structured data
+    # build.py writes from this file carries it as plain text, which is
+    # what the structured data has to be.
+    industry_links: true
     a: "Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions."
 
   # v25. Third, in the group a reader meets first, because what happens to

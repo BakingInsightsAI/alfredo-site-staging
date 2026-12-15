@@ -11,7 +11,8 @@
    page. Nothing was deleted from the YAML. */
 import V15 from '../layouts/V15.astro';
 import Clip from '../components/Clip.jsx';
-import { site, home, pages } from '../lib/data.js';
+import { site, home, pages, industries } from '../lib/data.js';
+import { industryParts } from '../lib/shared.js';
 import Logo from '../components/Logo.astro';
 import IlForno from '../components/IlForno.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
@@ -74,7 +75,15 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
             quieter and smaller. Two paragraphs rather than one sentence
             run on, because the second is not a continuation of the first. */}
         <h1 class="lede"><span class="sr-only">{v.h1_prefix} </span><strong>{v.lede_strong}</strong></h1>
-        <p class="lede-sub">{v.lede}</p>
+        {/* v29. The six kinds of business in this sentence are the six
+            pages written for them, and until now the only way a reader
+            found one was the footer. The sentence itself does not
+            change: it is split on those six words and nothing else, so
+            every character of it comes back in the same order, and the
+            words carry a link each. */}
+        <p class="lede-sub">{industryParts(v.lede, industries.pages).map((part) => (
+          part.href ? <a class="ind-link" href={part.href}>{part.text}</a> : part.text
+        ))}</p>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
           <a class="btn" href="#scene">{v.cta_think}</a>

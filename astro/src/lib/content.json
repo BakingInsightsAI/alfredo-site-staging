@@ -27,6 +27,7 @@
         {
           "q": "Who is Alfredo for?",
           "section": "what",
+          "industry_links": true,
           "a": "Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions."
         },
         {

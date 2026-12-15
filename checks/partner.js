@@ -131,7 +131,10 @@ const readMark = () => ({
     const r = await pg.evaluate(() => {
       const link = document.querySelector('a.ilf-link');
       const card = link ? link.closest('.promise') : null;
-      const grid = card ? card.parentElement : null;
+      const grid = document.querySelector('.grid2');
+      /* v29. The card is its own strip above the heading now, not a
+         fifth card in a grid under a heading that says four. */
+      const head = [...document.querySelectorAll('h2')].find((x) => /four promises/i.test(x.textContent));
       const m = card ? card.querySelector('.ilf') : null;
       const shown = m ? [...m.querySelectorAll('img')].filter((i) => getComputedStyle(i).display !== 'none') : [];
       const i = shown[0];
@@ -139,7 +142,13 @@ const readMark = () => ({
       const cb = card ? card.getBoundingClientRect() : null;
       return {
         there: !!card,
-        first: grid ? grid.firstElementChild === card : false,
+        /* Above the heading, and the heading above the grid. */
+        aboveHeading: card && head ? card.getBoundingClientRect().bottom <= head.getBoundingClientRect().top + 1 : false,
+        headAboveGrid: head && grid ? head.getBoundingClientRect().bottom <= grid.getBoundingClientRect().top + 1 : false,
+        outside: card && grid ? !grid.contains(card) : false,
+        promises: grid ? grid.querySelectorAll(':scope > .promise').length : -1,
+        /* Across the page, not one column of two. */
+        full: card && grid ? Math.abs(card.getBoundingClientRect().width - grid.getBoundingClientRect().width) <= 1 : false,
         href: link ? link.getAttribute('href') : null,
         rel: link ? link.getAttribute('rel') : null,
         src: i ? i.getAttribute('src') : null,
@@ -157,7 +166,11 @@ const readMark = () => ({
     const tag = `${String(w).padEnd(5)}`;
     ok(r.there, `${tag} the block is on the page`);
     if (!r.there) { await ctx.close(); continue; }
-    ok(r.first, `${tag} and it is the first of the trust cards`);
+    ok(r.outside, `${tag} and it is not inside the promises grid`);
+    ok(r.aboveHeading, `${tag} and it sits above "Our four promises"`);
+    ok(r.headAboveGrid, `${tag} and that heading sits above its grid`);
+    ok(r.promises === 4, `${tag} and the grid is back to four cards (${r.promises})`);
+    ok(r.full, `${tag} and the strip runs the full width of the grid`);
     ok(r.head === 'Running live at il forno.', `${tag} and the heading reads right (${JSON.stringify(r.head)})`);
     ok(r.body === "Every il forno location has run on Alfredo since October 2026. Their numbers stay theirs, and we never publish a client's results without their say so.",
        `${tag} and so does the body`);

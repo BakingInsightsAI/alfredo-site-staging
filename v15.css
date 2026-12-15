@@ -393,7 +393,38 @@ html[data-theme="light"] .gradline { background: none; color: var(--ink); -webki
 /* A link inside a sentence still has to be big enough to press. Padding
    on an inline box grows the box a finger hits without changing the
    line it sits on, which is the only way to have both. */
-.note a, .lede a, .ans a, .compare a { padding: 14px 2px; }
+.note a, .lede a, .lede-sub a, .ans a, .compare a { padding: 14px 2px; }
+
+/* v29. The six kinds of business, each one the link to its own page, in
+   the hero sentence and in one answer on the questions page.
+
+   The colour is the sentence's own: these are words in a line of prose
+   that happen to lead somewhere, not a call to action, and six of them
+   in one sentence set in a second colour would read as a list rather
+   than a sentence. The underline is the one the footer's six already
+   carry, at the same offset, and it is drawn at a third strength so it
+   sits under the words rather than through the line.
+
+   Hover brightens the underline to the full ink, inside the hover query
+   so a finger never triggers it, and keyboard focus gets the ring every
+   other control on this site gets. */
+/* No padding at the sides. The rule above gives a link in prose 2px
+   either side so a thumb has something to hit, and with six of them in
+   one sentence that is 24px of the line pushed along: the words after
+   each link move, which is a change to the sentence's layout and not
+   just to its underlines. The height is what a thumb needs and vertical
+   padding on an inline box does not move the line, so the 14px stays
+   and the 2px goes. qa.js exempts a link inside prose from the 44px
+   rule for this reason. */
+a.ind-link { padding: 14px 0; }
+a.ind-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color var(--t-hover) var(--ease-in-out); }
+@supports not (color: color-mix(in srgb, red 50%, transparent)) {
+  /* Safari before 16.2 does not know color-mix. An underline at the
+     word's own colour is still the right underline, only louder. */
+  .ind-link { text-decoration-color: currentColor; }
+}
+@media (hover: hover) { a.ind-link:hover { text-decoration-color: currentColor; } }
+a.ind-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
 
 /* ------------------------------------------------------------ 5. buttons --
    Pill shaped glass. The primary one in the dark carries an ember edge
@@ -829,6 +860,12 @@ html[data-theme="dark"] .ilf .ilf-d { display: inline-block; }
    rather than the line's. */
 .ilf-mark img { height: 28px; }
 .ilf-mark { display: block; }
+/* v29. The partner strip, across the page above the four promises
+   rather than a fifth card among them. Same surface and same type as a
+   promise card, which is what the two codas further down the page do
+   as well: a thing of the same kind, one card wide. */
+.ilf-strip { display: block; }
+.ilf-strip p { max-width: 66ch; }
 a.ilf-link { display: inline-block; border-radius: 8px; }
 a.ilf-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
