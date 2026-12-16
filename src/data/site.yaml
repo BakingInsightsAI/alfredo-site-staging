@@ -132,7 +132,7 @@ pages:
     output: pilot.html
     legacy: false
     title: "About us | Alfredo by BakingInsightsAI"
-    description: "Why Alfredo exists, who it is built with, and where it is today. Tested with a brewpub, and live across every il forno location since October 2026."
+    description: "Why Alfredo exists, who it is built with, and where it is today. Tested with a brewpub, and live across all 11 il forno locations since October 2026."
     next: { label: "What it costs", href: "pricing.html" }
 
 # The three steps between a visitor and a working install. They are a real

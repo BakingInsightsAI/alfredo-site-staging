@@ -131,7 +131,7 @@ const readMark = () => ({
     ok(r.altText === 'il forno', `${tag} and it carries its name for a reader with images off (${JSON.stringify(r.altText)})`);
     ok(r.fits && r.onScreen, `${tag} and inside the line and the page`);
     ok(!r.alone, `${tag} and not on a line of its own (the line takes ${r.lines})`);
-    ok(/^Live across every .*location since October 2026\. Tested with a brewpub\. Patent pending\.$/.test(r.text.replace(/\s+/g, ' ')),
+    ok(/^Live across all 11 .*locations since October 2026\. Tested with a brewpub\. Patent pending\.$/.test(r.text.replace(/\s+/g, ' ')),
        `${tag} and the sentence reads right ("${r.text}")`);
     await ctx.close();
   }
@@ -180,7 +180,7 @@ const readMark = () => ({
     });
     ok(r.loaded === false, `the file really did not arrive (loaded: ${r.loaded})`);
     ok(r.alt === 'il forno', `and the img still carries alt "il forno" (${JSON.stringify(r.alt)})`);
-    ok(r.said.includes('Live across every il forno location since October 2026.'),
+    ok(r.said.includes('Live across all 11 il forno locations since October 2026.'),
        `and the sentence still says the name ("${r.said}")`);
     ok(r.tall <= 20, `and the box it leaves behind stays a line tall (${r.tall}px)`);
     ok(r.para <= 90, `and the paragraph does not grow (${r.para}px)`);
@@ -245,7 +245,7 @@ const readMark = () => ({
     ok(r.promises === 4, `${tag} and the grid is back to four cards (${r.promises})`);
     ok(r.full, `${tag} and the strip runs the full width of the grid`);
     ok(r.head === 'Running live at il forno.', `${tag} and the heading reads right (${JSON.stringify(r.head)})`);
-    ok(r.body === "Every il forno location has run on Alfredo since October 2026. Their numbers stay theirs, and we never publish a client's results without their say so.",
+    ok(r.body === "All 11 il forno locations have run on Alfredo since October 2026. Their numbers stay theirs, and we never publish a client's results without their say so.",
        `${tag} and so does the body`);
     ok(r.href === 'https://www.ilfornotr.com', `${tag} and the link goes to ilfornotr.com (${r.href})`);
     ok(!!r.rel && r.rel.includes('noopener'), `${tag} and carries rel noopener (${r.rel})`);
@@ -255,6 +255,52 @@ const readMark = () => ({
     ok(Math.abs(r.ih - 28) < 1, `${tag} and it is 28px tall (${r.ih}px)`);
     ok(Math.abs(r.iw / r.ih - RATIO) < 0.05, `${tag} and at the file's own shape (${(r.iw / r.ih).toFixed(2)} against ${RATIO.toFixed(2)})`);
     ok(r.inside, `${tag} and inside its card`);
+
+    /* v32. The quote. Somebody's own words, so what is asked of it is
+       that it is marked up as quoted speech, printed whole with its own
+       quotation marks, carries the dish's name with its Turkish letters
+       as they were written, and is set in the two roles the type scale
+       gives a quotation. */
+    const q = await pg.evaluate(() => {
+      const bq = document.querySelector('.ilf-strip blockquote');
+      if (!bq) return { none: true };
+      const body = bq.querySelector('p');
+      const by = bq.querySelector('footer');
+      const cs = body ? getComputedStyle(body) : null;
+      const bs = by ? getComputedStyle(by) : null;
+      const cb = bq.closest('.promise').getBoundingClientRect();
+      const qb = bq.getBoundingClientRect();
+      return {
+        tag: bq.tagName,
+        text: body ? body.textContent.replace(/\s+/g, ' ').trim() : '',
+        by: by ? by.textContent.trim() : null,
+        size: cs ? Math.round(parseFloat(cs.fontSize)) : 0,
+        weight: cs ? parseFloat(cs.fontWeight) : 0,
+        bySize: bs ? Math.round(parseFloat(bs.fontSize)) : 0,
+        byWeight: bs ? parseFloat(bs.fontWeight) : 0,
+        inside: qb.left >= cb.left - 0.5 && qb.right <= cb.right + 0.5,
+        spill: Math.round(bq.scrollWidth - bq.clientWidth),
+      };
+    });
+    if (q.none) { ok(false, `${tag} there is no quote in the strip`); }
+    else {
+      const LEAD = w >= 641 ? 21 : 18;
+      const SMALL = w >= 641 ? 15 : 14;
+      ok(q.tag === 'BLOCKQUOTE', `${tag} the quote is a blockquote (${q.tag})`);
+      ok(q.text.startsWith('"I had to look twice when Alfredo showed me this:'),
+         `${tag} and it opens on its own quotation mark`);
+      ok(q.text.endsWith('whether we are priced correctly."'),
+         `${tag} and closes on one`);
+      ok(q.text.includes('Beğendili Tavuk'),
+         `${tag} and the dish keeps its Turkish letters`);
+      ok(q.text.includes('700 grams of minced beef') && q.text.includes('fries with our large mixed pizza'),
+         `${tag} and the whole of it is there`);
+      ok(q.by === 'Board member, il forno', `${tag} and the attribution reads right (${JSON.stringify(q.by)})`);
+      ok(q.size === LEAD && q.weight === 400, `${tag} and it is a lead paragraph (${q.size}px at ${q.weight})`);
+      ok(q.bySize === SMALL && q.byWeight === 600, `${tag} and the attribution is a supporting line (${q.bySize}px at ${q.byWeight})`);
+      ok(q.inside && q.spill <= 1, `${tag} and it sits inside the strip without scrolling it (${q.spill}px over)`);
+      ok(!/Illustrative example|Real client result/.test(q.text), `${tag} and it carries no label`);
+    }
     await ctx.close();
   }
 
@@ -282,7 +328,9 @@ const readMark = () => ({
   /* ------------------------------------- 4. what must not be there */
   console.log('\n  THE OLD WORDING IS GONE');
   {
-    const GONE = ['14 location', 'No person or business shown is real'];
+    const GONE = ['14 location', 'No person or business shown is real',
+                  /* v32: one wording for where Alfredo runs. */
+                  'every il forno location', 'Every il forno location'];
     const files = fs.readdirSync(ROOT).filter((f) => /\.(html|txt|xml)$/.test(f));
     const hits = [];
     for (const f of files) {
@@ -293,6 +341,11 @@ const readMark = () => ({
     const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
     ok(llms.includes('Example findings and numbers are illustrative and do not show a real business.'),
        'and llms.txt carries the new image line');
+    ok(llms.includes('Live across all 11 il forno locations since October 2026.'),
+       'and llms.txt says where Alfredo runs, in the one wording');
+    const faqFile = fs.readFileSync(path.join(ROOT, 'faq.html'), 'utf8');
+    ok((faqFile.match(/all 11 il forno locations/g) || []).length >= 2,
+       'and the questions page says it in the answer and in its structured data');
     const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     const blocks = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
     ok(blocks.length > 0, `the home page has structured data (${blocks.length} block(s))`);

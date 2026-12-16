@@ -952,6 +952,17 @@ html[data-theme="dark"] .ilf .ilf-d { display: inline-block; }
    as well: a thing of the same kind, one card wide. */
 .ilf-strip { display: block; }
 .ilf-strip p { max-width: 66ch; }
+/* v32. The quote inside the strip. A lead paragraph, which is the role
+   for a sentence somebody is meant to read rather than scan, and the
+   attribution under it as a supporting detail. The rule down the side
+   is what says, at a glance, that these are somebody else's words. */
+.ilf-quote { margin: 24px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--amber); }
+/* The card's own paragraph rule sets the whole font shorthand and
+   counts a class and an element, which is one more than .t-lead counts,
+   so the quote came out at body size. This says it where it is. */
+.ilf-quote p.t-lead { font: 400 var(--t-lead)/var(--lh-lead) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); max-width: 64ch; }
+.ilf-quote footer { margin-top: 12px; font: 600 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--mute); }
+@media (max-width: 640px) { .ilf-quote { margin-top: 20px; padding-left: 14px; } }
 /* v30. 44px to press. The mark inside it is 28px and stays 28px; the
    box around it is what grows, because a link that is 31px tall is one
    a thumb misses. checks/qa.js and checks/widths.js both read it at

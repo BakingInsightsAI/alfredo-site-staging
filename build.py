@@ -443,6 +443,11 @@ def llms_txt(data):
         "Alfredo connects to the POS system you already use, with no new hardware and",
         "no staff training.",
         "",
+        # v32. Where Alfredo runs today, read from the same string the
+        # pricing page and About print, so the claim has one wording and
+        # this file cannot drift from the pages.
+        pricing["proof"],
+        "",
         "Customer data is private to each business. It is never sold, never shared, and",
         "never used to train AI models. Access is limited to the customer's own team and",
         "the Alfredo staff who run and support the account.",

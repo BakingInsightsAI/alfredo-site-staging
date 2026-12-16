@@ -119,6 +119,15 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
         </a>
         <h3 style="margin-top:14px">{h.ilforno_heading}</h3>
         <p>{h.ilforno_body}</p>
+        {/* v32. A blockquote, so what a person said is read as quoted
+            speech rather than as the site's own sentence. The quote
+            carries its own quotation marks and is printed exactly as it
+            was given: no label on it, because this strip carries no
+            labels and the attribution under it says what it is. */}
+        <blockquote class="ilf-quote">
+          <p class="t-lead">{h.ilforno_quote}</p>
+          <footer>{h.ilforno_quote_by}</footer>
+        </blockquote>
       </div>
 
       <h2 style="margin-top:34px">{h.promises_heading}</h2>
