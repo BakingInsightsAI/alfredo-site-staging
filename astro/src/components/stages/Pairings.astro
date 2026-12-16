@@ -15,6 +15,6 @@ const pairs = Object.fromEntries(p.chapters.map((c) => [c.id, c])).pairings;
     <span class="pill">{pairs.rows[0].pair.split(' and ')[1]}</span>
   </div>
   <div class="dots" aria-hidden="true"><i></i><i></i><i class="o"></i></div>
-  <p class="t-strong measure" style="text-align:center;margin-inline:auto">{pairs.together_line}</p>
-  <p class="tip" style="margin:18px 0 0"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
+  <p class="t-strong measure center">{pairs.together_line}</p>
+  <p class="tip mt-card"><small>{pairs.made_label}</small>{pairs.rows[0].made}</p>
 </div>
