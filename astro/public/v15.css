@@ -358,7 +358,6 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
    inline font declaration on this site has been replaced by one of these. */
 .t-h2     { font: 500 var(--t-h2)/var(--lh-h2) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
 .t-h3     { font: 500 var(--t-h3)/var(--lh-h3) Newsreader, 'Newsreader fallback', Georgia, serif; }
-.t-prop   { font: 600 var(--t-prop)/var(--lh-prop) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
 .t-lead   { font: 400 var(--t-lead)/var(--lh-lead) Inter, 'Inter fallback', system-ui, sans-serif; }
 .t-body   { font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; }
 .t-strong { font: 600 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
@@ -401,8 +400,8 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 html[data-theme="light"] .btn:focus-visible { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.7)); }
 .row:focus-visible, .mi:focus-visible { background: rgba(255,255,255,.08); }
 .out:focus-visible, .node:focus-visible { border-color: var(--amber); }
-.chnav a:focus-visible, .qa summary:focus-visible { background: rgba(255,255,255,.1); }
-html[data-theme="light"] .chnav a:focus-visible, html[data-theme="light"] .qa summary:focus-visible { background: rgba(20,17,23,.07); }
+.qa summary:focus-visible { background: rgba(255,255,255,.1); }
+html[data-theme="light"] .qa summary:focus-visible { background: rgba(20,17,23,.07); }
 .sb:focus-visible { background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.12)); }
 .a4:focus-visible { background: rgba(255,255,255,.1); }
 .sr-only {
@@ -1462,11 +1461,9 @@ html[data-theme="light"] .offer .btn.pri { background: var(--amber); border-colo
 .phero { position: relative; padding-block: calc(104px + env(safe-area-inset-top, 0px)) calc(var(--gap-sec) / 2); background: radial-gradient(40% 70% at 80% 0%, rgba(249,196,125,.16), transparent 70%); }
 /* The product hero is one column and the chapter strip follows it
    immediately, so the strip is on the first screen of a phone. */
-.phero + .band .chwrap { margin-top: 0; }
 body:has(.phero > .wrap:not(.phero-grid)) .phero { padding-bottom: 28px; }
 /* The first part follows the strip, not a section gap: the strip is the
    thing between them and it has its own padding. */
-.chwrap + .ch { padding-top: 20px; }
 html[data-theme="light"] .phero { background: none; }
 .phero h1 { font: 500 var(--t-h1)/var(--lh-tight) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.04em; max-width: 16ch; }
 .phero .lede { margin-top: 16px; max-width: 52ch; }
@@ -1489,26 +1486,16 @@ html[data-theme="light"] .phero { background: none; }
 .hero-vis .vis-label { font: 500 var(--t-small)/var(--lh-small) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--mute); }
 
 /* the plan prices */
-.vis-plans { display: grid; gap: 8px; }
 .vis-plan {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   padding: 14px 18px; border-radius: 16px;
 }
-.vis-plan b { font: 500 var(--t-h3)/1.2 Newsreader, 'Newsreader fallback', Georgia, serif; }
-.vis-plan .vis-price { font: 500 var(--t-h2)/1 Newsreader, 'Newsreader fallback', Georgia, serif; font-variant-numeric: tabular-nums; }
-.vis-plan .vis-price small { font: 400 var(--t-small)/1 Inter, 'Inter fallback', system-ui, sans-serif; color: var(--mute); margin-left: 6px; }
-.vis-plan.is-best { border-color: rgba(244,163,64,.45); }
-.vis-plan.is-best .vis-price { color: var(--accent-ink); }
 
 /* the four answers */
-.vis-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .vis-answer {
   display: flex; align-items: center; gap: 9px; padding: 13px 15px; border-radius: 14px;
   font-size: var(--t-small); border-color: color-mix(in srgb, var(--c) 40%, transparent);
 }
-.vis-answer i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
-.vis-answer i.h { background: transparent; border: 2px solid var(--c); }
-.vis-answer span { color: var(--c-ink); font-weight: 500; }
 
 /* the three steps */
 .vis-steps { display: grid; gap: 8px; counter-reset: vs; }
@@ -1523,48 +1510,16 @@ html[data-theme="light"] .phero { background: none; }
 .vis-step small { display: block; margin-top: 2px; font-size: var(--t-label); color: var(--mute); }
 
 /* a question or two, already open */
-.vis-qs { display: grid; gap: 8px; }
-.vis-q { padding: 15px 17px; border-radius: 16px; }
-.vis-q b { display: block; font-size: var(--t-small); }
-.vis-q p { margin-top: 6px; font-size: var(--t-small); color: var(--mute); }
 
 /* the one real number on the product page */
-.vis-real { padding: 22px 24px; border-radius: 18px; }
-.vis-real .figure { font: 500 var(--t-h2)/1 Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--worked); }
-html[data-theme="light"] .vis-real .figure { color: var(--worked-ink); }
-.vis-real p { margin-top: 10px; font-size: var(--t-small); }
 
 /* The chapter strip is the only thing that pins on this page, and it
    pins flush to the top edge. The header above it scrolls away: two
    pinned bars is what checks/pin.js refuses. */
-body.pins-chapters .hdr, body.pins-chapters .hdr.is-stuck { position: absolute; }
-.chwrap {
-  position: sticky; top: 0; z-index: 30;
-  margin: 0 calc(50% - 50vw);
-  padding: calc(10px + env(safe-area-inset-top, 0px)) max(5vw, var(--gutter)) 10px;
-  background: rgba(8, 7, 10, .82);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid var(--line);
-}
-html[data-theme="light"] .chwrap { background: rgba(243, 239, 233, .9); }
 @supports not (backdrop-filter: blur(1px)) {
-  .chwrap { background: #08070a; }
-  html[data-theme="light"] .chwrap { background: #f3efe9; }
 }
-.chnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 1240px; margin: 0 auto; }
-.chnav::-webkit-scrollbar { display: none; }
-.chnav a {
-  flex: none; padding: 10px 15px; min-height: 44px; display: inline-flex; align-items: center;
-  border-radius: 999px; font-size: var(--t-small); font-weight: 500; color: var(--mute); text-decoration: none;
-  transition: background var(--t-hover) var(--ease-in-out), color var(--t-hover) var(--ease-in-out);
-}
-@media (hover: hover) { .chnav a:hover { color: var(--ink); } }
-.chnav a.on { background: rgba(255,255,255,.12); color: var(--ink); }
-html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
 
 .ch { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 56px; align-items: center; padding-block: calc(var(--gap-sec) / 2); scroll-margin-top: 84px; }
-.ch.flip .txt { order: 2; }
 /* v26. A section on the product page that is one column rather than words
    beside a frame: the tab set and the full list. Same vertical rhythm and
    the same scroll margin as .ch, because they sit in the same stack and a
@@ -1643,10 +1598,6 @@ html:not(.js) .otabs { display: none; }
 .flist-foot { margin-top: 24px; max-width: 60ch; font: 500 var(--t-body)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); }
 .ch h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; margin-top: 12px; }
 .ch .txt p { margin-top: 16px; font-size: var(--t-lead); color: var(--mute); max-width: 42ch; }
-.proof { margin-top: 20px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(131,225,182,.35); background: rgba(131,225,182,.08); font-size: var(--t-small); max-width: 46ch; color: var(--ink); }
-.proof b { color: var(--worked); font-weight: 600; }
-html[data-theme="light"] .proof { border-color: rgba(21,106,73,.4); background: rgba(21,106,73,.07); }
-html[data-theme="light"] .proof b { color: #156a49; }
 
 /* The stage keeps its dark ember in both themes: it is a drawing of the
    product, and the product is dark. */
@@ -1775,9 +1726,8 @@ html[data-theme="light"] .endcta { background: none; }
 
 /* ----------------------- 13. pricing, why trust it, about, questions ----- */
 .sec { padding-block: calc(var(--gap-sec) / 2); }
-.sec > .wrap > .lede, .sec .sec-lede { margin-top: var(--gap-lead); max-width: var(--measure); }
+.sec > .wrap > .lede { margin-top: var(--gap-lead); max-width: var(--measure); }
 .sec h2 { font: 500 var(--t-h2)/var(--lh-head) Newsreader, 'Newsreader fallback', Georgia, serif; letter-spacing: -.03em; }
-.sec > .wrap > .lede, .sec .sec-lede { margin-top: 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; align-items: stretch; }
 /* The margin above clears a heading. A grid that is the first
    thing in its section has no heading to clear. */
@@ -1890,12 +1840,6 @@ html[data-theme="light"] .bar-track i { background: rgba(20,17,23,.22); }
 .plan-lead { font: 600 var(--t-btn)/var(--lh-func) Inter, 'Inter fallback', system-ui, sans-serif; color: var(--ink); margin-top: 4px; margin-bottom: 8px; }
 /* The food truck card: the same frame as the photographed ones, with a
    drawing where their photograph is. */
-.place-drawn .place-art {
-  aspect-ratio: 3 / 2; display: grid; place-items: center; color: var(--amber);
-  background: radial-gradient(70% 70% at 50% 40%, rgba(244,163,64,.16), transparent 70%);
-}
-.place-drawn .place-art svg { width: 62%; height: auto; }
-html[data-theme="light"] .place-drawn .place-art { color: var(--accent-ink); background: radial-gradient(70% 70% at 50% 40%, rgba(244,163,64,.2), transparent 70%); }
 /* The hero cards that replaced heroes repeating the section below. */
 .vis-record, .vis-ask { padding: var(--pad-card); border-radius: 18px; }
 .vis-record-date { color: var(--mute); }
@@ -1911,10 +1855,6 @@ html[data-theme="light"] .place-drawn .place-art { color: var(--accent-ink); bac
 .vis-src small { color: var(--mute); }
 @media (max-width: 640px) { .vis-src { grid-template-columns: 1fr; gap: 2px; } }
 
-.vis-week { display: grid; gap: var(--gap-card); }
-.vis-wrow { padding: 16px 18px; border-radius: 14px; display: grid; gap: 4px; }
-.vis-wrow b { font-size: var(--t-body); font-weight: 600; }
-.vis-wrow small { color: var(--mute); }
 /* The header button sits in a fixed row: it keeps to one line. */
 .nav-cta { white-space: nowrap; }
 
@@ -1993,7 +1933,6 @@ html[data-theme="light"] .real .figure { color: #156a49; }
    rule between entries, not the row on its own. */
 .lnote { grid-column: 2 / -1; color: var(--mute); font-size: var(--t-small); line-height: var(--lh-body); margin: 0 0 0 112px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 
-.steps-list { display: grid; gap: 14px; margin-top: 24px; counter-reset: s; }
 .step { border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
 .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,163,64,.45); color: var(--gold); font: 500 var(--t-body)/1 Newsreader, 'Newsreader fallback', Georgia, serif; }
 html[data-theme="light"] .step::before { color: #8a4c12; border-color: rgba(138,76,18,.35); }
@@ -2183,7 +2122,6 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .offer { grid-template-columns: minmax(0, 1fr); }
   .offer .cta { justify-content: flex-start; }
   .ch { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .ch.flip .txt { order: 0; }
   .phero { padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
   .phero-grid { gap: 22px; }
   /* v31: the size override is gone. A page introduction is a lead
@@ -2194,9 +2132,6 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   /* The figure card stays, smaller. It is the one real number on the
      page and it earns its place; it does not earn a third of a phone
      screen. */
-  .vis-real { padding: 14px 16px; border-radius: 14px; }
-  .vis-real .figure { font-size: var(--t-h3); line-height: 1.14; margin-top: 8px !important; }
-  .vis-real p { margin-top: 8px; font-size: var(--t-small); }
   .stage { padding: 18px; min-height: 0; }
   .grid3 { grid-template-columns: minmax(0, 1fr); }
   .verdicts { grid-template-columns: 1fr 1fr; }
