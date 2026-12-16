@@ -16,7 +16,7 @@ publicly. If we cannot trace it, you do not see it.
 Alfredo connects to the POS system you already use, with no new hardware and
 no staff training.
 
-Live across all 11 il forno locations since October 2026. Tested with a brewpub.
+Live across all 11 Il Forno locations since October 2026. Tested with a brewpub.
 
 Customer data is private to each business. It is never sold, never shared, and
 never used to train AI models. Access is limited to the customer's own team and

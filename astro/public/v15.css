@@ -427,7 +427,13 @@ html[data-theme="light"] .chnav a:focus-visible, html[data-theme="light"] .qa su
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 html[data-theme="light"] .gradline { background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); }
-.lede { font-size: var(--t-lead); line-height: 1.55; color: var(--mute); max-width: 52ch; }
+/* v33. A page introduction is read, not skimmed past, so it is set in
+   the ink. The muted colour is for supporting detail and labels: it
+   clears 4.5 to 1 on both grounds in both themes (6.05 on the bone,
+   6.5 to 7.3 on the cards, 7.61 on the dark ground), so what was wrong
+   with a muted lede was not its contrast but that a 21px sentence
+   introducing a page was wearing the colour of a footnote. */
+.lede { font-size: var(--t-lead); line-height: var(--lh-lead); color: var(--ink); max-width: 52ch; }
 .lede strong { color: var(--ink); font-weight: 500; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
@@ -435,6 +441,11 @@ html[data-theme="light"] .gradline { background: none; color: var(--ink); -webki
 }
 .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); }
 .note { font-size: var(--t-label); color: var(--mute); }
+/* v33. An address somebody has to read and type is never a footnote.
+   Written here rather than on each of the places one appears, so a
+   third one added tomorrow is the right size without anybody
+   remembering. It stays a link. */
+a[href^="mailto:"] { font: 400 var(--t-body)/var(--lh-body) Inter, 'Inter fallback', system-ui, sans-serif; }
 /* A link inside a sentence still has to be big enough to press. Padding
    on an inline box grows the box a finger hits without changing the
    line it sits on, which is the only way to have both. */
@@ -1601,7 +1612,7 @@ html[data-theme="light"] .chnav a.on { background: var(--ink); color: #fff; }
    won and the chosen tab kept everything but its ring. */
 html[data-theme="light"] .otab[aria-selected="true"] { background: rgba(20,17,23,.07); border-color: var(--ring); }
 .opane { margin-top: 20px; }
-.opane-lede { color: var(--mute); max-width: 68ch; font: 400 var(--t-lead)/var(--lh-lead) Inter, 'Inter fallback', system-ui, sans-serif; }
+.opane-lede { color: var(--ink); max-width: 68ch; font: 400 var(--t-lead)/var(--lh-lead) Inter, 'Inter fallback', system-ui, sans-serif; }
 .opane > .stage { margin-top: 18px; }
 /* Clear of the frame above it. The stage casts a shadow on the page, and
    measured off the rendered pixels the muted ink in that shadow came to
@@ -1921,7 +1932,7 @@ html[data-theme="light"] .close .t-strong { color: #ffffff; }
    it coloured; that sentence is the clip's first caption now. */
 .hero .lede-sub {
   margin-top: 12px; max-width: 64ch;
-  font-size: var(--t-body); line-height: var(--lh-body); color: var(--mute);
+  font-size: var(--t-body); line-height: var(--lh-body); color: var(--ink);
 }
 .hero .lede strong { font-weight: 500; color: var(--ink-strong); }
 .close-checkback { margin-top: 18px; max-width: 46ch; color: var(--ink); }

@@ -178,23 +178,6 @@ const spots = site.founding_spots_open;
             <figcaption><span>{c.label}</span></figcaption>
           </figure>
         ))}
-        {/* Food trucks had one muted line under four photographed cards,
-            which read as an afterthought. There is no truck photograph
-            in assets/, so this is a card in the same frame with a
-            drawing in the site's own amber instead of a photograph. */}
-        <figure class="place place-drawn glass glass-solid" style="margin:0">
-          <div class="place-art" aria-hidden="true">
-            <svg viewBox="0 0 160 110" role="img" focusable="false">
-              <rect x="14" y="40" width="84" height="38" rx="7" fill="none" stroke="currentColor" stroke-width="3"/>
-              <path d="M98 52h22l18 18v8H98z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M24 52h54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-              <path d="M10 34h94" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="44" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
-              <circle cx="118" cy="84" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
-            </svg>
-          </div>
-          <figcaption><span>{pilot.places.trucks}</span></figcaption>
-        </figure>
       </div>
     </div>
   </section>
