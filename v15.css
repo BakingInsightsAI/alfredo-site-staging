@@ -428,27 +428,6 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
 /* v34. The spacing relationships as classes, so a template says which
    relationship it means instead of a number. Every one of these reads a
    token, and the token is the only place the number lives. */
-.mt-tight   { margin-top: var(--gap-tight); }
-.mt-h-lede  { margin-top: var(--gap-h-lede); }
-.mt-para    { margin-top: var(--gap-para); }
-.mt-content { margin-top: var(--gap-lede-content); }
-.mt-card    { margin-top: var(--gap-card); }
-.mt-group   { margin-top: var(--gap-group); }
-.m-0        { margin: 0; }
-.center     { text-align: center; margin-inline: auto; }
-/* Two sections that are one thought. A deliberate reduced gap rather
-   than the zero that thirteen templates were writing inline, which made
-   the two read as one block with no breath at all. */
-.mt-hair    { margin-top: var(--gap-hair); }
-.mb-hair    { margin-bottom: var(--gap-hair); }
-.pad-card-s { padding: var(--pad-card-s); border-radius: var(--radius-s); }
-.pad-card   { padding: var(--pad-card); border-radius: var(--radius); }
-.pad-card-l { padding: var(--pad-card-l); border-radius: var(--radius-l); }
-/* A row of three facts, and a strip that holds one line. Both were written
-   inline with their own numbers; they are the compact card and a strip of
-   it, so they read from the same two tokens. */
-.pad-row    { padding: var(--pad-card-s); border-radius: var(--radius-s); }
-.rule-strip { padding: var(--gap-tight) var(--pad-card-s); border-radius: var(--radius); }
 
 /* Type classes, so no template ever writes a size inline again. Every
    inline font declaration on this site has been replaced by one of these. */
@@ -1546,7 +1525,7 @@ body:has(.phero > .wrap:not(.phero-grid)) .phero { padding-bottom: var(--sp-28);
    thing between them and it has its own padding. */
 html[data-theme="light"] .phero { background: none; }
 .phero h1 { font: 500 var(--t-h1)/var(--lh-tight) var(--font-serif); letter-spacing: -.04em; max-width: 16ch; }
-.phero .lede { margin-top: var(--sp-16); max-width: 52ch; }
+.phero .lede { margin-top: var(--gap-h-lede); max-width: 52ch; }
 /* v31. Top aligned. Centred, a taller illustration in the right column
    pushed the page title down the screen, so the title's position was
    decided by whatever was drawn beside it. */
@@ -1997,7 +1976,7 @@ html[data-theme="light"] .close .t-strong { color: #ffffff; }
    The .lede-setup rule that used to live here went with the setup line
    it coloured; that sentence is the clip's first caption now. */
 .hero .lede-sub {
-  margin-top: var(--sp-12); max-width: 64ch;
+  margin-top: var(--gap-h-lede); max-width: 64ch;
   font-size: var(--t-body); line-height: var(--lh-body); color: var(--ink);
 }
 .hero .lede strong { font-weight: 600; color: var(--ink-strong); }
@@ -2257,7 +2236,9 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   /* v31: the size override is gone. A page introduction is a lead
      paragraph at every width; shrinking it on a phone was the one
      place the scale was decided by the screen. */
-  .phero .lede { margin-top: var(--sp-16); }
+  /* v34: the relationship, not the number. This was 16 at every width
+     and the token is 12 on a phone. */
+  .phero .lede { margin-top: var(--gap-h-lede); }
   /* v34. The !important is gone. What it was shouting over was an inline
      margin on the same element: nothing in a stylesheet outranks one, so
      the only way to win was to stop being a stylesheet rule. The inline
@@ -2305,7 +2286,7 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
      is still on the first screen. Tighter leading and smaller gaps here,
      where every pixel is spent twice. The type itself does not shrink: it
      stays at body size, above the 14px floor for running text. */
-  .hero .lede-sub { margin-top: var(--sp-8); line-height: 1.4; }
+  .hero .lede-sub { margin-top: var(--gap-h-lede); line-height: 1.4; }
   .hero .proofline { margin-top: var(--sp-8); }
   .hero .cta { margin-top: var(--sp-16); }
   .proofline { margin-top: var(--sp-10); }
@@ -2336,3 +2317,32 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .js .trk i { transform: scaleX(1); }
   .js .area .a, .js .area .y { transform: scaleY(1); transition: none; }
 }
+
+/* ------------------------------------------------- 20. relationships ----
+   v34. The gaps, named, as classes a template can state. They are last in
+   the file on purpose: a relationship written on the element is the one
+   the author meant, and before this it lost to any component rule further
+   down that happened to set a margin of its own. .grid3's own margin-top
+   beat .mt-content on the same element, so a lede sat 40px above its
+   content where the token says 28. */
+.mt-tight   { margin-top: var(--gap-tight); }
+.mt-h-lede  { margin-top: var(--gap-h-lede); }
+.mt-para    { margin-top: var(--gap-para); }
+.mt-content { margin-top: var(--gap-lede-content); }
+.mt-card    { margin-top: var(--gap-card); }
+.mt-group   { margin-top: var(--gap-group); }
+.m-0        { margin: 0; }
+.center     { text-align: center; margin-inline: auto; }
+/* Two sections that are one thought. A deliberate reduced gap rather
+   than the zero that thirteen templates were writing inline, which made
+   the two read as one block with no breath at all. */
+.mt-hair    { margin-top: var(--gap-hair); }
+.mb-hair    { margin-bottom: var(--gap-hair); }
+.pad-card-s { padding: var(--pad-card-s); border-radius: var(--radius-s); }
+.pad-card   { padding: var(--pad-card); border-radius: var(--radius); }
+.pad-card-l { padding: var(--pad-card-l); border-radius: var(--radius-l); }
+/* A row of three facts, and a strip that holds one line. Both were written
+   inline with their own numbers; they are the compact card and a strip of
+   it, so they read from the same two tokens. */
+.pad-row    { padding: var(--pad-card-s); border-radius: var(--radius-s); }
+.rule-strip { padding: var(--gap-tight) var(--pad-card-s); border-radius: var(--radius); }

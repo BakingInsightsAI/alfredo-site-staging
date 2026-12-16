@@ -39,13 +39,55 @@ const { ENGINE, launch } = require('./engine.js');
 const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = ALL_PAGES();
-/* v31. The scale, as rule 15 of CLAUDE.md now writes it: display,
-   page title, section title, card title, a finding's observation, the
-   footer group title, the home proposition, lead, body, button,
-   supporting detail, label. A price is the page title size. */
-const SETS = { 1440: [80, 64, 44, 28, 26, 22, 24, 21, 17, 16, 15, 13],
-               390:  [48, 40, 30, 22, 22, 20, 20, 18, 16, 16, 14, 13] };
+/* ------------------------------------------------------- the spec ----
+   v34. The scale, written as the roles it is made of rather than as a
+   row of twelve numbers. Two bands of transcribed figures cannot say
+   what any of them is for, and a number anyone can read out of the
+   stylesheet and paste here is not a check of the stylesheet: it is a
+   copy of it that agrees with it by construction. These are the sizes
+   the design asks for. The stylesheet is held to them; it is never read
+   for them, here or anywhere below. [desktop, phone] */
+const ROLE = {
+  display:       [80, 48],  // the closing band's own line, once on the site
+  h1:            [64, 40],  // a page title
+  price:         [64, 48],  // a price is the page title size
+  h2:            [44, 30],  // a section title
+  h3:            [28, 22],  // a card title
+  find:          [26, 22],  // a finding's observation
+  proposition:   [24, 20],  // the home page's one sentence of SEO
+  'footer title':[22, 20],
+  lead:          [21, 18],  // the paragraph under an h1 or an h2
+  body:          [17, 16],
+  button:        [16, 16],
+  supporting:    [15, 14],  // a note, a caption, a source line
+  label:         [13, 13],  // an eyebrow, a chip, a date, a tag
+};
+const SIZES = (i) => [...new Set(Object.values(ROLE).map((r) => r[i]))].sort((a, b) => b - a);
+const SETS = { 1440: SIZES(0), 390: SIZES(1) };
 const FLOOR = 12;
+
+/* ---------------------------------------------------- EXCEPTIONS -----
+   Every departure from the rules in this file, in one place, each with
+   the reason it is allowed. Nothing else is exempt, and a rule with no
+   entry here admits none. */
+const EXCEPTIONS = [
+  { rule: 'serif headings descend', page: 'index.html', sel: null,
+    why: 'the home h1 is the SEO proposition line, set at proposition size by decision v23, and the wordmark above it is drawn, not set' },
+  { rule: 'heading sized paragraph', page: 'pricing.html', sel: 'p.compare-gold',
+    why: 'the one line summing up the comparison: it reads at card size and is a sentence, not a title' },
+  { rule: 'heading sized paragraph', page: 'honesty.html', sel: '.vis-record p.t-h3',
+    why: 'a suggestion written on the record drawing: an example row, not a heading of the page' },
+  { rule: 'heading sized paragraph', page: 'honesty.html', sel: 'blockquote p.t-h3',
+    why: 'the quoted line inside a rule in practice card, which the label above it introduces' },
+  { rule: 'heading sized paragraph', page: 'pilot.html', sel: 'p.story-line',
+    why: 'the brand statement, which CLAUDE.md names a serif statement and not a headline' },
+  { rule: 'heading sized paragraph', page: 'INDUSTRY', sel: '.ixcard p.t-h3',
+    why: 'the finding on an example card: making it a heading would put an h3 under an h1 with no h2 on the page' },
+];
+/* An industry page is any of the six; they are one template. */
+const INDUSTRY = ['restaurants.html', 'bars.html', 'breweries.html', 'cafes.html', 'bakeries.html', 'food-trucks.html'];
+const forPage = (rule, page) => EXCEPTIONS.filter((e) =>
+  e.rule === rule && (e.page === page || (e.page === 'INDUSTRY' && INDUSTRY.includes(page))));
 
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
@@ -130,6 +172,8 @@ const READ = ([allowed, floor]) => {
 
       /* ------------------------------------------------------ v31 ---
          Four things the scale is only a scale if they hold. */
+      await pg.evaluate((sels) => { window.__WAIVED = sels; window.__UNUSED = []; },
+                       forPage('heading sized paragraph', p).map((e) => e.sel));
       const v31 = await pg.evaluate(() => {
         const seen = (e) => {
           const cs = getComputedStyle(e);
@@ -197,7 +241,40 @@ const READ = ([allowed, floor]) => {
           const px = Math.round(parseFloat(getComputedStyle(el).fontSize));
           if (px <= 13) small.push(`"${want}" at ${px}px`);
         }
-        return { levels, serif: serif.slice(0, 4), heavy: heavy.slice(0, 4), small };
+        /* v34. Two rules the twelve numbers cannot hold on their own.
+
+           One: the levels descend as they are read. A reader moving by
+           size has to find h1 at least as large as h2 and h2 larger than
+           h3, and a page where two levels share a size has no hierarchy
+           at that point, only two rows of the same thing. Serif only: the
+           sans headings on this site are the home proposition and the
+           drawn wordmark, which are their own roles. The footer group
+           title is left out, as above: it is a level of its own that the
+           scale gives its own size on purpose.
+
+           Two: a thing set at a heading's size is a heading. t-h2 and
+           t-h3 on a paragraph give a reader using sizes a title that a
+           reader using headings never hears. */
+        const descend = {};
+        for (const tag of ['h1', 'h2', 'h3']) {
+          const sizes = [...document.querySelectorAll(tag)].filter(seen)
+            .filter((e) => /newsreader/i.test(getComputedStyle(e).fontFamily))
+            .filter((e) => !e.closest('.foot'))
+            .map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize)));
+          if (sizes.length) descend[tag] = Math.max(...sizes);
+        }
+        const waived = new Set();
+        for (const sel of (window.__WAIVED || [])) {
+          let found = [];
+          try { found = [...document.querySelectorAll(sel)]; } catch (_) { found = []; }
+          for (const e of found) waived.add(e);
+          if (!found.length) window.__UNUSED = (window.__UNUSED || []).concat(sel);
+        }
+        const headingP = [...document.querySelectorAll('p.t-h2, p.t-h3')].filter(seen)
+          .filter((e) => !waived.has(e))
+          .map((e) => ({ cls: e.className, text: (e.textContent || '').trim().slice(0, 30) }));
+        const unusedWaivers = window.__UNUSED || [];
+        return { levels, serif: serif.slice(0, 4), heavy: heavy.slice(0, 4), small, descend, headingP, unusedWaivers };
       });
       for (const tag of ['h1', 'h2', 'h3']) {
         const got = v31.levels[tag];
@@ -206,6 +283,32 @@ const READ = ([allowed, floor]) => {
       ok(v31.serif.length === 0, `${p.padEnd(13)} no serif under 16px${v31.serif.length ? ': ' + v31.serif.join('; ') : ''}`);
       ok(v31.heavy.length === 0, `${p.padEnd(13)} no Inter 700 outside a product visual${v31.heavy.length ? ': ' + v31.heavy.join('; ') : ''}`);
       ok(v31.small.length === 0, `${p.padEnd(13)} no substantive line left at 13px${v31.small.length ? ': ' + v31.small.join('; ') : ''}`);
+
+      /* --------------------------------------------------- v34 ---- */
+      {
+        const d = v31.descend;
+        const order = ['h1', 'h2', 'h3'].filter((t) => d[t] !== undefined);
+        let fault = '';
+        for (let i = 1; i < order.length; i++) {
+          const a = order[i - 1], c = order[i];
+          const needsBigger = a === 'h1' ? d[a] >= d[c] : d[a] > d[c];
+          if (!needsBigger) fault = `${a} ${d[a]}px, ${c} ${d[c]}px`;
+        }
+        const waiver = forPage('serif headings descend', p)[0];
+        ok(!fault || waiver,
+           `${p.padEnd(13)} the serif levels descend` +
+           (fault ? (waiver ? ` (waived: ${waiver.why})` : `, BUT ${fault}`) : '') +
+           (order.length ? ` [${order.map((t) => `${t} ${d[t]}`).join(', ')}]` : ''));
+
+        ok(v31.headingP.length === 0,
+           `${p.padEnd(13)} nothing styled as a heading is a paragraph` +
+           (v31.headingP.length ? `, BUT ${v31.headingP.length}: ${v31.headingP.map((h) => `${h.cls} "${h.text}"`).join('; ')}` : ''));
+        /* A waiver that matches nothing is a waiver somebody forgot to
+           take out, and it hides the next fault at that spot. */
+        ok(v31.unusedWaivers.length === 0,
+           `${p.padEnd(13)} every waiver on this page still matches something` +
+           (v31.unusedWaivers.length ? `, BUT these match nothing: ${v31.unusedWaivers.join(', ')}` : ''));
+      }
       /* An h1 is set in display type, so every line of it costs the reader
          64px of height before the page has said anything. Four lines of it,
          which is what About's h1 ran to while every other page's ran to two,

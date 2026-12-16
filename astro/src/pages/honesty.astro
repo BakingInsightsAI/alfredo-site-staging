@@ -67,7 +67,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
     <div class="wrap">
       <h2 class="t-h2">{record.heading}</h2>
       <p class="lede mt-h-lede">{record.intro}</p>
-      <div class="ledger glass glass-solid mt-card rule-strip">
+      <div class="ledger glass glass-solid mt-content rule-strip">
         {[...record.rows, record.extra].map((r) => (
           <>
             <div class="lrow" style={`--c:${COLOUR[r.phase]};--c-ink:${INK[r.phase]}`}>
@@ -91,7 +91,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
         <p class="figure mt-tight">{h.real.heading}</p>
         <p class="lede mt-para">{h.real.body}</p>
         {/* Three cards in a two column grid left a hole. Three columns. */}
-        <div class="grid3 mt-card">
+        <div class="grid3 mt-content">
           {h.real.flags.map((f) => (
             <div class="glass glass-solid pad-row">
               <b>{f.name}</b>
@@ -190,7 +190,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       <div class="c8">
         <h2 class="t-h2">{h.bridge_heading}</h2>
         <p class="lede measure mt-h-lede">{h.bridge_teaser}</p>
-        <p class="mt-card"><a class="btn" href="pilot.html">{h.bridge_link}</a></p>
+        <p class="mt-content"><a class="btn" href="pilot.html">{h.bridge_link}</a></p>
       </div>
     </div>
   </section>

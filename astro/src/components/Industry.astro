@@ -40,7 +40,7 @@ const p = industries.pages.find((x) => x.key === key);
       </div>
       <aside class="hero-vis">
         <div class="glass glass-solid pad-card">
-          <h2 class="t-h3">{industries.looks_at_heading}</h2>
+          <h2 class="t-h2">{industries.looks_at_heading}</h2>
           <ul class="looks">
             {p.looks_at.map((item) => <li>{item}</li>)}
           </ul>
@@ -49,7 +49,7 @@ const p = industries.pages.find((x) => x.key === key);
     </div>
   </section>
 
-  <section class="sec band sec-tight">
+  <section class="sec band">
     <div class="wrap">
       <div class="grid2 m-0">
         {p.examples.map((e) => (
