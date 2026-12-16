@@ -224,8 +224,13 @@ const READ = ([spec, gaps, tol, tall, occFloor, wideFloor, waivers]) => {
          (r.narrow.length ? `, BUT ${r.narrow.length}: ${r.narrow.slice(0, 3).join('; ')}` : ''));
 
       /* ------------------------------------------------------ v31 ---
-         Two things about the top of the page. */
+         Two things about the top of the page. They measure a real scroll
+         with the band arriving, so they run with motion on: the rules
+         above run with it off, so that nothing is measured mid flight. */
       if (w === 390) {
+        await pg.emulateMedia({ reducedMotion: 'no-preference' });
+        await pg.reload({ waitUntil: 'networkidle' });
+        await pg.waitForTimeout(400);
         /* The first words clear the header band. */
         const first = await pg.evaluate(() => {
           const root = document.querySelector('main') || document.body;
@@ -313,6 +318,7 @@ const READ = ([spec, gaps, tol, tall, occFloor, wideFloor, waivers]) => {
            `${p.padEnd(13)} and the band is painted from the first pixel of scroll (worst channel ${band.worst} against 48, ${band.n} of ${band.total} px moved)`);
         await pg.evaluate(() => window.scrollTo(0, 0));
         await pg.waitForTimeout(60);
+        await pg.emulateMedia({ reducedMotion: 'reduce' });
       }
     }
     await ctx.close();

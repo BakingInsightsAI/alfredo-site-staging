@@ -141,6 +141,7 @@
      bottom, so the distance between any two is the token itself.
      checks/rhythm.js measures it. */
   --gap-sec: 104px;    /* between two sections */
+  --clip-reserve: 685px;   /* the clip's settled height; checks/clipfit.js holds it */
   --col-gap: 24px;     /* between grid columns */
 
   /* v34. The relationships, named. Before this there were 36 distinct
@@ -284,8 +285,12 @@
 /* The phone half of the scale. One breakpoint, so at any width every
    token resolves to one set or the other and nothing lands between. */
 @media (max-width: 640px) {
-  .foot-top { grid-template-columns: minmax(0, 1fr); }
   :root {
+    /* The hero stacks here, so the clip is not holding a row open
+       beside anything and the reserve would be a band of nothing under
+       it. checks/clipfit.js reads zero as that, and checks the real
+       height at every other width. */
+    --clip-reserve: 0px;
     --t-display: 48px;
     --t-h1: 40px;
     --t-h2: 30px;
@@ -1042,12 +1047,24 @@ a.ilf-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; 
    A laptop on a desk, a phone on a phone. The report is cold grey and
    blue; Alfredo's list is warm. Everything inside the screen is drawn at
    a fixed size and scaled, so one set of numbers works at every width. */
-/* v34. The reserve is gone. It was 686px written by hand, from 572 screen
-   plus 22 lid plus 44 caption plus 44 gap, to hold the row at its final
-   height before the clip arrived. The clip's markup is in the page the
-   server sends, so the row has been its final height at first paint since
-   the Astro build took the pages over, and the number was a second copy of
-   a height the content already states. checks/noshift.js holds CLS at 0. */
+/* The row the clip stands in, held at its final height from the first
+   layout.
+
+   v34 took this out: the clip's markup is in the page the server sends, so
+   the row looked as though it was already its final height. It is not,
+   under a slow enough network. Measured on a throttled laptop, about one
+   load in four has the row at 582px at first paint and 642px once the
+   fonts land, which is CLS 0.026 against a gate of 0.0002, and the shift
+   is the whole clip moving under the reader. So the reserve is back.
+
+   What has changed is that the number is no longer kept by hand. It is the
+   clip's own settled height, 684.5px at every width this applies to, and
+   checks/clipreserve.js measures that height and fails if this differs
+   from it by more than a pixel. The old 686 was a sum written in a comment
+   that nothing ever checked, and it was holding a 22.5px caption shift
+   out of sight: that is fixed above, in .cap-text, and this holds the
+   row. */
+.hero-grid > #app { min-height: var(--clip-reserve, 0px); }
 .dev { position: relative; }
 .dev::before {
   content: ""; position: absolute; inset: 10% 6% -8%;
@@ -1313,11 +1330,17 @@ html[data-theme="light"] .base { background: linear-gradient(#cfc8c0, #a9a198); 
 /* Room for the longest caption, reserved. The three captions are
    different lengths and the last one wraps where the first does not, so
    without this the row grows by a line part way through the clip. */
-.cap-text { min-width: 0; display: flex; align-items: center; min-height: 2.9em; }
-/* One line fits up here, so there is no second line to reserve. This
-   has to come after the rule above, not beside the columns it belongs
-   with: same specificity, and the later one wins. */
-@media (min-width: 1024px) { .cap-text { min-height: 1.6em; } }
+/* v34. Two lines of this element's own leading, at every width, which is
+   what the longest caption takes. It was 2.9em here and 1.6em over 1024,
+   both guesses at a height in a unit that is not the one the line is set
+   in: over 1024 the reserve was 24px and the longest caption measured
+   46.5px, so the row grew by 22.5px part way through the clip. That shift
+   was there before v34 and was hidden by a 686px min-height on the frame
+   around it, which was holding a height the content already states. With
+   the frame's reserve gone the shift showed, as CLS 0.000648 on a
+   throttled laptop against a gate of 0.0002. The em fallback is for an
+   engine too old for lh; both engines this site is checked in have it. */
+.cap-text { min-width: 0; display: flex; align-items: center; min-height: 2.9em; min-height: 2lh; }
 .prog { flex: 1; min-width: 80px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--plum), var(--rasp), var(--amber)); }
 .clipbtn { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); font-weight: 600; color: var(--mute); padding: var(--sp-10) var(--sp-8); min-height: 44px; border-radius: 999px; }
@@ -2203,8 +2226,17 @@ html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
    a pinned bar with a gap above it. The glass already crossfades over
    the same moment, which is what carries the change; the offset simply
    goes. */
-body:has(.staging-bar) .hdr { transform: translateY(var(--banner-h, 0px)); }
-body:has(.staging-bar) .hdr.is-stuck { transform: none; }
+/* v34. The offset is a value the header reads, not a second rule that has
+   to beat the first. Written as two transform rules, WebKit under reduced
+   motion kept the banner's 40px after the header had pinned: with the
+   transition cut to 1ms there is no transition to drive the recalculation
+   that a :has() selector needs when a class lands on a descendant, so the
+   header sat 40px low over the page for the rest of the scroll. Staging
+   only, because production has no banner, and Safari only. A custom
+   property inherits and updates on the class change in both engines. */
+body:has(.staging-bar) { --hdr-offset: var(--banner-h, 0px); }
+.hdr { transform: translateY(var(--hdr-offset, 0px)); }
+.hdr.is-stuck { --hdr-offset: 0px; }
 
 /* ------------------------------------------------------------- widths ---- */
 @media (max-width: 900px) {
@@ -2257,11 +2289,19 @@ body:has(.staging-bar) .hdr.is-stuck { transform: none; }
   .places { grid-template-columns: 1fr 1fr; }
   /* Two columns on a tablet, one on a phone. Stacked at 768 the footer
      ran 766px down one narrow column. */
+  /* Two columns on a tablet, one on a phone. The phone rule is here, under
+     this one, because both media queries match at 390 and the later rule
+     wins: written at the top of the file it lost, and the email address in
+     the second column ran into the gutter at 320, 360, 390 and 430. */
   .foot-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-24) var(--sp-32); }
   /* The mark and the sentence under it take the whole row; the two lists
      share the row under that, rather than one of them sitting beside a
      column that has already stopped. */
   .foot-top > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .foot-top { grid-template-columns: minmax(0, 1fr); }
+  .foot nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* On the narrowest phones the top of the frame has to be on the first
    screen: the clip is what the page is introducing, and a hero that

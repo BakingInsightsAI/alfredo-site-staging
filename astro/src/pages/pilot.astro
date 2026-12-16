@@ -50,7 +50,10 @@ import { asset as A } from '../lib/shared.js';
   {/* ------------------------------------------------ the founding offer -- */}
   <section class="sec band">
     <div class="wrap">
-      <FoundingOffer terms={[site.founding.support]} />
+      {/* No terms here: the closing band at the foot of this page
+          carries the line about locations and price, and has since before
+          this panel existed. One page, one place for a sentence. */}
+      <FoundingOffer />
     </div>
   </section>
 
