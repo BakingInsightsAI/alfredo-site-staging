@@ -2119,8 +2119,8 @@ html[data-theme="light"] .close + .foot { background: var(--ink); color: #9a9198
    the site and the floor the type check holds. They were 13px Inter,
    the same size as the legal line under them, so the footer read as one
    undifferentiated block. */
-.foot h4 { font: 500 var(--t-foot)/var(--lh-foot) Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--ink); margin-bottom: 12px; }
-html[data-theme="light"] .close + .foot h4 { color: #f5f1ec; }
+.foot h3 { font: 500 var(--t-foot)/var(--lh-foot) Newsreader, 'Newsreader fallback', Georgia, serif; color: var(--ink); margin-bottom: 12px; }
+html[data-theme="light"] .close + .foot h3 { color: #f5f1ec; }
 /* Links at body with 10px between them. They were small type with the
    gap of a list of notes, which made the footer read as fine print
    rather than as the way out of the page. */

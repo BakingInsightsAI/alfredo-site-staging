@@ -146,8 +146,16 @@ const READ = ([allowed, floor]) => {
                what it is to a reader using headings to move. Its size
                is a decision, not drift, so it is not counted here. The
                rule this enforces is that nothing else on a page quietly
-               picks a second size for a level. */
-            .filter((e) => !e.closest('.back'))
+               picks a second size for a level.
+
+               The two footer group titles are left out for the same
+               reason, and for one more: they were made h4 in v31 to
+               give them a level of their own, and that put an h2 next
+               to an h4 on the two pages with no h3 before the footer,
+               which is a heading skip. A footer group title is a
+               heading at the level it reads at; the scale gives it its
+               own size on purpose. checks/qa.js holds the skip rule. */
+            .filter((e) => !e.closest('.back') && !e.closest('.foot'))
             .map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize)));
           levels[tag] = [...new Set(sizes)];
         }

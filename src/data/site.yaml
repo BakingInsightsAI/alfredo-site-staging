@@ -58,7 +58,7 @@ footer_line: "\u00a9 2026 Alfredo, a BakingInsights AI product. Patent pending. 
 # The images are generated, and saying so on every page is a condition of
 # using them. The handoff's own wording used a word this site does not use,
 # so this is the reworded line.
-image_disclosure: "Example findings and numbers are illustrative and do not show a real business. Interface images are AI generated for illustration."
+image_disclosure: "Photographs and interface images are AI generated for illustration, and no person shown is real. Example findings and numbers are illustrative and do not show a real business."
 
 contact:
   email: "contact@bakinginsightsai.com"

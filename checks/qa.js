@@ -128,7 +128,10 @@ const CONTRAST = `window.__sweep = function () {
              mark went on the site and "no business shown is real"
              stopped being true. The old pattern matched nothing and
              this failed on every page. */
-          disclosure: /Interface images are AI generated for illustration/.test(document.body.innerText) };
+          /* v33: the line says Photographs first now, so the word
+             that was capital is mid sentence and lower case. Matched
+             on the part that does not move. */
+          disclosure: /images are AI generated for illustration/.test(document.body.innerText) };
       });
       const line = String(W).padStart(4) + 'px ' + p.padEnd(13);
       ok(r.over <= 0, line + 'no horizontal overflow' + (r.over > 0 ? ' (' + r.over + 'px)' : ''));
