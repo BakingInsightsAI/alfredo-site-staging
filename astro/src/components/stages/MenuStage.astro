@@ -14,7 +14,7 @@ const menu = Object.fromEntries(p.chapters.map((c) => [c.id, c])).menu;
 const { showTry = true } = Astro.props;
 ---
 <div class="stage">
-  <div class="sh"><span>{menu.name}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{menu.name}</span><span class="is-label">{p.label}</span></div>
   {/* "Menu score 68" and "$17.50 together" were two figures with
       nothing in product.yaml saying what they measure or cover.
       A number a reader cannot interpret is not information. */}

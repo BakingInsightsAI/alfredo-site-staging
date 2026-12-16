@@ -206,4 +206,25 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
     </div>
   </section>
 
+  {/* ---------------------------------------------------- Il Forno ------- */}
+  {/* v34. The one place on the home page where somebody other than us
+      speaks. A fact, a sentence of theirs, and the way to the page that
+      carries the whole quote and the promises around it. Nothing is
+      claimed here that Why trust it does not already say. */}
+  <section class="sec band sec-tight">
+    <div class="wrap">
+      <div class="ilf-home glass glass-solid pad-card">
+        <a class="ilf-link" href="https://www.ilfornotr.com" target="_blank" rel="noopener">
+          <IlForno className="ilf-mark" />
+        </a>
+        <p class="t-body mt-card">{home.ilforno.line}</p>
+        <blockquote class="ilf-quote">
+          <p class="t-lead">{home.ilforno.pull}</p>
+          <footer>{home.ilforno.attribution}</footer>
+        </blockquote>
+        <p class="mt-card"><a class="quiet-link" href={home.ilforno.link_href}>{home.ilforno.link}</a></p>
+      </div>
+    </div>
+  </section>
+
 </V15>

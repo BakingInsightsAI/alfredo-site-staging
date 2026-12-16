@@ -8,7 +8,7 @@ const p = product;
 const guests = Object.fromEntries(p.chapters.map((c) => [c.id, c])).guests;
 ---
 <div class="stage" data-fill>
-  <div class="sh"><span>{guests.quiet_name}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{guests.quiet_name}</span><span class="is-label">{p.label}</span></div>
   <div class="kp">
     {guests.tiles.map((t) => <div><small>{t.name}</small><b>{t.figure}</b><small>{t.note}</small></div>)}
   </div>

@@ -11,7 +11,7 @@ const p = product;
 const disc = Object.fromEntries(p.chapters.map((c) => [c.id, c])).discounts;
 ---
 <div class="stage" data-fill>
-  <div class="sh"><span>{disc.rows_label}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{disc.rows_label}</span><span class="is-label">{p.label}</span></div>
   <div class="bars2">
     {disc.bars.map((b) => (
       <div class="b2">

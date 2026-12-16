@@ -66,7 +66,7 @@ import { asset as A } from '../lib/shared.js';
         <h2>{pilot.form_heading}</h2>
         <p class="lede measure mt-h-lede">{pilot.form_lede}</p>
       </div>
-      <div class="c7 mt-content">
+      <div class="c8">
 
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       <form class="form glass glass-solid" action="https://api.web3forms.com/submit" method="POST" id="demoForm" novalidate>
@@ -130,7 +130,7 @@ import { asset as A } from '../lib/shared.js';
         <p class="note mt-tight">{site.cta_reply}</p>
       </form>
       </div>
-      <aside class="aside5 form-aside mt-content">
+      <aside class="aside4 form-aside">
         <h3 class="t-h3">{pilot.form_aside_heading}</h3>
         <ul>{pilot.form_aside.map((l) => <li>{l}</li>)}</ul>
         <p class="note">{pilot.form_data_note}</p>
@@ -140,17 +140,26 @@ import { asset as A } from '../lib/shared.js';
 
   {/* ------------------------------------------- built with the people ---- */}
   <section class="sec band">
-    <div class="wrap g12">
+    {/* v34. The two parts under the heading sit side by side. In one column
+        they ran 884px down the left 47% of the page and left the right half
+        of the section empty for the whole of that height. */}
+    <div class="wrap">
       <div class="c8">
-      <h2>{pilot.built_heading}</h2>
-      <p class="lede mt-h-lede">{pilot.built_body}</p>
-      <h3 class="t-h3 mt-group">{pilot.how_heading}</h3>
-      <p class="lede mt-tight">{pilot.how_body}</p>
-      <p class="lede mt-tight">{pilot.how_close}</p>
-      <h3 class="t-h3 mt-group">{pilot.where_heading}</h3>
-      <ul class="compare mt-para">
-        {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
-      </ul>
+        <h2>{pilot.built_heading}</h2>
+        <p class="lede mt-h-lede">{pilot.built_body}</p>
+      </div>
+      <div class="grid2 mt-group">
+        <div>
+          <h3 class="t-h3">{pilot.how_heading}</h3>
+          <p class="lede mt-tight">{pilot.how_body}</p>
+          <p class="lede mt-tight">{pilot.how_close}</p>
+        </div>
+        <div>
+          <h3 class="t-h3">{pilot.where_heading}</h3>
+          <ul class="compare mt-para">
+            {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
+          </ul>
+        </div>
       </div>
     </div>
   </section>

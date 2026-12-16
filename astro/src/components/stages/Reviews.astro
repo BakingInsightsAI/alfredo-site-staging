@@ -36,5 +36,5 @@ const reviews = Object.fromEntries(p.chapters.map((c) => [c.id, c])).reviews;
   </div>
   {reviews.finding && <p class="t-body measure mt-h-lede">{reviews.finding}</p>}
   <p class="tip mt-card"><small>{reviews.try_label ?? home.app.try}</small>{reviews.try}</p>
-  <p class="stage-foot">{p.label}</p>
+  <p class="stage-foot is-label">{p.label}</p>
 </div>

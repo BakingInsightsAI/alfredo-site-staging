@@ -321,7 +321,9 @@ const readMark = () => ({
            `${p.padEnd(13)} a mark: one file, alt "${m.alt}", drawn ${m.complete}, ${m.w}x${m.h} (${(m.w / m.h).toFixed(2)}), attrs ${m.attrs}`);
       }
     }
-    ok(seen === 2, `two placements in all, and no more (${seen})`);
+    // v34 added the third: the strip on the home page after the closing
+    // band. The hero line, Why trust it, and home. Three, and no more.
+    ok(seen === 3, `three placements in all, and no more (${seen})`);
     await ctx.close();
   }
 

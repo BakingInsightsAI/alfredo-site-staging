@@ -8,7 +8,7 @@ const p = product;
 const costs = Object.fromEntries(p.chapters.map((c) => [c.id, c])).costs;
 ---
 <div class="stage" data-fill>
-  <div class="sh"><span>{costs.count_label}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{costs.count_label}</span><span class="is-label">{p.label}</span></div>
   <div class="bars2">
     {costs.flags.slice(0, 2).map((f, i) => (
       <div class="b2">

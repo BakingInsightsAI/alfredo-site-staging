@@ -6,7 +6,7 @@ const p = product;
 const around = p.around;
 ---
 <div class="stage" id="areaStage" data-fill>
-  <div class="sh"><span>{around.stage_label}</span><span>{p.label}</span></div>
+  <div class="sh"><span>{around.stage_label}</span><span class="is-label">{p.label}</span></div>
   <div class="area">
     {around.hours.map((h, i) => (
       <div class={`col${around.gap.includes(i) ? ' gap' : ''}`}>
