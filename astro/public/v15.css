@@ -46,18 +46,50 @@
 /* Metric matched fallbacks. The fonts are self hosted and swap in when
    they arrive; on a slow connection that is seconds after the text has
    been drawn in whatever the system had. If the stand in sits on
-   different metrics the text re lays out when the real font lands,
-   which the speed gate counts as layout shift and allows none of.
-   These give the stand in the real font's proportions, so the swap
-   changes the letterforms and not the layout.
- */
+   different metrics the text re lays out when the real font lands, and
+   the page moves under the reader. These give the stand in the real
+   font's proportions, so the swap changes the letterforms and not the
+   layout, and the brand faces still arrive on every connection: this is
+   what font-display: swap is kept for.
+
+   v35 rebuilt both of these, because neither was doing its job.
+
+   The faces did not resolve at all on a machine without Georgia or
+   Arial, which is most Linux desktops and the machine this site's
+   checks run on: document.fonts reported both of them in error, so the
+   browser fell past them to the next family in the stack and used its
+   own metrics. Both now name the stand ins each platform actually has,
+   and every one named is metrically the same font as the others in its
+   list: the Times family for the serif and the Arial family for the
+   sans. Georgia is gone from the serif list for exactly that reason. It
+   is on Windows and on a Mac and it is wider than Times, so listing it
+   first gave two different stand ins two different widths, and only one
+   of them could be the one the numbers below were tuned for.
+
+   The numbers are measured, not guessed. Each face's ascent and descent
+   are read off the real font with canvas, as a share of the em, and
+   divided by the width ratio, because size-adjust scales the metrics as
+   well as the glyphs. Newsreader draws 73.5 and 26.5 and sets 421.92
+   units of advance to the Times family's 398.76; Inter draws 96.9 and
+   24.1 against Arial's 436.01. The old serif numbers, 92 and 24, made
+   the stand in's line box 116% of the font size where Newsreader's is
+   100%, so where the face did resolve it was guaranteeing the very
+   reflow it was there to prevent.
+
+   checks/fontmatch.js lays the same sentences out in both faces at
+   every size this site sets and fails if any of them takes a different
+   number of lines or a different height. */
 @font-face {
-  font-family: 'Newsreader fallback'; src: local('Georgia'), local('Times New Roman');
-  size-adjust: 103%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%;
+  font-family: 'Newsreader fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'),
+       local('Nimbus Roman'), local('Thorndale AMT'), local('Noto Serif');
+  size-adjust: 105.2%; ascent-override: 69.9%; descent-override: 25.2%; line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Inter fallback'; src: local('Arial'), local('Helvetica');
-  size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%;
+  font-family: 'Inter fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Arimo'),
+       local('Nimbus Sans'), local('Albany AMT'), local('Helvetica'), local('Roboto');
+  size-adjust: 107.6%; ascent-override: 90.1%; descent-override: 22.4%; line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Newsreader'; font-style: normal; font-weight: 500;

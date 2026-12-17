@@ -140,6 +140,7 @@ step css      env BASE="$BASE" node "$HERE/css.js"          # the stylesheet par
 step heroline env BASE="$BASE" node "$HERE/heroline.js"     # nothing decorative drawn across any words
 step clipfit  env BASE="$BASE" node "$HERE/clipfit.js"      # the final list fits inside the screen
 step logo     env BASE="$BASE" node "$HERE/logo.js"         # the logo on the page is the file in the repository
+step fonts    env BASE="$BASE" node "$HERE/fontmatch.js"    # the stand in face takes the same room as the brand face
 step heroes   env BASE="$BASE" node "$HERE/heroes.js"       # no hero is half empty, none has a trench under it
 step answers  env BASE="$BASE" node "$HERE/answers.js"      # every verdict draws its dot and its own colour
 step charts   env BASE="$BASE" node "$HERE/charts.js"       # every chart that fills is really drawn, scripted or not
@@ -162,6 +163,7 @@ step indlinks-wk env ENGINE=webkit BASE="$BASE" AI_TREE="$AI_TREE" node "$HERE/i
 step heroline-wk env ENGINE=webkit BASE="$BASE" node "$HERE/heroline.js"
 step clipfit-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/clipfit.js"
 step logo-wk     env ENGINE=webkit BASE="$BASE" node "$HERE/logo.js"
+step fonts-wk    env ENGINE=webkit BASE="$BASE" node "$HERE/fontmatch.js"
 step heroes-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/heroes.js"
 step answers-wk  env ENGINE=webkit BASE="$BASE" node "$HERE/answers.js"
 step charts-wk   env ENGINE=webkit BASE="$BASE" node "$HERE/charts.js"
