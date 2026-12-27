@@ -938,6 +938,35 @@ html[data-theme="light"] .theme-opt[aria-pressed="true"] { background: rgba(20,1
     flex: none; white-space: nowrap;
   }
   .menuT { display: inline-flex; padding-left: var(--sp-10); padding-right: var(--sp-10); gap: var(--sp-6); flex: none; }
+
+  /* v36. The gap under the iPhone clock.
+
+     The header's background was never on the header. It was on two
+     pseudo elements, and the pill one is inset from the top edge by
+     14px plus whatever env(safe-area-inset-top) comes to. On iOS 26
+     Safari that inset reads 0, so the top 14px of the bar had no
+     background at all and the page scrolled through it, right where the
+     clock sits. Safari also paints the status bar area from the page's
+     own top element only when that element has a solid background and
+     no backdrop-filter, which the pill is not.
+
+     Below 900px the header stops being glass. One opaque bar, flush to
+     the top edge, painted on .hdr itself from first paint rather than
+     on a child that fades in on scroll. No pill, no blur, nothing
+     translucent. The hairline still waits for the first scroll, so a
+     page at rest still reads as open. Wider screens are untouched. */
+  .hdr, .hdr.is-stuck {
+    background: #0a090c;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  html[data-theme="light"] .hdr,
+  html[data-theme="light"] .hdr.is-stuck { background: #fbf9f6; }
+  .hdr::before { display: none; }
+  .hdr::after,
+  html[data-theme="light"] .hdr::after {
+    background: transparent;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
 }
 
 
