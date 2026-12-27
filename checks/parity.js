@@ -92,7 +92,7 @@ const MUST = {
     // v33 made the food truck the fifth photographed tile, so places.trucks,
     // which was the drawing's own caption, no longer exists in the YAML.
     // This list kept asking for it and parity.js has failed since.
-    'pilot.places.heading', 'pilot.places.cards[].label',
+    'pilot.places.heading', 'pilot.places.cards[].links[].label',
     'site.getting_started.heading', 'site.getting_started.steps[].name', 'site.getting_started.steps[].body',
   ],
   'faq.html': [

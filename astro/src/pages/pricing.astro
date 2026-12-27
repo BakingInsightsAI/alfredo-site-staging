@@ -44,17 +44,21 @@ const pr = pages.pricing;
             <h3>{t.name}</h3>
             <p class="who">{t.who}</p>
             <p class="price tabular">{t.price}<small>{pr.price_unit}</small></p>
-            <p class="note">{`${t.per_day}. ${t.per_day_note}`}</p>
+            <p class="t-body">{`${t.per_day}. ${t.per_day_note}`}</p>
             {t.features_lead && <p class="plan-lead">{t.features_lead}</p>}
             <ul>{t.features.map((f) => <li><span>{f}</span></li>)}</ul>
             <a class={t.cta_style === 'primary' ? 'btn pri' : 'btn'} href={site.cta.href}>{site.cta.label}</a>
           </div>
         ))}
       </div>
-      <p class="note mt-card">
-        {pr.more_lead} <a href={site.nav_cta.href}>{pr.more_link}</a> {pr.more_tail}
-      </p>
-      <p class="note mt-tight">{pr.proof}</p>
+      {/* v36. Body size in the page's own ink, with the way to ask as a
+          secondary button under it. It was a grey footnote with a link
+          buried in the middle of it, under three plans each ending in a
+          button, which is where a group of eleven restaurants was being
+          asked to notice us. */}
+      <p class="t-body measure mt-card">{pr.more_lead} {pr.more_tail}</p>
+      <p class="mt-card"><a class="btn" href={site.nav_cta.href}>{pr.more_link}</a></p>
+      <p class="t-body measure mt-tight">{pr.proof}</p>
     </div>
   </section>
 
@@ -77,8 +81,8 @@ const pr = pages.pricing;
         ))}
       </div>
       <p class="t-h3 compare-gold mt-content">{pr.compare_gold ?? pr.compare_gold}</p>
-      <p class="note mt-para">{pr.compare_consultant ?? pr.compare_rows[3]}</p>
-      <p class="note mt-para">{pr.compare_note}</p>
+      <p class="t-body measure mt-para">{pr.compare_consultant ?? pr.compare_rows[3]}</p>
+      <p class="t-body measure mt-para">{pr.compare_note}</p>
       {/* home.price.note said "Published prices, checked November 2026.",
           which compare_note above already says in full. One note, not two. */}
 

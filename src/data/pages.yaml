@@ -194,7 +194,11 @@ pricing:
         - "The places down the street, for each of your locations"
   more_lead: "More than ten locations?"
   more_link: "Talk to us"
-  more_tail: "and we will put together an arrangement that fits your group, with a straight number."
+  # v36. "Talk to us" is a button under this line now rather than a link
+  # inside it, so the sentence cannot run through it any more: "and we
+  # will" became "We will". Two words, and nothing else about the offer
+  # has changed.
+  more_tail: "We will put together an arrangement that fits your group, with a straight number."
   proof: "Live across all 11 Il Forno locations since October 2026. Tested with a brewpub."
   plan_details: "See what is included"
   compare_eyebrow: "For comparison"

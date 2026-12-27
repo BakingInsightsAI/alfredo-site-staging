@@ -53,6 +53,38 @@ founding:
   lock: "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change."
   spots_tail: "spots open"
 
+# v36. The words that carry the weight.
+#
+# One phrase a block, never a whole paragraph. A page set at one weight
+# throughout asks a reader to read all of it to find out whether any of
+# it is for them, and most of them will not. These are the phrases a
+# reader has to come away with, listed here rather than written into the
+# markup, so the sentence in the data is still the sentence on the page:
+# the template splits it on these and never rewrites it.
+#
+# In Inter the phrase is set at 600. The serif is cut to one weight, so
+# a finding marks its phrase in the plum instead. checks/type.js knows
+# about both.
+emphasis:
+  hero:
+    - "bring more people in"
+    - "make more from each visit"
+  findings:
+    - "slow lunches"
+    - "nearly twice as much"
+    - "earn more than most dishes"
+    - "40 percent"
+  weekly:
+    - "4 in 10 checks"
+    - "14 regulars"
+    - "praise your speed"
+  pricing:
+    - "locked for a full year"
+  about:
+    - "Live across all 11 Il Forno locations"
+  industry:
+    - "free for six months"
+
 footer_line: "\u00a9 2026 Alfredo, a BakingInsights AI product. Patent pending. We do not inflate numbers."
 
 # The images are generated, and saying so on every page is a condition of
@@ -140,7 +172,7 @@ pages:
 # cards that happen to sit left to right. Shown above the form on about us
 # and above the closing band on pricing.
 getting_started:
-  heading: "Getting started"
+  heading: "How to get started"
   steps:
     - name: "Request a call."
       body: "Tell us a little about your place. We reply within one business day."

@@ -4,7 +4,8 @@
    by build.py's pipeline. */
 import V15 from '../layouts/V15.astro';
 import { site, faq, industries } from '../lib/data.js';
-import { industryParts } from '../lib/shared.js';
+import { industryMarks, firstSentence } from '../lib/shared.js';
+import Marked from '../components/Marked.astro';
 ---
 <V15 output="faq.html">
 
@@ -52,11 +53,21 @@ import { industryParts } from '../lib/shared.js';
                   reader sees is still character for character the text
                   in the structured data: checks/aicheck.py compares the
                   two with the markup taken out. */}
-              <div class="ans">{e.industry_links
-                ? industryParts(e.a, industries.pages).map((part) => (
-                    part.href ? <a class="ind-link" href={part.href}>{part.text}</a> : part.text
-                  ))
-                : e.a}</div>
+              {/* v36. The first sentence of every answer is the
+                  answer: v23 rewrote them so that it would be, and the
+                  weight says so, which is what lets a reader who opens
+                  four of these read four sentences instead of four
+                  paragraphs. The split is on the sentence, never on the
+                  words, so every character of the answer is still here
+                  in order and still matches the structured data. */}
+              <div class="ans">{(() => {
+                const [head, tail] = firstSentence(e.a);
+                const marks = e.industry_links ? industryMarks(industries.pages) : [];
+                return (<>
+                  <strong class="em"><Marked text={head} marks={marks} /></strong>
+                  <Marked text={tail} marks={e.industry_links ? industryMarks(industries.pages) : []} />
+                </>);
+              })()}</div>
             </details>
           ))}
         </div>

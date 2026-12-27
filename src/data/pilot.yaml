@@ -60,23 +60,37 @@ form_locations:
 places:
   eyebrow: "Built for hospitality"
   heading: "Different places. The same ambition to do better."
+  # v36. Each tile is the way to that kind of business's own page. Five
+  # photographs that led nowhere were five photographs. The label is a
+  # list now because one tile carries two kinds: there is no cafe
+  # picture in the repository, so the bakery one stands for both, and
+  # both words are their own link under the one photo.
   cards:
     - stem: "restaurant-kitchen"
       label: "Restaurants"
+      links:
+        - { label: "Restaurants", key: "restaurants" }
       alt: "A cook finishing a dish on a kitchen pass."
     - stem: "bar"
       label: "Bars"
+      links:
+        - { label: "Bars", key: "bars" }
       alt: "A bar at night, a drink on the counter and bottles lit behind it."
     - stem: "brewery"
       label: "Breweries"
+      links:
+        - { label: "Breweries", key: "breweries" }
       alt: "A brewer holding a glass of beer up to the light beside the tanks."
-    # there is no cafe picture in the repository, so the bakery one carries
-    # both, which is what its label says
     - stem: "bakery"
       label: "Cafes and bakeries"
+      links:
+        - { label: "Cafes", key: "cafes" }
+        - { label: "Bakeries", key: "bakeries" }
       alt: "A baker shaping dough on a floured bench beside racks of bread."
     # v33. There is a truck picture now, so the fifth tile is a
     # photograph like the other four rather than a drawing among them.
     - stem: "food-truck"
       label: "Food trucks"
+      links:
+        - { label: "Food trucks", key: "food-trucks" }
       alt: "A food truck at dusk with its serving hatch open and lit."

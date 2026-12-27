@@ -13,7 +13,8 @@ import V15 from '../layouts/V15.astro';
 import FoundingOffer from '../components/FoundingOffer.astro';
 import Clip from '../components/Clip.jsx';
 import { site, home, pages, industries } from '../lib/data.js';
-import { industryParts } from '../lib/shared.js';
+import { industryMarks } from '../lib/shared.js';
+import Marked from '../components/Marked.astro';
 import Logo from '../components/Logo.astro';
 import IlForno from '../components/IlForno.astro';
 import ProofLine from '../components/ProofLine.astro';
@@ -82,9 +83,12 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
             change: it is split on those six words and nothing else, so
             every character of it comes back in the same order, and the
             words carry a link each. */}
-        <p class="lede-sub">{industryParts(v.lede, industries.pages).map((part) => (
-          part.href ? <a class="ind-link" href={part.href}>{part.text}</a> : part.text
-        ))}</p>
+        {/* Six words that are each the link to that kind of business's
+            own page, and the two phrases the sentence is really about.
+            One split, one pass, and every character of the sentence
+            comes back in order. */}
+        <p class="lede-sub"><Marked text={v.lede}
+          marks={[...industryMarks(industries.pages), ...site.emphasis.hero.map((t) => ({ text: t, em: true }))]} /></p>
         <div class="cta">
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
           <a class="btn" href="#scene">{v.cta_think}</a>
@@ -170,7 +174,7 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
             <button class="out" type="button" data-from={c.lights.join(' ')}
                     aria-expanded="false">
               <span class={`kind ${c.kind}`}>{kindLabel[c.kind]}</span>
-              <strong>{c.what}</strong>
+              <strong><Marked text={c.what} marks={site.emphasis.findings.map((t) => ({ text: t, em: true }))} /></strong>
               <small>{`From ${fromList(c.from)}`}</small>
               <span class="do"><span><i>{`Try this: ${c.do}`}</i></span></span>
             </button>

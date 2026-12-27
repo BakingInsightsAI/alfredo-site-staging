@@ -1,0 +1,14 @@
+---
+/* One sentence, with the parts of it that are a link or that carry the
+   weight picked out. The split itself is in lib/shared.js and never
+   invents or drops a character; this is only what each part is drawn
+   as. v36. */
+import { markParts } from '../lib/shared.js';
+const { text, marks = [] } = Astro.props;
+const parts = markParts(text, marks);
+---
+{parts.map((p) => (
+  p.href ? <a class="ind-link" href={p.href}>{p.text}</a>
+  : p.em ? <strong class="em">{p.text}</strong>
+  : p.text
+))}

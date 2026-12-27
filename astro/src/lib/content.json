@@ -1204,7 +1204,7 @@
         ],
         "more_lead": "More than ten locations?",
         "more_link": "Talk to us",
-        "more_tail": "and we will put together an arrangement that fits your group, with a straight number.",
+        "more_tail": "We will put together an arrangement that fits your group, with a straight number.",
         "proof": "Live across all 11 Il Forno locations since October 2026. Tested with a brewpub.",
         "plan_details": "See what is included",
         "compare_eyebrow": "For comparison",
@@ -1312,26 +1312,60 @@
           {
             "stem": "restaurant-kitchen",
             "label": "Restaurants",
+            "links": [
+              {
+                "label": "Restaurants",
+                "key": "restaurants"
+              }
+            ],
             "alt": "A cook finishing a dish on a kitchen pass."
           },
           {
             "stem": "bar",
             "label": "Bars",
+            "links": [
+              {
+                "label": "Bars",
+                "key": "bars"
+              }
+            ],
             "alt": "A bar at night, a drink on the counter and bottles lit behind it."
           },
           {
             "stem": "brewery",
             "label": "Breweries",
+            "links": [
+              {
+                "label": "Breweries",
+                "key": "breweries"
+              }
+            ],
             "alt": "A brewer holding a glass of beer up to the light beside the tanks."
           },
           {
             "stem": "bakery",
             "label": "Cafes and bakeries",
+            "links": [
+              {
+                "label": "Cafes",
+                "key": "cafes"
+              },
+              {
+                "label": "Bakeries",
+                "key": "bakeries"
+              }
+            ],
             "alt": "A baker shaping dough on a floured bench beside racks of bread."
           },
           {
             "stem": "food-truck",
             "label": "Food trucks",
+            "links": [
+              {
+                "label": "Food trucks",
+                "key": "food-trucks"
+              }
+            ],
             "alt": "A food truck at dusk with its serving hatch open and lit."
           }
         ]
@@ -1413,7 +1447,7 @@
         "area_label": "Your area",
         "you_label": "You",
         "gap_note": "Busy around you, quiet at lunch",
-        "chart_note": "When your area is busy, from public data about places nearby. Illustrative example.",
+        "chart_note": "When your area is busy, from public data about places nearby.",
         "hours": [
           "11",
           "12",
@@ -1938,6 +1972,32 @@
         "lock": "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change.",
         "spots_tail": "spots open"
       },
+      "emphasis": {
+        "hero": [
+          "bring more people in",
+          "make more from each visit"
+        ],
+        "findings": [
+          "slow lunches",
+          "nearly twice as much",
+          "earn more than most dishes",
+          "40 percent"
+        ],
+        "weekly": [
+          "4 in 10 checks",
+          "14 regulars",
+          "praise your speed"
+        ],
+        "pricing": [
+          "locked for a full year"
+        ],
+        "about": [
+          "Live across all 11 Il Forno locations"
+        ],
+        "industry": [
+          "free for six months"
+        ]
+      },
       "footer_line": "© 2026 Alfredo, a BakingInsights AI product. Patent pending. We do not inflate numbers.",
       "image_disclosure": "Photographs and interface images are AI generated for illustration, and no person shown is real. Example findings and numbers are illustrative and do not show a real business.",
       "contact": {
@@ -2036,7 +2096,7 @@
         }
       ],
       "getting_started": {
-        "heading": "Getting started",
+        "heading": "How to get started",
         "steps": [
           {
             "name": "Request a call.",

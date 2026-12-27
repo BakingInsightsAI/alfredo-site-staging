@@ -15,6 +15,7 @@
    up sitting under a line saying it was made up. */
 import V15 from '../layouts/V15.astro';
 import ProofLine from './ProofLine.astro';
+import Marked from './Marked.astro';
 import { site, industries } from '../lib/data.js';
 
 const { page: key } = Astro.props;
@@ -74,7 +75,7 @@ const p = industries.pages.find((x) => x.key === key);
         ))}
       </div>
 
-      <p class="t-body measure mt-content">{industries.closing}</p>
+      <p class="t-body measure mt-content"><Marked text={industries.closing} marks={site.emphasis.industry.map((t) => ({ text: t, em: true }))} /></p>
       <p class="mt-card"><a class="btn pri" href={site.nav_cta.href}>{site.cta.label}</a></p>
     </div>
   </section>

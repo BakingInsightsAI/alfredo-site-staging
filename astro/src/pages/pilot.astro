@@ -9,8 +9,9 @@
    differently. */
 import V15 from '../layouts/V15.astro';
 import FoundingOffer from '../components/FoundingOffer.astro';
-import { site, pilot, pages } from '../lib/data.js';
+import { site, pilot, pages, industries } from '../lib/data.js';
 import { asset as A } from '../lib/shared.js';
+import Marked from '../components/Marked.astro';
 
 ---
 <V15 output="pilot.html">
@@ -35,6 +36,10 @@ import { asset as A } from '../lib/shared.js';
       {/* The steps are here and nowhere else on the page: they used to
           be in the hero and again in full below. */}
       <aside class="hero-vis">
+        {/* v36. The label is over the steps, not under them. A reader
+            met three numbered rows and found out what they were for
+            after they had read them. */}
+        <p class="vis-label mb-hair">{site.getting_started.heading}</p>
         <div class="vis-steps">
           {site.getting_started.steps.map((st) => (
             <div class="vis-step glass glass-solid">
@@ -42,7 +47,6 @@ import { asset as A } from '../lib/shared.js';
             </div>
           ))}
         </div>
-        <p class="vis-label">{site.getting_started.heading}</p>
       </aside>
     </div>
   </section>
@@ -126,7 +130,7 @@ import { asset as A } from '../lib/shared.js';
       <aside class="aside4 form-aside">
         <h3 class="t-h3">{pilot.form_aside_heading}</h3>
         <ul>{pilot.form_aside.map((l) => <li>{l}</li>)}</ul>
-        <p class="note">{pilot.form_data_note}</p>
+        <p class="t-body">{pilot.form_data_note}</p>
       </aside>
     </div>
   </section>
@@ -164,7 +168,11 @@ import { asset as A } from '../lib/shared.js';
         <div>
           <h3 class="t-h3">{pilot.where_heading}</h3>
           <ul class="compare mt-para">
-            {pilot.where.map((w) => <li class="glass glass-solid">{w}</li>)}
+            {/* The first of the three is the one a reader has to come
+                away with: it is already live somewhere real. */}
+            {pilot.where.map((w) => (
+              <li class="glass glass-solid"><Marked text={w} marks={site.emphasis.about.map((t) => ({ text: t, em: true }))} /></li>
+            ))}
           </ul>
         </div>
       </div>
@@ -184,7 +192,12 @@ import { asset as A } from '../lib/shared.js';
                       srcset={`${A('assets/' + c.stem + '-320.webp')} 320w, ${A('assets/' + c.stem + '-480.webp')} 480w, ${A('assets/' + c.stem + '-640.webp')} 640w`}>
               <img src={A('assets/' + c.stem + '-480.jpg')} alt={c.alt} width="480" height="320" loading="lazy" decoding="async">
             </picture>
-            <figcaption><span>{c.label}</span></figcaption>
+            {/* v36. Every tile is the way to that kind of business's
+                own page. The bakery photograph stands for two kinds,
+                so it carries two links under the one picture. */}
+            <figcaption><span>{c.links.map((l, i) => (
+              <>{i > 0 ? ' and ' : ''}<a class="ind-link" href={industries.pages.find((x) => x.key === l.key).output}>{l.label}</a></>
+            ))}</span></figcaption>
           </figure>
         ))}
       </div>

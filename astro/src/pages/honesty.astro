@@ -34,7 +34,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
       <aside class="hero-vis">
         <div class="vis-record glass glass-solid">
           <span class="eyebrow"><i></i>{record.label_short ?? record.label}</span>
-          <p class="t-small vis-record-date mt-h-lede">{record.rows[0].date}</p>
+          <p class="t-label vis-record-date mt-h-lede">{record.rows[0].date}</p>
           <p class="t-h3 mt-tight">{record.rows[0].action}</p>
           <p class="t-strong vis-record-answer mt-h-lede" style={`--c-ink:${INK[record.rows[0].phase]}`}>{record.rows[0].answer}</p>
         </div>
@@ -147,7 +147,7 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
           </div>
         ))}
       </div>
-      <p class="note mt-card">{h.examples_note}</p>
+      <p class="t-body measure mt-card">{h.examples_note}</p>
     </div>
   </section>
 
@@ -179,7 +179,10 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
                 heading, and what it means and what came of it are body. It read
                 small, large, small, large before, which put the two halves of
                 the explanation at different weights for no reason. */}
-            <p class="t-label">{q.intro}</p>
+            {/* v36. The opening sentence of each card is the card:
+                body size at 600, not a 13px label over the line it
+                introduces. */}
+            <p class="t-strong">{q.intro}</p>
             {q.quote && <p class="t-h3 mt-tight">{q.quote}</p>}
             {q.gloss && <p class="t-body mt-h-lede">{q.gloss}</p>}
             <p class="t-body mt-tight">{q.close}</p>

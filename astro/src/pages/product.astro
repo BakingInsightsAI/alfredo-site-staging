@@ -67,15 +67,18 @@ const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
       {/* The five things Alfredo reads, which is where every section
           below starts. */}
       <aside class="hero-vis">
+        {/* v36. The label is over the list, not under it. A reader met
+            five rows with no idea what they were a list of, and found
+            out underneath. */}
+        <p class="vis-label mb-hair">{p.hero_sources_label}</p>
         <ul class="vis-srcs">
           {v.sources.map((s) => (
             <li class="vis-src glass glass-solid">
               <b class="t-strong">{s.name}</b>
-              <small class="t-small">{s.line}</small>
+              <small class="t-body">{s.line}</small>
             </li>
           ))}
         </ul>
-        <p class="vis-label">{p.hero_sources_label}</p>
       </aside>
     </div>
   </section>
@@ -123,11 +126,11 @@ const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
           {t.stage === 'menu' && <MenuStage showTry={false} />}
           {t.stage === 'discounts' && <Discounts />}
           {t.stage === 'track-record' && <TrackRecord />}
-          {/* t-small, not .note: .note is 13px, and this is running text,
+          {/* t-body, not .note: .note is the label role, and this is running text,
               which rule 13 of CLAUDE.md keeps at 14px or over on a phone.
               It also carries meaning, so it is not set in the muted ink
               the site keeps for what a reader can skip. */}
-          <p class="t-small opane-also">{t.also}</p>
+          <p class="t-body opane-also">{t.also}</p>
         </div>
       ))}
     </section>
@@ -142,7 +145,7 @@ const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
         {list.items.map((it) => (
           <li class="glass glass-solid">
             <b class="t-strong">{it.name}</b>
-            <span class="t-small">{it.line}</span>
+            <span class="t-body">{it.line}</span>
           </li>
         ))}
       </ul>

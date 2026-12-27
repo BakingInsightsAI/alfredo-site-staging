@@ -6,7 +6,8 @@
    of each title. Left out, every row in home.yaml is shown, which is what
    this was before v26 and what it will be again if the list grows back.
    The data is untouched either way: the home page reads the same five. */
-import { home } from '../../lib/data.js';
+import { home, site } from '../../lib/data.js';
+import Marked from '../Marked.astro';
 import Logo from '../Logo.astro';
 const { only } = Astro.props;
 const all = home.app.cards;
@@ -28,7 +29,7 @@ if (only && cards.length !== only.length) {
         </button>
         <div class={i === 0 ? 'det open' : 'det'}>
           <div>
-            <p class="tip"><small>{home.app.what_label}</small>{c.what}</p>
+            <p class="tip"><small>{home.app.what_label}</small><Marked text={c.what} marks={site.emphasis.weekly.map((t) => ({ text: t, em: true }))} /></p>
             <p class="tip"><small>{home.app.why_label}</small>{c.why}</p>
             <p class="tip"><small>{home.app.try}</small>{c.do}</p>
             <div class="acts" id={`wa${i}`}>

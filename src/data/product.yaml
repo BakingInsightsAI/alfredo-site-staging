@@ -97,7 +97,9 @@ around:
   area_label: "Your area"
   you_label: "You"
   gap_note: Busy around you, quiet at lunch
-  chart_note: "When your area is busy, from public data about places nearby. Illustrative example."
+  # v36. One "Illustrative example" a card. The stage header already
+  # carries the label; this line said it again under the same chart.
+  chart_note: "When your area is busy, from public data about places nearby."
   hours: ["11", "12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
   area: [40, 92, 88, 50, 30, 34, 52, 70, 86, 80, 60, 40]
   you: [30, 34, 32, 26, 18, 22, 48, 70, 90, 84, 58, 36]
@@ -113,7 +115,6 @@ around:
   try: Run a weekday lunch special for the next month.
 
   finding: A new lunch spot opened two blocks away, and your weekday lunch sales are down since.
-  chart_note: When your area is busy, from public data about places nearby. Illustrative example.
 chapters:
   # ------------------------------------------------------ 01 this week
   - key: "week"
