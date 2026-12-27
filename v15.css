@@ -856,8 +856,10 @@ html[data-theme="light"] .themeT .moon { display: none; }
    the other pills in the header, so the row reads as three things of one
    kind: the logo, Menu, and Request a call.
 
-   The label is set at 14px outright rather than from a token. The pill
-   only shows at 900 and under, and the body size is still 17px between 640
+   v36. The label takes the button size, which is 16 at every width and
+   is the one size a control on this site is ever set at. It was 14px
+   written out, from a time when the pill
+   only showed at 900 and under and the body size was still 17px between 640
    and 900, which would make the one word in the header a size nothing
    else beside it is. */
 .menuT {
@@ -868,7 +870,7 @@ html[data-theme="light"] .themeT .moon { display: none; }
   transition: background var(--t-hover) var(--ease-in-out), transform var(--t-press) var(--ease-in-out);
 }
 .menuT:active { transform: scale(.98); }
-.menuT-label { font-size: 14px; font-weight: 600; line-height: 1; }
+.menuT-label { font-size: var(--t-btn); font-weight: 600; line-height: 1; }
 /* Two lines, not three: 16px wide, 1.6px thick, 5px apart. The box is
    the height the two of them and the gap make, so they sit on the
    middle of the pill without a third one to balance them. */
@@ -2060,7 +2062,10 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
    page's own ink. Grey is for a date or a tag, not for the answer. */
 .qa .ans { padding: 0 var(--sp-16) var(--sp-16); color: var(--ink); font: 400 var(--t-body)/var(--lh-body) var(--font-sans); }
 .qa-group + .qa-group { margin-top: var(--sp-48); }
-.qa-group h2 { font: 600 var(--t-h3)/var(--lh-h3) var(--font-sans); margin-bottom: var(--sp-16); }
+/* v36. A group of questions is a section of this page, at the size
+   every other section heading on the site is. It was the card size,
+   which put two h2 sizes on one page. */
+.qa-group h2 { margin-bottom: var(--sp-16); }
 
 /* The index of the groups, beside the list rather than above it, so the
    four columns the questions do not use carry something a reader wants. */
@@ -2468,22 +2473,32 @@ body:has(.staging-bar) { --hdr-offset: var(--banner-h, 0px); }
      laptop has to stay on the first screen all the same, which is what
      checks/fold.js holds, so the air around it comes in and the lede
      sets a size smaller. */
-  .hero { padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
-  .hero-grid { gap: 20px; }
+  /* v36. 88, not 104. The clearance exists to put the first line clear
+     of the header, which is 72px tall; 104 was the desktop number used
+     on a screen where the first screen is 700px and the top of the clip
+     has to be inside it. The proposition is the section heading size
+     now and the proof line is body, which between them cost 80px here,
+     and this is where the honest half of that comes back. */
+  .hero { padding-top: calc(88px + env(safe-area-inset-top, 0px)); }
+  .hero-grid { gap: 12px; }
+  .word { margin-top: 0; }
   /* The hero lede keeps lead size on a phone now that it carries only the
      strong line: the quieter second line under it is body size, and if both
      dropped to body the two would be the same size and the hierarchy would
      rest on colour alone. The hero is the only place on the site with a
      .hero .lede, so this moves nothing else. */
-  .hero .lede { margin-top: var(--sp-14); }
+  .hero .lede { margin-top: var(--sp-10); }
   /* The second line is four lines of reading on a phone and eight at 320,
      so the space around it is what decides whether the top edge of the clip
      is still on the first screen. Tighter leading and smaller gaps here,
      where every pixel is spent twice. The type itself does not shrink: it
      stays at body size, above the 14px floor for running text. */
-  .hero .lede-sub { margin-top: var(--gap-h-lede); line-height: 1.4; }
-  .hero .proofline { margin-top: var(--sp-8); }
-  .hero .cta { margin-top: var(--sp-16); }
+  .hero .lede-sub { margin-top: var(--gap-h-lede); line-height: 1.35; }
+  /* The proof line is a statement, not running prose: four lines of it
+     at 320, and the leading a paragraph wants is leading this does not.
+     The size is untouched; it is body, as v36 sets it. */
+  .hero .proofline { margin-top: var(--sp-6); line-height: 1.35; }
+  .hero .cta { margin-top: var(--sp-16); gap: var(--sp-8); }
   .proofline { margin-top: var(--sp-10); }
   .intro-word { font-size: var(--t-h3); }
 }

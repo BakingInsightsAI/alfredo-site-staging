@@ -102,6 +102,7 @@ step visible  env BASE="$BASE" node "$HERE/visible.js" --shots   # nothing with 
 step fold     env BASE="$BASE" node "$HERE/fold.js"          # the 700px phone first screen
 step cards    env BASE="$BASE" node "$HERE/cards.js"         # the plan cards keep out of each other's way
 step examples env BASE="$BASE" node "$HERE/examples.js"      # no example on two pages
+step gone     node "$HERE/gone.js"                        # the wording v36 replaced is gone
 step anchors  env BASE="$BASE" node "$HERE/anchors.js"       # every link with a fragment lands
 step appkeys  env BASE="$BASE" node "$HERE/appkeys.js"       # every control, by keyboard alone
 step rules    env BASE="$BASE" node "$HERE/rules.js"         # 12px, one record, the real figure, the loop, the anchors

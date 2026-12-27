@@ -38,8 +38,12 @@ const pr = pages.pricing;
             {/* The badge's space is held on all three cards, so the
                 names, prices, lists and buttons line up across them
                 instead of the middle card sitting a badge lower. */}
+            {/* v36. The tag comes from the plan's own `flag` key, which
+                is where every other word on this card comes from. It was
+                written out here, so changing it in the YAML changed
+                nothing: checks/gone.js found it still on the page. */}
             <span class="plan-flag" aria-hidden={t.cta_style === 'primary' ? undefined : 'true'}>
-              {t.cta_style === 'primary' ? 'The full picture' : ''}
+              {t.cta_style === 'primary' ? t.flag : ''}
             </span>
             <h3>{t.name}</h3>
             <p class="who">{t.who}</p>

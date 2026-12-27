@@ -1,26 +1,37 @@
 /* One type scale, used everywhere.
 
-   The site had thirty one different sizes between 11.5px and 140px.
-   Most of them were nobody's decision: a card wanted to be a little
-   smaller than its neighbour, a label a little smaller than that, and
-   after thirty of those the page had no hierarchy left, only a range.
-   A reader cannot tell what matters when everything is almost the same
-   size as everything else.
+   v31 cut thirty one sizes to eleven. Eleven was still two too many of
+   some jobs and one of a job nobody could name: the supporting size, 14
+   and 15, which is where a decision went to be avoided. Anything that
+   was not a heading and not quite body ended up there, and most of a
+   page is not a heading.
 
-   So there are eight sizes and no others:
+   v36 is seven roles and four exceptions:
 
-     display 96 / 56    the close only
-     h1      64 / 40
-     h2      44 / 30
-     h3      28 / 22
-     lead    21 / 18    the paragraph under an h1 or h2
-     body    17 / 16
-     small   15 / 14    supporting lines, chips, source labels, notes
-     label   13 / 13    eyebrows, tags, table headers
+     page title       64 / 40    Newsreader 500
+     section heading  44 / 28    Newsreader 500
+     card title       22 / 18    Inter 600
+     intro            22 / 18    Inter 400
+     finding          22 / 18    Newsreader 500
+     body             17 / 16    Inter 400, everything a visitor reads
+     label            14 / 13    Inter 500, dates, sources, tags, legal
+
+   and, each named below with the reason it is allowed to be itself:
+   the drawn logo, a plan price, "Back to your guests.", the text inside
+   the laptop clip, and buttons.
+
+   Three roles share their numbers. That is deliberate: a card title, an
+   intro and a finding are the same size in three different faces and
+   weights, which is what makes them read as three different things.
+
+   The numbers here are the design's, written out as constants. They are
+   never read from the stylesheet: a number anyone can copy out of
+   v15.css and paste here is not a check of v15.css, it is a second copy
+   of it that agrees by construction.
 
    This reads every text node on every page at 1440 and at 390 and fails
    on any computed size that is not in the set for that width. It also
-   holds two things the set alone cannot:
+   holds five things the set alone cannot:
 
    Nothing renders under 12px. The Alfredo screen inside the clip is
    drawn at one size and scaled to its frame, so its text can be on a
@@ -33,6 +44,19 @@
    thing the reader came for, and it is never set in the colour the page
    uses for the things they can skip.
 
+   No run of muted text is longer than 60 characters outside the footer.
+   Grey is the label role. A sentence long enough to be read is reading
+   matter, and reading matter is the page's own ink. Sixty characters is
+   about a line: past that, a reader is being asked to read something
+   the page has already told them they may skip.
+
+   No form field is under 16px. iOS Safari zooms the whole page the
+   moment a finger lands in an input smaller than that, and a page that
+   jumps when somebody starts typing their name is a page they leave.
+
+   The serif levels descend, and nothing styled as a heading is a
+   paragraph.
+
        node checks/type.js
        ENGINE=webkit BASE=.../ node checks/type.js                */
 const { ENGINE, launch } = require('./engine.js');
@@ -40,30 +64,43 @@ const { pages: ALL_PAGES } = require('./pages.js');
 const BASE = process.env.BASE || 'http://127.0.0.1:8806/alfredo-site-staging/';
 const PAGES = ALL_PAGES();
 /* ------------------------------------------------------- the spec ----
-   v34. The scale, written as the roles it is made of rather than as a
-   row of twelve numbers. Two bands of transcribed figures cannot say
-   what any of them is for, and a number anyone can read out of the
-   stylesheet and paste here is not a check of the stylesheet: it is a
-   copy of it that agrees with it by construction. These are the sizes
-   the design asks for. The stylesheet is held to them; it is never read
-   for them, here or anywhere below. [desktop, phone] */
+   The scale, written as the roles it is made of rather than as a row of
+   numbers. Two bands of transcribed figures cannot say what any of them
+   is for. These are the sizes the design asks for; the stylesheet is
+   held to them and is never read for them, here or anywhere below.
+   [desktop, phone] */
 const ROLE = {
-  display:       [80, 48],  // the closing band's own line, once on the site
-  h1:            [64, 40],  // a page title
-  price:         [64, 48],  // a price is the page title size
-  h2:            [44, 30],  // a section title
-  h3:            [28, 22],  // a card title
-  find:          [26, 22],  // a finding's observation
-  proposition:   [24, 20],  // the home page's one sentence of SEO
-  'footer title':[22, 20],
-  lead:          [21, 18],  // the paragraph under an h1 or an h2
-  body:          [17, 16],
-  button:        [16, 16],
-  supporting:    [15, 14],  // a note, a caption, a source line
-  label:         [13, 13],  // an eyebrow, a chip, a date, a tag
+  'page title':      [64, 40],  // Newsreader 500
+  'section heading': [44, 28],  // Newsreader 500
+  'card title':      [22, 18],  // Inter 600
+  intro:             [22, 18],  // Inter 400, the paragraph under a heading
+  finding:           [22, 18],  // Newsreader 500, an observation
+  body:              [17, 16],  // Inter 400, everything a visitor reads
+  label:             [14, 13],  // Inter 500, dates, sources, tags, legal
 };
-const SIZES = (i) => [...new Set(Object.values(ROLE).map((r) => r[i]))].sort((a, b) => b - a);
+/* The four exceptions, each with the reason it is not a role.
+   The fifth, the logo, is drawn rather than set and has no size. */
+const EXCEPT = {
+  'the close line': [80, 48],   // "Back to your guests.", once on the site,
+                                // the one line that is a picture of a
+                                // sentence rather than a heading
+  'a plan price':   [64, 48],   // a price is what a pricing page is for, so
+                                // it is the page title's size
+  'a button':       [16, 16],   // one size at every width: a control is the
+                                // same size whatever is around it
+};
+/* Inside the laptop clip only. Everything in there is drawn at a fixed
+   size and scaled to the frame, so these are numbers inside a drawing
+   rather than roles on a page. They are allowed nowhere else. */
+const CLIP = [15, 14];
+const CLIP_SEL = '.dev, .cap';
+const SIZES = (i) => [...new Set([...Object.values(ROLE), ...Object.values(EXCEPT)].map((r) => r[i]))].sort((a, b) => b - a);
 const SETS = { 1440: SIZES(0), 390: SIZES(1) };
+const CLIP_AT = { 1440: CLIP[0], 390: CLIP[1] };
+/* Grey past this many characters is reading matter wearing the colour
+   of a footnote. The footer is the one place a whole block is support. */
+const MUTED_MAX = 60;
+const FIELD_MIN = 16;
 const FLOOR = 12;
 
 /* ---------------------------------------------------- EXCEPTIONS -----
@@ -71,8 +108,6 @@ const FLOOR = 12;
    the reason it is allowed. Nothing else is exempt, and a rule with no
    entry here admits none. */
 const EXCEPTIONS = [
-  { rule: 'serif headings descend', page: 'index.html', sel: null,
-    why: 'the home h1 is the SEO proposition line, set at proposition size by decision v23, and the wordmark above it is drawn, not set' },
   { rule: 'heading sized paragraph', page: 'pricing.html', sel: 'p.compare-gold',
     why: 'the one line summing up the comparison: it reads at card size and is a sentence, not a title' },
   { rule: 'heading sized paragraph', page: 'honesty.html', sel: '.vis-record p.t-h3',
@@ -92,8 +127,8 @@ const forPage = (rule, page) => EXCEPTIONS.filter((e) =>
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
 
-const READ = ([allowed, floor]) => {
-  const offToken = {}, tooSmall = [], mutedMeaning = [];
+const READ = ([allowed, clipSize, clipSel, floor, mutedMax]) => {
+  const offToken = {}, tooSmall = [], mutedMeaning = [], mutedLong = [];
   /* The colour the page uses for text a reader may skip. */
   const muteOf = getComputedStyle(document.documentElement).getPropertyValue('--mute').trim();
   const norm = (c) => c.replace(/\s/g, '').toLowerCase();
@@ -135,7 +170,9 @@ const READ = ([allowed, floor]) => {
        Judge them by what lands on the glass, not by what is computed. */
     const scaled = el.closest('.pos, .alf');
     const judged = scaled ? Math.round(px * scaleOf(el) * 10) / 10 : px;
-    if (!allowed.some((a) => Math.abs(a - judged) <= 0.6)) {
+    /* The clip's own size is allowed inside the clip and nowhere else. */
+    const set = el.closest(clipSel) ? allowed.concat([clipSize]) : allowed;
+    if (!set.some((a) => Math.abs(a - judged) <= 0.6)) {
       offToken[judged] = offToken[judged] || []; const bucket = offToken[judged];
       if (bucket.length < 3) bucket.push(`${el.className || el.tagName} "${text}"`);
     }
@@ -145,8 +182,24 @@ const READ = ([allowed, floor]) => {
        meaning: the number is what the reader carries away. */
     const isUnit = el.tagName === 'SMALL' || el.closest('small');
     if (!isUnit && el.closest(MEANS) && norm(cs.color) === mute) mutedMeaning.push(`${el.className || el.tagName} "${text}"`);
+    /* v36. Grey is the label role. A run long enough to be read is
+       reading matter and wears the page's own ink. The footer is the
+       one block that is support from end to end. */
+    const run = n.nodeValue.trim();
+    if (run.length > mutedMax && norm(cs.color) === mute && !el.closest('.foot')) {
+      mutedLong.push(`${el.className || el.tagName} (${run.length} chars) "${run.slice(0, 40)}"`);
+    }
   }
-  return { offToken, tooSmall: tooSmall.slice(0, 5), mutedMeaning: mutedMeaning.slice(0, 5) };
+  /* v36. iOS Safari zooms the page the moment a finger lands in a field
+     under 16px, which moves every line the reader was looking at. */
+  const fields = [];
+  for (const f of document.querySelectorAll('input, select, textarea')) {
+    if (f.type === 'hidden' || f.type === 'checkbox' || !f.getClientRects().length) continue;
+    const px = Math.round(parseFloat(getComputedStyle(f).fontSize) * 10) / 10;
+    if (px < 16) fields.push(`${f.id || f.name || f.tagName} at ${px}px`);
+  }
+  return { offToken, tooSmall: tooSmall.slice(0, 5), mutedMeaning: mutedMeaning.slice(0, 5),
+           mutedLong: mutedLong.slice(0, 5), fields };
 };
 
 (async () => {
@@ -160,7 +213,7 @@ const READ = ([allowed, floor]) => {
     for (const p of PAGES) {
       await pg.goto(BASE + p, { waitUntil: 'networkidle' });
       await pg.waitForTimeout(450);
-      const r = await pg.evaluate(READ, [allowed, FLOOR]);
+      const r = await pg.evaluate(READ, [allowed, CLIP_AT[w], CLIP_SEL, FLOOR, MUTED_MAX]);
       const sizes = Object.keys(r.offToken);
       ok(sizes.length === 0,
          `${p.padEnd(13)} every size is on the scale` +
@@ -169,6 +222,10 @@ const READ = ([allowed, floor]) => {
          `${p.padEnd(13)} nothing draws under ${FLOOR}px` + (r.tooSmall.length ? `: ${r.tooSmall.join('; ')}` : ''));
       ok(r.mutedMeaning.length === 0,
          `${p.padEnd(13)} nothing that carries meaning is muted` + (r.mutedMeaning.length ? `: ${r.mutedMeaning.join('; ')}` : ''));
+      ok(r.mutedLong.length === 0,
+         `${p.padEnd(13)} no muted run over ${MUTED_MAX} characters outside the footer` + (r.mutedLong.length ? `: ${r.mutedLong.join('; ')}` : ''));
+      ok(r.fields.length === 0,
+         `${p.padEnd(13)} every form field is at least ${FIELD_MIN}px` + (r.fields.length ? `: ${r.fields.join('; ')}` : ''));
 
       /* ------------------------------------------------------ v31 ---
          Four things the scale is only a scale if they hold. */

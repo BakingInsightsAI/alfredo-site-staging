@@ -56,6 +56,26 @@ The banned phrases are checked as phrases, not words, because each word in
 them is innocent on its own: "starting point", "baseline", "four weeks
 before", "counts the". Each is reported with the sentence it sits in.
 
+## gone.js
+
+The wording v36 replaced is off the built site. Thirty odd strings: lines
+that were untrue, lines left over from a shape the site no longer has, and
+headings that named the furniture instead of what a reader gets. Each entry
+carries what it became, so a failure reads as the change that did not land
+rather than as a string nobody recognises.
+
+It reads the built files as text, pages plus llms.txt, sitemap.xml and
+robots.txt, rather than through a browser. A sentence that survives inside a
+JSON-LD block, inside a data attribute, or in a key a template still writes
+out is exactly the kind a browser would not show us. That is not theoretical:
+it caught "The full picture" written out in pricing.astro, where changing the
+plan's `flag` key had done nothing at all.
+
+Two survivals are allowed and each names its reason in the file.
+
+    node checks/gone.js
+    ROOT=/path/to/a/checkout node checks/gone.js
+
 ## pixels.js
 
 Contrast measured off the rendered pixels, for the runs no walk of the DOM

@@ -284,8 +284,10 @@ const readMark = () => ({
     });
     if (q.none) { ok(false, `${tag} there is no quote in the strip`); }
     else {
-      const LEAD = w >= 641 ? 21 : 18;
-      const SMALL = w >= 641 ? 15 : 14;
+      /* v36's scale: the quote is an intro, and the attribution is a
+         source, which is the label role at 500. */
+      const LEAD = w >= 641 ? 22 : 18;
+      const BY = w >= 641 ? 14 : 13;
       ok(q.tag === 'BLOCKQUOTE', `${tag} the quote is a blockquote (${q.tag})`);
       ok(q.text.startsWith('"I had to look twice when Alfredo showed me this:'),
          `${tag} and it opens on its own quotation mark`);
@@ -297,7 +299,7 @@ const readMark = () => ({
          `${tag} and the whole of it is there`);
       ok(q.by === 'Board member, Il Forno', `${tag} and the attribution reads right (${JSON.stringify(q.by)})`);
       ok(q.size === LEAD && q.weight === 400, `${tag} and it is a lead paragraph (${q.size}px at ${q.weight})`);
-      ok(q.bySize === SMALL && q.byWeight === 600, `${tag} and the attribution is a supporting line (${q.bySize}px at ${q.byWeight})`);
+      ok(q.bySize === BY && q.byWeight === 500, `${tag} and the attribution is a label (${q.bySize}px at ${q.byWeight})`);
       ok(q.inside && q.spill <= 1, `${tag} and it sits inside the strip without scrolling it (${q.spill}px over)`);
       ok(!/Illustrative example|Real client result/.test(q.text), `${tag} and it carries no label`);
     }
