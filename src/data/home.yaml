@@ -369,7 +369,7 @@ v15:
   # answers the question the diagram raises.
   sources_privacy: "Your data stays private to your business. Never shared, never sold, never used to train AI."
   cta_call: Request a 30 minute call
-  cta_think: See how it thinks
+  cta_think: See a sample week
   # Between the team line and the offer: the promise the rest of the
   # site is built on, said once, at the close.
   close_checkback: "On the date you choose, Alfredo checks back and tells you honestly whether it worked."
@@ -381,7 +381,7 @@ v15:
     - Monday, 8:00 am. Three things worth your time.
   clip_skip: Skip
   clip_replay: Replay
-  scene_heading: One place that sees the whole business.
+  scene_heading: See what is behind your sales.
   scene_say: >-
     Inside your business and all around it. Each finding comes from more
     than one place. Tap one to see where it came from.

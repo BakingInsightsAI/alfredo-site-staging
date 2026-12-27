@@ -7,7 +7,7 @@
       "sections": [
         {
           "key": "what",
-          "heading": "What it is"
+          "heading": "About Alfredo"
         },
         {
           "key": "how",
@@ -15,7 +15,7 @@
         },
         {
           "key": "price",
-          "heading": "Price"
+          "heading": "Pricing and free months"
         }
       ],
       "entries": [
@@ -487,7 +487,7 @@
         "lede": "Alfredo reads your sales, costs, guests, reviews and the places nearby, then tells you exactly what to try this week to bring more people in and make more from each visit. Built for independent restaurants, bars, breweries, cafes, bakeries and food trucks.",
         "sources_privacy": "Your data stays private to your business. Never shared, never sold, never used to train AI.",
         "cta_call": "Request a 30 minute call",
-        "cta_think": "See how it thinks",
+        "cta_think": "See a sample week",
         "close_checkback": "On the date you choose, Alfredo checks back and tells you honestly whether it worked.",
         "proof_tail": "Patent pending.",
         "clip_label": "A short illustrative clip, from a late night report to Monday morning",
@@ -498,7 +498,7 @@
         ],
         "clip_skip": "Skip",
         "clip_replay": "Replay",
-        "scene_heading": "One place that sees the whole business.",
+        "scene_heading": "See what is behind your sales.",
         "scene_say": "Inside your business and all around it. Each finding comes from more than one place. Tap one to see where it came from.",
         "brain_line": "Looks across all of it, every week",
         "close_back": "Back to your guests.",
@@ -873,7 +873,9 @@
       }
     },
     "industries": {
-      "closing": "Alfredo works with the POS system you already use. You approve every change, and each one ends with a verdict: Worked, No effect, Backfired, or Not enough information. The first 10 businesses get every feature, with no limits, free for six months.",
+      "closing": "Alfredo works with the POS system you already use. You approve every change, and each one ends with a verdict: Worked, No effect, Backfired, or Not enough information.",
+      "closing_offer": "The first 10 businesses get every feature, with no limits, free for six months.",
+      "examples_heading": "What Alfredo might tell you",
       "looks_at_heading": "What Alfredo looks at",
       "try_label": "Try this:",
       "label_illustrative": "Illustrative example",
@@ -884,7 +886,7 @@
           "output": "restaurants.html",
           "footer_word": "restaurants",
           "title": "Restaurant analytics for independent restaurants | Alfredo by BakingInsightsAI",
-          "heading": "Alfredo for independent restaurants",
+          "heading": "Bring more guests into your restaurant",
           "lead": "Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns.",
           "description": "Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns.",
           "looks_at": [
@@ -895,11 +897,11 @@
           "examples": [
             {
               "what": "Nearby reviews mention slow lunch service, and yours praise speed.",
-              "do": "feature your quick lunch service."
+              "do": "Feature your quick lunch service."
             },
             {
               "what": "Avocado costs went up 40 percent this month, and it is in seven dishes.",
-              "do": "pair your avocado dishes with a side or a drink as a combo."
+              "do": "Pair your avocado dishes with a side or a drink as a combo."
             }
           ]
         },
@@ -908,7 +910,7 @@
           "output": "bars.html",
           "footer_word": "bars",
           "title": "Analytics for bars and cocktail lounges | Alfredo by BakingInsightsAI",
-          "heading": "Alfredo for independent bars",
+          "heading": "Fill more seats at your bar",
           "lead": "Alfredo helps independent bars bring more guests through the door and keep more of what they make.",
           "description": "Alfredo helps independent bars bring more guests through the door and keep more of what they make.",
           "looks_at": [
@@ -919,11 +921,11 @@
           "examples": [
             {
               "what": "Guests nearby praise live music, and your live music nights draw more orders.",
-              "do": "promote them."
+              "do": "Post your live music nights every Monday."
             },
             {
               "what": "Happy hour fills the bar, but few guests stay for dinner.",
-              "do": "add a happy hour bite that leads into the dinner menu."
+              "do": "Add a happy hour bite that leads into the dinner menu."
             }
           ]
         },
@@ -932,7 +934,7 @@
           "output": "breweries.html",
           "footer_word": "breweries",
           "title": "Analytics for breweries and taprooms | Alfredo by BakingInsightsAI",
-          "heading": "Alfredo for breweries and taprooms",
+          "heading": "Know which pours to feature",
           "lead": "Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for.",
           "description": "Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for.",
           "looks_at": [
@@ -943,11 +945,11 @@
           "examples": [
             {
               "what": "Guests at nearby taprooms ask for more nonalcoholic choices, and you already serve them.",
-              "do": "feature them on the tap list."
+              "do": "Feature them on the tap list."
             },
             {
               "what": "Your pale ale earns more per pour than your IPA and sells nearly as well.",
-              "do": "feature the pale ale."
+              "do": "Feature the pale ale."
             }
           ]
         },
@@ -956,7 +958,7 @@
           "output": "cafes.html",
           "footer_word": "cafes",
           "title": "Analytics for independent cafes and coffee shops | Alfredo by BakingInsightsAI",
-          "heading": "Alfredo for independent cafes",
+          "heading": "Know what to feature and pair",
           "lead": "Alfredo helps independent cafes decide what to feature and which items to pair.",
           "description": "Alfredo helps independent cafes decide what to feature and which items to pair.",
           "looks_at": [
@@ -967,11 +969,11 @@
           "examples": [
             {
               "what": "Guests at nearby cafes ask for more dairy free drinks, and you already offer them.",
-              "do": "feature them on the menu."
+              "do": "Feature them on the menu."
             },
             {
               "what": "Latte drinkers often order a croissant, but the menu never suggests the pairing.",
-              "do": "suggest a croissant with each latte."
+              "do": "Suggest a croissant with each latte."
             }
           ]
         },
@@ -980,7 +982,7 @@
           "output": "bakeries.html",
           "footer_word": "bakeries",
           "title": "Analytics for independent bakeries and dessert shops | Alfredo by BakingInsightsAI",
-          "heading": "Alfredo for independent bakeries",
+          "heading": "Know what to bake and feature",
           "lead": "Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising.",
           "description": "Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising.",
           "looks_at": [
@@ -991,11 +993,11 @@
           "examples": [
             {
               "what": "Guests at nearby bakeries ask for dairy free desserts, and you already make them.",
-              "do": "give them more visibility."
+              "do": "Put your dairy free desserts at the front of the case."
             },
             {
               "what": "Chocolate cake earns more per sale than almond cake and sells nearly as well.",
-              "do": "feature it this week."
+              "do": "Feature it this week."
             }
           ]
         },
@@ -1004,7 +1006,7 @@
           "output": "food-trucks.html",
           "footer_word": "food trucks",
           "title": "Analytics for food trucks | Alfredo by BakingInsightsAI",
-          "heading": "Alfredo for food trucks",
+          "heading": "Know what sells best from your truck",
           "lead": "Alfredo helps food truck owners see which items earn the most and what guests nearby want.",
           "description": "Alfredo helps food truck owners see which items earn the most and what guests nearby want.",
           "looks_at": [
@@ -1015,11 +1017,11 @@
           "examples": [
             {
               "what": "Nearby reviews praise quick lunch options, and your most popular wrap is quick to serve.",
-              "do": "highlight it on your lunch menu."
+              "do": "Highlight it on your lunch menu."
             },
             {
               "what": "Your chicken wrap earns more per order than your steak wrap and sells nearly as well.",
-              "do": "give it more visibility."
+              "do": "Put your chicken wrap at the top of the board."
             }
           ]
         }
@@ -1028,8 +1030,8 @@
     "pages": {
       "honesty": {
         "eyebrow": "The numbers rule",
-        "heading": "We do not make up numbers.",
-        "subline": "Every suggestion you try stays on the record, with the date you chose and an honest answer.",
+        "heading": "Every number has a source.",
+        "subline": "Your own records, or public information about places near by. Every suggestion you try stays on the record, with an honest answer.",
         "ilforno_href": "https://www.ilfornotr.com",
         "ilforno_heading": "Running live at Il Forno.",
         "ilforno_quote": "\"I had to look twice when Alfredo showed me this: one of our dishes, Beğendili Tavuk, had 700 grams of minced beef on its recipe card. The beef alone costs more than we charge for the dish. Alfredo also showed us what our guests already order together, like fries with our large mixed pizza. Now we know which recipe to check, which bundles to try first, and whether we are priced correctly.\"",
@@ -1042,15 +1044,15 @@
             "body": "Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
           },
           {
-            "name": "Pending means pending",
+            "name": "We say when it is too early",
             "body": "When there is not enough data yet, Alfredo says so rather than dress up a guess."
           },
           {
-            "name": "Verdicts, not victory laps",
+            "name": "We report what failed",
             "body": "When it backfires, Alfredo says so, and the row stays on the record."
           },
           {
-            "name": "No peeking",
+            "name": "No early results",
             "body": "Results stay hidden until a test is finished, so nobody calls it early, not even us."
           }
         ],
@@ -1138,13 +1140,14 @@
           }
         ],
         "quotes_more": "See another example",
+        "cta_link": "See pricing",
         "cta_heading": "Hold us to it.",
         "cta_body": "Run Alfredo on your own data and judge it by its verdicts. That is the whole point."
       },
       "pricing": {
         "eyebrow": "Pricing",
         "heading": "One price for your whole business.",
-        "lede": "Not per location and not per user. No setup fee, and month to month.",
+        "lede": "From $99 a month. Not per location and not per user. No setup fee, and month to month.",
         "heading_note": "Based on a year of the monthly price.",
         "founding_who": "Restaurants, bars, breweries, cafes, bakeries and food trucks.",
         "price_unit": "a month",
@@ -1158,11 +1161,11 @@
             "cta_style": "quiet",
             "key_n": 3,
             "features": [
-              "A weekly list of small changes worth trying",
-              "One measured test at a time. You choose when to check back, and the answer is honest either way. The weekly list still comes every week.",
-              "Which menu items earn their place",
-              "Your sales at a glance, day by day",
-              "What the places down the street list publicly: prices, hours and what their reviews say",
+              "Get a weekly list of small changes worth trying",
+              "Run one measured test at a time, and choose when to check back",
+              "See which menu items earn their place",
+              "See your sales at a glance, day by day",
+              "See what places down the street list publicly: prices, hours and what their reviews say",
               "Ask Alfredo your questions in plain words"
             ]
           },
@@ -1172,7 +1175,7 @@
             "price": "$199",
             "per_day": "Less than $6.60 a day",
             "per_day_note": "Less than $2.20 a day per location with three.",
-            "flag": "The full picture",
+            "flag": "Includes recipe costing",
             "lead": "Everything in Counter, plus:",
             "cta_style": "primary",
             "key_n": 3,
@@ -1180,9 +1183,9 @@
             "features": [
               "Run as many tests as you like",
               "Know your regulars and what they spend, where your POS records who is who",
-              "See what you really make on every plate, extras included, once you share your recipes and costs",
-              "Promotions and pairings worth suggesting",
-              "Every chart and every detail, nothing held back"
+              "See what you really make on every plate, once you share your recipes and costs",
+              "Find promotions and pairings worth trying",
+              "See every chart and every detail"
             ]
           },
           {
@@ -1196,9 +1199,9 @@
             "key_n": 3,
             "features_lead": "Everything in House, plus",
             "features": [
-              "All your locations in one place",
+              "See all your locations in one place",
               "Compare locations side by side",
-              "The places down the street, for each of your locations"
+              "See the places down the street for each location"
             ]
           }
         ],
@@ -1208,7 +1211,7 @@
         "proof": "Live across all 11 Il Forno locations since October 2026. Tested with a brewpub.",
         "plan_details": "See what is included",
         "compare_eyebrow": "For comparison",
-        "compare_heading": "What the same ground costs elsewhere",
+        "compare_heading": "What separate tools cost",
         "compare_rows": [
           "Food costing alone, as an add-on from a POS company: $179 to $279 a month, per location.",
           "Food costing, guest and review tools bought separately: about $800 a month, per location.",
@@ -1267,7 +1270,7 @@
     },
     "pilot": {
       "heading": "About us",
-      "h1": "Why Alfredo exists.",
+      "h1": "Spend more time with your guests.",
       "built_heading": "Built with the people who run places like yours.",
       "subhead": "Built for owners who would rather be with guests than in a spreadsheet.",
       "brand_line": "Every business has a story. Your numbers know what comes next.",
@@ -1277,7 +1280,7 @@
       "how_body": "We learn your place first. Then you connect your POS, with no new hardware and no staff training. A brewery sees its taproom and a bar sees its bar program.",
       "how_close": "Restaurants, bars, breweries, cafes, bakeries and food trucks: if you ring sales through a POS, get in touch and we will tell you honestly where the fit stands today.",
       "where_eyebrow": "Where we are",
-      "where_heading": "Early, and honest about it.",
+      "where_heading": "Where we are today.",
       "where": [
         "Live across all 11 Il Forno locations since October 2026. Tested with a brewpub.",
         "Patent pending with the USPTO.",
@@ -1307,7 +1310,7 @@
       },
       "places": {
         "eyebrow": "Built for hospitality",
-        "heading": "Different places. The same ambition to do better.",
+        "heading": "Built for your kind of place.",
         "cards": [
           {
             "stem": "restaurant-kitchen",
@@ -1374,7 +1377,7 @@
     "product": {
       "intro": {
         "eyebrow": "What it does",
-        "heading": "Everything Alfredo does, in one place.",
+        "heading": "Know what to try this week.",
         "lede": "Every finding comes with what to do about it. You decide. Alfredo keeps the record.",
         "nav_label": "Chapters"
       },
@@ -1822,7 +1825,7 @@
       "week_intro": "You choose what to try and when to check back.",
       "outcomes": {
         "eyebrow": "What Alfredo looks after",
-        "heading": "Four jobs, one place.",
+        "heading": "More guests, more sales, better margins.",
         "nav_label": "What Alfredo looks after",
         "tabs": [
           {
@@ -1857,7 +1860,7 @@
       },
       "full_list": {
         "eyebrow": "Everything in Alfredo",
-        "heading": "The full list, in one look.",
+        "heading": "Everything included.",
         "foot": "Request a call and we will walk through the ones that matter to your business.",
         "items": [
           {
@@ -1966,6 +1969,8 @@
       "founding_spots_open": 9,
       "founding": {
         "label": "Founding offer.",
+        "headline": "Six months free for the first 10 businesses.",
+        "terms_lead": "Every feature, with no limits.",
         "body": "The first 10 businesses get every feature, with no limits, free for six months.",
         "audience": "Restaurants, bars, breweries, cafes, bakeries and food trucks.",
         "support": "However many locations you run. After that you pay the price for your size, month to month.",
@@ -2186,42 +2191,42 @@
       "canonical": "https://bakinginsightsai.com/restaurants.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent restaurants\",\n      \"item\": \"https://bakinginsightsai.com/restaurants.html\"\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Bring more guests into your restaurant\",\n      \"item\": \"https://bakinginsightsai.com/restaurants.html\"\n    }\n  ]\n}"
       ]
     },
     "bars.html": {
       "canonical": "https://bakinginsightsai.com/bars.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent bars\",\n      \"item\": \"https://bakinginsightsai.com/bars.html\"\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Fill more seats at your bar\",\n      \"item\": \"https://bakinginsightsai.com/bars.html\"\n    }\n  ]\n}"
       ]
     },
     "breweries.html": {
       "canonical": "https://bakinginsightsai.com/breweries.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for breweries and taprooms\",\n      \"item\": \"https://bakinginsightsai.com/breweries.html\"\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Know which pours to feature\",\n      \"item\": \"https://bakinginsightsai.com/breweries.html\"\n    }\n  ]\n}"
       ]
     },
     "cafes.html": {
       "canonical": "https://bakinginsightsai.com/cafes.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent cafes\",\n      \"item\": \"https://bakinginsightsai.com/cafes.html\"\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Know what to feature and pair\",\n      \"item\": \"https://bakinginsightsai.com/cafes.html\"\n    }\n  ]\n}"
       ]
     },
     "bakeries.html": {
       "canonical": "https://bakinginsightsai.com/bakeries.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for independent bakeries\",\n      \"item\": \"https://bakinginsightsai.com/bakeries.html\"\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Know what to bake and feature\",\n      \"item\": \"https://bakinginsightsai.com/bakeries.html\"\n    }\n  ]\n}"
       ]
     },
     "food-trucks.html": {
       "canonical": "https://bakinginsightsai.com/food-trucks.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Alfredo for food trucks\",\n      \"item\": \"https://bakinginsightsai.com/food-trucks.html\"\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://bakinginsightsai.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Know what sells best from your truck\",\n      \"item\": \"https://bakinginsightsai.com/food-trucks.html\"\n    }\n  ]\n}"
       ]
     }
   }

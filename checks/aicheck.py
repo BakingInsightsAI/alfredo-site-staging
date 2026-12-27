@@ -138,15 +138,17 @@ words = lambda t: unescape(TAG.sub("", t)).strip()
 same = all(words(v[0]) == q["name"] and words(v[1]) == q["acceptedAnswer"]["text"]
            for v, q in zip(visible, qs))
 check(same, "every visible question and answer is the one in the structured data, character for character")
-# The markup that was taken out above is only allowed to be a link. An
-# answer that grew a span, a strong or a line break would read
-# differently from the sentence a machine is given, and stripping tags
-# would have hidden exactly that.
-# Take the links out, and nothing that looks like a tag may be left.
+# The markup that was taken out above is only allowed to be a link or
+# the one <strong> v36 puts around the first sentence of each answer.
+# Both leave every character of the sentence in place and in order. An
+# answer that grew a span, a div or a line break would read differently
+# from the sentence a machine is given, and stripping tags would have
+# hidden exactly that.
+# Take those two out, and nothing that looks like a tag may be left.
 # Written the other way round first, comparing both sides with every
 # tag stripped, it compared a string with itself and could not fail.
-stray = [v[1] for v in visible if TAG.search(re.sub(r"</?a\b[^>]*>", "", v[1]))]
-check(not stray, f"the only markup inside an answer is a link ({len(stray)} with something else)")
+stray = [v[1] for v in visible if TAG.search(re.sub(r"</?(?:a|strong)\b[^>]*>", "", v[1]))]
+check(not stray, f"the only markup inside an answer is a link or the lead strong ({len(stray)} with something else)")
 check(not any("{" in q["acceptedAnswer"]["text"] for q in qs), "no unfilled price or count token in any answer")
 
 print("\n  THE BEACON")

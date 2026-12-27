@@ -40,7 +40,7 @@ const MUST = {
     'home.v15.scene_heading', 'home.v15.scene_say',
     'home.v15.brain_line', 'home.v15.close_lead', 'home.v15.price_line',
     'home.v15.sources[].name', 'home.v15.sources[].line',
-    'site.founding.body', 'site.founding.audience',
+    'site.founding.headline', 'site.founding.terms_lead', 'site.founding.audience',
   ],
   /* v26: the page is five sections, not a walk through eleven parts.
      What it carries is the hero, the weekly list's own chapter, the four

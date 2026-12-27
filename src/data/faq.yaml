@@ -23,13 +23,13 @@ lede: "Short answers, in the words owners use. If something here is not clear, a
 # could be changed, which is the one thing this page cannot have.
 sections:
   - key: "what"
-    heading: "What it is"
+    heading: "About Alfredo"
   - key: "how"
     heading: "How it works with my business"
   - key: "price"
     # v25: privacy moved to the top of the page, so this group is price.
     # The key is unchanged, so #g-price and every link to it still work.
-    heading: "Price"
+    heading: "Pricing and free months"
 
 entries:
   # In the order a reader meets them, group by group: the plain question

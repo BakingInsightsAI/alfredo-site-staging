@@ -2,8 +2,8 @@
 
 honesty:
   eyebrow: "The numbers rule"
-  heading: "We do not make up numbers."
-  subline: "Every suggestion you try stays on the record, with the date you chose and an honest answer."
+  heading: "Every number has a source."
+  subline: "Your own records, or public information about places near by. Every suggestion you try stays on the record, with an honest answer."
   # v28. The first thing among the trust points is not a promise but a
   # fact: somebody is running on this today, and they are named, with
   # their own mark and a link to them. It sits in the same card as the
@@ -22,11 +22,11 @@ honesty:
   promises:
     - name: "No invented figures"
       body: "Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it."
-    - name: "Pending means pending"
+    - name: "We say when it is too early"
       body: "When there is not enough data yet, Alfredo says so rather than dress up a guess."
-    - name: "Verdicts, not victory laps"
+    - name: "We report what failed"
       body: "When it backfires, Alfredo says so, and the row stays on the record."
-    - name: "No peeking"
+    - name: "No early results"
       body: "Results stay hidden until a test is finished, so nobody calls it early, not even us."
   # Every illustrative thing on the site carries a label, and the one real
   # result carries its own. "Labelled and invented" was untrue of that one.
@@ -124,6 +124,9 @@ honesty:
       gloss: ""
       close: "Numbers that get quietly changed are numbers you cannot trust."
   quotes_more: "See another example"
+  # v36. The second button went to the product page, which a reader of
+  # this page has usually come from. Pricing is the next thing they ask.
+  cta_link: "See pricing"
   cta_heading: "Hold us to it."
   cta_body: "Run Alfredo on your own data and judge it by its verdicts. That is the whole point."
 
@@ -131,7 +134,7 @@ pricing:
   eyebrow: "Pricing"
   heading: "One price for your whole business."
   # The supporting line no longer opens with the heading's own words.
-  lede: "Not per location and not per user. No setup fee, and month to month."
+  lede: "From $99 a month. Not per location and not per user. No setup fee, and month to month."
   # This belongs beside a daily figure and nowhere else. The headline no
   # longer shows one, so it is printed under the plans, which do.
   heading_note: "Based on a year of the monthly price."
@@ -154,19 +157,22 @@ pricing:
       # The first three of these are shown on the card itself, opened or
       # not. The order is the order of importance to an owner choosing.
       key_n: 3
+      # v36. Each one opens with a verb. A list of nouns is a list of
+      # things that exist; a list of verbs is a list of things an owner
+      # can do on Monday morning.
       features:
-        - "A weekly list of small changes worth trying"
-        - "One measured test at a time. You choose when to check back, and the answer is honest either way. The weekly list still comes every week."
-        - "Which menu items earn their place"
-        - "Your sales at a glance, day by day"
-        - "What the places down the street list publicly: prices, hours and what their reviews say"
+        - "Get a weekly list of small changes worth trying"
+        - "Run one measured test at a time, and choose when to check back"
+        - "See which menu items earn their place"
+        - "See your sales at a glance, day by day"
+        - "See what places down the street list publicly: prices, hours and what their reviews say"
         - "Ask Alfredo your questions in plain words"
     - name: "House"
       who: "For one to three locations"
       price: "$199"
       per_day: "Less than $6.60 a day"
       per_day_note: "Less than $2.20 a day per location with three."
-      flag: "The full picture"
+      flag: "Includes recipe costing"
       lead: "Everything in Counter, plus:"
       cta_style: "primary"
       key_n: 3
@@ -175,9 +181,9 @@ pricing:
       features:
         - "Run as many tests as you like"
         - "Know your regulars and what they spend, where your POS records who is who"
-        - "See what you really make on every plate, extras included, once you share your recipes and costs"
-        - "Promotions and pairings worth suggesting"
-        - "Every chart and every detail, nothing held back"
+        - "See what you really make on every plate, once you share your recipes and costs"
+        - "Find promotions and pairings worth trying"
+        - "See every chart and every detail"
     - name: "Group"
       who: "For four to ten locations"
       price: "$299"
@@ -189,9 +195,9 @@ pricing:
       # Sid confirmed the plans are cumulative.
       features_lead: "Everything in House, plus"
       features:
-        - "All your locations in one place"
+        - "See all your locations in one place"
         - "Compare locations side by side"
-        - "The places down the street, for each of your locations"
+        - "See the places down the street for each location"
   more_lead: "More than ten locations?"
   more_link: "Talk to us"
   # v36. "Talk to us" is a button under this line now rather than a link
@@ -202,7 +208,7 @@ pricing:
   proof: "Live across all 11 Il Forno locations since October 2026. Tested with a brewpub."
   plan_details: "See what is included"
   compare_eyebrow: "For comparison"
-  compare_heading: "What the same ground costs elsewhere"
+  compare_heading: "What separate tools cost"
   # Generic wording with a checked date and no product named, which is the
   # only way this site is allowed to put a competitor's price in writing.
   # Alfredo's own row is composed in the template from the plan prices, so

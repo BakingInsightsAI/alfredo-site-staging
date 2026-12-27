@@ -13,10 +13,10 @@ const { id, who = site.founding.audience, terms = [], price, class: cls = '' } =
 ---
 <div class={`band-offer ${cls}`.trim()} id={id}>
   <span class="eyebrow"><i></i>{site.founding.label}</span>
-  <h2 class="t-h2 mt-h-lede">{site.founding.body}</h2>
+  <h2 class="t-h2 mt-h-lede">{site.founding.headline}</h2>
   {/* The count is what a reader is deciding against, so it carries the
       weight of the line it is in. */}
-  <p class="t-body mt-h-lede"><Marked text={`${spots} of 10 ${site.founding.spots_tail}. ${who}`}
+  <p class="t-body mt-h-lede"><Marked text={`${site.founding.terms_lead} ${spots} of 10 ${site.founding.spots_tail}. ${who}`}
     marks={[{ text: `${spots} of 10 ${site.founding.spots_tail}`, em: true }]} /></p>
   <div class="spots" aria-hidden="true">
     {Array.from({ length: 10 }, (_, i) => <i class={i < 10 - spots ? 't' : undefined}></i>)}

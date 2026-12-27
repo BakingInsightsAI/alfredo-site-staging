@@ -45,6 +45,13 @@ founding_spots_open: 9
 # cannot drift apart. The count above fills the dots and the sentence.
 founding:
   label: "Founding offer."
+  # v36. The heading leads with the six months, which is the offer. The
+  # long sentence it used to be is still here as `body`, because the
+  # industry pages close on it and the questions page answers with it.
+  headline: "Six months free for the first 10 businesses."
+  # What used to be in the heading, now the first half of the line under
+  # it, in front of the count.
+  terms_lead: "Every feature, with no limits."
   body: "The first 10 businesses get every feature, with no limits, free for six months."
   audience: "Restaurants, bars, breweries, cafes, bakeries and food trucks."
   support: "However many locations you run. After that you pay the price for your size, month to month."

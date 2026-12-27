@@ -19,7 +19,7 @@ intro:
   # v26. The page was a walk through eleven parts, one after another, and
   # the heading said so. It is four jobs and a list now, so the heading
   # says what the page is rather than how it is arranged.
-  heading: "Everything Alfredo does, in one place."
+  heading: "Know what to try this week."
   lede: "Every finding comes with what to do about it. You decide. Alfredo keeps the record."
   nav_label: "Chapters"
 
@@ -381,7 +381,7 @@ week_intro: "You choose what to try and when to check back."
 
 outcomes:
   eyebrow: "What Alfredo looks after"
-  heading: "Four jobs, one place."
+  heading: "More guests, more sales, better margins."
   # The tab set's own name, for a reader using a screen reader.
   nav_label: "What Alfredo looks after"
   # Each tab mounts a stage that was already on this page, unchanged. The
@@ -411,7 +411,7 @@ outcomes:
 
 full_list:
   eyebrow: "Everything in Alfredo"
-  heading: "The full list, in one look."
+  heading: "Everything included."
   foot: "Request a call and we will walk through the ones that matter to your business."
   items:
     - name: "This week"

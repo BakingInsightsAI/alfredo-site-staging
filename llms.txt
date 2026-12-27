@@ -35,12 +35,12 @@ the Alfredo staff who run and support the account.
 
 One page each, with what Alfredo looks at there and two examples of the kind of thing it finds.
 
-- [Alfredo for independent restaurants](https://bakinginsightsai.com/restaurants.html): Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns.
-- [Alfredo for independent bars](https://bakinginsightsai.com/bars.html): Alfredo helps independent bars bring more guests through the door and keep more of what they make.
-- [Alfredo for breweries and taprooms](https://bakinginsightsai.com/breweries.html): Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for.
-- [Alfredo for independent cafes](https://bakinginsightsai.com/cafes.html): Alfredo helps independent cafes decide what to feature and which items to pair.
-- [Alfredo for independent bakeries](https://bakinginsightsai.com/bakeries.html): Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising.
-- [Alfredo for food trucks](https://bakinginsightsai.com/food-trucks.html): Alfredo helps food truck owners see which items earn the most and what guests nearby want.
+- [Bring more guests into your restaurant](https://bakinginsightsai.com/restaurants.html): Alfredo helps independent restaurants bring more guests in, win back regulars, and keep more of what each visit earns.
+- [Fill more seats at your bar](https://bakinginsightsai.com/bars.html): Alfredo helps independent bars bring more guests through the door and keep more of what they make.
+- [Know which pours to feature](https://bakinginsightsai.com/breweries.html): Alfredo helps independent breweries and taprooms see which pours sell and earn the most, and what guests nearby are asking for.
+- [Know what to feature and pair](https://bakinginsightsai.com/cafes.html): Alfredo helps independent cafes decide what to feature and which items to pair.
+- [Know what to bake and feature](https://bakinginsightsai.com/bakeries.html): Alfredo helps independent bakeries and dessert shops decide what to feature and where ingredient costs are rising.
+- [Know what sells best from your truck](https://bakinginsightsai.com/food-trucks.html): Alfredo helps food truck owners see which items earn the most and what guests nearby want.
 
 ## Pricing
 
