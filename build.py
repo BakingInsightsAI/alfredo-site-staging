@@ -484,7 +484,7 @@ def llms_txt(data):
         f"- Email: {site['contact']['email']}",
         f"- Instagram: {site['contact']['instagram_href']}",
         f"- Facebook: {site['contact']['facebook_href']}",
-        f"- Request a demo: {site['site_url'].rstrip('/')}/{site['cta']['href']}",
+        f"- Request a call: {site['site_url'].rstrip('/')}/{site['cta']['href']}",
         "",
         "## Notes",
         "",

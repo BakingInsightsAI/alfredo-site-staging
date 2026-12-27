@@ -44,7 +44,7 @@ honesty:
   privacy: "Your data belongs to your business, and we take protecting it very seriously. No other customer can ever see it. It is never sold, never shared, and never used to train AI models. Only your own team and the few people at Alfredo who need it to run and support your account can access it."
   notbot_heading: "Not a chatbot guessing."
   notbot: "A chatbot answers whatever you ask, from whatever you paste in, and it can sound certain when it is not. Alfredo works only from your own numbers, keeps a record of every change you try, and tells you plainly when something did not work or when it is too early to tell."
-  examples_note: "Every example on this website is labeled. The one real result, 57 ingredient cost errors on day one, is marked as real. The numbers inside Alfredo are your own."
+  examples_note: "Every example on this website is labeled, and real results are marked as real. The numbers inside Alfredo are your own."
   label_real: "Real client result"
   label_illustrative: "Illustrative example"
   bridge_heading: "Why we built it"
@@ -79,18 +79,18 @@ honesty:
   examples_label: "Illustrative examples"
   examples_honest: "If the time you chose is not enough to call it, Alfredo says so rather than guess."
   # The 57 is a real figure from a real client. It carries its own label
-  # and never sits inside the illustrative panel beside it, which is a
-  # drawing of the same kind of work and says so.
+  # and never sits inside the panel of three illustrative flags beside
+  # it, which carries a label of its own saying which figure is which.
   real:
     label: "From a real client"
     heading: "57 ingredient cost errors on day one."
-    body: "Alfredo found them and flagged every one. It changed nothing by itself. Each one waited for the owner to confirm it or dismiss it, which is what the panel beside this shows."
+    body: "Alfredo found them and flagged every one. It changed nothing by itself. Each one waited for the owner to confirm it or dismiss it, as in the examples below."
     panel_kind: "Costs to confirm"
     confirm: "Confirm"
     dismiss: "Dismiss"
     confirmed: "Confirmed"
     dismissed: "Dismissed"
-    note: "An illustrative drawing of the same kind of work. The figure beside it is real."
+    note: "These three are illustrative examples. The 57 is real."
     flags:
       - name: "Mushrooms"
         was: "$4.10 a pound"
@@ -207,7 +207,7 @@ pricing:
   # The comparison is drawn as a scale. These three lines are what it says.
   compare_alfredo: "Alfredo: {prices_range} for your whole business, up to ten locations."
   compare_consultant: "A consultant: a one time report, priced per project."
-  compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for a fraction of the cost."
+  compare_gold: "Alfredo covers food costing, guests and reviews, then tells you what to try every week and whether it worked, for less than buying separate tools."
   # The same four lines as a scale a reader can see. "at" is what the bar
   # is drawn to, in dollars a month; "note" is what the figure covers.
   # No product is named and no price is typed that is not already above.
@@ -229,7 +229,7 @@ pricing:
   faq_heading: "What owners ask first."
   faq:
     - q: "Does Alfredo work with my POS?"
-      a: "Alfredo connects to the POS system you already use, with no new hardware and no staff training. It can also bring in information from other tools you rely on, such as your recipe and ingredient costs. Tell us what you run, and we will confirm your setup on the demo call."
+      a: "Alfredo connects to the POS system you already use, with no new hardware and no staff training. It can also bring in information from other tools you rely on, such as your recipe and ingredient costs. Tell us what you run, and we will confirm your setup on the call."
     - q: "Is there a contract?"
       a: "No long term contract. Month to month. We would rather earn the next month than lock you in."
     - q: "What counts as a location?"
