@@ -47,16 +47,6 @@ import { asset as A } from '../lib/shared.js';
     </div>
   </section>
 
-  {/* ------------------------------------------------ the founding offer -- */}
-  <section class="sec band">
-    <div class="wrap">
-      {/* No terms here: the closing band at the foot of this page
-          carries the line about locations and price, and has since before
-          this panel existed. One page, one place for a sentence. */}
-      <FoundingOffer />
-    </div>
-  </section>
-
   {/* Getting started is in the hero, once. */}
 
   {/* ------------------------------------------------------ the form ----- */}
@@ -138,6 +128,20 @@ import { asset as A } from '../lib/shared.js';
         <ul>{pilot.form_aside.map((l) => <li>{l}</li>)}</ul>
         <p class="note">{pilot.form_data_note}</p>
       </aside>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------ the founding offer -- */}
+  {/* v36. Under the form, not over it. The offer is the reason to fill
+      the form in, and a reader who has just read what they get is the
+      one most likely to. Above it, it was a price quoted before anyone
+      had been told what for. */}
+  <section class="sec band">
+    <div class="wrap">
+      {/* No terms here: the closing band at the foot of this page
+          carries the line about locations and price, and has since before
+          this panel existed. One page, one place for a sentence. */}
+      <FoundingOffer />
     </div>
   </section>
 

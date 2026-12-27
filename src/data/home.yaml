@@ -273,11 +273,18 @@ app:
 
 # --------------------------------------------------------- 03 the proof
 proof:
-  # v28. The line is in two halves because the partner's logo sits inside
-  # it, between "every" and "location". The template puts the mark
-  # between them, so the words stay here and the markup stays there.
-  claim_before: "Live across all 11"
-  claim_after: "locations since October 2026. Tested with a brewpub."
+  # v28. The line is in halves because the partner's logo sits inside it,
+  # standing in for their name. The template puts the mark between them,
+  # so the words stay here and the markup stays there.
+  #
+  # v36. Four halves now, not two. The count, the mark and the word
+  # "locations" are the part a reader has to come away with, so they are
+  # their own run and the template sets that run at 600. Every character
+  # of the sentence is still here, in the same order.
+  claim_before: "Live across all"
+  claim_count: "11"
+  claim_unit: "locations"
+  claim_after: "since October 2026. Tested with a brewpub."
   real_label: "From a real client"
   day_one: "On day one, Alfredo found 57 ingredient cost errors."
 
@@ -303,7 +310,10 @@ price:
 # claim here that is not already made there.
 ilforno:
   line: "Running live at all 11 Il Forno locations since October 2026."
-  pull: "The beef alone costs more than we charge for the dish."
+  # v36. A longer run of the same quote, continuous and unchanged from
+  # the full one on Why trust it. The leading dots say it starts inside
+  # a sentence. The words are a real person's and are never reworded.
+  pull: "...one of our dishes, Beğendili Tavuk, had 700 grams of minced beef on its recipe card. The beef alone costs more than we charge for the dish."
   attribution: "Board member, Il Forno"
   link: "Read why owners trust it"
   link_href: "honesty.html"

@@ -16,6 +16,7 @@ import { site, home, pages, industries } from '../lib/data.js';
 import { industryParts } from '../lib/shared.js';
 import Logo from '../components/Logo.astro';
 import IlForno from '../components/IlForno.astro';
+import ProofLine from '../components/ProofLine.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
 const v = home.v15;
@@ -88,20 +89,53 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
           <a class="btn pri" href={site.nav_cta.href}>{v.cta_call}</a>
           <a class="btn" href="#scene">{v.cta_think}</a>
         </div>
-        {/* v28. The partner's mark sits inside the sentence, between
-            "every" and "location", at a little over the line's own size
-            and standing on its baseline. The spaces around it are real
-            spaces in the markup, so the line breaks where a line of
-            words would break and the mark is only ever on a line of its
-            own if the wrap puts it there. */}
-        <p class="proofline">{home.proof.claim_before}{' '}<IlForno
-          />{' '}{`${home.proof.claim_after} ${v.proof_tail}`}</p>
+        {/* v28. The partner's mark sits inside the sentence, standing in
+            for their name at a little over the line's own size and on
+            its baseline. The spaces around it are real spaces, so the
+            line breaks where a line of words would break and the mark
+            is only ever alone on a line if the wrap puts it there.
+            v36: the same sentence is on six other pages now, so it is a
+            component. */}
+        <ProofLine />
       </div>
       {/* #app is where the Action Center used to be anchored. The
           Action Center is not on this page any more, but the anchor has
           to keep working, and the clip is what shows the product here. */}
       <div id="app">
       <Clip client:load v15={clipData} cards={clipCards} label={v.clip_label} logoViewBox={LOGO_VIEWBOX} />
+      </div>
+    </div>
+  </section>
+
+  {/* ---------------------------------------------------- Il Forno ------- */}
+  {/* v34. The one place on the home page where somebody other than us
+      speaks. A fact, a sentence of theirs, and the way to the page that
+      carries the whole quote and the promises around it. Nothing is
+      claimed here that Why trust it does not already say.
+
+      v36. It was the last thing on the page, under the price. A visitor
+      who reads the hero and leaves never reached it, which is the wrong
+      way round for the only proof on the page that is not ours. It is
+      the first thing after the hero now, with the normal gap above and
+      below it, and it carries a longer run of the same quote: the fact
+      on the left, the owner's own words on the right, stacked on a
+      phone. */}
+  <section class="sec band">
+    <div class="wrap">
+      <div class="ilf-home glass glass-solid pad-card">
+        <div>
+          <a class="ilf-link" href="https://www.ilfornotr.com" target="_blank" rel="noopener">
+            <IlForno className="ilf-mark" />
+          </a>
+          <p class="t-body mt-card">{home.ilforno.line}</p>
+        </div>
+        <div>
+          <blockquote class="ilf-quote m-0">
+            <p class="t-lead">{home.ilforno.pull}</p>
+            <footer>{home.ilforno.attribution}</footer>
+          </blockquote>
+          <p class="mt-card"><a class="quiet-link" href={home.ilforno.link_href}>{home.ilforno.link}</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -203,27 +237,6 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
         class="mt-group"
         terms={[site.founding.support]}
         price={v.price_line} />
-    </div>
-  </section>
-
-  {/* ---------------------------------------------------- Il Forno ------- */}
-  {/* v34. The one place on the home page where somebody other than us
-      speaks. A fact, a sentence of theirs, and the way to the page that
-      carries the whole quote and the promises around it. Nothing is
-      claimed here that Why trust it does not already say. */}
-  <section class="sec band sec-tight">
-    <div class="wrap">
-      <div class="ilf-home glass glass-solid pad-card">
-        <a class="ilf-link" href="https://www.ilfornotr.com" target="_blank" rel="noopener">
-          <IlForno className="ilf-mark" />
-        </a>
-        <p class="t-body mt-card">{home.ilforno.line}</p>
-        <blockquote class="ilf-quote">
-          <p class="t-lead">{home.ilforno.pull}</p>
-          <footer>{home.ilforno.attribution}</footer>
-        </blockquote>
-        <p class="mt-card"><a class="quiet-link" href={home.ilforno.link_href}>{home.ilforno.link}</a></p>
-      </div>
     </div>
   </section>
 

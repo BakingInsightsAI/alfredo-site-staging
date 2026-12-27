@@ -15,22 +15,16 @@ import { industryParts } from '../lib/shared.js';
         <h1 class="mt-h-lede">{faq.heading}</h1>
         <p class="lede">{faq.lede}</p>
       </div>
-      {/* Two of the questions, already open. They are on the page below
-          as disclosures; up here they show what kind of answer this
-          page gives. */}
-      {/* The first two questions used to be here, and again in the list
-          below. This is the thing a reader wants when the list does not
-          answer them, and it used to be a separate block at the end. */}
+      {/* v36. The card that was here is at the foot of the page now.
+          A reader asks us directly after the list has failed them, not
+          before they have read it. What stands in its place is the
+          index of the groups, which was a sticky column beside the
+          list: it is the same four words, and as the hero's other half
+          it tells a reader what this page covers before they scroll. */}
       <aside class="hero-vis">
-        <div class="vis-ask glass glass-solid">
-          <h2 class="t-h2">{faq.cta_heading}</h2>
-          <p class="note mt-tight">{faq.cta_body}</p>
-          <div class="cta mt-h-lede">
-            <a class="btn pri" href={site.cta.href}>{site.cta.label}</a>
-          </div>
-          <p class="note mt-hair">{site.cta_reply}</p>
-          <p class="note mt-tight"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
-        </div>
+        <nav class="qa-index glass glass-solid pad-card" aria-label="Question groups">
+          {faq.sections.map((s) => <a href={`#g-${s.key}`}>{s.heading}</a>)}
+        </nav>
       </aside>
     </div>
   </section>
@@ -41,13 +35,14 @@ import { industryParts } from '../lib/shared.js';
         while the reader scrolls. This was a centred 880px column, so
         the list sat further in than every other section on the site. */}
     <div class="wrap g12">
-      <nav class="qa-index aside4" aria-label="Question groups">
-        {faq.sections.map((s) => <a href={`#g-${s.key}`}>{s.heading}</a>)}
-      </nav>
       <div class="c8">
       {faq.sections.map((s) => (
         <div class="qa-group" id={`g-${s.key}`}>
-          <h3>{s.heading}</h3>
+          {/* v36. h2, not h3. The h2 on this page used to be the card in
+              the hero, and with that card moved to the foot the first
+              heading under the h1 was an h3. A group of questions is a
+              section of this page, so it is the level it reads as. */}
+          <h2>{s.heading}</h2>
           {faq.entries.filter((e) => e.section === s.key).map((e) => (
             <details class="qa glass glass-solid">
               <summary>{e.q}<b aria-hidden="true">+</b></summary>
@@ -70,8 +65,22 @@ import { industryParts } from '../lib/shared.js';
     </div>
   </section>
 
-  {/* The closing block said the same thing as the card in the hero, so
-      it is said once, at the top, where a reader who cannot find their
-      question meets it first. The address stays, in the footer. */}
+  {/* ------------------------------------------- still have a question --- */}
+  {/* v36. After the last answer, which is where a reader who did not
+      find theirs actually is. It was in the hero, where it asked a
+      reader to give up before they had started. */}
+  <section class="sec band sec-tight">
+    <div class="wrap">
+      <div class="vis-ask glass glass-solid">
+        <h2 class="t-h2">{faq.cta_heading}</h2>
+        <p class="t-body mt-tight measure">{faq.cta_body}</p>
+        <div class="cta mt-h-lede">
+          <a class="btn pri" href={site.cta.href}>{site.cta.label}</a>
+        </div>
+        <p class="note mt-hair">{site.cta_reply}</p>
+        <p class="note mt-tight"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+      </div>
+    </div>
+  </section>
 
 </V15>

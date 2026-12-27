@@ -1,0 +1,19 @@
+---
+/* The one sentence on the site that says where Alfredo is already
+   running, with the partner's own mark standing in for their name.
+
+   v36. It was written out once, in the home hero. It is now under the
+   opening line of all six industry pages as well, because a reader who
+   lands on bars.html from an advert never sees the home page and never
+   learns that any of this is live anywhere. Seven copies of a sentence
+   drift, so there is one of it here.
+
+   The count, the mark and the word "locations" are one run, set at 600.
+   That is the part a reader has to come away with. Every character of
+   the sentence is in home.yaml, in order; nothing is written here. */
+import IlForno from './IlForno.astro';
+import { home } from '../lib/data.js';
+const { class: cls = '' } = Astro.props;
+const p = home.proof;
+---
+<p class:list={['proofline', cls]}>{p.claim_before}{' '}<strong class="proof-strong">{p.claim_count}{' '}<IlForno />{' '}{p.claim_unit}</strong>{' '}{`${p.claim_after} ${home.v15.proof_tail}`}</p>

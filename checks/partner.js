@@ -232,7 +232,7 @@ const readMark = () => ({
         drawn: i ? i.complete && i.naturalWidth > 0 : false,
         inside: ib && cb ? (ib.left >= cb.left - 0.5 && ib.right <= cb.right + 0.5) : false,
         tap: link ? Math.round(link.getBoundingClientRect().height) : 0,
-        head: card ? (card.querySelector('h3') || {}).textContent : null,
+        head: card ? (card.querySelector('h2, h3') || {}).textContent : null,
         body: card ? (card.querySelector('p') || {}).textContent : null,
       };
     });
@@ -321,9 +321,13 @@ const readMark = () => ({
            `${p.padEnd(13)} a mark: one file, alt "${m.alt}", drawn ${m.complete}, ${m.w}x${m.h} (${(m.w / m.h).toFixed(2)}), attrs ${m.attrs}`);
       }
     }
-    // v34 added the third: the strip on the home page after the closing
-    // band. The hero line, Why trust it, and home. Three, and no more.
-    ok(seen === 3, `three placements in all, and no more (${seen})`);
+    /* v34 added the third: the strip on the home page. v36 put the
+       proof line under the opening sentence of all six industry pages
+       as well, because a reader who lands on bars.html from an advert
+       never sees the home page and never learns any of this is live.
+       The home hero line, the six industry lines, Why trust it and the
+       home strip. Nine, and no more. */
+    ok(seen === 9, `nine placements in all, and no more (${seen})`);
     await ctx.close();
   }
 

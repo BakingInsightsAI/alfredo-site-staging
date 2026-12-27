@@ -29,9 +29,14 @@ const CONTENT = process.env.CONTENT ||
 const MUST = {
   'index.html': [
     'home.v15.intro_word', 'home.v15.lede', 'home.v15.cta_call', 'home.v15.cta_think',
-    /* v28: the proof line is in two halves now, with the partner's
-       mark between them, so both halves are asked for. */
-    'home.proof.claim_before', 'home.proof.claim_after',
+    /* v28: the proof line is in halves, with the partner's mark between
+       them, so every half is asked for. v36 split the run that carries
+       the count and the word "locations" out so it can be set at 600. */
+    'home.proof.claim_before', 'home.proof.claim_unit', 'home.proof.claim_after',
+    /* claim_count is "11". This check only looks at strings of more than
+       two characters, because shorter ones match anywhere on a page and
+       prove nothing, so the count is not asked for here. partner.js is
+       what holds the line itself together. */
     'home.v15.scene_heading', 'home.v15.scene_say',
     'home.v15.brain_line', 'home.v15.close_lead', 'home.v15.price_line',
     'home.v15.sources[].name', 'home.v15.sources[].line',
@@ -60,7 +65,10 @@ const MUST = {
     'pages.honesty.promises[].name', 'pages.honesty.promises[].body',
     'pages.honesty.verdicts[].word', 'pages.honesty.verdicts_close',
     'pages.honesty.real.heading', 'pages.honesty.real.body', 'pages.honesty.real.note',
-    'pages.honesty.bridge_heading', 'pages.honesty.bridge',
+    /* v36 took the "Why we built it" teaser off this page. The story it
+       pointed at is on About and was always About's; a page that only
+       announced somebody else's section was a section of its own for no
+       reason. The keys stay in pages.yaml, unshown. */
     'pages.honesty.quotes[].quote', 'pages.honesty.examples_note',
     'record.heading', 'record.intro', 'record.rows[].action', 'record.rows[].note',
   ],

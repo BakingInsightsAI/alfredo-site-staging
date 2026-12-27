@@ -47,9 +47,12 @@ honesty:
   examples_note: "Every example on this website is labeled, and real results are marked as real. The numbers inside Alfredo are your own."
   label_real: "Real client result"
   label_illustrative: "Illustrative example"
+  # v36 took this teaser off the page. Why trust it opens with the one
+  # reason that is not ours and ends with the four promises; a section
+  # whose whole job was to announce a section of About was in the way of
+  # both. The keys stay here, unshown, so nothing has to be written
+  # again if the handoff comes back.
   bridge_heading: "Why we built it"
-  # The story itself lives on About. This page points at it rather than
-  # telling it twice, which is what checks/dup.js is for.
   bridge_link: "Read why we built it"
   bridge: "There are tools that report, tools that do your books, and tools that forecast. We wanted one that suggests what to try, and then tells you plainly how it went."
   bridge_teaser: "There are tools that report, tools that do your books, and tools that forecast."
@@ -58,6 +61,11 @@ honesty:
   # word means, so the page never has to explain it twice. Pending is not
   # among them: it is the state before the date the owner chose, which the
   # promise below calls by its name.
+  # v36. The eyebrow and this heading are off the page: the answers and
+  # the record under them are one section now, under the record's own
+  # heading, which already says every suggestion ends in one of four
+  # answers. Two headings saying the same thing read as two sections
+  # that disagree. The keys stay here, unshown.
   verdicts_eyebrow: "The four answers"
   verdicts_heading: "A good idea is useful. "
   verdicts_heading_em: "An honest answer is better."

@@ -28,8 +28,6 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
         <h1 class="mt-h-lede">{h.heading}</h1>
         <p class="lede">{h.subline}</p>
       </div>
-      {/* The four answers, which are the whole argument of this page,
-          in the colours they carry everywhere else. */}
       {/* The four answers used to be here, and again in full directly
           below. One real row from the record says the same thing and
           says it with evidence: a date, a change, and the answer. */}
@@ -44,47 +42,35 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
     </div>
   </section>
 
-  {/* ----------------------------------------------- the four answers ---- */}
+  {/* -------------------------------------------------------- Il Forno --- */}
+  {/* v29 put this above the four promises, because it is not a promise:
+      it is the one thing on the page that is a fact about somebody else.
+      v36 moves it to the top for the same reason. A page called Why
+      trust it should open with the reason that is not ours, and a reader
+      who leaves after two screens should have met it. */}
   <section class="sec band">
     <div class="wrap">
-      <span class="eyebrow"><i></i>{h.verdicts_eyebrow}</span>
-      <h2 class="mt-h-lede">{h.verdicts_heading}<span class="gradline">{h.verdicts_heading_em}</span></h2>
-      <div class="verdicts">
-        {h.verdicts.map((v) => (
-          <div class="verdict glass glass-solid" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`}>
-            <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
-            <p>{v.meaning}</p>
-          </div>
-        ))}
+      <div class="promise glass glass-solid ilf-strip">
+        <a class="ilf-link" href={h.ilforno_href} target="_blank" rel="noopener">
+          <IlForno className="ilf-mark" />
+        </a>
+        <h2 class="t-h3 mt-para">{h.ilforno_heading}</h2>
+        <p>{h.ilforno_body}</p>
+        {/* v32. A blockquote, so what a person said is read as quoted
+            speech rather than as the site's own sentence. The quote
+            carries its own quotation marks and is printed exactly as it
+            was given: no label on it, because this strip carries no
+            labels and the attribution under it says what it is. */}
+        <blockquote class="ilf-quote">
+          <p class="t-lead">{h.ilforno_quote}</p>
+          <footer>{h.ilforno_quote_by}</footer>
+        </blockquote>
       </div>
-      <p class="lede mt-card">{h.verdicts_close}</p>
-      <p class="note mt-tight">{h.examples_honest}</p>
-    </div>
-  </section>
-
-  {/* ------------------------------------------------------ the record --- */}
-  <section class="sec band sec-tight">
-    <div class="wrap">
-      <h2 class="t-h2">{record.heading}</h2>
-      <p class="lede mt-h-lede">{record.intro}</p>
-      <div class="ledger glass glass-solid mt-content rule-strip">
-        {[...record.rows, record.extra].map((r) => (
-          <>
-            <div class="lrow" style={`--c:${COLOUR[r.phase]};--c-ink:${INK[r.phase]}`}>
-              <span class="date">{r.date}</span>
-              <span>{r.action}</span>
-              <span class="verdict-word">{r.answer}</span>
-            </div>
-            <p class="lnote">{r.note}</p>
-          </>
-        ))}
-      </div>
-      <p class="note mt-h-lede is-label">{record.label}</p>
     </div>
   </section>
 
   {/* --------------------------------------------------- the 57 result --- */}
-  <section class="sec band sec-tight">
+  <section class="sec band">
     <div class="wrap">
       <div class="real glass glass-solid">
         <span class="eyebrow"><i></i>{h.real.label}</span>
@@ -104,33 +90,55 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
     </div>
   </section>
 
+  {/* ------------------------------------- the four answers, and the record --
+      v36. These were two sections with two headings, and the second one
+      said what the first one had just said. One heading now: the four
+      answers are what a suggestion ends in, and the record under them is
+      the same four answers with dates against them. */}
+  <section class="sec band">
+    <div class="wrap">
+      <h2 class="t-h2">{record.heading}</h2>
+      <div class="verdicts mt-content">
+        {h.verdicts.map((v) => (
+          <div class="verdict glass glass-solid" style={`--c:${COLOUR[v.kind]};--c-ink:${INK[v.kind]}`}>
+            <b><i class={v.kind === 'unclear' ? 'h' : undefined}></i>{v.word}</b>
+            <p>{v.meaning}</p>
+          </div>
+        ))}
+      </div>
+      <p class="lede mt-group">{record.intro}</p>
+      <div class="ledger glass glass-solid mt-content rule-strip">
+        {[...record.rows, record.extra].map((r) => (
+          <>
+            <div class="lrow" style={`--c:${COLOUR[r.phase]};--c-ink:${INK[r.phase]}`}>
+              <span class="date">{r.date}</span>
+              <span>{r.action}</span>
+              <span class="verdict-word">{r.answer}</span>
+            </div>
+            <p class="lnote">{r.note}</p>
+          </>
+        ))}
+      </div>
+      <p class="note mt-h-lede is-label">{record.label}</p>
+    </div>
+  </section>
+
+  {/* ------------------------------------------ Alfredo recommends ------- */}
+  {/* v36. It was a lead paragraph under the answer cards, where it read
+      as a footnote to them. It is the whole deal between Alfredo and an
+      owner, so it is a heading, with the line that was already under it
+      as its explanation. */}
+  <section class="sec band">
+    <div class="wrap">
+      <h2 class="t-h2">{h.verdicts_close}</h2>
+      <p class="lede measure mt-h-lede">{h.examples_honest}</p>
+    </div>
+  </section>
+
   {/* ----------------------------------------------- the four promises --- */}
   <section class="sec band">
     <div class="wrap">
-      {/* v29. Above the heading, not inside the grid under it. It was
-          the first of those cards in v28, which made five cards sit
-          under a heading that says four. It is not a promise anyway: it
-          is the one thing on this page that is a fact about somebody
-          else, so it reads better as its own strip across the page,
-          before the four we promise. */}
-      <div class="promise glass glass-solid ilf-strip">
-        <a class="ilf-link" href={h.ilforno_href} target="_blank" rel="noopener">
-          <IlForno className="ilf-mark" />
-        </a>
-        <h3 class="mt-para">{h.ilforno_heading}</h3>
-        <p>{h.ilforno_body}</p>
-        {/* v32. A blockquote, so what a person said is read as quoted
-            speech rather than as the site's own sentence. The quote
-            carries its own quotation marks and is printed exactly as it
-            was given: no label on it, because this strip carries no
-            labels and the attribution under it says what it is. */}
-        <blockquote class="ilf-quote">
-          <p class="t-lead">{h.ilforno_quote}</p>
-          <footer>{h.ilforno_quote_by}</footer>
-        </blockquote>
-      </div>
-
-      <h2 class="mt-group">{h.promises_heading}</h2>
+      <h2 class="t-h2">{h.promises_heading}</h2>
       <div class="grid2 mt-content">
         {h.promises.map((p) => (
           <div class="promise glass glass-solid">
@@ -140,17 +148,21 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
         ))}
       </div>
       <p class="note mt-card">{h.examples_note}</p>
-      {/* Two codas to the promises, after the note that belongs to them,
-          so the note is still read as a footnote to the four cards and not
-          to these. Same surface and same type as a promise card, one card
-          wide across the page, because each is a thing of the same kind
-          rather than a new section. */}
-      <div class="promise glass glass-solid mt-content">
-        <h3>{h.privacy_heading}</h3>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------- the two codas ----- */}
+  {/* Same surface and same type as a promise card, one card wide across
+      the page, because each is a thing of the same kind rather than a
+      new section of its own. */}
+  <section class="sec band sec-tight">
+    <div class="wrap">
+      <div class="promise glass glass-solid">
+        <h2 class="t-h3">{h.privacy_heading}</h2>
         <p>{h.privacy}</p>
       </div>
       <div class="promise glass glass-solid mt-card">
-        <h3>{h.notbot_heading}</h3>
+        <h2 class="t-h3">{h.notbot_heading}</h2>
         <p>{h.notbot}</p>
       </div>
     </div>
@@ -177,20 +189,6 @@ const INK = { worked: 'var(--worked-ink)', none: 'var(--noeffect-ink)', back: 'v
             <p class="t-label card-label">{q.real ? h.label_real : h.label_illustrative}</p>
           </blockquote>
         ))}
-      </div>
-    </div>
-  </section>
-
-  {/* ---------------------------------------------------- why we built --- */}
-  {/* The origin story is About's, word for word. Told here as well it
-      was the same block of text on two pages, which is what dup.js
-      looks for. This points at it instead. */}
-  <section class="sec band">
-    <div class="wrap g12">
-      <div class="c8">
-        <h2 class="t-h2">{h.bridge_heading}</h2>
-        <p class="lede measure mt-h-lede">{h.bridge_teaser}</p>
-        <p class="mt-content"><a class="btn" href="pilot.html">{h.bridge_link}</a></p>
       </div>
     </div>
   </section>

@@ -440,8 +440,10 @@
         "record_anchor": "#track-record"
       },
       "proof": {
-        "claim_before": "Live across all 11",
-        "claim_after": "locations since October 2026. Tested with a brewpub.",
+        "claim_before": "Live across all",
+        "claim_count": "11",
+        "claim_unit": "locations",
+        "claim_after": "since October 2026. Tested with a brewpub.",
         "real_label": "From a real client",
         "day_one": "On day one, Alfredo found 57 ingredient cost errors."
       },
@@ -466,7 +468,7 @@
       },
       "ilforno": {
         "line": "Running live at all 11 Il Forno locations since October 2026.",
-        "pull": "The beef alone costs more than we charge for the dish.",
+        "pull": "...one of our dishes, Beğendili Tavuk, had 700 grams of minced beef on its recipe card. The beef alone costs more than we charge for the dish.",
         "attribution": "Board member, Il Forno",
         "link": "Read why owners trust it",
         "link_href": "honesty.html"

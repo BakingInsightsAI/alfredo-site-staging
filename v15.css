@@ -447,7 +447,10 @@ html[data-theme="light"] .orbs i:nth-child(3) { display: block; width: 36vw; hei
 /* The FAQ's index, and only the FAQ's index. The row pin belongs to that
    one layout: there the content beside it starts at column 1 and grid's
    forward only cursor would push it to the next row. */
-.qa-index.aside4 { grid-row: 1; }
+/* v36. The index of the groups is the FAQ hero's other half now, so it
+   is a card in the hero rather than a sticky column beside the list.
+   Sticky inside a hero pins a thing to a box that scrolls past. */
+.hero-vis .qa-index { position: static; }
 /* v34. .aside5 was in that rule too, and it is not the same layout. On
    About the heading spans all twelve columns, so there is no content for an
    aside to sit beside in row 1: pinned there, "What happens next" sat level
@@ -1030,7 +1033,14 @@ h1.lede { font: 600 var(--t-prop)/var(--lh-prop) var(--font-sans); color: var(--
    to take three, so every line under it moved up by 28px. This takes
    back the three the size and leading do not cover. */
 .hero .cta { margin-top: var(--sp-24); }
-.proofline { margin-top: var(--sp-16); font-size: var(--t-small); line-height: var(--lh-small); color: var(--mute); max-width: 52ch; }
+/* v36. The line that says Alfredo is already running somewhere real
+   was supporting grey at the smallest size on the page, under a hero
+   that shouts. It is body size in the page's own ink now, and the run
+   that carries the count, the partner's mark and the word "locations"
+   is set at 600 so the eye lands on it. Nothing about the sentence
+   changed; only which part of it is heard. */
+.proofline { margin-top: var(--sp-16); font-size: var(--t-body); line-height: var(--lh-body); color: var(--ink); max-width: 52ch; }
+.proof-strong { font-weight: 600; }
 
 /* v28. The il forno mark, inside a line of words on the home page and
    on its own above the first trust card on Why trust it.
@@ -1094,7 +1104,15 @@ a.ilf-link { display: inline-flex; align-items: center; min-height: 44px; border
 /* The strip on the home page. The same shape as the one on Why trust it:
    a surface, the partner's mark, a line, a sentence of theirs and a way
    through. It carries no claim of its own. */
-.ilf-home { display: block; }
+/* v36. Two columns on a laptop: the fact on the left under the mark,
+   the owner's own words on the right. One column on a phone, in that
+   order, which is what a single track does without being told. The
+   quote is the longer run now, so it needs the room a half of the card
+   gives it rather than the full width under a line it repeats. */
+.ilf-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-24); }
+@media (min-width: 641px) {
+  .ilf-home { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-32); align-items: start; }
+}
 .ilf-home p { max-width: var(--measure); }
 .quiet-link { color: var(--mute); text-decoration: underline; text-underline-offset: 3px;
               text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
@@ -1971,7 +1989,7 @@ html[data-theme="light"] .compare-gold b { color: #8a4c12; }
 .qa[open] summary b { transform: rotate(45deg); }
 .qa .ans { padding: 0 var(--sp-16) var(--sp-16); color: var(--mute); font: 400 var(--t-body)/var(--lh-body) var(--font-sans); }
 .qa-group + .qa-group { margin-top: var(--sp-48); }
-.qa-group h3 { font: 500 var(--t-h3)/var(--lh-h3) var(--font-serif); margin-bottom: var(--sp-16); }
+.qa-group h2 { font: 500 var(--t-h3)/var(--lh-h3) var(--font-serif); margin-bottom: var(--sp-16); }
 
 /* The index of the groups, beside the list rather than above it, so the
    four columns the questions do not use carry something a reader wants. */
