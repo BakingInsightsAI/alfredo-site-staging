@@ -1,0 +1,40 @@
+---
+/* Inventory: what is on the shelf, how long it lasts, and the three
+   things worth looking at. v37.
+
+   A table, because this is a list of things with the same four facts
+   about each: an owner reads down a column to find the one that is
+   short. Not a chart. Nothing here says how any of it is worked out.
+
+   The three lines under it are the reason to look: one carries its
+   weight in the phrase a reader has to come away with, as v36 sets. */
+import { product, site } from '../../lib/data.js';
+import Marked from '../Marked.astro';
+const inv = product.inventory;
+---
+<div class="stage stage-sheet">
+  <div class="sh"><span>{inv.table_label}</span><span class="is-label">{product.label}</span></div>
+  <table class="stock-sheet">
+    <thead>
+      <tr>{inv.cols.map((c, i) => <th scope="col" class={i ? 'num' : undefined}>{c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {/* data-l is the column's own name, repeated on the cell for the
+          phone layout, where the table becomes two lines a row and the
+          header row is read but not drawn. */}
+      {inv.rows.map((r) => (
+        <tr>
+          <th scope="row">{r.item}</th>
+          <td class="num" data-l={inv.cols[1]}>{r.on_hand}</td>
+          <td class="num" data-l={inv.cols[2]}>{r.days}</td>
+          <td class="st">{r.status}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <ul class="alerts">
+    {inv.alerts.map((a) => (
+      <li><Marked text={a.text} marks={[{ text: a.em, em: true }]} /></li>
+    ))}
+  </ul>
+</div>

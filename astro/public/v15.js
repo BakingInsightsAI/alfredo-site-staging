@@ -122,7 +122,7 @@
   }
 
   /* ------------------------------------------ the whole business scene --
-     Five sources, Alfredo, four findings. The wires are drawn from where
+     Six sources, Alfredo, five findings. The wires are drawn from where
      the boxes actually are, so they follow the layout at every width
      rather than being guessed at one.
 
@@ -304,6 +304,39 @@
         show(i2, true);
       });
     });
+
+    /* v37. A link to a section inside a pane.
+
+       #inventory and #receipts live in the Protect margins pane, which
+       is hidden until its tab is pressed. A browser given an anchor it
+       cannot reach stays exactly where it is and says nothing, so a
+       link from an email, from the full list, or from anywhere else
+       would have done nothing at all and looked like a dead page.
+
+       So: find which pane holds the id, open that tab, and bring the
+       section into view, because the browser's own jump already
+       happened while the target had no box. On load and on every hash
+       change after it. An id that is not inside a pane is left to the
+       browser, which can reach it. */
+    var paneFor = function (id) {
+      if (!id) return -1;
+      var el = document.getElementById(id);
+      if (!el) return -1;
+      for (var n = 0; n < panes.length; n++) {
+        if (panes[n] && panes[n] !== el && panes[n].contains(el)) return n;
+      }
+      return -1;
+    };
+    var jump = function () {
+      var id = decodeURIComponent((location.hash || '').slice(1));
+      var n = paneFor(id);
+      if (n < 0) return;
+      if (otabs[n].getAttribute('aria-selected') !== 'true') show(n, false);
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+    };
+    addEventListener('hashchange', jump);
+    jump();
   }
 
   /* Bars fill once, when their stage is on screen. */

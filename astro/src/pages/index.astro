@@ -18,6 +18,7 @@ import Marked from '../components/Marked.astro';
 import Logo from '../components/Logo.astro';
 import IlForno from '../components/IlForno.astro';
 import ProofLine from '../components/ProofLine.astro';
+import NewTag from '../components/NewTag.astro';
 import { LOGO_VIEWBOX } from '../lib/logo.js';
 
 const v = home.v15;
@@ -145,7 +146,7 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
   </section>
 
   {/* ----------------------------------------- one place that sees it all --
-      Five sources in, Alfredo, four findings out. Every finding and every
+      Six sources in, Alfredo, five findings out. Every finding and every
       source is in the markup; the script adds the wires and the walk. */}
   <section class="scene band" id="scene">
     <div class="wrap">
@@ -158,7 +159,7 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
         <div class="srcs">
           {v.sources.map((s) => (
             <div class="node" data-src={s.key}>
-              <b>{s.name}</b><small>{s.line}</small>
+              <b>{s.name}{s.is_new && <> <NewTag /></>}</b><small>{s.line}</small>
             </div>
           ))}
         </div>
@@ -173,7 +174,9 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
           {findings.map((c) => (
             <button class="out" type="button" data-from={c.lights.join(' ')}
                     aria-expanded="false">
-              <span class={`kind ${c.kind}`}>{kindLabel[c.kind]}</span>
+              {/* The growth label, and for a finding that needs one of
+                  the new sources, the New label beside it. */}
+              <span class="outtop"><span class={`kind ${c.kind}`}>{kindLabel[c.kind]}</span>{c.is_new && <NewTag />}</span>
               <strong><Marked text={c.what} marks={site.emphasis.findings.map((t) => ({ text: t, em: true }))} /></strong>
               <small>{`From ${fromList(c.from)}`}</small>
               <span class="do"><span><i>{`Try this: ${c.do}`}</i></span></span>
@@ -185,7 +188,7 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
       {/* The line about what happens to all of this, under the drawing
           rather than inside it.
 
-          It was under the five sources, in their own column, which is
+          It was under the sources, in their own column, which is
           where it belongs at 1440 and only there. Below the laptop the
           drawing collapses to one column and the wires fan from the
           source cards down to the middle: the amber curves were drawn
@@ -203,6 +206,11 @@ const kindLabel = { in: v.kind_in, keep: v.kind_keep };
           none. There is no such style here, only the logo and the two
           social marks in the footer. */}
       <p class="srcs-note">{v.sources_privacy}</p>
+      {/* v37. Said once on this page, beside the line about the data,
+          because the two are the same kind of thing: what is true about
+          Alfredo today rather than what it finds. The words are
+          CLAUDE.md's, from site.yaml. */}
+      <p class="srcs-note mt-para">{site.new_features_note}</p>
 
       <p class="steps">
         {findings.map(() => <i aria-hidden="true"></i>)}

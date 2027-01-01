@@ -58,7 +58,13 @@ const READ_SET = ([floor, ceiling, need]) => {
      passed on the very page it was meant to catch: the words were hidden
      from a screen reader and read perfectly well by everyone else, which is
      what repetition costs you. Only things nobody can see are skipped. */
-  const SKIP = 'header, .sheet, footer, .chnav, .skip, .staging-bar, .sr-only, [hidden]';
+  /* nav is skipped for the same reason .chnav always was, which this
+     now covers in general: an index names the things it points at, so
+     its words are the headings' words on purpose. Making them differ so
+     a check passes would be the bug. v36 moved the questions page's
+     index of groups into the hero and renamed two of the groups, and
+     this rule read the three names twice and called it pasted copy. */
+  const SKIP = 'header, .sheet, footer, nav, .chnav, .skip, .staging-bar, .sr-only, [hidden]';
   const seen = new Map();
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = w.nextNode(); n; n = w.nextNode()) {

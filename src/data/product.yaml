@@ -402,12 +402,59 @@ outcomes:
       stage: discounts
       name: "Protect margins"
       lede: "The money that leaves without a discount, and the costs that quietly went up."
-      also: "Also in here: ingredient costs to confirm, what each dish really earns."
+      also: "Also in here: ingredient costs to confirm, what each dish really earns, stock on hand, purchase receipts."
     - key: works
       stage: track-record
       name: "Know what works"
       lede: "Every change you try ends in one of four answers, including the ones that did not work."
       also: "Also in here: your record of every change, baselines from before the change, a check back date you choose."
+
+# v37. Inventory and purchase receipts, inside Protect margins.
+#
+# Both are new and both say so: the label is on each heading and the
+# sentence under the pair is site.new_features_note, written once in
+# site.yaml. Nothing here says how stock is worked out. It says what an
+# owner sees on the shelf, what came in, and what changed.
+#
+# Every figure is invented and the pair of frames says so, one label
+# each. Supplier prices may go up here, which is the one place on this
+# site a price does: what a supplier charges is not a menu price, and
+# CLAUDE.md's rule that price examples only ever go down is about what
+# an owner charges a guest.
+inventory:
+  id: "inventory"
+  heading: "Inventory that follows your orders."
+  body: "See what is on the shelf, what it is worth and how long it will last. See what is running low, what is moving slowly and what sales cannot explain."
+  table_label: "Stock on hand"
+  cols: ["Item", "On hand", "Days left", "Status"]
+  rows:
+    - { item: "Salmon",          on_hand: "4 portions", days: "1",  status: "Check" }
+    - { item: "Draft lager",     on_hand: "1 keg",      days: "1",  status: "Reorder" }
+    - { item: "Chicken wings",   on_hand: "24 lb",      days: "4",  status: "Price changed" }
+    - { item: "Coffee beans",    on_hand: "18 lb",      days: "15", status: "Fine" }
+    - { item: "Canned tomatoes", on_hand: "30 tins",    days: "38", status: "Moving slowly" }
+  # One phrase a line carries the weight, as v36 sets it.
+  alerts:
+    - text: "Salmon: 40 portions in, 31 sold, 4 counted. 5 are unaccounted for."
+      em: "5 are unaccounted for."
+    - text: "Draft lager: 6 kegs in, 5 out, 1 left. Reorder before Thursday."
+      em: "Reorder before Thursday."
+    - text: "Chicken wings: today's receipt is 6% above the last one. One dish is affected."
+      em: "6% above the last one."
+
+receipts:
+  id: "receipts"
+  heading: "Purchase receipts, checked line by line."
+  body: "Take a picture of a receipt on delivery. Alfredo records what you bought and when, adds it to stock and checks each price against the last one paid. See cost changes that day and which dishes they affect."
+  table_label: "Food supplier, Dec 14"
+  cols: ["Item", "Quantity", "Price", "Last paid", ""]
+  rows:
+    - { item: "Chicken wings",  qty: "40 lb",    price: "$3.60", last: "$3.40", change: "Up 6%", changed: true }
+    - { item: "Romaine hearts", qty: "12",       price: "$1.85", last: "$1.85", change: "Same" }
+    - { item: "Buttermilk",     qty: "6 quarts", price: "$3.10", last: "$3.10", change: "Same" }
+    - { item: "Fries",          qty: "30 lb",    price: "$1.25", last: "$1.25", change: "Same" }
+  total_label: "Total"
+  total: "$222.30"
 
 full_list:
   eyebrow: "Everything in Alfredo"
@@ -434,5 +481,16 @@ full_list:
       line: "Feature what sells and earns"
     - name: "Recipe costing"
       line: "What each dish really earns"
+    # v37. All three carry the label, the third one included: it is a
+    # line drawn from purchases and stock, so it is as new as they are.
+    - name: "Inventory"
+      line: "What is on the shelf and how long it will last"
+      is_new: true
+    - name: "Purchase receipts"
+      line: "What you bought, when, and what changed in price"
+      is_new: true
+    - name: "Your week in one line"
+      line: "Sales, costs, purchases and stock value in one place"
+      is_new: true
     - name: "Ask it anything"
       line: "Ask in plain words, get a plain answer"

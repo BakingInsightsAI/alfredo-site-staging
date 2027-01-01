@@ -25,6 +25,10 @@ const PAGE = 'product.html';
 const KEYS = ['guests-in', 'sales', 'margins', 'works'];
 const WIDTHS = [[1440, 900, false], [768, 1024, false], [390, 844, true]];
 
+/* Four tabs, and the stages inside them. v37 put two more in Protect
+   margins, so the four panes hold six drawings between them. */
+const STAGES = 6;
+
 let bad = 0;
 const ok = (good, words) => { if (!good) bad++; console.log(`    ${good ? 'pass' : 'FAIL'}  ${words}`); };
 
@@ -54,12 +58,16 @@ const shownIn = (pg) => pg.evaluate(() =>
           selected: tabs.filter((x) => x.getAttribute('aria-selected') === 'true').map((x) => x.id),
           shown: panes.filter((x) => !x.hasAttribute('hidden')).map((x) => x.id),
           /* Every stage is in the document from the first paint, open or
-             not, which is what makes the layout shift on this page zero. */
+             not, which is what makes the layout shift on this page zero.
+             v37. Six, not four: Protect margins carries the stock sheet
+             and the receipt beside its discounts drawing. The number is
+             what it is; what this rule is about is that none of them is
+             built when a tab is pressed. */
           stages: document.querySelectorAll('.opane .stage').length,
         };
       });
       ok(start.tabs === 4 && start.panes === 4, `${at}  four tabs and four panes (${start.tabs}, ${start.panes})`);
-      ok(start.stages === 4, `${at}  four stages in the markup before anything is pressed (${start.stages})`);
+      ok(start.stages === STAGES, `${at}  ${STAGES} stages in the markup before anything is pressed (${start.stages})`);
       ok(start.selected.length === 1 && start.selected[0] === 'tab-guests-in',
          `${at}  the first tab is chosen on load (${start.selected.join(', ') || 'none'})`);
       ok(start.shown.length === 1 && start.shown[0] === 'pane-guests-in',

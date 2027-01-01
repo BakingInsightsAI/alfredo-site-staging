@@ -362,7 +362,7 @@ v15:
     nearby, then tells you exactly what to try this week to bring more
     people in and make more from each visit. Built for independent
     restaurants, bars, breweries, cafes, bakeries and food trucks.
-  # v25. One line under the five sources, where a reader has just been
+  # v25. One line under the sources, where a reader has just been
   # told what Alfredo reads and is most likely to wonder what happens to
   # it. Short because it sits beside the diagram: the whole promise is on
   # the questions page and on Why trust it, and this is the part that
@@ -395,7 +395,15 @@ v15:
       line: Every check, item and hour
     - key: costs
       name: Costs
-      line: Invoices and recipe costs
+      # v37. Receipts, not invoices: a receipt is the thing an owner has
+      # in their hand at the back door, and it is what Alfredo reads now.
+      line: Receipts and recipe costs
+    # v37. The sixth source. New, like the two features it feeds, so it
+    # carries the label wherever this list is drawn.
+    - key: stock
+      name: Stock
+      line: What is on the shelf and what came in
+      is_new: true
     - key: guests
       name: Guests
       line: Who comes back, and when
@@ -430,7 +438,7 @@ v15:
     - Costs
     do: Move them to the top of the menu.
   # The four findings the diagram draws, in order. `from` is what the
-  # line under each one reads; `lights` is which of the five sources
+  # line under each one reads; `lights` is which of the six sources
   # above light up behind it, which is a shorter list wherever a finding
   # names something that is part of a source rather than a source of its
   # own. `kind` is which of the two growth labels it carries.
@@ -476,6 +484,19 @@ v15:
     - sales
     do: Pair your avocado dishes with a side or a drink as a combo, so each order brings in more.
     kind: keep
+  # v37. The fifth finding, and the one that needs Stock to exist: a
+  # count at the back of the kitchen against what the tills rang. It is
+  # new, like the source it reads, so it carries the label.
+  - what: Five portions of salmon left the kitchen this week that no order explains.
+    from:
+    - Stock
+    - Costs
+    lights:
+    - stock
+    - costs
+    do: Count salmon at close for a week and note anything thrown away.
+    kind: keep
+    is_new: true
   scene_label: Illustrative example
   # The cold report the clip starts in. Illustrative, like every other
   # example on the site, and labeled as such inside the frame.

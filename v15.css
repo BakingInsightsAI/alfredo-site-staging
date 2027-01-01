@@ -1544,7 +1544,10 @@ html[data-theme="light"] .scene { background: none; }
    text in the page's muted ink, on the section's own ground where nothing
    is drawn over it. */
 .srcs-note { margin-top: var(--sp-20); max-width: 65ch; font-size: var(--t-body); color: var(--ink); }
-.node b { display: block; font-size: var(--t-body); font-weight: 600; }
+/* v37. The name and, where there is one, the label beside it. A block
+   held the two on separate lines and the tag read as a heading of its
+   own. */
+.node b { display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap; font-size: var(--t-body); font-weight: 600; }
 .node small { display: block; font-size: var(--t-label); color: var(--mute); margin-top: var(--sp-2); }
 .node.on { border-color: rgba(244,163,64,.75); box-shadow: inset 0 0 0 1px rgba(244,163,64,.75), inset 0 1px 0 var(--glass-top), 0 0 30px rgba(244,163,64,.18); }
 .bw.is-act .node:not(.on) { filter: brightness(.82); }
@@ -1581,8 +1584,15 @@ html[data-theme="light"] .brain { background: radial-gradient(circle, #2e1a2c, #
    spend staying with you. Green for the first, gold for the second, and
    in light mode both go darker, because a pale green on bone is a
    colour rather than a word anyone can read. */
+/* v37. The row the growth label sits in, so a New label can sit beside
+   it rather than under it. The margin that was on the pill is here, on
+   the row, or two things in one row carry it twice. */
+/* The right hand gap is for the "Selected" word, which is drawn over
+   this corner by .out.on::after. At 390 the New label ran straight
+   under it. */
+.outtop { display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap; margin-bottom: var(--sp-6); padding-right: 5.5em; }
 .kind {
-  display: inline-block; margin-bottom: var(--sp-6);
+  display: inline-block;
   font: 600 var(--t-label)/var(--lh-label) var(--font-sans); letter-spacing: .01em;
   padding: var(--sp-4) var(--sp-8); border-radius: 20px;
   border: 1px solid rgba(131,225,182,.45); color: var(--worked);
@@ -1967,6 +1977,104 @@ html[data-theme="light"] .endcta { background: none; }
 .endcta h2 { letter-spacing: -.035em; }
 .endcta p { margin: var(--sp-16) auto 0; color: var(--ink); font-size: var(--t-lead); line-height: var(--lh-lead); max-width: 48ch; }
 .endcta .cta { justify-content: center; margin-top: var(--sp-24); }
+
+/* ------------------------------------- v37. the two new features ----
+   Inventory and purchase receipts, inside the Protect margins pane.
+
+   The label first. One shape on this site already says "this is a thing
+   about this card", which is the plan tag on pricing, so this is that
+   shape at the label size, in the amber ink that reads as text on both
+   grounds rather than the amber that is a glow. It sits in the heading
+   beside the words, not over them, so it is read where the feature is
+   named and never as a heading of its own. */
+/* span.new-tag, not .new-tag. The label is a span, and several of the
+   places it sits in set a display on their spans: .flist span is block,
+   which made the label a full width rounded box on its own line inside
+   every tile it was added to. One class cannot outrank a class and an
+   element, so this matches both. */
+span.new-tag {
+  display: inline-flex; align-items: center; vertical-align: middle;
+  padding: var(--sp-2) var(--sp-10); border-radius: 999px;
+  font: 600 var(--t-label)/var(--lh-label) var(--font-sans);
+  color: var(--accent-ink); border: 1px solid currentColor;
+  white-space: nowrap;
+}
+/* Side by side once there is room for two tables of four and five
+   columns, which there is at 1024 and is not below it. Stacked under
+   that, in the order they are read. */
+.newpair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-group); }
+@media (min-width: 1024px) { .newpair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); } }
+/* The header is fixed, so a section jumped to has to stop clear of it.
+   84 is what every other anchor on this page uses. */
+.newfeat { scroll-margin-top: 84px; }
+.newfeat h3 { display: flex; align-items: center; gap: var(--sp-10); flex-wrap: wrap; }
+.newfeat .stage { margin-top: var(--sp-16); }
+
+/* A stock sheet is a stage that is a table rather than a drawing, so it
+   has no height to reserve: it is as tall as its rows. The class is
+   .stock-sheet and not .sheet, because .sheet is the menu this site
+   already has: the panel the Menu pill opens, fixed and display:none
+   until it is asked for. The table rendered into the markup and drew
+   nothing at all.  */
+.stage-sheet { min-height: 0; }
+.stock-sheet { width: 100%; border-collapse: collapse; font-size: var(--t-body); color: var(--stage-ink); }
+.stock-sheet th, .stock-sheet td {
+  text-align: left; padding: var(--sp-8) var(--sp-6);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.stock-sheet thead th {
+  font: 500 var(--t-label)/var(--lh-label) var(--font-sans);
+  color: var(--stage-mute); padding-bottom: var(--sp-6);
+}
+.stock-sheet tbody th { font-weight: 600; }
+/* Every number on this site that is read against another number lines
+   up, which is what the tabular figures are for. */
+.stock-sheet .num { text-align: right; font-variant-numeric: tabular-nums; }
+.stock-sheet .st { text-align: right; color: var(--stage-mute); white-space: nowrap; }
+.stock-sheet tfoot th, .stock-sheet tfoot td { border-bottom: 0; font-weight: 600; padding-top: var(--sp-10); }
+.stock-sheet tfoot td { text-align: right; }
+/* The line that moved, marked three ways and never by colour alone: the
+   word says what changed, the row carries an edge, and the cell is set
+   at 600. */
+.stock-sheet .is-changed th[scope="row"] { box-shadow: inset 2px 0 0 var(--amber); padding-left: var(--sp-10); }
+.stock-sheet .chg { color: var(--accent-ink); font-weight: 600; }
+/* The three things worth looking at, under the stock list. Each one is
+   its own line and carries one phrase at 600, as v36 sets. */
+.alerts { display: grid; gap: var(--gap-para); margin-top: var(--sp-16); }
+.alerts li { font-size: var(--t-body); line-height: var(--lh-body); color: var(--stage-ink); padding-left: var(--sp-12); border-left: 2px solid var(--amber); }
+/* On a phone a four and a five column table is not a table: every cell
+   wraps, "4 portions" comes apart over two lines and the rows stop
+   lining up with each other, which is the one thing a table is for.
+
+   So a row becomes a small block of its own: the name and the one word
+   worth knowing on the first line, the figures under them, each
+   carrying its own column name from data-l because the header row is no
+   longer drawn above it. It is still a table. thead is taken off the
+   screen and not out of the document, every cell keeps its scope, and a
+   reader who hears the page hears the same four or five facts in the
+   same order as at 1440. */
+@media (max-width: 640px) {
+  .stock-sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stock-sheet tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: var(--sp-10); row-gap: var(--sp-2); align-items: baseline;
+    padding: var(--sp-8) 0; border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .stock-sheet th, .stock-sheet td { padding: 0; border-bottom: 0; text-align: left; }
+  .stock-sheet tbody th[scope="row"] { grid-column: 1; grid-row: 1; }
+  .stock-sheet .st, .stock-sheet .change { grid-column: 2; grid-row: 1; text-align: right; }
+  .stock-sheet td[data-l] { color: var(--stage-mute); }
+  .stock-sheet td[data-l]::before { content: attr(data-l) " "; }
+  .stock-sheet td[data-l]:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+  .stock-sheet td[data-l]:nth-of-type(2) { grid-column: 2; grid-row: 2; text-align: right; }
+  .stock-sheet td[data-l]:nth-of-type(3) { grid-column: 1 / -1; grid-row: 3; }
+  .stock-sheet tfoot th { grid-column: 1; grid-row: 1; }
+  .stock-sheet tfoot td { grid-column: 2; grid-row: 1; text-align: right; }
+  /* The edge on the line that moved goes on the row, which is the only
+     box left with a side to draw on. */
+  .stock-sheet .is-changed { border-left: 2px solid var(--amber); padding-left: var(--sp-10); }
+  .stock-sheet .is-changed th[scope="row"] { box-shadow: none; padding-left: 0; }
+}
 
 /* ----------------------- 13. pricing, why trust it, about, questions ----- */
 .sec { padding-block: calc(var(--gap-sec) / 2); }
@@ -2408,9 +2516,11 @@ body:has(.staging-bar) { --hdr-offset: var(--banner-h, 0px); }
      Around you by itself on the second, which reads as a mistake rather than
      a list. A six column grid gives the first three two columns each and the
      last two three each: two rows, both full, whatever the names are. */
+  /* v37. Six sources, so two rows of three: the six column track with
+     every card spanning two falls out even, which is what the two odd
+     spans under it used to patch when there were five. */
   .srcs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
   .srcs .node { grid-column: span 2; }
-  .srcs .node:nth-child(4), .srcs .node:nth-child(5) { grid-column: span 3; }
   /* v26. Four tabs on a phone sit two and two. flex-wrap does that on its
      own once each one is wide enough to need the room, and this makes sure
      of it: two per row, never four squeezed or one row scrolling off the

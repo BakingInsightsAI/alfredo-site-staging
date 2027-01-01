@@ -2,7 +2,7 @@
    never say.
 
    One promise, in three places. The questions page, the trust card on Why
-   trust it and the line under the five sources all have to say the same
+   trust it and the line under the sources all have to say the same
    three things: never sold, never shared, never used to train AI. Three
    pages saying three slightly different things about data is how a reader
    decides none of them is load bearing, and it is how a sentence nobody

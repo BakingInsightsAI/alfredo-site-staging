@@ -182,6 +182,14 @@ pricing:
         - "Run as many tests as you like"
         - "Know your regulars and what they spend, where your POS records who is who"
         - "See what you really make on every plate, once you share your recipes and costs"
+        # v37. The two new ones, each starting with a verb like every
+        # line on this card, each carrying the label. Written as a
+        # mapping rather than a bare string, which is how a feature says
+        # it is new without a second list to keep in step.
+        - text: "Know what is on the shelf and how long it will last"
+          is_new: true
+        - text: "Check every purchase receipt against the last price paid"
+          is_new: true
         - "Find promotions and pairings worth trying"
         - "See every chart and every detail"
     - name: "Group"

@@ -4,6 +4,7 @@
    disclosures. The price lock line lives on this page and nowhere else.
    Every word is pages.pricing's own. */
 import V15 from '../layouts/V15.astro';
+import NewTag from '../components/NewTag.astro';
 import { site, pages, home } from '../lib/data.js';
 import FoundingOffer from '../components/FoundingOffer.astro';
 
@@ -50,7 +51,13 @@ const pr = pages.pricing;
             <p class="price tabular">{t.price}<small>{pr.price_unit}</small></p>
             <p class="t-body">{`${t.per_day}. ${t.per_day_note}`}</p>
             {t.features_lead && <p class="plan-lead">{t.features_lead}</p>}
-            <ul>{t.features.map((f) => <li><span>{f}</span></li>)}</ul>
+            {/* v37. A feature is a line, or a line that says it is new.
+                Both shapes, because only two of the fifteen are new and
+                a second list naming which would be a second list to keep
+                in step. */}
+            <ul>{t.features.map((f) => (
+              <li><span>{typeof f === 'string' ? f : f.text}{typeof f !== 'string' && f.is_new && <> <NewTag /></>}</span></li>
+            ))}</ul>
             <a class={t.cta_style === 'primary' ? 'btn pri' : 'btn'} href={site.cta.href}>{site.cta.label}</a>
           </div>
         ))}
@@ -63,6 +70,9 @@ const pr = pages.pricing;
       <p class="t-body measure mt-card">{pr.more_lead} {pr.more_tail}</p>
       <p class="mt-card"><a class="btn" href={site.nav_cta.href}>{pr.more_link}</a></p>
       <p class="t-body measure mt-tight">{pr.proof}</p>
+      {/* v37. Said once on this page, under the plans, in the words
+          CLAUDE.md names. */}
+      <p class="t-body measure mt-tight">{site.new_features_note}</p>
     </div>
   </section>
 

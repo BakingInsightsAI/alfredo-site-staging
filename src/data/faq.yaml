@@ -90,6 +90,19 @@ entries:
     section: "how"
     a: "Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call."
 
+  # v37. The two questions about the new features. CLAUDE.md says the
+  # label goes on a feature and not on a question, and that on this page
+  # the sentence ends the answer instead, because an answer here is read
+  # on its own, folded out of a list, with nothing else around it to
+  # carry the caveat.
+  - q: "Can Alfredo keep track of my stock?"
+    section: "how"
+    a: "Yes, Alfredo shows what is on the shelf, what it is worth and how long it will last. It also shows what is running low, what is moving slowly and what sales cannot explain. Inventory and purchase receipts are new. We are setting them up with our first partners."
+
+  - q: "How do purchase receipts get into Alfredo?"
+    section: "how"
+    a: "You take a picture of the receipt on delivery. Alfredo records what you bought and when, adds it to stock and checks each price against the last one paid, so you see cost changes that day and which dishes they affect. Inventory and purchase receipts are new. We are setting them up with our first partners."
+
   - q: "How long does setup take?"
     section: "how"
     a: "Alfredo takes about two weeks to set up. You request a call and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."

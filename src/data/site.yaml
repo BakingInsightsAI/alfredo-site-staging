@@ -60,6 +60,18 @@ founding:
   lock: "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change."
   spots_tail: "spots open"
 
+# v37. Inventory and purchase receipts.
+#
+# They are being set up with Alfredo's first partners and are not live
+# for every customer. CLAUDE.md section 3 says what that means for the
+# site: a visible "New" label wherever either one appears as a feature,
+# and this sentence once on every page that shows them. It is written
+# here, once, and read from here by What it does, home, pricing and both
+# of the questions that answer for them, so the day it stops being true
+# it is one line to change rather than six.
+new_label: "New"
+new_features_note: "Inventory and purchase receipts are new. We are setting them up with our first partners."
+
 # v36. The words that carry the weight.
 #
 # One phrase a block, never a whole paragraph. A page set at one weight
@@ -81,6 +93,7 @@ emphasis:
     - "nearly twice as much"
     - "earn more than most dishes"
     - "40 percent"
+    - "Five portions of salmon"
   weekly:
     - "4 in 10 checks"
     - "14 regulars"

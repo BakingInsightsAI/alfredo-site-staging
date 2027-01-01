@@ -27,11 +27,14 @@ import Around from '../components/stages/Around.astro';
 import MenuStage from '../components/stages/MenuStage.astro';
 import Discounts from '../components/stages/Discounts.astro';
 import TrackRecord from '../components/stages/TrackRecord.astro';
+import Inventory from '../components/stages/Inventory.astro';
+import Receipts from '../components/stages/Receipts.astro';
+import NewTag from '../components/NewTag.astro';
 import WeeklyList from '../components/stages/WeeklyList.astro';
 
 const p = product;
-/* The five things Alfredo reads, which the home page's scene also names.
-   One list, in home.yaml, read by both pages. */
+/* The six things Alfredo reads, which the home page's scene also names.
+   One list, in home.yaml, read by both pages. v37 added Stock. */
 const v = home.v15;
 const week = Object.fromEntries(p.chapters.map((c) => [c.id, c]))['weekly-list'];
 const out = p.outcomes;
@@ -64,7 +67,7 @@ const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
         <p class="lede">{p.intro.lede}</p>
         <p class="note mt-para">{p.demo_note}</p>
       </div>
-      {/* The five things Alfredo reads, which is where every section
+      {/* The six things Alfredo reads, which is where every section
           below starts. */}
       <aside class="hero-vis">
         {/* v36. The label is over the list, not under it. A reader met
@@ -74,7 +77,7 @@ const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
         <ul class="vis-srcs">
           {v.sources.map((s) => (
             <li class="vis-src glass glass-solid">
-              <b class="t-strong">{s.name}</b>
+              <b class="t-strong">{s.name}{s.is_new && <> <NewTag /></>}</b>
               <small class="t-body">{s.line}</small>
             </li>
           ))}
@@ -125,6 +128,45 @@ const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
               this page no longer shows. See the comment in the stage. */}
           {t.stage === 'menu' && <MenuStage showTry={false} />}
           {t.stage === 'discounts' && <Discounts />}
+          {/* v37. Inventory and purchase receipts, inside the job they
+              belong to. Two blocks with ids of their own, because a
+              link to either one is the whole point of them being here,
+              and a pane that is hidden until a tab is pressed is a
+              place an anchor cannot reach on its own. The script opens
+              the tab for the hash and brings the section into view, on
+              load and on every hash change after it.
+
+              Side by side at 980 and over, stacked under that. Both are
+              kept short: v26 cut this page down for carrying too much
+              detail, and two new features are not a reason to put it
+              back.
+
+              div, not section. checks/rhythm.js reads "a page section"
+              as a `main section` with no section inside it, and a
+              nested one took the whole tab set out of its count: the
+              gap it then measured ran from This week straight to
+              Everything included, 1102px of it. These two are parts of
+              a pane, not sections of the page, and the heading over
+              each one names it either way. */}
+          {t.stage === 'discounts' && (
+            <>
+              <div class="newpair mt-content">
+                <div class="newfeat" id={p.inventory.id}>
+                  <h3 class="t-h3">{p.inventory.heading} <NewTag /></h3>
+                  <p class="t-body mt-tight">{p.inventory.body}</p>
+                  <Inventory />
+                </div>
+                <div class="newfeat" id={p.receipts.id}>
+                  <h3 class="t-h3">{p.receipts.heading} <NewTag /></h3>
+                  <p class="t-body mt-tight">{p.receipts.body}</p>
+                  <Receipts />
+                </div>
+              </div>
+              {/* Said once on this page, under the pair, in the words
+                  CLAUDE.md names. */}
+              <p class="t-body measure mt-content">{site.new_features_note}</p>
+            </>
+          )}
           {t.stage === 'track-record' && <TrackRecord />}
           {/* t-body, not .note: .note is the label role, and this is running text,
               which rule 13 of CLAUDE.md keeps at 14px or over on a phone.
@@ -144,7 +186,7 @@ const RETIRED_IDS = ['around', 'intel', 'track-record', 'discounts', 'menu',
       <ul class="flist">
         {list.items.map((it) => (
           <li class="glass glass-solid">
-            <b class="t-strong">{it.name}</b>
+            <b class="t-strong">{it.name}{it.is_new && <> <NewTag /></>}</b>
             <span class="t-body">{it.line}</span>
           </li>
         ))}

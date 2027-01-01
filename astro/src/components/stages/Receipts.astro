@@ -1,0 +1,41 @@
+---
+/* Purchase receipts: one receipt, line by line, with what each line
+   cost last time beside what it costs today. v37.
+
+   The line that moved is marked three ways and never by colour alone:
+   the word says "Up 6%", the row carries a left edge, and the change
+   cell is set at 600. A reader who cannot tell the amber from the grey
+   still reads which line changed.
+
+   A supplier price going up is the one price on this site that may:
+   what a supplier charges is not a menu price. */
+import { product } from '../../lib/data.js';
+const rec = product.receipts;
+---
+<div class="stage stage-sheet">
+  <div class="sh"><span>{rec.table_label}</span><span class="is-label">{product.label}</span></div>
+  <table class="stock-sheet">
+    <thead>
+      <tr>{rec.cols.map((c, i) => (
+        <th scope="col" class={i ? 'num' : undefined}>{c || <span class="sr-only">Change</span>}</th>
+      ))}</tr>
+    </thead>
+    <tbody>
+      {rec.rows.map((r) => (
+        <tr class={r.changed ? 'is-changed' : undefined}>
+          <th scope="row">{r.item}</th>
+          <td class="num" data-l={rec.cols[1]}>{r.qty}</td>
+          <td class="num" data-l={rec.cols[2]}>{r.price}</td>
+          <td class="num" data-l={rec.cols[3]}>{r.last}</td>
+          <td class={r.changed ? 'num change chg' : 'num change'}>{r.change}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{rec.total_label}</th>
+        <td class="num" colspan="4">{rec.total}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

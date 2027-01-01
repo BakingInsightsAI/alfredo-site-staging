@@ -61,6 +61,16 @@
           "a": "Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call."
         },
         {
+          "q": "Can Alfredo keep track of my stock?",
+          "section": "how",
+          "a": "Yes, Alfredo shows what is on the shelf, what it is worth and how long it will last. It also shows what is running low, what is moving slowly and what sales cannot explain. Inventory and purchase receipts are new. We are setting them up with our first partners."
+        },
+        {
+          "q": "How do purchase receipts get into Alfredo?",
+          "section": "how",
+          "a": "You take a picture of the receipt on delivery. Alfredo records what you bought and when, adds it to stock and checks each price against the last one paid, so you see cost changes that day and which dishes they affect. Inventory and purchase receipts are new. We are setting them up with our first partners."
+        },
+        {
           "q": "How long does setup take?",
           "section": "how",
           "a": "Alfredo takes about two weeks to set up. You request a call and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training."
@@ -513,7 +523,13 @@
           {
             "key": "costs",
             "name": "Costs",
-            "line": "Invoices and recipe costs"
+            "line": "Receipts and recipe costs"
+          },
+          {
+            "key": "stock",
+            "name": "Stock",
+            "line": "What is on the shelf and what came in",
+            "is_new": true
           },
           {
             "key": "guests",
@@ -611,6 +627,20 @@
             ],
             "do": "Pair your avocado dishes with a side or a drink as a combo, so each order brings in more.",
             "kind": "keep"
+          },
+          {
+            "what": "Five portions of salmon left the kitchen this week that no order explains.",
+            "from": [
+              "Stock",
+              "Costs"
+            ],
+            "lights": [
+              "stock",
+              "costs"
+            ],
+            "do": "Count salmon at close for a week and note anything thrown away.",
+            "kind": "keep",
+            "is_new": true
           }
         ],
         "scene_label": "Illustrative example",
@@ -1184,6 +1214,14 @@
               "Run as many tests as you like",
               "Know your regulars and what they spend, where your POS records who is who",
               "See what you really make on every plate, once you share your recipes and costs",
+              {
+                "text": "Know what is on the shelf and how long it will last",
+                "is_new": true
+              },
+              {
+                "text": "Check every purchase receipt against the last price paid",
+                "is_new": true
+              },
               "Find promotions and pairings worth trying",
               "See every chart and every detail"
             ]
@@ -1847,7 +1885,7 @@
             "stage": "discounts",
             "name": "Protect margins",
             "lede": "The money that leaves without a discount, and the costs that quietly went up.",
-            "also": "Also in here: ingredient costs to confirm, what each dish really earns."
+            "also": "Also in here: ingredient costs to confirm, what each dish really earns, stock on hand, purchase receipts."
           },
           {
             "key": "works",
@@ -1857,6 +1895,110 @@
             "also": "Also in here: your record of every change, baselines from before the change, a check back date you choose."
           }
         ]
+      },
+      "inventory": {
+        "id": "inventory",
+        "heading": "Inventory that follows your orders.",
+        "body": "See what is on the shelf, what it is worth and how long it will last. See what is running low, what is moving slowly and what sales cannot explain.",
+        "table_label": "Stock on hand",
+        "cols": [
+          "Item",
+          "On hand",
+          "Days left",
+          "Status"
+        ],
+        "rows": [
+          {
+            "item": "Salmon",
+            "on_hand": "4 portions",
+            "days": "1",
+            "status": "Check"
+          },
+          {
+            "item": "Draft lager",
+            "on_hand": "1 keg",
+            "days": "1",
+            "status": "Reorder"
+          },
+          {
+            "item": "Chicken wings",
+            "on_hand": "24 lb",
+            "days": "4",
+            "status": "Price changed"
+          },
+          {
+            "item": "Coffee beans",
+            "on_hand": "18 lb",
+            "days": "15",
+            "status": "Fine"
+          },
+          {
+            "item": "Canned tomatoes",
+            "on_hand": "30 tins",
+            "days": "38",
+            "status": "Moving slowly"
+          }
+        ],
+        "alerts": [
+          {
+            "text": "Salmon: 40 portions in, 31 sold, 4 counted. 5 are unaccounted for.",
+            "em": "5 are unaccounted for."
+          },
+          {
+            "text": "Draft lager: 6 kegs in, 5 out, 1 left. Reorder before Thursday.",
+            "em": "Reorder before Thursday."
+          },
+          {
+            "text": "Chicken wings: today's receipt is 6% above the last one. One dish is affected.",
+            "em": "6% above the last one."
+          }
+        ]
+      },
+      "receipts": {
+        "id": "receipts",
+        "heading": "Purchase receipts, checked line by line.",
+        "body": "Take a picture of a receipt on delivery. Alfredo records what you bought and when, adds it to stock and checks each price against the last one paid. See cost changes that day and which dishes they affect.",
+        "table_label": "Food supplier, Dec 14",
+        "cols": [
+          "Item",
+          "Quantity",
+          "Price",
+          "Last paid",
+          ""
+        ],
+        "rows": [
+          {
+            "item": "Chicken wings",
+            "qty": "40 lb",
+            "price": "$3.60",
+            "last": "$3.40",
+            "change": "Up 6%",
+            "changed": true
+          },
+          {
+            "item": "Romaine hearts",
+            "qty": "12",
+            "price": "$1.85",
+            "last": "$1.85",
+            "change": "Same"
+          },
+          {
+            "item": "Buttermilk",
+            "qty": "6 quarts",
+            "price": "$3.10",
+            "last": "$3.10",
+            "change": "Same"
+          },
+          {
+            "item": "Fries",
+            "qty": "30 lb",
+            "price": "$1.25",
+            "last": "$1.25",
+            "change": "Same"
+          }
+        ],
+        "total_label": "Total",
+        "total": "$222.30"
       },
       "full_list": {
         "eyebrow": "Everything in Alfredo",
@@ -1902,6 +2044,21 @@
           {
             "name": "Recipe costing",
             "line": "What each dish really earns"
+          },
+          {
+            "name": "Inventory",
+            "line": "What is on the shelf and how long it will last",
+            "is_new": true
+          },
+          {
+            "name": "Purchase receipts",
+            "line": "What you bought, when, and what changed in price",
+            "is_new": true
+          },
+          {
+            "name": "Your week in one line",
+            "line": "Sales, costs, purchases and stock value in one place",
+            "is_new": true
           },
           {
             "name": "Ask it anything",
@@ -1977,6 +2134,8 @@
         "lock": "After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change.",
         "spots_tail": "spots open"
       },
+      "new_label": "New",
+      "new_features_note": "Inventory and purchase receipts are new. We are setting them up with our first partners.",
       "emphasis": {
         "hero": [
           "bring more people in",
@@ -1986,7 +2145,8 @@
           "slow lunches",
           "nearly twice as much",
           "earn more than most dishes",
-          "40 percent"
+          "40 percent",
+          "Five portions of salmon"
         ],
         "weekly": [
           "4 in 10 checks",
@@ -2184,7 +2344,7 @@
       "canonical": "https://bakinginsightsai.com/faq.html",
       "jsonld": [
         "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Alfredo by BakingInsightsAI\",\n  \"alternateName\": \"BakingInsightsAI\",\n  \"description\": \"Alfredo by BakingInsightsAI is software for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It puts your sales, costs, guests, reviews and the places nearby together, suggests a few changes worth trying each week, and keeps an honest record of how each one went.\",\n  \"url\": \"https://bakinginsightsai.com/\",\n  \"logo\": \"https://bakinginsightsai.com/alfredo_logo_ember.svg\",\n  \"email\": \"contact@bakinginsightsai.com\",\n  \"contactPoint\": [\n    {\n      \"@type\": \"ContactPoint\",\n      \"contactType\": \"sales\",\n      \"email\": \"contact@bakinginsightsai.com\",\n      \"availableLanguage\": \"English\"\n    }\n  ],\n  \"sameAs\": [\n    \"https://www.instagram.com/alfredobybia/\",\n    \"https://www.facebook.com/alfredobybia\"\n  ]\n}",
-        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is Alfredo by BakingInsightsAI?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It reads your sales, costs, guests, reviews and the places nearby, tells you what to try each week to bring more people in and make more from each visit, then checks back and tells you honestly how it went. It is live across all 11 Il Forno locations since October 2026 and was tested with a brewpub.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Who is Alfredo for?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data private and secure?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, and we take it very seriously. Your data belongs to your business. No other customer can ever see it, and it is never sold, never shared, and never used to train AI models. Access is limited to your own team and the few people at Alfredo who need it to run and support your account.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How is Alfredo different from a restaurant analytics dashboard?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo tells you what to try, where a dashboard shows you what happened and leaves the next move to you. Alfredo gives you one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"My POS already suggests things. Why add Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Because your POS only sees what rang through the register. It cannot tell you that guests nearby keep complaining about slow lunches, that an ingredient you use in seven dishes just went up 40 percent, or whether last month's change actually worked. Alfredo can. It connects to the POS system you already use, adds your costs, guests, reviews and the places nearby, and tells you each week what is worth trying. Then it checks back and tells you honestly how it went. Keep your POS. Alfredo makes it more useful.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Why not just ask an AI chatbot?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"You can, but you would be doing the work. Every week you would export your sales, gather your invoices, copy in your reviews, check the places nearby, and paste it all in. Then you would have to remember what you tried last month and work out yourself whether it worked. A chatbot only knows what you give it, and it can sound sure of a number it made up. Alfredo is already connected to your business. It looks at everything every week, remembers every change you try, checks back on the date you choose, and only uses your own numbers. When it does not know, it says so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo replace anyone on my team?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Alfredo does not replace anyone on your team. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo work with my POS?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How long does setup take?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo takes about two weeks to set up. You request a call and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What does Alfredo do with my sales data?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I know if a change worked?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo tells you, because every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo change my menu or prices on its own?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Alfredo never changes your menu or your prices on its own. Alfredo recommends and you decide. Nothing on your menu moves until you say so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can Alfredo help with menu engineering and food costs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. Recipe costing is included in the House and Group plans: share your recipes and ingredient costs and Alfredo shows what each dish really earns. Alfredo still works on sales alone if you would rather not share costs.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much does Alfredo cost?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is $99 a month on Counter for one location, $199 a month on House for one to three locations, and $299 a month on Group for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is there a free trial or founding offer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change. We only ask for payment details if you choose to continue. If you stop, nothing is charged.\"\n      }\n    }\n  ]\n}"
+        "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is Alfredo by BakingInsightsAI?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo by BakingInsightsAI is a weekly business consultant for independent restaurants, bars, breweries, cafes, bakeries and food trucks. It reads your sales, costs, guests, reviews and the places nearby, tells you what to try each week to bring more people in and make more from each visit, then checks back and tells you honestly how it went. It is live across all 11 Il Forno locations since October 2026 and was tested with a brewpub.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Who is Alfredo for?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is for independent restaurants, bars, breweries, cafes, bakeries and food trucks that use a POS. It is built for the owners and managers who make the decisions.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is my data private and secure?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, and we take it very seriously. Your data belongs to your business. No other customer can ever see it, and it is never sold, never shared, and never used to train AI models. Access is limited to your own team and the few people at Alfredo who need it to run and support your account.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How is Alfredo different from a restaurant analytics dashboard?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo tells you what to try, where a dashboard shows you what happened and leaves the next move to you. Alfredo gives you one short list each week, and then comes back with an answer: worked, no effect, backfired, or not enough information. Results stay hidden until a test is finished, so nobody calls it early.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"My POS already suggests things. Why add Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Because your POS only sees what rang through the register. It cannot tell you that guests nearby keep complaining about slow lunches, that an ingredient you use in seven dishes just went up 40 percent, or whether last month's change actually worked. Alfredo can. It connects to the POS system you already use, adds your costs, guests, reviews and the places nearby, and tells you each week what is worth trying. Then it checks back and tells you honestly how it went. Keep your POS. Alfredo makes it more useful.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Why not just ask an AI chatbot?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"You can, but you would be doing the work. Every week you would export your sales, gather your invoices, copy in your reviews, check the places nearby, and paste it all in. Then you would have to remember what you tried last month and work out yourself whether it worked. A chatbot only knows what you give it, and it can sound sure of a number it made up. Alfredo is already connected to your business. It looks at everything every week, remembers every change you try, checks back on the date you choose, and only uses your own numbers. When it does not know, it says so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo replace anyone on my team?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Alfredo does not replace anyone on your team. Alfredo does the business analysis so you and your team can stay with guests, service and staff. It recommends, and you decide.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo work with my POS?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo connects to the POS system you already use, with no new hardware and no staff training. We confirm your setup on the call.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can Alfredo keep track of my stock?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes, Alfredo shows what is on the shelf, what it is worth and how long it will last. It also shows what is running low, what is moving slowly and what sales cannot explain. Inventory and purchase receipts are new. We are setting them up with our first partners.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do purchase receipts get into Alfredo?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"You take a picture of the receipt on delivery. Alfredo records what you bought and when, adds it to stock and checks each price against the last one paid, so you see cost changes that day and which dishes they affect. Inventory and purchase receipts are new. We are setting them up with our first partners.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How long does setup take?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo takes about two weeks to set up. You request a call and we reply within one business day, then a 30 minute call shows you Alfredo and what you would get from it. If you want to go ahead, we plan the setup together and connect your POS, with no new hardware and no staff training.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What does Alfredo do with my sales data?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo puts your sales, costs, guests, reviews and the places nearby together and turns what it finds into a few changes worth trying each week. All Alfredo needs to start is the POS system you already use. If you want, it also connects to the other systems where you keep business information, such as costs and inventory. Every number traces back to your own records or to what nearby places list publicly. If we cannot trace it, you do not see it.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do I know if a change worked?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo tells you, because every suggestion you try ends in one of four answers: worked, no effect, backfired, or not enough information. You choose when to check back, and Alfredo suggests a date you can make shorter or longer. If the time you chose is not enough to call it, Alfredo says so rather than guess.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does Alfredo change my menu or prices on its own?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"No, Alfredo never changes your menu or your prices on its own. Alfredo recommends and you decide. Nothing on your menu moves until you say so.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can Alfredo help with menu engineering and food costs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. Recipe costing is included in the House and Group plans: share your recipes and ingredient costs and Alfredo shows what each dish really earns. Alfredo still works on sales alone if you would rather not share costs.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How much does Alfredo cost?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Alfredo is $99 a month on Counter for one location, $199 a month on House for one to three locations, and $299 a month on Group for four to ten. That is one price for your whole business, not per location and not per user, with no setup fee and month to month. If you run more than ten locations, talk to us and we will put together an arrangement that fits your group.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is there a free trial or founding offer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"The first 10 businesses get every feature, with no limits, free for six months, and 9 of 10 spots are still open. After the six free months, if you choose to continue, your price stays locked for a full year, even if our regular prices change. We only ask for payment details if you choose to continue. If you stop, nothing is charged.\"\n      }\n    }\n  ]\n}"
       ]
     },
     "restaurants.html": {

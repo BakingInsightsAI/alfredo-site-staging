@@ -65,12 +65,15 @@ A large share of visitors arrive from Instagram and Facebook on phones.
   choices, which has to name them so a person can pick one. Never promise
   that Alfredo works with every POS either. What the site says is that
   Alfredo connects to the system you already use and that we will confirm
-  your setup on the demo call, which is true whichever one it is.
-- **Never claim an inventory system is connected** until Sid says it is.
-  Inventory is "coming soon" on What it does and nothing more. Alfredo can
-  be said to bring in information from other tools you rely on, such as
-  recipe and ingredient costs, because that is what sharing those costs
-  already means.
+  your setup on the call, which is true whichever one it is.
+- **Inventory and purchase receipts are new** and are being set up with
+  our first partners. Wherever either one appears as a feature it carries
+  a visible "New" label, and each page that shows them says once, in
+  exactly these words: "Inventory and purchase receipts are new. We are
+  setting them up with our first partners." On the FAQ the sentence ends
+  each answer about them instead, because each answer is read on its own,
+  and the questions carry no label. Never say or imply they are live for
+  every customer, and never name an inventory or accounting system.
 - **The four answers are: worked, no effect, backfired, not enough
   information.** Four, never three. Never "three words", never "one of
   three", never "it worked, it did nothing, or it backfired". Each one is a
